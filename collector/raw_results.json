@@ -1,0 +1,492 @@
+[
+  {
+    "scenario_id": "default-grpc-simple-2m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "grpc",
+    "processor": "SimpleSpanProcessor",
+    "batch": false,
+    "case_id": "payload/text_2m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "d9de8505b7136340",
+        "attr_bytes": 18345,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "8e8d3f4f08e7eb83",
+        "attr_bytes": 4018295,
+        "max_attr": [
+          2008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "bb78fe09d8a3cd3b",
+        "attr_bytes": 18343,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:09.646Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:09.647Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:09.647Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:09.647Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:09.647Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:09.648Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:13.077Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:13.102Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:13.128Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5134b4c2-832d-46c5-b9fe-591397a6492b\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n"
+  },
+  {
+    "scenario_id": "default-grpc-simple-8m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "grpc",
+    "processor": "SimpleSpanProcessor",
+    "batch": false,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 2,
+    "collector_debug_spans": 2,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "d79964f7f6192ec5",
+        "attr_bytes": 18345,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "d59c841ae6857b1c",
+        "attr_bytes": 16018295,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": false
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "72592917506c59b5",
+        "attr_bytes": 18343,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:14317, retrying in 1.20s. Error details: grpc: received message larger than max (16019671 vs. 4194304)\nTransient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:14317, retrying in 4.35s. Error details: grpc: received message larger than max (16019671 vs. 4194304)\nFailed to export traces to 127.0.0.1:14317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16019671 vs. 4194304)\n",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:15.234Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:15.235Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:15.235Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:15.235Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:15.236Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:15.236Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:17.276Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:24.761Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"e7f336dd-5446-47b1-a525-3a78d6868752\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n"
+  },
+  {
+    "scenario_id": "default-grpc-batch-2m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "grpc",
+    "processor": "BatchSpanProcessor",
+    "batch": true,
+    "case_id": "payload/text_2m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "95740ac7a46f152e",
+        "attr_bytes": 18345,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "ade791e4a788111c",
+        "attr_bytes": 4018295,
+        "max_attr": [
+          2008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "c8e9658c476e0ffa",
+        "attr_bytes": 18343,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:26.762Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:26.763Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:26.763Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:26.763Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:26.763Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:26.763Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:28.904Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"04ba8243-ec8a-43ba-9594-82c79aab79e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 3}\n"
+  },
+  {
+    "scenario_id": "default-grpc-batch-8m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "grpc",
+    "processor": "BatchSpanProcessor",
+    "batch": true,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 0,
+    "collector_debug_spans": 0,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "a865ebca7d87b6d9",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": false
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "b7a2b75afe414da1",
+        "attr_bytes": 16018296,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": false
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "2c140680c6afd3e0",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": false
+      }
+    ],
+    "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:14317, retrying in 1.14s. Error details: grpc: received message larger than max (16058369 vs. 4194304)\nFailed to export traces to 127.0.0.1:14317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16058369 vs. 4194304)\n",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:30.887Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:30.889Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:30.889Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:30.889Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:30.889Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:30.889Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"a0982eb8-d690-4eb4-83bc-918b9688b6e2\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n"
+  },
+  {
+    "scenario_id": "64mib-grpc-simple-8m",
+    "config": "otel-collector-64mib.yaml",
+    "protocol": "grpc",
+    "processor": "SimpleSpanProcessor",
+    "batch": false,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "422e240dcd5c64ce",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "5b0fad40381dd455",
+        "attr_bytes": 16018296,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "a7e119f41300738c",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:42.417Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:42.418Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:42.418Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:42.418Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:42.418Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:42.418Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:44.537Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:44.621Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:44.659Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"5d12b062-28b4-4a0b-a9f2-e70184c46fcc\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n"
+  },
+  {
+    "scenario_id": "64mib-grpc-batch-8m",
+    "config": "otel-collector-64mib.yaml",
+    "protocol": "grpc",
+    "processor": "BatchSpanProcessor",
+    "batch": true,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "4c15fc34583a7b63",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "6d36c43eaa47436f",
+        "attr_bytes": 16018296,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "612d0bbb59adbf91",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:46.646Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:46.647Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:46.647Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:46.647Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:46.647Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:46.647Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:48.854Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"94696a2b-a1db-4e9e-8c48-4228225f603f\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 3}\n"
+  },
+  {
+    "scenario_id": "default-http-simple-2m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "http",
+    "processor": "SimpleSpanProcessor",
+    "batch": false,
+    "case_id": "payload/text_2m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "71f6d251e8030c6e",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "55978023b2da6572",
+        "attr_bytes": 4018296,
+        "max_attr": [
+          2008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "57fc79c33f71509b",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:50.914Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:50.917Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:50.917Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:50.917Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:50.917Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:50.917Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:53.950Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:53.967Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:53.976Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"2c16ade5-2671-47ad-b01b-af2b7aa288e8\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n"
+  },
+  {
+    "scenario_id": "default-http-simple-8m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "http",
+    "processor": "SimpleSpanProcessor",
+    "batch": false,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "3831ee0ee734b97d",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "d73634fd9148ce4e",
+        "attr_bytes": 16018296,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "d8e34f7b554afc07",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:56:55.937Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:55.937Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:56:55.937Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:55.937Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:56:55.937Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:56:55.937Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:56:58.027Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:58.094Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n2026-11-30T16:56:58.138Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"a154d413-5bcd-4b71-a4f7-be5c38fd1d86\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 1}\n"
+  },
+  {
+    "scenario_id": "default-http-batch-2m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "http",
+    "processor": "BatchSpanProcessor",
+    "batch": true,
+    "case_id": "payload/text_2m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "dd55279d0e92d52e",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "6e8b06f8e1019228",
+        "attr_bytes": 4018296,
+        "max_attr": [
+          2008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "e97d7b97544f31eb",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:57:00.140Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:00.140Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:57:00.140Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:00.140Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:57:00.140Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:57:00.140Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:02.291Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"290c30fc-5e47-4d58-a02a-f5e41fe7f7d9\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 3}\n"
+  },
+  {
+    "scenario_id": "default-http-batch-8m",
+    "config": "otel-collector-default.yaml",
+    "protocol": "http",
+    "processor": "BatchSpanProcessor",
+    "batch": true,
+    "case_id": "payload/text_8m",
+    "expected_spans": 3,
+    "collector_file_spans": 3,
+    "collector_debug_spans": 3,
+    "call_survival": [
+      {
+        "index": 1,
+        "label": "小(前)",
+        "span_id": "d526bc28266c5e0a",
+        "attr_bytes": 18346,
+        "max_attr": [
+          8953,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 2,
+        "label": "大(中)",
+        "span_id": "accb411e13b4b52e",
+        "attr_bytes": 16018296,
+        "max_attr": [
+          8008928,
+          "input.value"
+        ],
+        "received": true
+      },
+      {
+        "index": 3,
+        "label": "小(后)",
+        "span_id": "e8cef3bb97b6198d",
+        "attr_bytes": 18344,
+        "max_attr": [
+          8952,
+          "input.value"
+        ],
+        "received": true
+      }
+    ],
+    "app_stderr": "",
+    "collector_error_lines": [],
+    "collector_logs": "2026-11-30T16:57:04.266Z\tinfo\totelconftelemetry/tracer.go:47\tInternal trace telemetry disabled\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:04.266Z\tinfo\tservice@v0.166.0/service.go:234\tStarting otelcol-contrib...\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"Version\": \"0.166.0\", \"NumCPU\": 18, \"FIPS140\": false}\n2026-11-30T16:57:04.266Z\tinfo\textensions/extensions.go:43\tStarting extensions...\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:04.267Z\tinfo\totlpreceiver@v0.166.0/otlp.go:150\tStarting GRPC server\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4317\"}\n2026-11-30T16:57:04.267Z\tinfo\totlpreceiver@v0.166.0/otlp.go:205\tStarting HTTP server\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"otlp\", \"otelcol.component.kind\": \"receiver\", \"endpoint\": \"[::]:4318\"}\n2026-11-30T16:57:04.267Z\tinfo\tservice@v0.166.0/service.go:258\tEverything is ready. Begin running and processing data.\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}}\n2026-11-30T16:57:06.463Z\tinfo\tTraces\t{\"resource\": {\"service.instance.id\": \"0c4c521c-4145-45de-8af1-1744eb44cc70\", \"service.name\": \"otelcol-contrib\", \"service.version\": \"0.166.0\"}, \"otelcol.component.id\": \"debug\", \"otelcol.component.kind\": \"exporter\", \"otelcol.signal\": \"traces\", \"resource spans\": 1, \"spans\": 3}\n"
+  }
+]

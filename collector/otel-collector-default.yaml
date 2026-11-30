@@ -1,0 +1,22 @@
+# OpenTelemetry Collector Contrib 默认接收配置（未设置 max_recv_msg_size_mib / max_request_body_size）
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  debug:
+    verbosity: basic
+    sampling_initial: 1000
+    sampling_thereafter: 1
+  file:
+    path: /data/traces.jsonl
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, file]

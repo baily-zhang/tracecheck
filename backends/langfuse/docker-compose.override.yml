@@ -1,0 +1,28 @@
+# tracecheck: bind every published port to localhost only.
+services:
+  langfuse-web:
+    ports: !override
+      - 127.0.0.1:3000:3000
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://$$HOSTNAME:3000/api/public/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+  # Fix for langfuse#19493 (same approach as upstream PR #19498): start the worker
+  # only after langfuse-web is healthy, i.e. after it has applied DB migrations,
+  # so the worker's one-shot default model price upsert does not fail.
+  langfuse-worker:
+    depends_on:
+      langfuse-web:
+        condition: service_healthy
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000
+      - 127.0.0.1:9091:9001
+  langfuse-ai-gateway:
+    ports: !override
+      - 127.0.0.1:3031:3031
+  postgres:
+    ports: !override
+      - 127.0.0.1:55432:5432

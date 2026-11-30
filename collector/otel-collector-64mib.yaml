@@ -1,0 +1,23 @@
+# OpenTelemetry Collector Contrib 对照配置：仅将 gRPC max_recv_msg_size_mib 调大到 64
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+        max_recv_msg_size_mib: 64
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  debug:
+    verbosity: basic
+    sampling_initial: 1000
+    sampling_thereafter: 1
+  file:
+    path: /data/traces.jsonl
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, file]

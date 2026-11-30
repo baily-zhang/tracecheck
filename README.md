@@ -10,7 +10,7 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 |---|---|---|
 | 1 | The Anthropic SDK traces itself by default since 1.14.0; with OpenLLMetry on top every call has two usage spans, so per-trace cost doubles | [openllmetry#4700](https://github.com/traceloop/openllmetry/issues/4700) |
 | 2 | OpenLLMetry adds the streaming placeholder output token (+1 per streamed call) | [openllmetry PR #4377](https://github.com/traceloop/openllmetry/pull/4377) |
-| 3 | OpenLLMetry writes `gen_ai.usage.cache_creation.input_tokens` instead of the spec's `cache_write`; spec-only parsers miss cache writes (0.84×) | not found |
+| 3 | OpenLLMetry writes `gen_ai.usage.cache_creation.input_tokens` instead of the spec's `cache_write`; spec-only parsers miss cache writes (0.84×) | fix PR [openllmetry#4771](https://github.com/traceloop/openllmetry/pull/4771) |
 | 4 | OpenLLMetry records no Anthropic reasoning tokens | [openllmetry#4458](https://github.com/traceloop/openllmetry/issues/4458) |
 | 5 | Fresh self-hosted Langfuse can price everything at $0 forever (worker starts before migrations) | [langfuse#19493](https://github.com/langfuse/langfuse/issues/19493) |
 | 6 | LangChain/LangGraph: every instrumentor setup double counts (provider span is a sibling, not a child) | — |
@@ -21,12 +21,12 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 | 11 | Correctness depends on instrumentor × SDK version: SDK upgrades silently double counts, crash startup, or disable tracing | — |
 | 12 | OTel contrib `openai-v2` 2.4b0 (now deprecated, renamed `opentelemetry-instrumentation-genai-openai`) fails to import with openai ≥ 3.0 (httpx → httpx2) and util-genai ≥ 1.2b0, and records no cache/reasoning/Responses API | [genai#997](https://github.com/open-telemetry/opentelemetry-python-genai/issues/997), [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) |
 | 13 | OpenAI streams without `include_usage` carry no usage; instrumentors record nothing, cost shows $0 | — |
-| 14 | Langfuse bills OpenAI reasoning tokens twice (1.7×) when they arrive as OpenLLMetry's `gen_ai.usage.reasoning_tokens`; correct with the spec name | fix in open PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) |
-| 15 | OTel google-genai instrumentation 1.3b0 declares `google-genai<3` and instruments nothing on 3.x | fixed on main ([genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068)), not released yet |
-| 16 | Langfuse adds the spec's per-modality sub-counts into total tokens (2.7×) | [langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) |
-| 17 | OpenLIT pins `anthropic<1.0` / `openai<3.0` (downgrades SDKs); on current SDKs it duplicates the Anthropic SDK's own span. Grafana Cloud AI Observability is built on OpenLIT | not found |
+| 14 | Langfuse bills OpenAI reasoning tokens twice (1.7×) when they arrive as OpenLLMetry's `gen_ai.usage.reasoning_tokens`; correct with the spec name | [langfuse#21199](https://github.com/langfuse/langfuse/issues/21199); fix in open PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) |
+| 15 | OTel google-genai instrumentation 1.3b0 declares `google-genai<3` and instruments nothing on 3.x | fixed on main ([genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068)), not released yet ([genai#1148](https://github.com/open-telemetry/opentelemetry-python-genai/issues/1148)) |
+| 16 | Langfuse adds the spec's per-modality sub-counts into total tokens (2.7×) | [langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) (added an end-to-end repro) |
+| 17 | OpenLIT pins `anthropic<1.0` / `openai<3.0` (downgrades SDKs); on current SDKs it duplicates the Anthropic SDK's own span. Grafana Cloud AI Observability is built on OpenLIT | [openlit#2050](https://github.com/openlit/openlit/issues/2050) |
 | 18 | OpenLIT's Anthropic `input_tokens` excludes cached tokens (spec: SHOULD include): Phoenix 0.79×, Langfuse 0.81×, spec-only parser negative | [openlit#1752](https://github.com/openlit/openlit/issues/1752) |
-| 19 | OpenLIT estimates missing OpenAI stream usage as characters ÷ 2 and reports it as real usage (2.4× the true count, no flag) | not found |
+| 19 | OpenLIT estimates missing OpenAI stream usage as characters ÷ 2 and reports it as real usage (2.4× the true count, no flag) | [openlit#2051](https://github.com/openlit/openlit/issues/2051) |
 | 20 | Auto-instrumentation plus a hand-written GenAI span that also carries `gen_ai.usage.*`: Phoenix and Langfuse both bill 2.00× | — |
 | 21 | otelcol-contrib default config: gRPC receiver rejects > 4 MiB, a batch is lost whole, and the Collector logs nothing; HTTP receiver default is 20 MiB | — |
 

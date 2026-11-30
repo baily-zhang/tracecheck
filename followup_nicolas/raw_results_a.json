@@ -1,0 +1,2662 @@
+{
+  "openllmetry": {
+    "label": "OpenLLMetry",
+    "runs": {
+      "unset": {
+        "stack": "openllmetry",
+        "env_limit": null,
+        "sdk_max_attribute_length": null,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "status": "OK",
+            "attr_count": 19,
+            "attr_bytes": 164,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.cache_write.input_tokens": 13,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 123
+            },
+            "attributes": {
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "http.request.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.route": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.scheme": {
+                "type": "str",
+                "len": 4,
+                "head": "http",
+                "tail": "http",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http"
+              },
+              "url.path": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.full": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "http.response.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_1",
+                "tail": "msg_mock_1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_1"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.usage.cache_write.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "anthropic.message.stop_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 15,
+            "attr_bytes": 2008975,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.usage.total_tokens": 2077,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 8733,
+                "head": "[{\"type\": \"text\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You",
+                "tail": " You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. \"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 2000054,
+                "head": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lor",
+                "tail": " ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum \"}]}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_1",
+                "tail": "msg_mock_1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_1"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  4
+                ],
+                "total_chars": 4
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.usage.total_tokens": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "100000": {
+        "stack": "openllmetry",
+        "env_limit": "100000",
+        "sdk_max_attribute_length": 100000,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "status": "OK",
+            "attr_count": 19,
+            "attr_bytes": 164,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.cache_write.input_tokens": 13,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 123
+            },
+            "attributes": {
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "http.request.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.route": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.scheme": {
+                "type": "str",
+                "len": 4,
+                "head": "http",
+                "tail": "http",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http"
+              },
+              "url.path": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.full": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "http.response.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_2",
+                "tail": "msg_mock_2",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_2"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.usage.cache_write.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "anthropic.message.stop_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 15,
+            "attr_bytes": 108921,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.usage.total_tokens": 2077,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 8733,
+                "head": "[{\"type\": \"text\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You",
+                "tail": " You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. \"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 100000,
+                "head": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lor",
+                "tail": "psum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem i",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 57 (char 56)"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_2",
+                "tail": "msg_mock_2",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_2"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  4
+                ],
+                "total_chars": 4
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.usage.total_tokens": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "4096": {
+        "stack": "openllmetry",
+        "env_limit": "4096",
+        "sdk_max_attribute_length": 4096,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "status": "OK",
+            "attr_count": 19,
+            "attr_bytes": 164,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.cache_write.input_tokens": 13,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 123
+            },
+            "attributes": {
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "http.request.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.route": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.scheme": {
+                "type": "str",
+                "len": 4,
+                "head": "http",
+                "tail": "http",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http"
+              },
+              "url.path": {
+                "type": "str",
+                "len": 12,
+                "head": "/v1/messages",
+                "tail": "/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "/v1/messages"
+              },
+              "url.full": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "http.response.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_3",
+                "tail": "msg_mock_3",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_3"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.usage.cache_write.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "anthropic.message.stop_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 15,
+            "attr_bytes": 8380,
+            "token_attrs": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.usage.total_tokens": 2077,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 4096,
+                "head": "[{\"type\": \"text\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You",
+                "tail": "u are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You ar",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 30 (char 29)"
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 4096,
+                "head": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lor",
+                "tail": "psum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem i",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 57 (char 56)"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_3",
+                "tail": "msg_mock_3",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_3"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  4
+                ],
+                "total_chars": 4
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.usage.total_tokens": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              }
+            },
+            "events": []
+          }
+        ]
+      }
+    }
+  },
+  "openinference": {
+    "label": "OpenInference",
+    "runs": {
+      "unset": {
+        "stack": "openinference",
+        "env_limit": null,
+        "sdk_max_attribute_length": null,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 25,
+            "attr_bytes": 4018295,
+            "token_attrs": {
+              "llm.token_count.prompt": 1954,
+              "llm.token_count.completion": 123,
+              "llm.token_count.prompt_details.cache_read": 1900,
+              "llm.token_count.prompt_details.cache_write": 13,
+              "llm.token_count.total": 2077
+            },
+            "attributes": {
+              "llm.provider": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "llm.system": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "input.value": {
+                "type": "str",
+                "len": 2008928,
+                "head": "{\"model\": \"claude-sonnet-4-5\", \"max_tokens\": 200, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ",
+                "tail": "rem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum \"}], \"extra_headers\": {\"x-tracecheck-scenario\": \"cache_read\"}}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null
+              },
+              "input.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "llm.request.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.input_messages.0.message.role": {
+                "type": "str",
+                "len": 6,
+                "head": "system",
+                "tail": "system",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "system"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 8700,
+                "head": "You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You ",
+                "tail": "nt. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. ",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.input_messages.1.message.role": {
+                "type": "str",
+                "len": 4,
+                "head": "user",
+                "tail": "user",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "user"
+              },
+              "llm.input_messages.1.message.content": {
+                "type": "str",
+                "len": 1999992,
+                "head": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum ",
+                "tail": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum ",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.invocation_parameters": {
+                "type": "str",
+                "len": 19,
+                "head": "{\"max_tokens\": 200}",
+                "tail": "{\"max_tokens\": 200}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null,
+                "value": "{\"max_tokens\": 200}"
+              },
+              "llm.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.response.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.output_messages.0.message.role": {
+                "type": "str",
+                "len": 9,
+                "head": "assistant",
+                "tail": "assistant",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "assistant"
+              },
+              "llm.finish_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 10,
+                "head": "mock reply",
+                "tail": "mock reply",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "mock reply"
+              },
+              "llm.token_count.prompt": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "llm.token_count.completion": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "llm.token_count.prompt_details.cache_read": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "llm.token_count.prompt_details.cache_write": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "llm.token_count.total": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "output.value": {
+                "type": "str",
+                "len": 490,
+                "head": "{\"id\":\"msg_mock_4\",\"container\":null,\"content\":[{\"citations\":null,\"text\":\"mock reply\",\"type\":\"text\"}],\"diagnostics\":null,",
+                "tail": "ut_tokens\":41,\"output_tokens\":123,\"output_tokens_details\":null,\"server_tool_use\":null,\"service_tier\":null,\"speed\":null}}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null
+              },
+              "output.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "openinference.span.kind": {
+                "type": "str",
+                "len": 3,
+                "head": "LLM",
+                "tail": "LLM",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "LLM"
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "100000": {
+        "stack": "openinference",
+        "env_limit": "100000",
+        "sdk_max_attribute_length": 100000,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 25,
+            "attr_bytes": 209375,
+            "token_attrs": {
+              "llm.token_count.prompt": 1954,
+              "llm.token_count.completion": 123,
+              "llm.token_count.prompt_details.cache_read": 1900,
+              "llm.token_count.prompt_details.cache_write": 13,
+              "llm.token_count.total": 2077
+            },
+            "attributes": {
+              "llm.provider": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "llm.system": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "input.value": {
+                "type": "str",
+                "len": 100000,
+                "head": "{\"model\": \"claude-sonnet-4-5\", \"max_tokens\": 200, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ",
+                "tail": "m lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsu",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 8874 (char 8873)"
+              },
+              "input.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "llm.request.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.input_messages.0.message.role": {
+                "type": "str",
+                "len": 6,
+                "head": "system",
+                "tail": "system",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "system"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 8700,
+                "head": "You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You ",
+                "tail": "nt. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. ",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.input_messages.1.message.role": {
+                "type": "str",
+                "len": 4,
+                "head": "user",
+                "tail": "user",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "user"
+              },
+              "llm.input_messages.1.message.content": {
+                "type": "str",
+                "len": 100000,
+                "head": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum ",
+                "tail": "m ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lore",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.invocation_parameters": {
+                "type": "str",
+                "len": 19,
+                "head": "{\"max_tokens\": 200}",
+                "tail": "{\"max_tokens\": 200}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null,
+                "value": "{\"max_tokens\": 200}"
+              },
+              "llm.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.response.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.output_messages.0.message.role": {
+                "type": "str",
+                "len": 9,
+                "head": "assistant",
+                "tail": "assistant",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "assistant"
+              },
+              "llm.finish_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 10,
+                "head": "mock reply",
+                "tail": "mock reply",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "mock reply"
+              },
+              "llm.token_count.prompt": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "llm.token_count.completion": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "llm.token_count.prompt_details.cache_read": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "llm.token_count.prompt_details.cache_write": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "llm.token_count.total": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "output.value": {
+                "type": "str",
+                "len": 490,
+                "head": "{\"id\":\"msg_mock_5\",\"container\":null,\"content\":[{\"citations\":null,\"text\":\"mock reply\",\"type\":\"text\"}],\"diagnostics\":null,",
+                "tail": "ut_tokens\":41,\"output_tokens\":123,\"output_tokens_details\":null,\"server_tool_use\":null,\"service_tier\":null,\"speed\":null}}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null
+              },
+              "output.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "openinference.span.kind": {
+                "type": "str",
+                "len": 3,
+                "head": "LLM",
+                "tail": "LLM",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "LLM"
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "4096": {
+        "stack": "openinference",
+        "env_limit": "4096",
+        "sdk_max_attribute_length": 4096,
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 25,
+            "attr_bytes": 12963,
+            "token_attrs": {
+              "llm.token_count.prompt": 1954,
+              "llm.token_count.completion": 123,
+              "llm.token_count.prompt_details.cache_read": 1900,
+              "llm.token_count.prompt_details.cache_write": 13,
+              "llm.token_count.total": 2077
+            },
+            "attributes": {
+              "llm.provider": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "llm.system": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "input.value": {
+                "type": "str",
+                "len": 4096,
+                "head": "{\"model\": \"claude-sonnet-4-5\", \"max_tokens\": 200, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ",
+                "tail": " are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 87 (char 86)"
+              },
+              "input.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "llm.request.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.input_messages.0.message.role": {
+                "type": "str",
+                "len": 6,
+                "head": "system",
+                "tail": "system",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "system"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.input_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 4096,
+                "head": "You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You ",
+                "tail": " are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.input_messages.1.message.role": {
+                "type": "str",
+                "len": 4,
+                "head": "user",
+                "tail": "user",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "user"
+              },
+              "llm.input_messages.1.message.content": {
+                "type": "str",
+                "len": 4096,
+                "head": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum ",
+                "tail": "m ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lore",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+              },
+              "llm.invocation_parameters": {
+                "type": "str",
+                "len": 19,
+                "head": "{\"max_tokens\": 200}",
+                "tail": "{\"max_tokens\": 200}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null,
+                "value": "{\"max_tokens\": 200}"
+              },
+              "llm.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.response.model_name": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "llm.output_messages.0.message.role": {
+                "type": "str",
+                "len": 9,
+                "head": "assistant",
+                "tail": "assistant",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "assistant"
+              },
+              "llm.finish_reason": {
+                "type": "str",
+                "len": 8,
+                "head": "end_turn",
+                "tail": "end_turn",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "end_turn"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "llm.output_messages.0.message.contents.0.message_content.text": {
+                "type": "str",
+                "len": 10,
+                "head": "mock reply",
+                "tail": "mock reply",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "mock reply"
+              },
+              "llm.token_count.prompt": {
+                "type": "int",
+                "value": 1954,
+                "len": 4
+              },
+              "llm.token_count.completion": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "llm.token_count.prompt_details.cache_read": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "llm.token_count.prompt_details.cache_write": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "llm.token_count.total": {
+                "type": "int",
+                "value": 2077,
+                "len": 4
+              },
+              "output.value": {
+                "type": "str",
+                "len": 490,
+                "head": "{\"id\":\"msg_mock_6\",\"container\":null,\"content\":[{\"citations\":null,\"text\":\"mock reply\",\"type\":\"text\"}],\"diagnostics\":null,",
+                "tail": "ut_tokens\":41,\"output_tokens\":123,\"output_tokens_details\":null,\"server_tool_use\":null,\"service_tier\":null,\"speed\":null}}",
+                "json_valid": true,
+                "json_type": "dict",
+                "json_error": null
+              },
+              "output.mime_type": {
+                "type": "str",
+                "len": 16,
+                "head": "application/json",
+                "tail": "application/json",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "application/json"
+              },
+              "openinference.span.kind": {
+                "type": "str",
+                "len": 3,
+                "head": "LLM",
+                "tail": "LLM",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "LLM"
+              }
+            },
+            "events": []
+          }
+        ]
+      }
+    }
+  },
+  "openlit-latest": {
+    "label": "OpenLIT (latest SDK venv)",
+    "runs": {
+      "unset": {
+        "stack": "openlit-latest",
+        "env_limit": null,
+        "skipped": true,
+        "reason": "Python interpreter not found: <openlit-venv>/bin/python"
+      }
+    }
+  },
+  "openlit-default": {
+    "label": "OpenLIT (default pinned SDK)",
+    "runs": {
+      "unset": {
+        "stack": "openlit-default",
+        "env_limit": null,
+        "sdk_max_attribute_length": null,
+        "versions": {
+          "anthropic": "0.125.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openlit": "1.45.0"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "POST",
+            "scope": "opentelemetry.instrumentation.httpx",
+            "status": "UNSET",
+            "attr_count": 3,
+            "attr_bytes": 41,
+            "token_attrs": {},
+            "attributes": {
+              "http.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.url": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "http.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "chat claude-sonnet-4-5",
+            "scope": "openlit.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 31,
+            "attr_bytes": 2017996,
+            "token_attrs": {
+              "gen_ai.server.time_per_output_token": 0,
+              "gen_ai.server.time_to_first_token": 0.011621952056884766,
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 41,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.client.token.usage": 164,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "telemetry.sdk.name": {
+                "type": "str",
+                "len": 7,
+                "head": "openlit",
+                "tail": "openlit",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "openlit"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "deployment.environment": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "service.name": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "gen_ai.request.stream": {
+                "type": "bool",
+                "value": false,
+                "len": 5
+              },
+              "gen_ai.server.time_per_output_token": {
+                "type": "int",
+                "value": 0,
+                "len": 1
+              },
+              "gen_ai.server.time_to_first_token": {
+                "type": "float",
+                "value": 0.011621952056884766,
+                "len": 20
+              },
+              "gen_ai.sdk.version": {
+                "type": "str",
+                "len": 7,
+                "head": "0.125.0",
+                "tail": "0.125.0",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "0.125.0"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.request.stop_sequences": {
+                "type": "tuple",
+                "len": 0,
+                "element_types": [],
+                "element_lens": [],
+                "total_chars": 0
+              },
+              "gen_ai.request.temperature": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_k": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_p": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_7",
+                "tail": "msg_mock_7",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_7"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  8
+                ],
+                "total_chars": 8
+              },
+              "gen_ai.output.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 41,
+                "len": 2
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.client.token.usage": {
+                "type": "int",
+                "value": 164,
+                "len": 3
+              },
+              "gen_ai.usage.cost": {
+                "type": "float",
+                "value": 0.0025867499999999996,
+                "len": 21
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "openlit.agent.version_hash": {
+                "type": "str",
+                "len": 16,
+                "head": "a0ecbe8e2b0a8249",
+                "tail": "a0ecbe8e2b0a8249",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "a0ecbe8e2b0a8249"
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 2008886,
+                "head": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ar",
+                "tail": " ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum \"}]}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 8801,
+                "head": "[{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You ar",
+                "tail": "lpful assistant. You are a helpful assistant. You are a helpful assistant. \", \"cache_control\": {\"type\": \"ephemeral\"}}]}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "100000": {
+        "stack": "openlit-default",
+        "env_limit": "100000",
+        "sdk_max_attribute_length": 100000,
+        "versions": {
+          "anthropic": "0.125.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openlit": "1.45.0"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "POST",
+            "scope": "opentelemetry.instrumentation.httpx",
+            "status": "UNSET",
+            "attr_count": 3,
+            "attr_bytes": 41,
+            "token_attrs": {},
+            "attributes": {
+              "http.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.url": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "http.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "chat claude-sonnet-4-5",
+            "scope": "openlit.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 31,
+            "attr_bytes": 109110,
+            "token_attrs": {
+              "gen_ai.server.time_per_output_token": 0,
+              "gen_ai.server.time_to_first_token": 0.010185956954956055,
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 41,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.client.token.usage": 164,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "telemetry.sdk.name": {
+                "type": "str",
+                "len": 7,
+                "head": "openlit",
+                "tail": "openlit",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "openlit"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "deployment.environment": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "service.name": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "gen_ai.request.stream": {
+                "type": "bool",
+                "value": false,
+                "len": 5
+              },
+              "gen_ai.server.time_per_output_token": {
+                "type": "int",
+                "value": 0,
+                "len": 1
+              },
+              "gen_ai.server.time_to_first_token": {
+                "type": "float",
+                "value": 0.010185956954956055,
+                "len": 20
+              },
+              "gen_ai.sdk.version": {
+                "type": "str",
+                "len": 7,
+                "head": "0.125.0",
+                "tail": "0.125.0",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "0.125.0"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.request.stop_sequences": {
+                "type": "tuple",
+                "len": 0,
+                "element_types": [],
+                "element_lens": [],
+                "total_chars": 0
+              },
+              "gen_ai.request.temperature": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_k": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_p": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_8",
+                "tail": "msg_mock_8",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_8"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  8
+                ],
+                "total_chars": 8
+              },
+              "gen_ai.output.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 41,
+                "len": 2
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.client.token.usage": {
+                "type": "int",
+                "value": 164,
+                "len": 3
+              },
+              "gen_ai.usage.cost": {
+                "type": "float",
+                "value": 0.0025867499999999996,
+                "len": 21
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "openlit.agent.version_hash": {
+                "type": "str",
+                "len": 16,
+                "head": "a0ecbe8e2b0a8249",
+                "tail": "a0ecbe8e2b0a8249",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "a0ecbe8e2b0a8249"
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 100000,
+                "head": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ar",
+                "tail": "psum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem i",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 8889 (char 8888)"
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 8801,
+                "head": "[{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You ar",
+                "tail": "lpful assistant. You are a helpful assistant. You are a helpful assistant. \", \"cache_control\": {\"type\": \"ephemeral\"}}]}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null
+              }
+            },
+            "events": []
+          }
+        ]
+      },
+      "4096": {
+        "stack": "openlit-default",
+        "env_limit": "4096",
+        "sdk_max_attribute_length": 4096,
+        "versions": {
+          "anthropic": "0.125.0",
+          "opentelemetry-sdk": "1.45.2",
+          "openlit": "1.45.0"
+        },
+        "error": null,
+        "spans": [
+          {
+            "name": "POST",
+            "scope": "opentelemetry.instrumentation.httpx",
+            "status": "UNSET",
+            "attr_count": 3,
+            "attr_bytes": 41,
+            "token_attrs": {},
+            "attributes": {
+              "http.method": {
+                "type": "str",
+                "len": 4,
+                "head": "POST",
+                "tail": "POST",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "POST"
+              },
+              "http.url": {
+                "type": "str",
+                "len": 34,
+                "head": "http://127.0.0.1:53774/v1/messages",
+                "tail": "http://127.0.0.1:53774/v1/messages",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "http://127.0.0.1:53774/v1/messages"
+              },
+              "http.status_code": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              }
+            },
+            "events": []
+          },
+          {
+            "name": "chat claude-sonnet-4-5",
+            "scope": "openlit.instrumentation.anthropic",
+            "status": "OK",
+            "attr_count": 31,
+            "attr_bytes": 8501,
+            "token_attrs": {
+              "gen_ai.server.time_per_output_token": 0,
+              "gen_ai.server.time_to_first_token": 0.013682842254638672,
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 41,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.client.token.usage": 164,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "attributes": {
+              "telemetry.sdk.name": {
+                "type": "str",
+                "len": 7,
+                "head": "openlit",
+                "tail": "openlit",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "openlit"
+              },
+              "gen_ai.operation.name": {
+                "type": "str",
+                "len": 4,
+                "head": "chat",
+                "tail": "chat",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "chat"
+              },
+              "gen_ai.provider.name": {
+                "type": "str",
+                "len": 9,
+                "head": "anthropic",
+                "tail": "anthropic",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "anthropic"
+              },
+              "server.address": {
+                "type": "str",
+                "len": 9,
+                "head": "127.0.0.1",
+                "tail": "127.0.0.1",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "127.0.0.1"
+              },
+              "server.port": {
+                "type": "int",
+                "value": 53774,
+                "len": 5
+              },
+              "gen_ai.request.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "gen_ai.response.model": {
+                "type": "str",
+                "len": 17,
+                "head": "claude-sonnet-4-5",
+                "tail": "claude-sonnet-4-5",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "claude-sonnet-4-5"
+              },
+              "deployment.environment": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "service.name": {
+                "type": "str",
+                "len": 7,
+                "head": "default",
+                "tail": "default",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "default"
+              },
+              "gen_ai.request.stream": {
+                "type": "bool",
+                "value": false,
+                "len": 5
+              },
+              "gen_ai.server.time_per_output_token": {
+                "type": "int",
+                "value": 0,
+                "len": 1
+              },
+              "gen_ai.server.time_to_first_token": {
+                "type": "float",
+                "value": 0.013682842254638672,
+                "len": 20
+              },
+              "gen_ai.sdk.version": {
+                "type": "str",
+                "len": 7,
+                "head": "0.125.0",
+                "tail": "0.125.0",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Extra data: line 1 column 6 (char 5)",
+                "value": "0.125.0"
+              },
+              "gen_ai.request.max_tokens": {
+                "type": "int",
+                "value": 200,
+                "len": 3
+              },
+              "gen_ai.request.stop_sequences": {
+                "type": "tuple",
+                "len": 0,
+                "element_types": [],
+                "element_lens": [],
+                "total_chars": 0
+              },
+              "gen_ai.request.temperature": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_k": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.request.top_p": {
+                "type": "float",
+                "value": 1.0,
+                "len": 3
+              },
+              "gen_ai.response.id": {
+                "type": "str",
+                "len": 10,
+                "head": "msg_mock_9",
+                "tail": "msg_mock_9",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "msg_mock_9"
+              },
+              "gen_ai.response.finish_reasons": {
+                "type": "tuple",
+                "len": 1,
+                "element_types": [
+                  "str"
+                ],
+                "element_lens": [
+                  8
+                ],
+                "total_chars": 8
+              },
+              "gen_ai.output.type": {
+                "type": "str",
+                "len": 4,
+                "head": "text",
+                "tail": "text",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "text"
+              },
+              "gen_ai.usage.input_tokens": {
+                "type": "int",
+                "value": 41,
+                "len": 2
+              },
+              "gen_ai.usage.output_tokens": {
+                "type": "int",
+                "value": 123,
+                "len": 3
+              },
+              "gen_ai.client.token.usage": {
+                "type": "int",
+                "value": 164,
+                "len": 3
+              },
+              "gen_ai.usage.cost": {
+                "type": "float",
+                "value": 0.0025867499999999996,
+                "len": 21
+              },
+              "gen_ai.usage.cache_read.input_tokens": {
+                "type": "int",
+                "value": 1900,
+                "len": 4
+              },
+              "gen_ai.usage.cache_creation.input_tokens": {
+                "type": "int",
+                "value": 13,
+                "len": 2
+              },
+              "openlit.agent.version_hash": {
+                "type": "str",
+                "len": 16,
+                "head": "a0ecbe8e2b0a8249",
+                "tail": "a0ecbe8e2b0a8249",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+                "value": "a0ecbe8e2b0a8249"
+              },
+              "gen_ai.input.messages": {
+                "type": "str",
+                "len": 4096,
+                "head": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You ar",
+                "tail": "re a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 85 (char 84)"
+              },
+              "gen_ai.output.messages": {
+                "type": "str",
+                "len": 102,
+                "head": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "tail": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+                "json_valid": true,
+                "json_type": "list",
+                "json_error": null,
+                "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]"
+              },
+              "gen_ai.system_instructions": {
+                "type": "str",
+                "len": 4096,
+                "head": "[{\"type\": \"text\", \"content\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You ar",
+                "tail": "re a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a",
+                "json_valid": false,
+                "json_type": null,
+                "json_error": "JSONDecodeError: Unterminated string starting at: line 1 column 56 (char 55)"
+              }
+            },
+            "events": []
+          }
+        ]
+      }
+    }
+  }
+}

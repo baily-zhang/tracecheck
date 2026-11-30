@@ -1,0 +1,2081 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "oi-s100-n10-default",
+      "stack": "openinference",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 10,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 10,
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 205696,
+        "total_attr_bytes": 2056961,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 102597,
+        "calls_elapsed_s": 0.015,
+        "shutdown_elapsed_s": 0.023,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 10,
+        "debug_spans": 10,
+        "debug_batches": [
+          10
+        ],
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s100-n20-default",
+      "stack": "openinference",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 20,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 205697,
+        "total_attr_bytes": 4113940,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 102597,
+        "calls_elapsed_s": 0.024,
+        "shutdown_elapsed_s": 0.037,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          20
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s100-n40-default",
+      "stack": "openinference",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 40,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 205697,
+        "total_attr_bytes": 8227880,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 102597,
+        "calls_elapsed_s": 0.042,
+        "shutdown_elapsed_s": 7.816,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 1.09s. Error details: grpc: received message larger than max (8264883 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8264883 vs. 4194304)"
+    },
+    {
+      "scenario_id": "oi-s250-n10-default",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 10,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 10,
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 512897,
+        "total_attr_bytes": 5128970,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.02,
+        "shutdown_elapsed_s": 6.439,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 0.82s. Error details: grpc: received message larger than max (5138433 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5138433 vs. 4194304)"
+    },
+    {
+      "scenario_id": "oi-s250-n20-default",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 512897,
+        "total_attr_bytes": 10257941,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.034,
+        "shutdown_elapsed_s": 6.083,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 0.80s. Error details: grpc: received message larger than max (10276584 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (10276584 vs. 4194304)"
+    },
+    {
+      "scenario_id": "oi-s250-n40-default",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 512898,
+        "total_attr_bytes": 20515920,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.067,
+        "shutdown_elapsed_s": 7.479,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 0.97s. Error details: grpc: received message larger than max (20552923 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (20552923 vs. 4194304)"
+    },
+    {
+      "scenario_id": "ollm-s100-n10-default",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 10,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 102714,
+        "total_attr_bytes": 1028800,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 102463,
+        "calls_elapsed_s": 0.017,
+        "shutdown_elapsed_s": 0.021,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          20
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s100-n20-default",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 20,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 102714,
+        "total_attr_bytes": 2057600,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 102463,
+        "calls_elapsed_s": 0.024,
+        "shutdown_elapsed_s": 0.02,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          40
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s100-n40-default",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 40,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 80,
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 102714,
+        "total_attr_bytes": 4115200,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 102463,
+        "calls_elapsed_s": 0.042,
+        "shutdown_elapsed_s": 0.038,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 80,
+        "debug_spans": 80,
+        "debug_batches": [
+          80
+        ],
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s100-n50-default",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 50,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 97700,
+        "out": 6150,
+        "total": 103850
+      },
+      "in_process": {
+        "spans": 100,
+        "in_tokens": 195400,
+        "out_tokens": 12300,
+        "total_tokens": 207700,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          }
+        },
+        "avg_inst_span_attr_bytes": 102714,
+        "total_attr_bytes": 5144000,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 102463,
+        "calls_elapsed_s": 0.051,
+        "shutdown_elapsed_s": 6.864,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 1.02s. Error details: grpc: received message larger than max (5202772 vs. 4194304)\nTransient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 3.65s. Error details: grpc: received message larger than max (5202772 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5202772 vs. 4194304)"
+    },
+    {
+      "scenario_id": "ollm-s250-n10-default",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 10,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 2564800,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.019,
+        "shutdown_elapsed_s": 0.023,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          20
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n20-default",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 5129600,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.034,
+        "shutdown_elapsed_s": 7.55,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 1.02s. Error details: grpc: received message larger than max (5153301 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5153301 vs. 4194304)"
+    },
+    {
+      "scenario_id": "ollm-s250-n40-default",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "无（默认）",
+      "extra_env": {},
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 80,
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 10259200,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.063,
+        "shutdown_elapsed_s": 6.164,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 0.87s. Error details: grpc: received message larger than max (10306282 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (10306282 vs. 4194304)"
+    },
+    {
+      "scenario_id": "ollm-s250-n20-default-nosdk",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "无（默认，关闭 SDK 原生 span）",
+      "extra_env": {
+        "ANTHROPIC_OPEN_TELEMETRY": "false"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 5126280,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.033,
+        "shutdown_elapsed_s": 6.205,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 0,
+        "debug_spans": 0,
+        "debug_batches": [],
+        "in_tokens": 0,
+        "out_tokens": 0,
+        "total_tokens": 0,
+        "by_scope": {},
+        "error_lines": []
+      },
+      "app_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:34317, retrying in 0.99s. Error details: grpc: received message larger than max (5137842 vs. 4194304)\nFailed to export traces to 127.0.0.1:34317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5137842 vs. 4194304)"
+    },
+    {
+      "scenario_id": "oi-s100-n40-bsp5",
+      "stack": "openinference",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 40,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 205698,
+        "total_attr_bytes": 8227920,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 102597,
+        "calls_elapsed_s": 0.05,
+        "shutdown_elapsed_s": 0.013,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n10-bsp5",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 10,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 10,
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 512898,
+        "total_attr_bytes": 5128980,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.025,
+        "shutdown_elapsed_s": 0.019,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 10,
+        "debug_spans": 10,
+        "debug_batches": [
+          5,
+          5
+        ],
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n20-bsp5",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 512898,
+        "total_attr_bytes": 10257960,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.042,
+        "shutdown_elapsed_s": 0.024,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n40-bsp5",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 512898,
+        "total_attr_bytes": 20515920,
+        "max_attr_key": "input.value",
+        "max_attr_bytes": 256197,
+        "calls_elapsed_s": 0.074,
+        "shutdown_elapsed_s": 0.034,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s100-n50-bsp5",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 50,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 97700,
+        "out": 6150,
+        "total": 103850
+      },
+      "in_process": {
+        "spans": 100,
+        "in_tokens": 195400,
+        "out_tokens": 12300,
+        "total_tokens": 207700,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          }
+        },
+        "avg_inst_span_attr_bytes": 102714,
+        "total_attr_bytes": 5144000,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 102463,
+        "calls_elapsed_s": 0.075,
+        "shutdown_elapsed_s": 0.002,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 100,
+        "debug_spans": 50,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 195400,
+        "out_tokens": 12300,
+        "total_tokens": 207700,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n20-bsp5",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 5129600,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.039,
+        "shutdown_elapsed_s": 0.004,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n40-bsp5",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "BSP_BATCH=5",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 80,
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 10259200,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.079,
+        "shutdown_elapsed_s": 0.004,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 80,
+        "debug_spans": 50,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n20-bsp5-nosdk",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "BSP_BATCH=5（关闭 SDK 原生 span）",
+      "extra_env": {
+        "OTEL_BSP_MAX_EXPORT_BATCH_SIZE": "5",
+        "ANTHROPIC_OPEN_TELEMETRY": "false"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 256314,
+        "total_attr_bytes": 5126280,
+        "max_attr_key": "gen_ai.input.messages",
+        "max_attr_bytes": 256063,
+        "calls_elapsed_s": 0.036,
+        "shutdown_elapsed_s": 0.013,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s100-n40-nocontent",
+      "stack": "openinference",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 40,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "OPENINFERENCE_HIDE_INPUTS": "true",
+        "OPENINFERENCE_HIDE_OUTPUTS": "true"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 140,
+        "total_attr_bytes": 5600,
+        "max_attr_key": "llm.invocation_parameters",
+        "max_attr_bytes": 19,
+        "calls_elapsed_s": 0.042,
+        "shutdown_elapsed_s": 0.004,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          40
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n10-nocontent",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 10,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "OPENINFERENCE_HIDE_INPUTS": "true",
+        "OPENINFERENCE_HIDE_OUTPUTS": "true"
+      },
+      "ground_truth_tokens": {
+        "in": 19540,
+        "out": 1230,
+        "total": 20770
+      },
+      "in_process": {
+        "spans": 10,
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "avg_inst_span_attr_bytes": 140,
+        "total_attr_bytes": 1400,
+        "max_attr_key": "llm.invocation_parameters",
+        "max_attr_bytes": 19,
+        "calls_elapsed_s": 0.023,
+        "shutdown_elapsed_s": 0.003,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 10,
+        "debug_spans": 10,
+        "debug_batches": [
+          10
+        ],
+        "in_tokens": 19540,
+        "out_tokens": 1230,
+        "total_tokens": 20770,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 10,
+            "in_tokens": 19540,
+            "out_tokens": 1230
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n20-nocontent",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "OPENINFERENCE_HIDE_INPUTS": "true",
+        "OPENINFERENCE_HIDE_OUTPUTS": "true"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 20,
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 140,
+        "total_attr_bytes": 2800,
+        "max_attr_key": "llm.invocation_parameters",
+        "max_attr_bytes": 19,
+        "calls_elapsed_s": 0.053,
+        "shutdown_elapsed_s": 0.005,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 20,
+        "debug_spans": 20,
+        "debug_batches": [
+          20
+        ],
+        "in_tokens": 39080,
+        "out_tokens": 2460,
+        "total_tokens": 41540,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "oi-s250-n40-nocontent",
+      "stack": "openinference",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "OPENINFERENCE_HIDE_INPUTS": "true",
+        "OPENINFERENCE_HIDE_OUTPUTS": "true"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 140,
+        "total_attr_bytes": 5600,
+        "max_attr_key": "llm.invocation_parameters",
+        "max_attr_bytes": 19,
+        "calls_elapsed_s": 0.069,
+        "shutdown_elapsed_s": 0.008,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "openinference-instrumentation-anthropic": "3.3.9",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          40
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "openinference.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s100-n50-nocontent",
+      "stack": "openllmetry",
+      "size_kib": 100,
+      "prompt_bytes": 102400,
+      "calls": 50,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "TRACELOOP_TRACE_CONTENT": "false"
+      },
+      "ground_truth_tokens": {
+        "in": 97700,
+        "out": 6150,
+        "total": 103850
+      },
+      "in_process": {
+        "spans": 100,
+        "in_tokens": 195400,
+        "out_tokens": 12300,
+        "total_tokens": 207700,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          }
+        },
+        "avg_inst_span_attr_bytes": 88,
+        "total_attr_bytes": 12700,
+        "max_attr_key": "gen_ai.response.model",
+        "max_attr_bytes": 17,
+        "calls_elapsed_s": 0.053,
+        "shutdown_elapsed_s": 0.008,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 100,
+        "debug_spans": 100,
+        "debug_batches": [
+          100
+        ],
+        "in_tokens": 195400,
+        "out_tokens": 12300,
+        "total_tokens": 207700,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 50,
+            "in_tokens": 97700,
+            "out_tokens": 6150
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n20-nocontent",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 20,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "TRACELOOP_TRACE_CONTENT": "false"
+      },
+      "ground_truth_tokens": {
+        "in": 39080,
+        "out": 2460,
+        "total": 41540
+      },
+      "in_process": {
+        "spans": 40,
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "avg_inst_span_attr_bytes": 88,
+        "total_attr_bytes": 5080,
+        "max_attr_key": "gen_ai.response.model",
+        "max_attr_bytes": 17,
+        "calls_elapsed_s": 0.029,
+        "shutdown_elapsed_s": 0.005,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 40,
+        "debug_spans": 40,
+        "debug_batches": [
+          40
+        ],
+        "in_tokens": 78160,
+        "out_tokens": 4920,
+        "total_tokens": 83080,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 20,
+            "in_tokens": 39080,
+            "out_tokens": 2460
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    },
+    {
+      "scenario_id": "ollm-s250-n40-nocontent",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "prompt_bytes": 256000,
+      "calls": 40,
+      "mitigation": "关闭内容记录",
+      "extra_env": {
+        "TRACELOOP_TRACE_CONTENT": "false"
+      },
+      "ground_truth_tokens": {
+        "in": 78160,
+        "out": 4920,
+        "total": 83080
+      },
+      "in_process": {
+        "spans": 80,
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "avg_inst_span_attr_bytes": 88,
+        "total_attr_bytes": 10160,
+        "max_attr_key": "gen_ai.response.model",
+        "max_attr_bytes": 17,
+        "calls_elapsed_s": 0.053,
+        "shutdown_elapsed_s": 0.006,
+        "bsp_config": {
+          "max_queue_size": null,
+          "schedule_delay_millis": null,
+          "max_export_batch_size": null,
+          "export_timeout_millis": null,
+          "compression": "0"
+        },
+        "versions": {
+          "anthropic": "2.15.0",
+          "opentelemetry-sdk": "1.45.2",
+          "opentelemetry-exporter-otlp-proto-grpc": "1.45.2",
+          "opentelemetry-instrumentation-anthropic": "0.63.1",
+          "grpcio": "1.86.0"
+        },
+        "call_error": null
+      },
+      "collector": {
+        "file_spans": 80,
+        "debug_spans": 80,
+        "debug_batches": [
+          80
+        ],
+        "in_tokens": 156320,
+        "out_tokens": 9840,
+        "total_tokens": 166160,
+        "by_scope": {
+          "com.anthropic.sdk.python": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          },
+          "opentelemetry.instrumentation.anthropic": {
+            "spans": 40,
+            "in_tokens": 78160,
+            "out_tokens": 4920
+          }
+        },
+        "error_lines": []
+      },
+      "app_stderr": ""
+    }
+  ]
+}

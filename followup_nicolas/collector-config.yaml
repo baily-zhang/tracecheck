@@ -1,0 +1,22 @@
+# OpenTelemetry Collector Contrib 默认 OTLP/gRPC 接收配置
+# 复用 collector/otel-collector-default.yaml 思路：不设置 max_recv_msg_size_mib（沿用 gRPC 默认 4 MiB），
+# 同时使用 debug 与 file exporter 对收到的 span 与 token 进行双重计数校验。
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+exporters:
+  debug:
+    verbosity: basic
+    sampling_initial: 1000
+    sampling_thereafter: 1
+  file:
+    path: /data/traces.jsonl
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, file]

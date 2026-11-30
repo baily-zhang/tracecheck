@@ -29,6 +29,8 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 | 19 | OpenLIT estimates missing OpenAI stream usage as characters ÷ 2 and reports it as real usage (2.4× the true count, no flag) | [openlit#2051](https://github.com/openlit/openlit/issues/2051) |
 | 20 | Auto-instrumentation plus a hand-written GenAI span that also carries `gen_ai.usage.*`: Phoenix and Langfuse both bill 2.00× | — |
 | 21 | otelcol-contrib default config: gRPC receiver rejects > 4 MiB, a batch is lost whole, and the Collector logs nothing; HTTP receiver default is 20 MiB | — |
+| 22 | Mid-sized prompts (20–250 KiB) finishing within one default batch window add up past the Collector's 4 MiB limit and the whole batch is dropped silently; the 100k attribute limit and gzip don't help, a smaller batch size or turning off content capture does | related: [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685) |
+| 23 | `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` cuts JSON-encoded content attributes (OpenLLMetry/OpenLIT `gen_ai.input.messages`, OpenInference `input.value`) into unparseable JSON; token counts are unaffected | — |
 
 ---
 
@@ -216,6 +218,7 @@ Anthropic 对缓存写入按时长分档计价：5 分钟是基础输入价的 1
 - 用 Batch 处理器时，被连累的是**同一批里所有无关的调用**，不只是那个大请求。
 - 用 Simple 处理器时，导出失败还会先重试一次再放弃。导出发生在调用方线程里，这次 LLM 调用因此**多等了约 7 秒**（8.0 秒 vs 1.2 秒）。大小超限重试也没用，OTLP 规范只允许服务端明确表示可恢复时才重试 `RESOURCE_EXHAUSTED`。
 - 修法已验证：设置 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000`，OTel SDK 会把每个属性截到 10 万字符，8 MB 和图片场景全部送达，token 数一个不少。也可以关掉内容记录（OpenLLMetry `TRACELOOP_TRACE_CONTENT=false`，OpenInference `OPENINFERENCE_HIDE_INPUTS=true`），代价是调试时看不到 prompt。
+  - **2026-11-30 更正：这个修法只对"单个超大 span"有效。** 它只限制每个属性的长度，不限制 span 的总大小，更不限制一批的总大小。一批中等大小的 prompt 累积超限时，它挡不住（实测 0/40），见 #22。
 - 已知：插桩层没搜到 issue；OTel Python 有一个相邻的 [opentelemetry-python#4533](https://github.com/open-telemetry/opentelemetry-python/issues/4533)（HTTP 413 时的重试行为）。
 
 **存储放大（推算，未实测）**：两家后端都把每次调用的完整上下文存一份。agent 每轮都会把整段历史重新发一遍，prompt caching 让 API 这边便宜了 90%，但 trace 存储不去重。一个 50 轮、平均上下文 400 KB 的会话，光输入内容就要存约 20 MB，用 OpenInference 时翻倍。按摄入量计费的可观测性产品（Datadog、Langfuse Cloud 等）账单会随之上涨。
@@ -472,6 +475,50 @@ OpenLIT 没有可以传 `tracer_provider` 的 Instrumentor 类。`openlit.init()
 - **token 字段全部正确**：`gen_ai.usage.input_tokens` 1954（包含缓存）、`cache_read.input_tokens` 1900、`cache_write.input_tokens` 13、`output_tokens` 123；流式（累计格式）取最终值，没有重复累加。
 - 结论：两种语言的 Anthropic SDK 从 2026-10-14 起都默认自带 tracing。所以 #1 的重复计数风险对 TypeScript 项目同样存在：只要应用注册了全局 TracerProvider，又另外装了第三方的 Anthropic 插桩，就可能一次调用两个带 token 的 span。推测，未测：没有在 JS 侧实际搭配第三方插桩（例如 OpenLLMetry-JS）验证。
 
+## 补充：批量累积超限与截断后的 JSON（2026-11-30）
+
+起因：在 LinkedIn 上和一位 OTel 维护者讨论 #10、#21 时，他指出两点：
+- 实际中更常见的是**一批**普通大小的 prompt 累加超限，而不是单个大 prompt；
+- 用 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 截断时，如果消息被序列化成一整个 JSON 字符串，截断会把 JSON 截坏。
+
+这一节就是对这两点的验证。
+
+实验由 agy 执行，devin 审核并补测了反例，我又独立复跑了关键反例（标"已复核"）。脚本、原始数据和审核意见都在 `followup_nicolas/`，**结论以本节和 `followup_nicolas/REVIEW.md` 为准**，`RESULT_A.md` / `RESULT_B.md` 里有几处被审核更正的推测。
+
+环境：Collector 用 otelcol-contrib 0.166.0 默认配置，应用侧用 OTel Python SDK 1.45.2，默认 BatchSpanProcessor，通过 OTLP/gRPC 发送。
+
+**发现 #22：一批中等大小的 prompt 累加超过 4 MiB，整批被静默丢弃**
+
+| 场景 | Collector 收到 / 期望 |
+|---|---|
+| OpenInference，250 KiB × 10 次 | **0 / 10** |
+| OpenInference，20 KiB（约 5k token）× 120 次 | **0 / 120** |
+| OpenLLMetry，100 KiB × 40 次 | 80 / 80（边界，只差约 30 KB 就超限） |
+| OpenLLMetry，100 KiB × 50 次 | **0 / 100** |
+| OpenInference 100 KiB × 40 + `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000` | **0 / 40**（已复核） |
+| OpenInference 250 KiB × 10 + gzip 压缩 | **0 / 10**（Collector 按解压后的大小检查） |
+| OpenInference 250 KiB × 10 + `OTEL_BSP_MAX_EXPORT_BATCH_SIZE=5` | 10 / 10 |
+| OpenInference 100 KiB × 40 + 关闭内容记录 | 40 / 40（已复核） |
+
+- **触发条件**：同一个进程里，在一个批处理窗口内（默认 5 秒，或攒满 512 个 span 之前）结束的 span，编码后合计超过约 4 MiB。每个 span 本身都远小于上限，最大的只有上限的 12%。
+- **单个 prompt 不需要很大**：每个约 5k token 的 prompt，在 OpenInference 下攒够约 120 个就会触发（OpenInference 把内容存两份）。按推算（未实测），持续流量下单进程每秒产生的 span 超过约 0.8 MiB 时，每一批都会被拒。
+- **#10 的修法挡不住这种情况**：属性长度限制只管单个属性，40 个各带两份 10 万字符属性的 span 加起来仍有约 8 MB。gzip 也没用，因为 Collector 检查的是解压后的大小。
+- **有效的办法**：调小 `OTEL_BSP_MAX_EXPORT_BATCH_SIZE`（但 OTel Python 的批处理只能按 span 个数分批、不能按字节分批，prompt 再大一点还会超限），或者**关闭内容记录**。后者让每个 span 从几百 KB 降到不到 1 KB，缩小 2 到 3 个数量级。
+- 和 #10 的区别：#10 里 Simple 处理器会让 LLM 调用多等约 7 秒；这里用 Batch 处理器，导出发生在后台线程，**LLM 调用本身不变慢**，只是关闭时多等几秒、数据全丢。
+- Collector 日志里依然没有任何报错（0 行）。Collector 的内部指标是否会计数没有测；上游 [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685) 说在 gRPC 层被拒的请求连请求大小指标都不会记录。
+- 未测：OTLP/HTTP 的 20 MiB 上限下的累积情况；真实流量会不会在 5 秒内攒出这么大的一批（这里的调用是在 0.1 秒内串行做完的）。
+
+**发现 #23：截断会把 JSON 形式的内容属性截成无法解析的 JSON**
+
+- `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 是简单的前缀截断。把整段消息序列化成一个 JSON 字符串的属性，一旦超过上限，截断后**必然**无法 `json.loads`，因为一定缺少结尾的 `}` 或 `]`。实测：OpenLLMetry 的 `gen_ai.input.messages`、OpenInference 的 `input.value`、OpenLIT 的 `gen_ai.input.messages` 和 `gen_ai.system_instructions`，在上限 100000 和 4096 下全部截坏。
+- 截断点之后的内容全部丢失，丢哪部分取决于字段顺序。本例中 8.7 KB 的系统提示词排在前面，上限 4096 时用户消息整条没了。推测（未测）：多轮对话里最新的一轮排在最后，会最先被截掉。
+- OpenInference 的结构化属性（`llm.input_messages.N.message.content`）是纯文本，各自截断，不会出现 JSON 问题。
+- token 数不受影响。
+- 上限按 Unicode 字符计，本例是纯英文；中文每个字符最多占 3 个字节，同样的上限对应的字节数更多。
+- 未测：Phoenix、Langfuse 收到截坏的 JSON 后在界面上怎么显示。
+
+**综合建议**：对大多数团队，最简单也最稳妥的做法是**关闭内容记录**（OpenLLMetry `TRACELOOP_TRACE_CONTENT=false`，OpenInference `OPENINFERENCE_HIDE_INPUTS/OUTPUTS=true`，OpenLIT `capture_message_content=False`）。它同时解决大小上限、截坏 JSON 和敏感数据三个问题。代价是调试时看不到 prompt。注意，OTel GenAI 规范里内容记录本来是"可选开启"的，而我们测过的三家插桩**全都默认开启**。
+
 ## 后端摄取层：Phoenix 22.1.0
 
 `backend_phoenix.py` 把同样 9 次调用通过 OTLP 发给本地 Phoenix，每家插桩一个新项目，然后用 GraphQL 读出 Phoenix 算出的项目总量，和真值比对（成本按 claude-sonnet-4-5 标价：输入 $3/M，缓存写 $3.75/M，缓存读 $0.30/M，输出 $15/M）。
@@ -548,3 +595,4 @@ python3 backend_langfuse.py
 - [x] 严格按 OTel GenAI 规范解析的成本计算器（`strict_cost.py`）
 - [x] OTel Collector 默认接收上限（gRPC / HTTP × Simple / Batch；agy 执行，已抽查复核）
 - [x] Anthropic TypeScript SDK 自带 tracing（agy 执行，已复跑；JS 侧搭配第三方插桩的重复计数未测）
+- [x] 批量累积超限、截断后 JSON 是否有效（agy 执行、devin 审核补测、关键反例已复核）

@@ -477,7 +477,7 @@ OpenLIT 没有可以传 `tracer_provider` 的 Instrumentor 类。`openlit.init()
 
 ## 补充：批量累积超限与截断后的 JSON（2026-11-30）
 
-起因：在 LinkedIn 上和一位 OTel 维护者讨论 #10、#21 时，他指出两点：
+起因：在 LinkedIn 上和一位 OTel 社区的资深工程师讨论 #10、#21 时，他指出两点：
 - 实际中更常见的是**一批**普通大小的 prompt 累加超限，而不是单个大 prompt；
 - 用 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 截断时，如果消息被序列化成一整个 JSON 字符串，截断会把 JSON 截坏。
 

@@ -19,13 +19,13 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 | 9 | OpenLLMetry never ends a stream's span if the consumer stops early or the stream fails, so the call disappears | [openllmetry#4536](https://github.com/traceloop/openllmetry/issues/4536) |
 | 10 | Spans over 4 MiB are rejected over gRPC; with a batch processor small neighbouring calls are lost too | — |
 | 11 | Correctness depends on instrumentor × SDK version: SDK upgrades silently double counts, crash startup, or disable tracing | — |
-| 12 | OTel contrib `openai-v2` crashes on import with openai ≥ 3.0 (httpx → httpx2) and records no cache/reasoning/Responses API | related: [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) |
+| 12 | OTel contrib `openai-v2` 2.4b0 (now deprecated, renamed `opentelemetry-instrumentation-genai-openai`) fails to import with openai ≥ 3.0 (httpx → httpx2) and util-genai ≥ 1.2b0, and records no cache/reasoning/Responses API | [genai#997](https://github.com/open-telemetry/opentelemetry-python-genai/issues/997), [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) |
 | 13 | OpenAI streams without `include_usage` carry no usage; instrumentors record nothing, cost shows $0 | — |
-| 14 | Langfuse bills OpenAI reasoning tokens twice (1.7×) when they arrive as OpenLLMetry's `gen_ai.usage.reasoning_tokens`; correct with the spec name | not found |
-| 15 | OTel contrib google-genai instrumentation declares `google-genai<3` and instruments nothing on 3.x | not found |
-| 16 | Langfuse adds the spec's per-modality sub-counts into total tokens (2.7×) | not found |
+| 14 | Langfuse bills OpenAI reasoning tokens twice (1.7×) when they arrive as OpenLLMetry's `gen_ai.usage.reasoning_tokens`; correct with the spec name | fix in open PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) |
+| 15 | OTel google-genai instrumentation 1.3b0 declares `google-genai<3` and instruments nothing on 3.x | fixed on main ([genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068)), not released yet |
+| 16 | Langfuse adds the spec's per-modality sub-counts into total tokens (2.7×) | [langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) |
 | 17 | OpenLIT pins `anthropic<1.0` / `openai<3.0` (downgrades SDKs); on current SDKs it duplicates the Anthropic SDK's own span. Grafana Cloud AI Observability is built on OpenLIT | not found |
-| 18 | OpenLIT's Anthropic `input_tokens` excludes cached tokens (spec: SHOULD include): Phoenix 0.79×, Langfuse 0.81×, spec-only parser negative | not found |
+| 18 | OpenLIT's Anthropic `input_tokens` excludes cached tokens (spec: SHOULD include): Phoenix 0.79×, Langfuse 0.81×, spec-only parser negative | [openlit#1752](https://github.com/openlit/openlit/issues/1752) |
 | 19 | OpenLIT estimates missing OpenAI stream usage as characters ÷ 2 and reports it as real usage (2.4× the true count, no flag) | not found |
 | 20 | Auto-instrumentation plus a hand-written GenAI span that also carries `gen_ai.usage.*`: Phoenix and Langfuse both bill 2.00× | — |
 | 21 | otelcol-contrib default config: gRPC receiver rejects > 4 MiB, a batch is lost whole, and the Collector logs nothing; HTTP receiver default is 20 MiB | — |
@@ -288,10 +288,10 @@ Anthropic 对缓存写入按时长分档计价：5 分钟是基础输入价的 1
 
 **发现 #12：OTel 官方的 OpenAI 插桩，装上最新的 SDK 就直接崩溃**
 - openai 3.0.0（2026-08-12）把 HTTP 库从 `httpx` 换成了 `httpx2`，而 openai-v2 还在 `utils.py` 里 `from httpx import URL`。环境里如果没有别的包顺带装上 httpx，`import` 时就抛 `ModuleNotFoundError: No module named 'httpx'`。
-- 补装 httpx 之后还有第二个崩溃：它依赖 `opentelemetry-util-genai>=0.4b0.dev`，没有版本上限。util-genai 1.x 删掉了 `opentelemetry.util.genai.instruments` 模块，导入时又报 `ModuleNotFoundError`。要把 util-genai 钉在同期的 0.4b0 才能跑起来。
+- 补装 httpx 之后还有第二个崩溃：它依赖 `opentelemetry-util-genai>=0.4b0.dev`，没有版本上限。util-genai 1.2b0 起删掉了 `opentelemetry.util.genai.instruments` 模块（1.1b0 还能用），导入时又报 `ModuleNotFoundError`。要把 util-genai 钉在同期的 0.4b0 才能跑起来。
 - 跑起来之后：不记缓存 token，不记 reasoning token，Responses API 一个 span 都没有。main 分支已经有 `patch_responses.py`，但 PyPI 上最新版还是 2026-05-01 发布的 2.4b0，已经 7 个月没有发版。
 - 这和 #11 是同一类问题：版本组合决定了插桩能不能用。这次连"官方参考实现"都没躲过，用户按 OTel 文档装上之后，要么应用起不来，要么数据缺一大块。
-- 已知：[contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) 报了 openai 3.x 下 `server.address` 丢失，原因同样是 `httpx2`，但报告者环境里恰好装了 httpx，所以没遇到导入崩溃。main 分支的 `utils.py` 仍然 `from httpx import URL`。导入崩溃、util-genai 不兼容、不记缓存和 reasoning，这几项都没搜到 issue。
+- 已知（2026-11-30 补充查重后更正）：这个包已经弃用，开发迁到了 [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai)，新包名是 `opentelemetry-instrumentation-genai-openai`。util-genai 的导入崩溃是 [genai#997](https://github.com/open-telemetry/opentelemetry-python-genai/issues/997)，维护者已有修复 PR [contrib#5260](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5260)；httpx 的导入崩溃在 [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) 的评论里已经有人报过。不记缓存和 reasoning 这两项没有再单独查。
 
 **发现 #13：OpenAI 的流式调用默认没有 usage，三家插桩都只是悄悄记成空**
 - Chat Completions 的流式响应只有在请求里设置 `stream_options={"include_usage": true}` 时才带 usage，这不是默认行为。不设置的话，三家插桩都产生一个没有任何 token 数的 span，后端会按 $0 计费，没有任何警告。
@@ -321,13 +321,13 @@ OpenAI 的两个"子集"语义是计价陷阱：`prompt_tokens` 包含缓存 tok
 - 多收的 $0.0064 正好是 640 个 reasoning token × $10/M。Langfuse 存下来的用量是 `output: 900` 加上 `reasoning_tokens: 640`，`total` 也被抬高成 1660（实际 1020）。
 - 手工构造 span 做对照，结果确认问题出在字段名上：
   - 规范名 `gen_ai.usage.reasoning.output_tokens`：Langfuse 拆成 `output 260` + `output_reasoning_tokens 640`，成本正确。
-  - OpenLLMetry 用的 `gen_ai.usage.reasoning_tokens`：Langfuse 不认识这个字段，当作额外的用量类型原样存下，**不从 output 里扣**。而它内置价格表里正好有 `reasoning_tokens` 这个价格键（207 个模型里有 81 个），于是又按输出价格收了一遍。
+  - OpenLLMetry 用的 `gen_ai.usage.reasoning_tokens`：Langfuse 不认识这个字段，当作额外的用量类型原样存下，**不从 output 里扣**。而它内置价格表里正好有 `reasoning_tokens` 这个价格键（上游默认价格表 199 个模型里有 81 个；本地数据库显示 207 个，多出来的 8 个是早期迁移遗留），于是又按输出价格收了一遍。
   - Phoenix 不认识这个非规范字段，直接忽略，全部按输出计价，所以结果反而是对的。
 - 三方各自都说得通，组合起来就多收钱：OpenLLMetry 用了非规范字段名（和 #3 的缓存字段名是同一类问题）；Langfuse 对不认识的 `gen_ai.usage.*` 字段一律透传；价格表又给了这个透传字段一个价格。
 - 不同 provider 的语义还相互冲突：OpenAI 的 reasoning 是 output 的**子集**，Gemini 的 thinking token 是 output **之外**另算的。[langfuse#16508](https://github.com/langfuse/langfuse/issues/16508)（2026-08-24）要求的正是"给 reasoning 计价"，这对 Gemini 是对的；但同一个价格键用在 OpenAI 的数据上就变成了重复收费。只看字段名，后端无法知道它是不是子集。
 - Chat 流式碰巧算对，是因为 OpenLLMetry 在流式时根本不记 reasoning（[openllmetry#4660](https://github.com/traceloop/openllmetry/issues/4660)）。**等 #4660 修好，流式调用也会开始被多收钱。**又是一次"两个错误互相抵消"。
 - 推理模型的输出里 reasoning 往往占大头（本例 640/900），所以多收的比例很高：本例 1.699×。
-- 已知：没搜到 issue。#16508 讲的是相反方向（reasoning 没被计价），已经因为不活跃被自动关闭。
+- 已知（2026-11-30 补充查重后更正）：还没有 issue 报告这个重复收费现象，但开放中的 PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) 会把 `reasoning_tokens` 当作 output 的子集处理，能修好它。[#16508](https://github.com/langfuse/langfuse/issues/16508) 讲的是相反方向（reasoning 没被计价），曾被自动关闭，现已重新打开；配套的 PR #16509 只做计价回退、不做扣减，单独合并的话会扩大这个问题。
 
 **OTel 官方插桩的缓存问题落到账单上**：它不记缓存 token（#12），两个后端只能把 2006 个输入 token 全部按原价算，命中缓存的调用被多收 64.5%。缓存命中率越高，多收得越多。
 
@@ -352,13 +352,13 @@ OpenAI 的两个"子集"语义是计价陷阱：`prompt_tokens` 包含缓存 tok
 **发现 #15：OTel 官方的 Gemini 插桩，在最新 SDK 上什么都不记录**
 - 它声明只支持 `google-genai>=1.32.0,<3`，而 google-genai 3.0.0 在 2026-11-06 发布。装在 3.x 上只打一行警告（`... falls outside of that range, so nothing can be instrumented`），然后放弃插桩，0 个 span，应用照常运行。
 - 和 #11 里 OpenInference 的版本下限是同一种失效方式，只是这次卡在上限：SDK 一升级大版本，官方插桩就整个失效。加上 #12 的 OpenAI 插桩，OTel 官方的两个主流 LLM 插桩在最新 SDK 上一个导入就崩，一个什么都不记录。
-- 已知：没搜到 issue。
+- 已知（2026-11-30 补充查重后更正）：这个包现在在 [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai) 仓库，main 上已经由 [genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068)（2026-11-14 合并）支持 google-genai 3.x，只是还没发新版本。
 
 **后端计价**（`backend_openai.py gemini`，4 组场景 × 3 家插桩 × Phoenix / Langfuse）：**全部正确**，包括 OpenLLMetry。
 
 **#14 的补充：重复收费取决于具体是哪个模型**
 - OpenLLMetry 在 Gemini 上用的也是 `gen_ai.usage.reasoning_tokens`，Langfuse 同样把它存成额外的 `reasoning_tokens` 用量，**但这次没有多收钱**。原因是 Langfuse 内置价格表里，gemini-2.5-pro 没有 `reasoning_tokens` 这个价格键，这部分用量没被计价。
-- 有这个价格键的模型：gpt-5 系列、o 系列，以及多个 Claude 模型（207 个模型里共 81 个）。没有的：所有 Gemini 模型。
+- 有这个价格键的模型：gpt-5 系列、o 系列，以及多个 Claude 模型（上游默认价格表 199 个模型里共 81 个）。没有的：所有 Gemini 模型。
 - 所以同一个插桩、同一个字段，换一个模型就从"正确"变成"多收 70%"。用户切换模型之后看到成本突变，很难想到原因是一张价格表里有没有某个键。
 
 **发现 #16：Langfuse 把规范里的模态子计数当成额外 token，token 总数虚高 2.7 倍**
@@ -366,7 +366,7 @@ OpenAI 的两个"子集"语义是计价陷阱：`prompt_tokens` 包含缓存 tok
 - OTel 官方 Gemini 插桩会报这些字段。Langfuse 不认识，于是当作额外的用量类型存下，**还加进了 total**：缓存场景 total = 6232，实际是 2306（2.7×）；thinking 场景是 1140，实际是 1020。
 - 成本没受影响，因为这些键没有价格。但按 token 数做的看板、配额和告警都会虚高。
 - 这和 #14 是同一个根因：Langfuse 对不认识的 `gen_ai.usage.*` 字段一律原样透传，当成独立的、可相加的用量。规范在持续加字段（模态、reasoning、缓存写入……），这种透传策略每多一个字段就多一个出错点。
-- 已知：没搜到 issue。
+- 已知（2026-11-30 补充查重后更正）：[langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) 已报告同一问题（源码级复现），修复 PR [#18679](https://github.com/langfuse/langfuse/pull/18679) 未合并。
 
 ## OpenLIT（openlit 1.45.0）
 
@@ -396,13 +396,15 @@ OpenLIT 没有可以传 `tracer_provider` 的 Instrumentor 类。`openlit.init()
 | 项目 | 结果 |
 |---|---|
 | 输入、输出、缓存（Chat / Responses，同步 / 异步 / 流式） | ✅ |
-| reasoning | ❌ 不记 |
+| reasoning | ❌ 不写规范字段名；读源码看，Responses 路径在 reasoning > 0 时会写非规范的 `gen_ai.usage.reasoning_tokens`（未实测） |
 | 流式不设 `include_usage` | ❌ **自己估算 token 并当作真实值上报**，见 #19 |
 
 **发现 #18：OpenLIT 的 Anthropic `input_tokens` 不含缓存，后端和按规范解析的工具都会算错**
 - OTel 规范说 `gen_ai.usage.input_tokens` "SHOULD include cached tokens"。OpenLIT 直接用了 Anthropic 原始的 `input_tokens`（不含缓存），源码注释也写明了这一点：它内部算自己的成本时知道要把缓存加上，但写进 span 的是不含缓存的值。
 - 进了后端（anthropic 0.125.0 环境，没有重复 span，单看语义的影响；5 个缓存场景）：Phoenix 成本 **0.792×**，项目的输入 token 只显示 **193，实际是 9719**；Langfuse 成本 **0.806×**。两边都少算。
 - 下面的严格解析器更糟：它按规范算出的"未缓存输入"是 41 − 1900 = **−1859**，成本是负数。
+
+- 已知（2026-11-30 补充查重）：[openlit#1752](https://github.com/openlit/openlit/issues/1752) 已报告同一问题，修复 PR [#1754](https://github.com/openlit/openlit/pull/1754) 未合并。
 
 **严格按规范解析的消费方**（`strict_cost.py`）
 

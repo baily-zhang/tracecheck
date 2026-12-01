@@ -1,0 +1,1116 @@
+{
+ "read_at": 1796138566,
+ "runs": [
+  {
+   "slug": "c1-anth-sdk-cw",
+   "service_name": "vf-1201102121-c1-anth-sdk-cw",
+   "provider": "anthropic",
+   "stack": "sdk_only",
+   "case_id": "create/cache_write",
+   "sent_spans": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 1937,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.cache_write.input_tokens": 1900,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.output_tokens": 111
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-anth-sdk-cw",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.008901
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-anth-sdk-cr",
+   "service_name": "vf-1201102121-c1-anth-sdk-cr",
+   "provider": "anthropic",
+   "stack": "sdk_only",
+   "case_id": "create/cache_read",
+   "sent_spans": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 1954,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.cache_write.input_tokens": 13,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.output_tokens": 123
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-anth-sdk-cr",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.002587
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-anth-ollm1-cr",
+   "service_name": "vf-1201102121-c1-anth-ollm1-cr",
+   "provider": "anthropic",
+   "stack": "openllmetry",
+   "case_id": "create/cache_read",
+   "sent_spans": [
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.input_tokens": 1954,
+      "gen_ai.usage.output_tokens": 123,
+      "gen_ai.usage.total_tokens": 2077,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.cache_creation.input_tokens": 13
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-anth-ollm1-cr",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.002587
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-oai-ollm-cached",
+   "service_name": "vf-1201102121-c1-oai-ollm-cached",
+   "provider": "openai",
+   "stack": "openllmetry",
+   "case_id": "chat/cached",
+   "sent_spans": [
+    {
+     "scope": "opentelemetry.instrumentation.openai.v1",
+     "name": "openai.chat",
+     "usage_attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "openai",
+      "gen_ai.request.model": "gpt-5",
+      "gen_ai.response.model": "gpt-5",
+      "gen_ai.usage.total_tokens": 2306,
+      "gen_ai.usage.output_tokens": 300,
+      "gen_ai.usage.input_tokens": 2006,
+      "gen_ai.usage.cache_read.input_tokens": 1920,
+      "gen_ai.usage.reasoning_tokens": 0
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-oai-ollm-cached",
+      "gen_ai_provider_name": "openai",
+      "gen_ai_request_model": "gpt-5"
+     },
+     "value": 0.003348
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.openai.v1",
+     "name": "openai.chat",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-oai-ollm-reas",
+   "service_name": "vf-1201102121-c1-oai-ollm-reas",
+   "provider": "openai",
+   "stack": "openllmetry",
+   "case_id": "chat/reasoning",
+   "sent_spans": [
+    {
+     "scope": "opentelemetry.instrumentation.openai.v1",
+     "name": "openai.chat",
+     "usage_attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "openai",
+      "gen_ai.request.model": "gpt-5",
+      "gen_ai.response.model": "gpt-5",
+      "gen_ai.usage.total_tokens": 1020,
+      "gen_ai.usage.output_tokens": 900,
+      "gen_ai.usage.input_tokens": 120,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.reasoning_tokens": 640
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-oai-ollm-reas",
+      "gen_ai_provider_name": "openai",
+      "gen_ai_request_model": "gpt-5"
+     },
+     "value": 0.00915
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.openai.v1",
+     "name": "openai.chat",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-gem-ollm-think",
+   "service_name": "vf-1201102121-c1-gem-ollm-think",
+   "provider": "gemini",
+   "stack": "openllmetry",
+   "case_id": "generate/thinking",
+   "sent_spans": [
+    {
+     "scope": "opentelemetry.instrumentation.google_generativeai",
+     "name": "generate_content gemini-2.5-pro",
+     "usage_attrs": {
+      "gen_ai.provider.name": "gcp.gen_ai",
+      "gen_ai.operation.name": "generate_content",
+      "gen_ai.request.model": "gemini-2.5-pro",
+      "gen_ai.response.model": "gemini-2.5-pro",
+      "gen_ai.usage.reasoning_tokens": 640,
+      "gen_ai.usage.total_tokens": 1020,
+      "gen_ai.usage.output_tokens": 900,
+      "gen_ai.usage.input_tokens": 120
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-gem-ollm-think",
+      "gen_ai_provider_name": "gemini",
+      "gen_ai_request_model": "gemini-2.5-pro"
+     },
+     "value": 0.00915
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.google_generativeai",
+     "name": "generate_content gemini-2.5-pro",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c1-gem-aosdk-think",
+   "service_name": "vf-1201102121-c1-gem-aosdk-think",
+   "provider": "gemini",
+   "stack": "agento11y",
+   "case_id": "generate/thinking",
+   "sent_spans": [
+    {
+     "scope": "github.com/grafana/sigil/sdks/python",
+     "name": "generateText gemini-2.5-pro",
+     "usage_attrs": {
+      "gen_ai.operation.name": "generateText",
+      "agento11y.sdk.name": "sdk-python",
+      "agento11y.generation.id": "gen_0577912128350b39",
+      "gen_ai.agent.name": "vf-1201102121-c1-gem-aosdk-think",
+      "gen_ai.provider.name": "gemini",
+      "gen_ai.request.model": "gemini-2.5-pro",
+      "gen_ai.response.model": "gemini-2.5-pro",
+      "gen_ai.usage.input_tokens": 120,
+      "gen_ai.usage.output_tokens": 900,
+      "gen_ai.usage.reasoning_tokens": 640,
+      "gen_ai.token.semantics": "inclusive"
+     }
+    }
+   ],
+   "captured_generations": [
+    {
+     "id": "gen_0577912128350b39",
+     "conversation_id": "f9ddb206-0c11-4012-860b-48a9f4034af3",
+     "agent_name": "vf-1201102121-c1-gem-aosdk-think",
+     "mode": "GenerationMode.SYNC",
+     "model": {
+      "provider": "gemini",
+      "name": "gemini-2.5-pro"
+     },
+     "response_model": "gemini-2.5-pro",
+     "usage": {
+      "input_tokens": 120,
+      "output_tokens": 900,
+      "total_tokens": 1020,
+      "cache_read_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "reasoning_tokens": 640,
+      "input_semantics": "1"
+     },
+     "metadata": {
+      "agento11y.sdk.name": "sdk-python",
+      "agento11y.sdk.content_capture_mode": "no_tool_content"
+     }
+    }
+   ],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c1-gem-aosdk-think",
+      "gen_ai_provider_name": "gemini",
+      "gen_ai_request_model": "gemini-2.5-pro"
+     },
+     "value": 0.00915
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "github.com/grafana/sigil/sdks/python",
+     "name": "generateText gemini-2.5-pro",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2a-anth-ollm2-cr",
+   "service_name": "vf-1201102121-c2a-anth-ollm2-cr",
+   "provider": "anthropic",
+   "stack": "openllmetry",
+   "case_id": "create/cache_read",
+   "sent_spans": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 1954,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.cache_write.input_tokens": 13,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.output_tokens": 123
+     }
+    },
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.input_tokens": 1954,
+      "gen_ai.usage.output_tokens": 123,
+      "gen_ai.usage.total_tokens": 2077,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.cache_creation.input_tokens": 13
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c2a-anth-ollm2-cr",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.005174
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "has_gen_ai": true,
+     "record_res": "true"
+    },
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2a-anth-olit2-cr",
+   "service_name": "vf-1201102121-c2a-anth-olit2-cr",
+   "provider": "anthropic",
+   "stack": "openlit",
+   "case_id": "create/cache_read",
+   "sent_spans": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 1954,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.cache_write.input_tokens": 13,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.output_tokens": 123
+     }
+    },
+    {
+     "scope": "openlit.instrumentation.anthropic",
+     "name": "chat claude-sonnet-4-5",
+     "usage_attrs": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.server.time_per_output_token": 0,
+      "gen_ai.server.time_to_first_token": 0.551591157913208,
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 41,
+      "gen_ai.usage.output_tokens": 123,
+      "gen_ai.client.token.usage": 164,
+      "gen_ai.usage.cost": 0.0025867499999999996,
+      "gen_ai.usage.cache_read.input_tokens": 1900,
+      "gen_ai.usage.cache_creation.input_tokens": 13,
+      "openlit.agent.version_hash": "a0ecbe8e2b0a8249"
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c2a-anth-olit2-cr",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.005051
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "openlit.instrumentation.anthropic",
+     "name": "chat claude-sonnet-4-5",
+     "has_gen_ai": true,
+     "record_res": "true"
+    },
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2b-anth-sdk-cw1h",
+   "service_name": "vf-1201102121-c2b-anth-sdk-cw1h",
+   "provider": "anthropic",
+   "stack": "sdk_only",
+   "case_id": "create/cache_write_1h",
+   "sent_spans": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.usage.input_tokens": 1937,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.cache_write.input_tokens": 1900,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+      "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+      "gen_ai.usage.output_tokens": 111
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c2b-anth-sdk-cw1h",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.008901
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "com.anthropic.sdk.python",
+     "name": "anthropic.messages.create",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2b-anth-ollm1-cw1h",
+   "service_name": "vf-1201102121-c2b-anth-ollm1-cw1h",
+   "provider": "anthropic",
+   "stack": "openllmetry",
+   "case_id": "create/cache_write_1h",
+   "sent_spans": [
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "usage_attrs": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.operation.name": "chat",
+      "gen_ai.request.model": "claude-sonnet-4-5",
+      "gen_ai.request.max_tokens": 200,
+      "gen_ai.response.model": "claude-sonnet-4-5",
+      "gen_ai.usage.input_tokens": 1937,
+      "gen_ai.usage.output_tokens": 111,
+      "gen_ai.usage.total_tokens": 2048,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.cache_creation.input_tokens": 1900
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [
+    {
+     "metric": {
+      "__name__": "agento11y_generation_cost_usd_total",
+      "context_tier": "base",
+      "gen_ai_agent_name": "vf-1201102121-c2b-anth-ollm1-cw1h",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5"
+     },
+     "value": 0.008901
+    }
+   ],
+   "tempo": [
+    {
+     "scope": "opentelemetry.instrumentation.anthropic",
+     "name": "anthropic.chat",
+     "has_gen_ai": true,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2c-anth-oinf-cw",
+   "service_name": "vf-1201102121-c2c-anth-oinf-cw",
+   "provider": "anthropic",
+   "stack": "openinference",
+   "case_id": "create/cache_write",
+   "sent_spans": [
+    {
+     "scope": "openinference.instrumentation.anthropic",
+     "name": "messages.create",
+     "usage_attrs": {
+      "llm.provider": "anthropic",
+      "llm.request.model_name": "claude-sonnet-4-5",
+      "llm.model_name": "claude-sonnet-4-5",
+      "llm.response.model_name": "claude-sonnet-4-5",
+      "llm.token_count.prompt": 1937,
+      "llm.token_count.completion": 111,
+      "llm.token_count.prompt_details.cache_write": 1900,
+      "llm.token_count.total": 2048
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [],
+   "tempo": [
+    {
+     "scope": "openinference.instrumentation.anthropic",
+     "name": "messages.create",
+     "has_gen_ai": false,
+     "record_res": "true"
+    }
+   ]
+  },
+  {
+   "slug": "c2c-oai-oinf-cached",
+   "service_name": "vf-1201102121-c2c-oai-oinf-cached",
+   "provider": "openai",
+   "stack": "openinference",
+   "case_id": "chat/cached",
+   "sent_spans": [
+    {
+     "scope": "openinference.instrumentation.openai",
+     "name": "ChatCompletion",
+     "usage_attrs": {
+      "llm.model_name": "gpt-5",
+      "llm.token_count.total": 2306,
+      "llm.token_count.prompt": 2006,
+      "llm.token_count.completion": 300,
+      "llm.token_count.prompt_details.cache_read": 1920,
+      "llm.token_count.prompt_details.audio": 0,
+      "llm.token_count.completion_details.reasoning": 0,
+      "llm.token_count.completion_details.audio": 0
+     }
+    }
+   ],
+   "captured_generations": [],
+   "metrics": [],
+   "tempo": [
+    {
+     "scope": "openinference.instrumentation.openai",
+     "name": "ChatCompletion",
+     "has_gen_ai": false,
+     "record_res": "true"
+    }
+   ]
+  }
+ ],
+ "prices": [
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "anthropic",
+    "gen_ai_request_model": "claude-sonnet-4-5",
+    "gen_ai_token_type": "cache_read"
+   },
+   "value": 0.0003
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "anthropic",
+    "gen_ai_request_model": "claude-sonnet-4-5",
+    "gen_ai_token_type": "cache_write"
+   },
+   "value": 0.0037500000000000003
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "anthropic",
+    "gen_ai_request_model": "claude-sonnet-4-5",
+    "gen_ai_token_type": "input"
+   },
+   "value": 0.003
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "anthropic",
+    "gen_ai_request_model": "claude-sonnet-4-5",
+    "gen_ai_token_type": "output"
+   },
+   "value": 0.015000000000000001
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "gemini",
+    "gen_ai_request_model": "gemini-2.5-pro",
+    "gen_ai_token_type": "cache_read"
+   },
+   "value": 0.000125
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "gemini",
+    "gen_ai_request_model": "gemini-2.5-pro",
+    "gen_ai_token_type": "cache_write"
+   },
+   "value": 0.000375
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "gemini",
+    "gen_ai_request_model": "gemini-2.5-pro",
+    "gen_ai_token_type": "input"
+   },
+   "value": 0.00125
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "gemini",
+    "gen_ai_request_model": "gemini-2.5-pro",
+    "gen_ai_token_type": "output"
+   },
+   "value": 0.01
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "openai",
+    "gen_ai_request_model": "gpt-5",
+    "gen_ai_token_type": "cache_read"
+   },
+   "value": 0.000125
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "openai",
+    "gen_ai_request_model": "gpt-5",
+    "gen_ai_token_type": "input"
+   },
+   "value": 0.00125
+  },
+  {
+   "metric": {
+    "__name__": "agento11y_model_price_usd_per_1k_tokens",
+    "context_tier": "base",
+    "gen_ai_provider_name": "openai",
+    "gen_ai_request_model": "gpt-5",
+    "gen_ai_token_type": "output"
+   },
+   "value": 0.01
+  }
+ ],
+ "usage": {
+  "gen_items_per_second_now": {
+   "status": 200,
+   "result": [
+    {
+     "metric": {
+      "__name__": "grafanacloud_agent_observability_instance_generation_items_per_second",
+      "cluster": "prod-ca-east-0",
+      "id": "<id>",
+      "org_id": "<org_id>",
+      "stack_id": "<stack_id>"
+     },
+     "value": [
+      1796138570.223,
+      "0.05416802086718836"
+     ]
+    }
+   ]
+  },
+  "gens_last_24h": {
+   "status": 200,
+   "result": [
+    {
+     "metric": {},
+     "value": [
+      1796138570.452,
+      "68.03133251432322"
+     ]
+    }
+   ]
+  },
+  "gens_last_31d": {
+   "status": 200,
+   "result": [
+    {
+     "metric": {},
+     "value": [
+      1796138570.703,
+      "68.03133251432322"
+     ]
+    }
+   ]
+  },
+  "ao_usage_metric_names": {
+   "status": 200,
+   "result": [
+    {
+     "metric": {
+      "__name__": "grafanacloud_agent_observability_instance_generation_items_per_second"
+     },
+     "value": [
+      1796138570.882,
+      "1"
+     ]
+    }
+   ]
+  },
+  "ao_billing_like": {
+   "status": 200,
+   "result": [
+    {
+     "metric": {
+      "__name__": "grafanacloud_agent_observability_instance_generation_items_per_second"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_logs_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_logs_retention_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_profiles_retention_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_fe_o11y_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_grafana_plugin_users_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_infra_o11y_container_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_total_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_logs_process_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_sm_browser_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_traces_instance_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_db_o11y_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_sm_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_k6_virtual_user_hours_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_metrics_query_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_profiles_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_agent_o11y_generations_included_usage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_ai_tokens_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_k6_ip_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_traces_instance_process_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_instance_metrics_query_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_infra_o11y_host_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_traces_process_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_app_o11y_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_grafana_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_traces_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_grafana_instance_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_metrics_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_traces_instance_retention_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_profiles_process_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_assistant_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_irm_users_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    },
+    {
+     "metric": {
+      "__name__": "grafanacloud_org_traces_retention_overage"
+     },
+     "value": [
+      1796138571.233,
+      "1"
+     ]
+    }
+   ]
+  }
+ }
+}

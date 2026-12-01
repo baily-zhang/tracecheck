@@ -1,0 +1,696 @@
+{
+ "ao_org_metrics": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_agent_o11y_generations_included_usage",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138588.846,
+     "30000"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_additional_tokens",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138588.846,
+     "0"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_included_additional_tokens",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138588.846,
+     "0"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_included_tokens_per_user",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138588.846,
+     "40000000"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_overage",
+     "monetary": "true",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138588.846,
+     "0"
+    ]
+   }
+  ]
+ ],
+ "total_overage": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_total_overage",
+     "monetary": "true",
+     "org_id": "<x>"
+    },
+    "value": [
+     1796138589.05,
+     "0"
+    ]
+   }
+  ]
+ ],
+ "gen_rate_range_max_7d": [
+  200,
+  [
+   {
+    "metric": {
+     "cluster": "prod-ca-east-0",
+     "id": "<x>",
+     "org_id": "<x>",
+     "stack_id": "<x>"
+    },
+    "value": [
+     1796138589.215,
+     "0.2595243524976467"
+    ]
+   }
+  ]
+ ],
+ "gens_increase_est_7d": [
+  200,
+  [
+   {
+    "metric": {},
+    "value": [
+     1796138589.524,
+     "71.28141376635453"
+    ]
+   }
+  ]
+ ],
+ "gens_last_1h": [
+  200,
+  [
+   {
+    "metric": {},
+    "value": [
+     1796138589.682,
+     "71.28141376635453"
+    ]
+   }
+  ]
+ ],
+ "org_names": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_metrics_included_series"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_infra_o11y_included_host_hours"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_retention_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_metrics_included_dpm_per_series"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_process_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_k6_ip_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_infra_o11y_included_container_hours"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_k6_virtual_user_hours_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_process_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_retention_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_included_additional_tokens"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_retention_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_process_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_assistant_included_users"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_fe_o11y_included_sessions"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_grafana_included_users"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_process_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_app_o11y_included_host_hours"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_grafana_plugin_included_users"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_irm_included_users"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_k6_ip_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_metrics_query_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_agent_o11y_generations_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_sm_browser_included_check_executions"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_fe_o11y_session_replay_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_query_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_retention_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_sm_included_check_executions"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_k6_virtual_user_hours_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_process_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_db_o11y_included_host_hours"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_retention_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_ai_tokens_included_tokens_per_user"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_metrics_query_included_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_traces_retention_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_logs_included_query_to_ingest_ratio"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "grafanacloud_org_profiles_process_usage"
+    },
+    "value": [
+     1796138589.863,
+     "1"
+    ]
+   }
+  ]
+ ],
+ "agento11y_metric_names": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "agento11y_generation_cost_usd_total"
+    },
+    "value": [
+     1796138590.096,
+     "58"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens"
+    },
+    "value": [
+     1796138590.096,
+     "11"
+    ]
+   }
+  ]
+ ],
+ "sonnet45_prices": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "anthropic",
+     "gen_ai_request_model": "claude-sonnet-4-5",
+     "gen_ai_token_type": "cache_read"
+    },
+    "value": [
+     1796138590.223,
+     "0.0003"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "anthropic",
+     "gen_ai_request_model": "claude-sonnet-4-5",
+     "gen_ai_token_type": "cache_write"
+    },
+    "value": [
+     1796138590.223,
+     "0.0037500000000000003"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "anthropic",
+     "gen_ai_request_model": "claude-sonnet-4-5",
+     "gen_ai_token_type": "input"
+    },
+    "value": [
+     1796138590.223,
+     "0.003"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "anthropic",
+     "gen_ai_request_model": "claude-sonnet-4-5",
+     "gen_ai_token_type": "output"
+    },
+    "value": [
+     1796138590.223,
+     "0.015000000000000001"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "gemini",
+     "gen_ai_request_model": "gemini-2.5-pro",
+     "gen_ai_token_type": "cache_read"
+    },
+    "value": [
+     1796138590.223,
+     "0.000125"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "gemini",
+     "gen_ai_request_model": "gemini-2.5-pro",
+     "gen_ai_token_type": "cache_write"
+    },
+    "value": [
+     1796138590.223,
+     "0.000375"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "gemini",
+     "gen_ai_request_model": "gemini-2.5-pro",
+     "gen_ai_token_type": "input"
+    },
+    "value": [
+     1796138590.223,
+     "0.00125"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "gemini",
+     "gen_ai_request_model": "gemini-2.5-pro",
+     "gen_ai_token_type": "output"
+    },
+    "value": [
+     1796138590.223,
+     "0.01"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "openai",
+     "gen_ai_request_model": "gpt-5",
+     "gen_ai_token_type": "cache_read"
+    },
+    "value": [
+     1796138590.223,
+     "0.000125"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "openai",
+     "gen_ai_request_model": "gpt-5",
+     "gen_ai_token_type": "input"
+    },
+    "value": [
+     1796138590.223,
+     "0.00125"
+    ]
+   },
+   {
+    "metric": {
+     "__name__": "agento11y_model_price_usd_per_1k_tokens",
+     "context_tier": "base",
+     "gen_ai_provider_name": "openai",
+     "gen_ai_request_model": "gpt-5",
+     "gen_ai_token_type": "output"
+    },
+    "value": [
+     1796138590.223,
+     "0.01"
+    ]
+   }
+  ]
+ ],
+ "my_all_series": [
+  200,
+  [
+   {
+    "metric": {
+     "__name__": "agento11y_generation_cost_usd_total"
+    },
+    "value": [
+     1796138590.379,
+     "11"
+    ]
+   }
+  ]
+ ],
+ "my_by_service": [
+  200,
+  []
+ ]
+}

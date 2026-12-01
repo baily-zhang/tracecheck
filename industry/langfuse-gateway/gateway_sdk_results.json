@@ -1,0 +1,3619 @@
+{
+  "sdk_versions": {
+    "anthropic": "2.15.0",
+    "openai": "3.61.0",
+    "google_genai": "3.6.1"
+  },
+  "results": [
+    {
+      "case_id": "anthropic/create/cache_write",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00002",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "112"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "094b9c2465ff4045",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 37,
+            "output_tokens": 111,
+            "total": 2048
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 0.007125,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 0.000111,
+            "output_tokens": 0.001665,
+            "total": 0.008901
+          },
+          "totalCost": 0.008901,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_3",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 322,
+            "langfuse.gateway.request.id": "01a2308f-3397-7087-acc6-d50d1743611a",
+            "langfuse.gateway.request.body_bytes": 112,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          null,
+          "0.008901"
+        ],
+        "ai-gateway:resolve:context:anthropic.messages:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tam000aod06k3d17ojm\",\"name\":\"mock-anthropic\",\"provider\":\"ANTHROPIC\",\"encryptedCredential\":\"4cedf6c55553d9592dc65a7f:04c26d2bf337e107b84b0a5b156c420eab2260c5:6d2fe4e5e3c0b850931d4669a454da33\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44611/v1\",\"extraHeaders\":null}]}"
+        ],
+        "authz:context:v3:basic:e475c5dc8fd74b3e4195b0ab324a6758de2a786a44612e87b7f8a5398c320cc5": [
+          null,
+          "{\"context\":{\"principal\":{\"kind\":\"apiKey\",\"apiKeyId\":\"cmx4dt9oy0006od06o59pm8as\",\"userId\":\"cmx4dt9on0000od0618hmwksz\",\"isInAppAgentKey\":false,\"publicKey\":\"pk-lf-ind-gw\",\"scope\":\"PROJECT\",\"presentation\":\"privateKey\",\"organizations\":[{\"orgId\":\"ind-lf-gw-org\",\"organizationCreatedAt\":\"2026-12-01T07:34:52.275Z\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"projectIds\":[\"ind-lf-gw-proj\"],\"isIngestionSuspended\":false,\"accessAuditLogEnabled\":false}],\"boundResource\":{\"orgId\":\"ind-lf-gw-org\",\"projectId\":\"ind-lf-gw-proj\"}},\"policies\":[[{\"id\":\"system/LEGACY_PROJECT_API_KEY:project\",\"roleId\":\"system/LEGACY_PROJECT_API_KEY\",\"tenantId\":\"organization/ind-lf-gw-org\",\"effect\":\"ALLOW\",\"actions\":[\"alerts:CUD\",\"alerts:read\",\"annotationQueueAssignments:CUD\",\"annotationQueueAssignments:read\",\"annotationQueues:CUD\",\"annotationQueues:read\",\"automations:CUD\",\"automations:read\",\"batchExports:create\",\"batchExports:read\",\"comments:CUD\",\"comments:read\",\"dashboards:CUD\",\"dashboards:read\",\"datasets:CUD\",\"datasets:read\",\"evalDefaultModel:CUD\",\"evalDefaultModel:read\",\"evalJobExecution:read\",\"evaluationRule:CUD\",\"evaluationRule:read\",\"evaluator:CUD\",\"evaluator:read\",\"experiments:read\",\"feedback:create\",\"integrations:CRUD\",\"llmApiKeys:create\",\"llmApiKeys:delete\",\"llmApiKeys:read\",\"llmApiKeys:update\",\"llmSchemas:CUD\",\"llmSchemas:read\",\"llmTools:CUD\",\"llmTools:read\",\"media:create\",\"media:read\",\"metrics:read\",\"models:CUD\",\"models:read\",\"objects:bookmark\",\"objects:publish\",\"objects:tag\",\"playground:execute\",\"project:read\",\"projectAuditLogs:read\",\"promptExperiments:CUD\",\"promptExperiments:read\",\"promptProtectedLabels:CUD\",\"prompts:CUD\",\"prompts:read\",\"scoreConfigs:CUD\",\"scoreConfigs:read\",\"scores:delete\",\"scores:read\",\"scores:save\",\"sessions:read\",\"SessionViews:CUD\",\"SessionViews:read\",\"skills:CUD\",\"skills:read\",\"TableViewPresets:CUD\",\"TableViewPresets:read\",\"topics:CUD\",\"topics:read\",\"traces:create\",\"traces:delete\",\"traces:read\"],\"resources\":[\"project/ind-lf-gw-proj\"]}]]}}"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00002:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "1",
+          "2"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:43:40.963536Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.008901000000000001 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"108\" gateway.request.id=\"01a2308f-3397-7087-acc6-d50d1743611a\" http.request.body.size=112 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create/cache_read",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00003",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 13,
+          "cache_read_input_tokens": 1900,
+          "inference_geo": null,
+          "input_tokens": 41,
+          "output_tokens": 123,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "111"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "932b3345a5bf5c89",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 4.875e-05,
+            "cache_read_input_tokens": 0.00057,
+            "input_tokens": 0.000123,
+            "output_tokens": 0.001845,
+            "total": 0.00258675
+          },
+          "totalCost": 0.00258675,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_4",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 323,
+            "langfuse.gateway.request.id": "01a2308f-61f2-76e6-ad8b-dc7bba9accd1",
+            "langfuse.gateway.request.body_bytes": 111,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111009045",
+          "1796111039049"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.008901",
+          "0.01148775"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00003:seen": [
+          null,
+          "1"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111009045",
+          "1796111039050"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111009046",
+          "1796111039050"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "2",
+          "3"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:43:52.823148Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00258675 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"111\" gateway.request.id=\"01a2308f-61f2-76e6-ad8b-dc7bba9accd1\" http.request.body.size=111 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create/thinking",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00004",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "output_tokens_details": {
+            "thinking_tokens": 650
+          },
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "109"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "dd2ce49217b8b975",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total": 829
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 8.7e-05,
+            "output_tokens": 0.012,
+            "total": 0.012087
+          },
+          "totalCost": 0.012087,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_5",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 465,
+            "langfuse.gateway.request.id": "01a2308f-9154-747a-bf10-786557109a22",
+            "langfuse.gateway.request.body_bytes": 109,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00004:seen": [
+          null,
+          "1"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.01148775",
+          "0.02357475"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "3",
+          "4"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:44:04.952931Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.012087 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"115\" gateway.request.id=\"01a2308f-9154-747a-bf10-786557109a22\" http.request.body.size=109 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create/cache_write_1h",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00005",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1900,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "115"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "b7241f844731d26f",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_read_input_tokens": 0,
+            "input_tokens": 37,
+            "output_tokens": 111,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "costDetails": {
+            "cache_read_input_tokens": 0,
+            "input_cache_creation_1h": 0.0114,
+            "input_cache_creation_5m": 0,
+            "input_tokens": 0.000111,
+            "output_tokens": 0.001665,
+            "total": 0.013176
+          },
+          "totalCost": 0.013176,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_6",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 409,
+            "langfuse.gateway.request.id": "01a2308f-c07f-73aa-9155-8da7cbbcf3df",
+            "langfuse.gateway.request.body_bytes": 115,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.02357475",
+          "0.03675075"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00005:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "4",
+          "5"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:44:17.027282Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.013176 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"118\" gateway.request.id=\"01a2308f-c07f-73aa-9155-8da7cbbcf3df\" http.request.body.size=115 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create/cache_write_mixed",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00006",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1500,
+            "ephemeral_5m_input_tokens": 400
+          },
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "118"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "40e976998ace9d28",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_read_input_tokens": 0,
+            "input_tokens": 37,
+            "output_tokens": 111,
+            "input_cache_creation_5m": 400,
+            "input_cache_creation_1h": 1500,
+            "total": 2048
+          },
+          "costDetails": {
+            "cache_read_input_tokens": 0,
+            "input_cache_creation_1h": 0.009,
+            "input_cache_creation_5m": 0.0015,
+            "input_tokens": 0.000111,
+            "output_tokens": 0.001665,
+            "total": 0.012276
+          },
+          "totalCost": 0.012276,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_7",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 411,
+            "langfuse.gateway.request.id": "01a2308f-f088-71ea-b1e9-455802c48a0c",
+            "langfuse.gateway.request.body_bytes": 118,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111039049",
+          "1796111069051"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.03675075",
+          "0.04902675"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111039049",
+          "1796111069051"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111039047",
+          "1796111069050"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00006:seen": [
+          null,
+          "1"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "5",
+          "6"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111039049",
+          "1796111069051"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111039050",
+          "1796111069051"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111038986",
+          null
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111039048",
+          "1796111069050"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111039049",
+          "1796111069051"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:44:29.324650Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.012276 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"122\" gateway.request.id=\"01a2308f-f088-71ea-b1e9-455802c48a0c\" http.request.body.size=118 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/output_only",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00007",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 13,
+          "cache_read_input_tokens": 1900,
+          "inference_geo": null,
+          "input_tokens": 41,
+          "output_tokens": 123,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "142"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "b2b7d7d524ddc097",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 4.875e-05,
+            "cache_read_input_tokens": 0.00057,
+            "input_tokens": 0.000123,
+            "output_tokens": 0.001845,
+            "total": 0.00258675
+          },
+          "totalCost": 0.00258675,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_8",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1001,
+            "langfuse.gateway.request.id": "01a23090-2117-7306-b80d-52cf53f7a3f0",
+            "langfuse.gateway.request.body_bytes": 142,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.04902675",
+          "0.0516135"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00007:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "6",
+          "7"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:44:41.762495Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00258675 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"125\" gateway.request.id=\"01a23090-2117-7306-b80d-52cf53f7a3f0\" http.request.body.size=142 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/cumulative",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00008",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 13,
+          "cache_read_input_tokens": 1900,
+          "inference_geo": null,
+          "input_tokens": 41,
+          "output_tokens": 123,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "141"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "77ada8b5f66ce679",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 4.875e-05,
+            "cache_read_input_tokens": 0.00057,
+            "input_tokens": 0.000123,
+            "output_tokens": 0.001845,
+            "total": 0.00258675
+          },
+          "totalCost": 0.00258675,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_9",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1089,
+            "langfuse.gateway.request.id": "01a23090-516d-7033-a0ec-d1e106b3c436",
+            "langfuse.gateway.request.body_bytes": 141,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:secondary-evaluation-execution-queue:stalled-check": [
+          "1796110978964",
+          null
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.0516135",
+          "0.05420025"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:evaluation-execution-queue:stalled-check": [
+          "1796110978964",
+          null
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00008:seen": [
+          null,
+          "1"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "7",
+          "8"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111069051",
+          "1796111099056"
+        ],
+        "bull:trace-delete:stalled-check": [
+          "1796110978964",
+          null
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111069050",
+          "1796111099056"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:44:54.129657Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00258675 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"129\" gateway.request.id=\"01a23090-516d-7033-a0ec-d1e106b3c436\" http.request.body.size=141 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/thinking_cumulative",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a00009",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "output_tokens_details": {
+            "thinking_tokens": 650
+          },
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "150"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "05ea109f1b1c4d11",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total": 829
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 8.7e-05,
+            "output_tokens": 0.012,
+            "total": 0.012087
+          },
+          "totalCost": 0.012087,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_10",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1663,
+            "langfuse.gateway.request.id": "01a23090-90ea-733a-8cad-a6336017ec53",
+            "langfuse.gateway.request.body_bytes": 150,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.05420025",
+          "0.06628725"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00009:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "8",
+          "9"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:45:10.382800Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.012087 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"133\" gateway.request.id=\"01a23090-90ea-733a-8cad-a6336017ec53\" http.request.body.size=150 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/thinking_output_only",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a0000a",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "output_tokens_details": {
+            "thinking_tokens": 650
+          },
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "151"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "b5fe0bf045e8c418",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total": 829
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 8.7e-05,
+            "output_tokens": 0.012,
+            "total": 0.012087
+          },
+          "totalCost": 0.012087,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_11",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1579,
+            "langfuse.gateway.request.id": "01a23090-e166-7088-86bd-0a360d4df97b",
+            "langfuse.gateway.request.body_bytes": 151,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.06628725",
+          "0.07837425"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111099055",
+          "1796111129059"
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f",
+          null
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000a:seen": [
+          null,
+          "1"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111099055",
+          "1796111129058"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111099055",
+          "1796111129059"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "9",
+          "10"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111098987",
+          "1796111128989"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111099056",
+          "1796111129059"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:45:30.986769Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.012087 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"138\" gateway.request.id=\"01a23090-e166-7088-86bd-0a360d4df97b\" http.request.body.size=151 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/cache_write_1h",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a0000b",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1900,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "145"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "5d1118245fbb9203",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_read_input_tokens": 0,
+            "input_tokens": 37,
+            "output_tokens": 111,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "costDetails": {
+            "cache_read_input_tokens": 0,
+            "input_cache_creation_1h": 0.0114,
+            "input_cache_creation_5m": 0,
+            "input_tokens": 0.000111,
+            "output_tokens": 0.001665,
+            "total": 0.013176
+          },
+          "totalCost": 0.013176,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_12",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1175,
+            "langfuse.gateway.request.id": "01a23091-30e2-74d3-8959-65429f1565fd",
+            "langfuse.gateway.request.body_bytes": 145,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "ai-gateway:models:v3:ind-lf-gw-org:cmx4e0tam000aod06k3d17ojm": [
+          "",
+          null
+        ],
+        "bull:monitor-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111129059",
+          "1796111159062"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.07837425",
+          "0.09155025"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "ai-gateway:resolve:context:anthropic.messages:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tam000aod06k3d17ojm\",\"name\":\"mock-anthropic\",\"provider\":\"ANTHROPIC\",\"encryptedCredential\":\"4cedf6c55553d9592dc65a7f:04c26d2bf337e107b84b0a5b156c420eab2260c5:6d2fe4e5e3c0b850931d4669a454da33\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44611/v1\",\"extraHeaders\":null}]}"
+        ],
+        "authz:context:v3:basic:e475c5dc8fd74b3e4195b0ab324a6758de2a786a44612e87b7f8a5398c320cc5": [
+          null,
+          "{\"context\":{\"principal\":{\"kind\":\"apiKey\",\"apiKeyId\":\"cmx4dt9oy0006od06o59pm8as\",\"userId\":\"cmx4dt9on0000od0618hmwksz\",\"isInAppAgentKey\":false,\"publicKey\":\"pk-lf-ind-gw\",\"scope\":\"PROJECT\",\"presentation\":\"privateKey\",\"organizations\":[{\"orgId\":\"ind-lf-gw-org\",\"organizationCreatedAt\":\"2026-12-01T07:34:52.275Z\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"projectIds\":[\"ind-lf-gw-proj\"],\"isIngestionSuspended\":false,\"accessAuditLogEnabled\":false}],\"boundResource\":{\"orgId\":\"ind-lf-gw-org\",\"projectId\":\"ind-lf-gw-proj\"}},\"policies\":[[{\"id\":\"system/LEGACY_PROJECT_API_KEY:project\",\"roleId\":\"system/LEGACY_PROJECT_API_KEY\",\"tenantId\":\"organization/ind-lf-gw-org\",\"effect\":\"ALLOW\",\"actions\":[\"alerts:CUD\",\"alerts:read\",\"annotationQueueAssignments:CUD\",\"annotationQueueAssignments:read\",\"annotationQueues:CUD\",\"annotationQueues:read\",\"automations:CUD\",\"automations:read\",\"batchExports:create\",\"batchExports:read\",\"comments:CUD\",\"comments:read\",\"dashboards:CUD\",\"dashboards:read\",\"datasets:CUD\",\"datasets:read\",\"evalDefaultModel:CUD\",\"evalDefaultModel:read\",\"evalJobExecution:read\",\"evaluationRule:CUD\",\"evaluationRule:read\",\"evaluator:CUD\",\"evaluator:read\",\"experiments:read\",\"feedback:create\",\"integrations:CRUD\",\"llmApiKeys:create\",\"llmApiKeys:delete\",\"llmApiKeys:read\",\"llmApiKeys:update\",\"llmSchemas:CUD\",\"llmSchemas:read\",\"llmTools:CUD\",\"llmTools:read\",\"media:create\",\"media:read\",\"metrics:read\",\"models:CUD\",\"models:read\",\"objects:bookmark\",\"objects:publish\",\"objects:tag\",\"playground:execute\",\"project:read\",\"projectAuditLogs:read\",\"promptExperiments:CUD\",\"promptExperiments:read\",\"promptProtectedLabels:CUD\",\"prompts:CUD\",\"prompts:read\",\"scoreConfigs:CUD\",\"scoreConfigs:read\",\"scores:delete\",\"scores:read\",\"scores:save\",\"sessions:read\",\"SessionViews:CUD\",\"SessionViews:read\",\"skills:CUD\",\"skills:read\",\"TableViewPresets:CUD\",\"TableViewPresets:read\",\"topics:CUD\",\"topics:read\",\"traces:create\",\"traces:delete\",\"traces:read\"],\"resources\":[\"project/ind-lf-gw-proj\"]}]]}}"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000b:seen": [
+          null,
+          "1"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111129059",
+          "1796111159062"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "10",
+          "11"
+        ],
+        "bull:v4-legacy-api-usage-queue:limiter": [
+          "1",
+          null
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111129059",
+          "1796111159061"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111128989",
+          "1796111158990"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:45:51.356850Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.013176 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"143\" gateway.request.id=\"01a23091-30e2-74d3-8959-65429f1565fd\" http.request.body.size=145 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=5"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/cache_write_mixed",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a0000c",
+      "error": null,
+      "client_info": {
+        "final_usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1500,
+            "ephemeral_5m_input_tokens": 400
+          },
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "148"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "adeb81d83c27bd2b",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_read_input_tokens": 0,
+            "input_tokens": 37,
+            "output_tokens": 111,
+            "input_cache_creation_5m": 400,
+            "input_cache_creation_1h": 1500,
+            "total": 2048
+          },
+          "costDetails": {
+            "cache_read_input_tokens": 0,
+            "input_cache_creation_1h": 0.009,
+            "input_cache_creation_5m": 0.0015,
+            "input_tokens": 0.000111,
+            "output_tokens": 0.001665,
+            "total": 0.012276
+          },
+          "totalCost": 0.012276,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_13",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1177,
+            "langfuse.gateway.request.id": "01a23091-80fc-70cf-b5d9-942b652c3b7a",
+            "langfuse.gateway.request.body_bytes": 148,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.09155025",
+          "0.10382625"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000c:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "11",
+          "12"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:46:11.840962Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.012276 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"148\" gateway.request.id=\"01a23091-80fc-70cf-b5d9-942b652c3b7a\" http.request.body.size=148 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/early_stop",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a0000d",
+      "error": null,
+      "client_info": {
+        "events_read": 2
+      },
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "120"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "380921270e6cc415",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "costDetails": {
+            "cache_creation_input_tokens": 4.875e-05,
+            "cache_read_input_tokens": 0.00057,
+            "input_tokens": 0.000123,
+            "output_tokens": 0.001845,
+            "total": 0.00258675
+          },
+          "totalCost": 0.00258675,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "msg_mock_14",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1090,
+            "langfuse.gateway.request.id": "01a23091-d049-7572-9aa5-d94f8cd33955",
+            "langfuse.gateway.request.body_bytes": 120,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.response": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.10382625",
+          "0.106413"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111159062",
+          "1796111189064"
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          null,
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000d:seen": [
+          null,
+          "1"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111159062",
+          "1796111189064"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "langfuse:topics:processing-active:ind-lf-gw-proj": [
+          null,
+          "0"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111159062",
+          "1796111189064"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111159062",
+          "1796111189064"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "12",
+          "13"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111159061",
+          "1796111189064"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111159062",
+          "1796111189064"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:46:32.889593Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00258675 otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"153\" gateway.request.id=\"01a23091-d049-7572-9aa5-d94f8cd33955\" http.request.body.size=120 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=749"
+      ]
+    },
+    {
+      "case_id": "anthropic/create_stream/mid_fail",
+      "provider": "anthropic",
+      "trace_id": "00000000000000000000000000a0000e",
+      "error": "RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)",
+      "client_info": {},
+      "upstream_received": {
+        "path": "/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21",
+          "accept-encoding": "identity",
+          "x-api-key": "sk-ant-mock-test-key",
+          "host": "host.docker.internal:44611",
+          "content-length": "118"
+        },
+        "stream_options": null,
+        "model": "claude-sonnet-4-5-20250929"
+      },
+      "observations": [
+        {
+          "id": "8d66cf50bfb0effd",
+          "name": "anthropic.messages",
+          "type": "GENERATION",
+          "model": "claude-sonnet-4-5-20250929",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "usageDetails": {},
+          "costDetails": {},
+          "totalCost": null,
+          "statusMessage": "Provider transport error (HTTP 200)",
+          "level": "ERROR",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 0,
+            "langfuse.gateway.request.id": "01a23092-22c5-706d-afd3-24017fe74bd9",
+            "langfuse.gateway.request.body_bytes": 118,
+            "langfuse.gateway.request.api_format": "anthropic.messages",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.model.requested": "claude-sonnet-4-5-20250929",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.error.type": "transport",
+            "langfuse.gateway.error.origin": "provider_transport",
+            "langfuse.gateway.connection.provider": "anthropic",
+            "langfuse.gateway.connection.name": "mock-anthropic",
+            "langfuse.gateway.connection.id": "cmx4e0tam000aod06k3d17ojm",
+            "langfuse.gateway.client.user_agent": "Anthropic/Python 2.15.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          null,
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111189064",
+          "1796111219066"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111189064",
+          "1796111219066"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000e:seen": [
+          null,
+          "1"
+        ],
+        "bull:code-eval-execution-queue:stalled-check": [
+          "1796111098965",
+          "1796111218968"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111189064",
+          "1796111219067"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "13",
+          "14"
+        ],
+        "langfuse:event-propagation:last-run-started-at": [
+          "1796111160008",
+          "1796111220038"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111189064",
+          "1796111219066"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111188994",
+          "1796111218996"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:46:53.271769Z  WARN http.server: ai_gateway::spend: spend-limited request added no cost reason=\"no_usage\" provider=\"anthropic\" model_id=\"c5qmrqolku82tra3vgdixmys\" otel.name=POST /anthropic/v1/messages otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/anthropic/v1/messages\" gateway.connection.id=\"158\" gateway.request.id=\"01a23092-22c5-706d-afd3-24017fe74bd9\" http.request.body.size=118 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"anthropic\" gateway.provider.connection.id=\"cmx4e0tam000aod06k3d17ojm\" gateway.provider.connection.name=\"mock-anthropic\" gateway.upstream.model=\"claude-sonnet-4-5-20250929\" http.response.status_code=200 otel.status_code=\"ERROR\" otel.status_description=\"transport_error\" error.type=\"transport_error\" error.origin=\"provider_transport\" gateway.outcome=\"transport_error\""
+      ]
+    },
+    {
+      "case_id": "openai/chat/cached",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a0000f",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "total_tokens": 2306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1920,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "70"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "e07261e4f007e623",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 1920,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 0,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.0001075,
+            "input_cached_tokens": 0.000239999999,
+            "output": 0.003,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "totalCost": 0.0033475,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-3",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 526,
+            "langfuse.gateway.request.id": "01a23092-74df-7546-ac1b-40d2dd52eef1",
+            "langfuse.gateway.request.body_bytes": 70,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.106413",
+          "0.1097605"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a0000f:seen": [
+          null,
+          "1"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "14",
+          "15"
+        ],
+        "ai-gateway:resolve:context:openai.chat-completions:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tb5000cod06xtbq8f3f\",\"name\":\"mock-openai\",\"provider\":\"OPENAI\",\"encryptedCredential\":\"422f238ad911077f2e42f04f:3540decf2103163656ec1181ef29175cb236221e:c3506d5fabbecc574d7cdbb8c56cc733\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44612/v1\",\"extraHeaders\":null}]}"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:47:14.287485Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"164\" gateway.request.id=\"01a23092-74df-7546-ac1b-40d2dd52eef1\" http.request.body.size=70 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    },
+    {
+      "case_id": "openai/chat_stream_usage/cached",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00010",
+      "error": null,
+      "client_info": {
+        "stream_usages": [
+          {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ]
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "132"
+        },
+        "stream_options": {
+          "include_usage": true
+        },
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "b4f7c191de04df44",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 1920,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 0,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.0001075,
+            "input_cached_tokens": 0.000239999999,
+            "output": 0.003,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "totalCost": 0.0033475,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-4",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1223,
+            "langfuse.gateway.request.id": "01a23092-c9f5-7647-92d8-4b85b201f152",
+            "langfuse.gateway.request.body_bytes": 132,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1097605",
+          "0.113108"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111219066",
+          null
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f",
+          null
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111219066",
+          null
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00010:seen": [
+          null,
+          "1"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111219067",
+          null
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111219066",
+          null
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111219066",
+          null
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "15",
+          "16"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111219067",
+          null
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111219067",
+          null
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:47:36.058387Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"169\" gateway.request.id=\"01a23092-c9f5-7647-92d8-4b85b201f152\" http.request.body.size=132 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "openai/chat_stream_no_usage/cached",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00011",
+      "error": null,
+      "client_info": {
+        "stream_usages": [
+          {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ]
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "135"
+        },
+        "stream_options": {
+          "include_usage": true
+        },
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "41c1c848ace929f2",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 1920,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 0,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.0001075,
+            "input_cached_tokens": 0.000239999999,
+            "output": 0.003,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "totalCost": 0.0033475,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-5",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1223,
+            "langfuse.gateway.request.id": "01a23093-1605-71c1-b0c9-99bf8966d4dd",
+            "langfuse.gateway.request.body_bytes": 95,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00011:seen": [
+          null,
+          "1"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.113108",
+          "0.1164555"
+        ],
+        "ai-gateway:resolve:context:anthropic.messages:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tam000aod06k3d17ojm\",\"name\":\"mock-anthropic\",\"provider\":\"ANTHROPIC\",\"encryptedCredential\":\"4cedf6c55553d9592dc65a7f:04c26d2bf337e107b84b0a5b156c420eab2260c5:6d2fe4e5e3c0b850931d4669a454da33\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44611/v1\",\"extraHeaders\":null}]}",
+          null
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "16",
+          "17"
+        ],
+        "langfuse:event-propagation:last-run-started-at": [
+          "1796111220038",
+          "1796111280003"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111248996",
+          null
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:47:55.531070Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"174\" gateway.request.id=\"01a23093-1605-71c1-b0c9-99bf8966d4dd\" http.request.body.size=95 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    },
+    {
+      "case_id": "openai/responses/cached",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00012",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "input_tokens": 2006,
+          "input_tokens_details": {
+            "cache_write_tokens": null,
+            "cached_tokens": 1920,
+            "cache_write_tokens_details": null
+          },
+          "output_tokens": 300,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2306
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/responses",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "44"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "2e852fd11a745ce3",
+          "name": "openai.responses",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_cached_tokens": 1920,
+            "output_reasoning_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.0001075,
+            "input_cached_tokens": 0.000239999999,
+            "output": 0.003,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "totalCost": 0.0033475,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "resp_6",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 673,
+            "langfuse.gateway.request.id": "01a23093-6598-778a-9a94-75e330bd392d",
+            "langfuse.gateway.request.body_bytes": 44,
+            "langfuse.gateway.request.api_format": "openai.responses",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1164555",
+          "0.119803"
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f",
+          null
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00012:seen": [
+          null,
+          "1"
+        ],
+        "ai-gateway:resolve:context:openai.responses:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tb5000cod06xtbq8f3f\",\"name\":\"mock-openai\",\"provider\":\"OPENAI\",\"encryptedCredential\":\"422f238ad911077f2e42f04f:3540decf2103163656ec1181ef29175cb236221e:c3506d5fabbecc574d7cdbb8c56cc733\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44612/v1\",\"extraHeaders\":null}]}"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "17",
+          "18"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:48:15.905857Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/responses otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/responses\" gateway.connection.id=\"179\" gateway.request.id=\"01a23093-6598-778a-9a94-75e330bd392d\" http.request.body.size=44 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "openai/responses_stream/cached",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00013",
+      "error": "RuntimeError: Received a content event for output index 0 before receiving its output item",
+      "client_info": {},
+      "upstream_received": {
+        "path": "/v1/responses",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "65"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "2153989eaabfad79",
+          "name": "openai.responses",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_cached_tokens": 1920,
+            "output_reasoning_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.0001075,
+            "input_cached_tokens": 0.000239999999,
+            "output": 0.003,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "totalCost": 0.0033475,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "resp_7",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1587,
+            "langfuse.gateway.request.id": "01a23093-bab0-72c0-a3e9-5308bfc87b89",
+            "langfuse.gateway.request.body_bytes": 65,
+            "langfuse.gateway.request.api_format": "openai.responses",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.119803",
+          "0.1231505"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111279070",
+          "1796111309076"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111279069",
+          "1796111309076"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "18",
+          "19"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111279069",
+          "1796111309075"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          null,
+          "1796111308997"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00013:seen": [
+          null,
+          "1"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:48:37.685777Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/responses otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/responses\" gateway.connection.id=\"184\" gateway.request.id=\"01a23093-bab0-72c0-a3e9-5308bfc87b89\" http.request.body.size=65 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "openai/chat/reasoning",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00014",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "completion_tokens": 900,
+          "prompt_tokens": 120,
+          "total_tokens": 1020,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 640,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "73"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "457a44a0b9c3f8fa",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 0,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.00015,
+            "input_cached_tokens": 0,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "totalCost": 0.00915,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-8",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 524,
+            "langfuse.gateway.request.id": "01a23094-1304-7064-ab32-0335a5ebff9e",
+            "langfuse.gateway.request.body_bytes": 73,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111309076",
+          "1796111339080"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1231505",
+          "0.1323005"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111309075",
+          "1796111339080"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111309076",
+          "1796111339080"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:topics-trace-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:mixpanel-integration-processing-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:trace-delete:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:llm-as-a-judge-execution-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:posthog-integration-processing-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:event-propagation-queue:id": [
+          "15",
+          "16"
+        ],
+        "bull:secondary-evaluation-execution-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00014:seen": [
+          null,
+          "1"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:evaluation-execution-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:code-eval-execution-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111309076",
+          "1796111339080"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111309076",
+          "1796111339081"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "19",
+          "20"
+        ],
+        "langfuse:event-propagation:last-run-started-at": [
+          "1796111280003",
+          "1796111340006"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "bull:blobstorage-integration-processing-queue:stalled-check": [
+          "1796111218968",
+          "1796111338970"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111309075",
+          "1796111339081"
+        ],
+        "ai-gateway:resolve:context:openai.chat-completions:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tb5000cod06xtbq8f3f\",\"name\":\"mock-openai\",\"provider\":\"OPENAI\",\"encryptedCredential\":\"422f238ad911077f2e42f04f:3540decf2103163656ec1181ef29175cb236221e:c3506d5fabbecc574d7cdbb8c56cc733\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44612/v1\",\"extraHeaders\":null}]}"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111308997",
+          "1796111339000"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111309076",
+          "1796111339080"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:49:00.301512Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00915 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"190\" gateway.request.id=\"01a23094-1304-7064-ab32-0335a5ebff9e\" http.request.body.size=73 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "openai/chat_stream_usage/reasoning",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00015",
+      "error": null,
+      "client_info": {
+        "stream_usages": [
+          {
+            "completion_tokens": 900,
+            "prompt_tokens": 120,
+            "total_tokens": 1020,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 640,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ]
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "135"
+        },
+        "stream_options": {
+          "include_usage": true
+        },
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "c90b66a2632bf7e2",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 0,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.00015,
+            "input_cached_tokens": 0,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "totalCost": 0.00915,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-9",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1221,
+            "langfuse.gateway.request.id": "01a23094-6bad-7432-b663-b2f916251cef",
+            "langfuse.gateway.request.body_bytes": 135,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111339081",
+          "1796111369082"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111339080",
+          "1796111369082"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1323005",
+          "0.1414505"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111339080",
+          "1796111369082"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00015:seen": [
+          null,
+          "1"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111339081",
+          "1796111369082"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111339081",
+          "1796111369082"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111339081",
+          "1796111369082"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111339080",
+          "1796111369082"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111339081",
+          "1796111369082"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "20",
+          "21"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111339081",
+          "1796111369083"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111339000",
+          null
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:49:22.994005Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00915 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"195\" gateway.request.id=\"01a23094-6bad-7432-b663-b2f916251cef\" http.request.body.size=135 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "openai/chat_stream_no_usage/reasoning",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00016",
+      "error": null,
+      "client_info": {
+        "stream_usages": [
+          {
+            "completion_tokens": 900,
+            "prompt_tokens": 120,
+            "total_tokens": 1020,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 640,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          }
+        ]
+      },
+      "upstream_received": {
+        "path": "/v1/chat/completions",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "138"
+        },
+        "stream_options": {
+          "include_usage": true
+        },
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "be68d3d29eed0583",
+          "name": "openai.chat-completions",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 0,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_rejected_prediction_tokens": 0
+          },
+          "costDetails": {
+            "input": 0.00015,
+            "input_cached_tokens": 0,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "totalCost": 0.00915,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "chatcmpl-10",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1226,
+            "langfuse.gateway.request.id": "01a23094-c37a-7096-8b53-59ccb0821206",
+            "langfuse.gateway.request.body_bytes": 98,
+            "langfuse.gateway.request.api_format": "openai.chat-completions",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1414505",
+          "0.1506005"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "21",
+          "22"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00016:seen": [
+          null,
+          "1"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:49:45.471740Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00915 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"201\" gateway.request.id=\"01a23094-c37a-7096-8b53-59ccb0821206\" http.request.body.size=98 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    },
+    {
+      "case_id": "openai/responses/reasoning",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00017",
+      "error": null,
+      "client_info": {
+        "usage": {
+          "input_tokens": 120,
+          "input_tokens_details": {
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "cache_write_tokens_details": null
+          },
+          "output_tokens": 900,
+          "output_tokens_details": {
+            "reasoning_tokens": 640
+          },
+          "total_tokens": 1020
+        }
+      },
+      "upstream_received": {
+        "path": "/v1/responses",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "47"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "a468793691b7d39d",
+          "name": "openai.responses",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 640
+          },
+          "costDetails": {
+            "input": 0.00015,
+            "input_cached_tokens": 0,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "totalCost": 0.00915,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "resp_11",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 672,
+            "langfuse.gateway.request.id": "01a23095-1b7d-72b5-9920-9be337220663",
+            "langfuse.gateway.request.body_bytes": 47,
+            "langfuse.gateway.request.api_format": "openai.responses",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00017:seen": [
+          null,
+          "1"
+        ],
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1506005",
+          "0.1597505"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111369082",
+          "1796111399085"
+        ],
+        "ai-gateway:resolve:context:openai.responses:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          null,
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tb5000cod06xtbq8f3f\",\"name\":\"mock-openai\",\"provider\":\"OPENAI\",\"encryptedCredential\":\"422f238ad911077f2e42f04f:3540decf2103163656ec1181ef29175cb236221e:c3506d5fabbecc574d7cdbb8c56cc733\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44612/v1\",\"extraHeaders\":null}]}"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "22",
+          "23"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          null,
+          "1796111399003"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111369082",
+          "1796111399085"
+        ],
+        "authz:context:v3:basic:e475c5dc8fd74b3e4195b0ab324a6758de2a786a44612e87b7f8a5398c320cc5": [
+          null,
+          "{\"context\":{\"principal\":{\"kind\":\"apiKey\",\"apiKeyId\":\"cmx4dt9oy0006od06o59pm8as\",\"userId\":\"cmx4dt9on0000od0618hmwksz\",\"isInAppAgentKey\":false,\"publicKey\":\"pk-lf-ind-gw\",\"scope\":\"PROJECT\",\"presentation\":\"privateKey\",\"organizations\":[{\"orgId\":\"ind-lf-gw-org\",\"organizationCreatedAt\":\"2026-12-01T07:34:52.275Z\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"projectIds\":[\"ind-lf-gw-proj\"],\"isIngestionSuspended\":false,\"accessAuditLogEnabled\":false}],\"boundResource\":{\"orgId\":\"ind-lf-gw-org\",\"projectId\":\"ind-lf-gw-proj\"}},\"policies\":[[{\"id\":\"system/LEGACY_PROJECT_API_KEY:project\",\"roleId\":\"system/LEGACY_PROJECT_API_KEY\",\"tenantId\":\"organization/ind-lf-gw-org\",\"effect\":\"ALLOW\",\"actions\":[\"alerts:CUD\",\"alerts:read\",\"annotationQueueAssignments:CUD\",\"annotationQueueAssignments:read\",\"annotationQueues:CUD\",\"annotationQueues:read\",\"automations:CUD\",\"automations:read\",\"batchExports:create\",\"batchExports:read\",\"comments:CUD\",\"comments:read\",\"dashboards:CUD\",\"dashboards:read\",\"datasets:CUD\",\"datasets:read\",\"evalDefaultModel:CUD\",\"evalDefaultModel:read\",\"evalJobExecution:read\",\"evaluationRule:CUD\",\"evaluationRule:read\",\"evaluator:CUD\",\"evaluator:read\",\"experiments:read\",\"feedback:create\",\"integrations:CRUD\",\"llmApiKeys:create\",\"llmApiKeys:delete\",\"llmApiKeys:read\",\"llmApiKeys:update\",\"llmSchemas:CUD\",\"llmSchemas:read\",\"llmTools:CUD\",\"llmTools:read\",\"media:create\",\"media:read\",\"metrics:read\",\"models:CUD\",\"models:read\",\"objects:bookmark\",\"objects:publish\",\"objects:tag\",\"playground:execute\",\"project:read\",\"projectAuditLogs:read\",\"promptExperiments:CUD\",\"promptExperiments:read\",\"promptProtectedLabels:CUD\",\"prompts:CUD\",\"prompts:read\",\"scoreConfigs:CUD\",\"scoreConfigs:read\",\"scores:delete\",\"scores:read\",\"scores:save\",\"sessions:read\",\"SessionViews:CUD\",\"SessionViews:read\",\"skills:CUD\",\"skills:read\",\"TableViewPresets:CUD\",\"TableViewPresets:read\",\"topics:CUD\",\"topics:read\",\"traces:create\",\"traces:delete\",\"traces:read\"],\"resources\":[\"project/ind-lf-gw-proj\"]}]]}}"
+        ],
+        "bull:event-propagation-queue:id": [
+          "16",
+          "17"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:50:08.007019Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00915 otel.name=POST /openai/v1/responses otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/responses\" gateway.connection.id=\"206\" gateway.request.id=\"01a23095-1b7d-72b5-9920-9be337220663\" http.request.body.size=47 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    },
+    {
+      "case_id": "openai/responses_stream/reasoning",
+      "provider": "openai",
+      "trace_id": "00000000000000000000000000a00018",
+      "error": "RuntimeError: Received a content event for output index 0 before receiving its output item",
+      "client_info": {},
+      "upstream_received": {
+        "path": "/v1/responses",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json",
+          "accept-encoding": "identity",
+          "authorization": "Bearer sk-oai-mock-test-key",
+          "host": "host.docker.internal:44612",
+          "content-length": "68"
+        },
+        "stream_options": null,
+        "model": "gpt-5"
+      },
+      "observations": [
+        {
+          "id": "45ce049ec09fbd5d",
+          "name": "openai.responses",
+          "type": "GENERATION",
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 640
+          },
+          "costDetails": {
+            "input": 0.00015,
+            "input_cached_tokens": 0,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "totalCost": 0.00915,
+          "statusMessage": "",
+          "level": "DEFAULT",
+          "metadata_subset": {
+            "langfuse.gateway.upstream.status_code": 200,
+            "langfuse.gateway.upstream.response.id": "resp_12",
+            "langfuse.gateway.response.status_code": 200,
+            "langfuse.gateway.response.body_bytes": 1587,
+            "langfuse.gateway.request.id": "01a23095-74ec-776d-a5f5-2e48b957ab1d",
+            "langfuse.gateway.request.body_bytes": 68,
+            "langfuse.gateway.request.api_format": "openai.responses",
+            "langfuse.gateway.organization.id": "ind-lf-gw-org",
+            "langfuse.gateway.model.upstream": "gpt-5",
+            "langfuse.gateway.model.response": "gpt-5",
+            "langfuse.gateway.model.requested": "gpt-5",
+            "langfuse.gateway.ingestion.mode": "full",
+            "langfuse.gateway.cost.source": "calculated",
+            "langfuse.gateway.connection.provider": "openai",
+            "langfuse.gateway.connection.name": "mock-openai",
+            "langfuse.gateway.connection.id": "cmx4e0tb5000cod06xtbq8f3f",
+            "langfuse.gateway.client.user_agent": "OpenAI/Python 3.61.0",
+            "langfuse.gateway.api_key.name": "tracecheck-gw-spend-key",
+            "langfuse.gateway.api_key.id": "cmx4e2toa000iod06ozexvpon",
+            "scope.name": "langfuse-ai-gateway"
+          }
+        }
+      ],
+      "redis_delta": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4e2tok000mod06xkk2wncw:1796110938308:1796083200": [
+          "0.1597505",
+          "0.1689005"
+        ],
+        "langfuse:project:ind-lf-gw-proj:trace:00000000000000000000000000a00018:seen": [
+          null,
+          "1"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111399085",
+          "1796111429088"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111399085",
+          "1796111429088"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:otel-ingestion-queue:id": [
+          "23",
+          "24"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111399003",
+          null
+        ],
+        "bull:monitor-queue:stalled-check": [
+          "1796111399085",
+          "1796111429088"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111399085",
+          "1796111429088"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111399085",
+          "1796111429088"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111399085",
+          "1796111429089"
+        ]
+      },
+      "gateway_spend_logs": [
+        "2026-12-01T07:50:30.896304Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.00915 otel.name=POST /openai/v1/responses otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/responses\" gateway.connection.id=\"212\" gateway.request.id=\"01a23095-74ec-776d-a5f5-2e48b957ab1d\" http.request.body.size=68 langfuse.organization.id=\"ind-lf-gw-org\" langfuse.project.id=\"ind-lf-gw-proj\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4e0tb5000cod06xtbq8f3f\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+      ]
+    },
+    {
+      "case_id": "gemini/native_sdk/thinking",
+      "provider": "gemini",
+      "trace_id": "00000000000000000000000000a00019",
+      "error": "ClientError: 404 Not Found. {'message': '', 'status': 'Not Found'}",
+      "client_info": {},
+      "upstream_received": null,
+      "observations": [],
+      "redis_delta": {
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111429088",
+          "1796111459091"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111429088",
+          "1796111459092"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111429088",
+          "1796111459092"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:mixpanel-integration-processing-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:posthog-integration-processing-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111429088",
+          "1796111459091"
+        ],
+        "bull:code-eval-execution-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111429089",
+          "1796111459091"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111429089",
+          "1796111459091"
+        ],
+        "ai-gateway:resolve:context:openai.responses:c0e467ab06a0a61d10739da7a78f76d4adb9768c2e2e356a4eacb8430f4f6ace": [
+          "{\"organizationId\":\"ind-lf-gw-org\",\"apiKeyId\":\"cmx4e2toa000iod06ozexvpon\",\"userId\":null,\"apiKeyName\":\"tracecheck-gw-spend-key\",\"userName\":null,\"userEmail\":null,\"keyMetadata\":{},\"keyAllowedModels\":null,\"spendLimits\":[{\"id\":\"cmx4e2tok000mod06xkk2wncw\",\"scope\":\"api_key\",\"interval\":\"daily\",\"limit_usd\":1000,\"counting_started_at\":1796110938308,\"alert_thresholds\":[100]}],\"guardrails\":[],\"ingestionProjectId\":\"ind-lf-gw-proj\",\"ingestionMode\":\"FULL\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"connections\":[{\"id\":\"cmx4e0tb5000cod06xtbq8f3f\",\"name\":\"mock-openai\",\"provider\":\"OPENAI\",\"encryptedCredential\":\"422f238ad911077f2e42f04f:3540decf2103163656ec1181ef29175cb236221e:c3506d5fabbecc574d7cdbb8c56cc733\",\"allowedModels\":null,\"config\":null,\"baseURL\":\"http://host.docker.internal:44612/v1\",\"extraHeaders\":null}]}",
+          null
+        ],
+        "bull:blobstorage-integration-processing-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          null,
+          "1796111459006"
+        ],
+        "bull:monitor-queue:stalled-check": [
+          "1796111429088",
+          "1796111459091"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111429088",
+          "1796111459092"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111429089",
+          "1796111459091"
+        ],
+        "authz:context:v3:basic:e475c5dc8fd74b3e4195b0ab324a6758de2a786a44612e87b7f8a5398c320cc5": [
+          "{\"context\":{\"principal\":{\"kind\":\"apiKey\",\"apiKeyId\":\"cmx4dt9oy0006od06o59pm8as\",\"userId\":\"cmx4dt9on0000od0618hmwksz\",\"isInAppAgentKey\":false,\"publicKey\":\"pk-lf-ind-gw\",\"scope\":\"PROJECT\",\"presentation\":\"privateKey\",\"organizations\":[{\"orgId\":\"ind-lf-gw-org\",\"organizationCreatedAt\":\"2026-12-01T07:34:52.275Z\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"projectIds\":[\"ind-lf-gw-proj\"],\"isIngestionSuspended\":false,\"accessAuditLogEnabled\":false}],\"boundResource\":{\"orgId\":\"ind-lf-gw-org\",\"projectId\":\"ind-lf-gw-proj\"}},\"policies\":[[{\"id\":\"system/LEGACY_PROJECT_API_KEY:project\",\"roleId\":\"system/LEGACY_PROJECT_API_KEY\",\"tenantId\":\"organization/ind-lf-gw-org\",\"effect\":\"ALLOW\",\"actions\":[\"alerts:CUD\",\"alerts:read\",\"annotationQueueAssignments:CUD\",\"annotationQueueAssignments:read\",\"annotationQueues:CUD\",\"annotationQueues:read\",\"automations:CUD\",\"automations:read\",\"batchExports:create\",\"batchExports:read\",\"comments:CUD\",\"comments:read\",\"dashboards:CUD\",\"dashboards:read\",\"datasets:CUD\",\"datasets:read\",\"evalDefaultModel:CUD\",\"evalDefaultModel:read\",\"evalJobExecution:read\",\"evaluationRule:CUD\",\"evaluationRule:read\",\"evaluator:CUD\",\"evaluator:read\",\"experiments:read\",\"feedback:create\",\"integrations:CRUD\",\"llmApiKeys:create\",\"llmApiKeys:delete\",\"llmApiKeys:read\",\"llmApiKeys:update\",\"llmSchemas:CUD\",\"llmSchemas:read\",\"llmTools:CUD\",\"llmTools:read\",\"media:create\",\"media:read\",\"metrics:read\",\"models:CUD\",\"models:read\",\"objects:bookmark\",\"objects:publish\",\"objects:tag\",\"playground:execute\",\"project:read\",\"projectAuditLogs:read\",\"promptExperiments:CUD\",\"promptExperiments:read\",\"promptProtectedLabels:CUD\",\"prompts:CUD\",\"prompts:read\",\"scoreConfigs:CUD\",\"scoreConfigs:read\",\"scores:delete\",\"scores:read\",\"scores:save\",\"sessions:read\",\"SessionViews:CUD\",\"SessionViews:read\",\"skills:CUD\",\"skills:read\",\"TableViewPresets:CUD\",\"TableViewPresets:read\",\"topics:CUD\",\"topics:read\",\"traces:create\",\"traces:delete\",\"traces:read\"],\"resources\":[\"project/ind-lf-gw-proj\"]}]]}}",
+          null
+        ],
+        "bull:topics-trace-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:trace-delete:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:llm-as-a-judge-execution-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:event-propagation-queue:id": [
+          "17",
+          "18"
+        ],
+        "bull:secondary-evaluation-execution-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:evaluation-execution-queue:stalled-check": [
+          "1796111338970",
+          "1796111458974"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111429088",
+          "1796111459092"
+        ],
+        "langfuse:event-propagation:last-run-started-at": [
+          "1796111400053",
+          "1796111460030"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111429089",
+          "1796111459092"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111429089",
+          "1796111459091"
+        ]
+      },
+      "gateway_spend_logs": []
+    },
+    {
+      "case_id": "gemini/oai_compat/cached",
+      "provider": "gemini",
+      "trace_id": "00000000000000000000000000a0001a",
+      "error": "BadRequestError: Error code: 400 - Invalid gateway model",
+      "client_info": {},
+      "upstream_received": null,
+      "observations": [],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111459091",
+          "1796111489097"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111459091",
+          "1796111489097"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "bull:project-delete:stalled-check": [
+          "1796111459092",
+          "1796111489095"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111459091",
+          "1796111489098"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111459092",
+          "1796111489095"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "authz:context:v3:basic:e475c5dc8fd74b3e4195b0ab324a6758de2a786a44612e87b7f8a5398c320cc5": [
+          null,
+          "{\"context\":{\"principal\":{\"kind\":\"apiKey\",\"apiKeyId\":\"cmx4dt9oy0006od06o59pm8as\",\"userId\":\"cmx4dt9on0000od0618hmwksz\",\"isInAppAgentKey\":false,\"publicKey\":\"pk-lf-ind-gw\",\"scope\":\"PROJECT\",\"presentation\":\"privateKey\",\"organizations\":[{\"orgId\":\"ind-lf-gw-org\",\"organizationCreatedAt\":\"2026-12-01T07:34:52.275Z\",\"plan\":\"oss\",\"rateLimitOverrides\":[],\"projectIds\":[\"ind-lf-gw-proj\"],\"isIngestionSuspended\":false,\"accessAuditLogEnabled\":false}],\"boundResource\":{\"orgId\":\"ind-lf-gw-org\",\"projectId\":\"ind-lf-gw-proj\"}},\"policies\":[[{\"id\":\"system/LEGACY_PROJECT_API_KEY:project\",\"roleId\":\"system/LEGACY_PROJECT_API_KEY\",\"tenantId\":\"organization/ind-lf-gw-org\",\"effect\":\"ALLOW\",\"actions\":[\"alerts:CUD\",\"alerts:read\",\"annotationQueueAssignments:CUD\",\"annotationQueueAssignments:read\",\"annotationQueues:CUD\",\"annotationQueues:read\",\"automations:CUD\",\"automations:read\",\"batchExports:create\",\"batchExports:read\",\"comments:CUD\",\"comments:read\",\"dashboards:CUD\",\"dashboards:read\",\"datasets:CUD\",\"datasets:read\",\"evalDefaultModel:CUD\",\"evalDefaultModel:read\",\"evalJobExecution:read\",\"evaluationRule:CUD\",\"evaluationRule:read\",\"evaluator:CUD\",\"evaluator:read\",\"experiments:read\",\"feedback:create\",\"integrations:CRUD\",\"llmApiKeys:create\",\"llmApiKeys:delete\",\"llmApiKeys:read\",\"llmApiKeys:update\",\"llmSchemas:CUD\",\"llmSchemas:read\",\"llmTools:CUD\",\"llmTools:read\",\"media:create\",\"media:read\",\"metrics:read\",\"models:CUD\",\"models:read\",\"objects:bookmark\",\"objects:publish\",\"objects:tag\",\"playground:execute\",\"project:read\",\"projectAuditLogs:read\",\"promptExperiments:CUD\",\"promptExperiments:read\",\"promptProtectedLabels:CUD\",\"prompts:CUD\",\"prompts:read\",\"scoreConfigs:CUD\",\"scoreConfigs:read\",\"scores:delete\",\"scores:read\",\"scores:save\",\"sessions:read\",\"SessionViews:CUD\",\"SessionViews:read\",\"skills:CUD\",\"skills:read\",\"TableViewPresets:CUD\",\"TableViewPresets:read\",\"topics:CUD\",\"topics:read\",\"traces:create\",\"traces:delete\",\"traces:read\"],\"resources\":[\"project/ind-lf-gw-proj\"]}]]}}"
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111459092",
+          "1796111489094"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111459092",
+          "1796111489095"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111459092",
+          "1796111489095"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111459091",
+          "1796111489097"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "langfuse:topics:processing-active:ind-lf-gw-proj": [
+          "0",
+          null
+        ],
+        "bull:notification-queue:stalled-check": [
+          "1796111459091",
+          "1796111489098"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111459091",
+          "1796111489098"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111459092",
+          "1796111489097"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111459092",
+          "1796111489095"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111459092",
+          "1796111489096"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111459006",
+          "1796111489007"
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111459091",
+          "1796111489098"
+        ]
+      },
+      "gateway_spend_logs": []
+    },
+    {
+      "case_id": "gemini/oai_compat/reasoning",
+      "provider": "gemini",
+      "trace_id": "00000000000000000000000000a0001b",
+      "error": "BadRequestError: Error code: 400 - Invalid gateway model",
+      "client_info": {},
+      "upstream_received": null,
+      "observations": [],
+      "redis_delta": {
+        "bull:monitor-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:mixpanel-integration-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:event-propagation-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:dataset-delete-queue:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "langfuse:queue-metrics-runner:claim:516f498b180e55ec": [
+          "4fa410c9-5d75-4ddc-b7e0-11f9a22b8b4f",
+          null
+        ],
+        "bull:otel-ingestion-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:dataset-run-item-upsert-queue:stalled-check": [
+          "1796111489098",
+          "1796111519103"
+        ],
+        "bull:data-retention-queue:stalled-check": [
+          "1796111489095",
+          "1796111519102"
+        ],
+        "bull:topics-update:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "langfuse:experiment-backfill:lock": [
+          "true",
+          null
+        ],
+        "bull:blobstorage-integration-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:trace-upsert:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "bull:experiment-create-queue:stalled-check": [
+          "1796111489094",
+          "1796111519102"
+        ],
+        "bull:entity-change-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:batch-export-queue:stalled-check": [
+          "1796111489095",
+          "1796111519102"
+        ],
+        "bull:event-propagation-queue:id": [
+          "18",
+          "19"
+        ],
+        "bull:topics-setup:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "bull:secondary-otel-ingestion-queue:stalled-check": [
+          "1796111489095",
+          "1796111519103"
+        ],
+        "bull:score-delete:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:data-retention-processing-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "bull:batch-action-queue:stalled-check": [
+          "1796111489098",
+          "1796111519103"
+        ],
+        "bull:secondary-ingestion-queue:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "bull:webhook-queue:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "bull:create-eval-queue:stalled-check": [
+          "1796111489097",
+          "1796111519103"
+        ],
+        "langfuse:event-propagation:last-run-started-at": [
+          "1796111460030",
+          "1796111520013"
+        ],
+        "bull:posthog-integration-queue:stalled-check": [
+          "1796111489095",
+          "1796111519102"
+        ],
+        "bull:v4-legacy-api-usage-queue:stalled-check": [
+          "1796111489096",
+          "1796111519103"
+        ],
+        "bull:events-dispatch-queue:stalled-check": [
+          "1796111489007",
+          null
+        ],
+        "bull:ingestion-queue:stalled-check": [
+          "1796111489098",
+          "1796111519103"
+        ]
+      },
+      "gateway_spend_logs": []
+    }
+  ]
+}

@@ -5,3 +5,6 @@ node_modules/
 *.log
 # local test secrets for the self-hosted Langfuse
 backends/langfuse/.env
+
+# per-service local env files from the industry sweep
+industry/**/.env

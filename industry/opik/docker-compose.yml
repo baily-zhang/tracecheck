@@ -1,0 +1,235 @@
+name: ind-opik
+
+services:
+  mysql:
+    image: mysql:8.4.2
+    container_name: ind-opik-mysql
+    hostname: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: opik
+      MYSQL_DATABASE: opik
+      MYSQL_USER: opik
+      MYSQL_PASSWORD: opik
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent" ]
+      timeout: 1s
+      interval: 1s
+      retries: 300
+    volumes:
+      - mysql:/var/lib/mysql
+
+  redis:
+    image: redis:7.2.4-alpine3.19
+    container_name: ind-opik-redis
+    hostname: redis
+    command: redis-server --requirepass opik
+    healthcheck:
+      test: [ "CMD", "nc", "-z", "localhost", "6379" ]
+      interval: 2s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+    volumes:
+      - redis-data:/data
+
+  clickhouse-init:
+    image: alpine:latest
+    container_name: ind-opik-clickhouse-init
+    volumes:
+      - ./clickhouse_config:/clickhouse_config_files:ro
+      - clickhouse-config:/config
+    command: |
+      sh -c "
+        cp -r /clickhouse_config_files/* /config/ &&
+        chown -R 1000:1000 /config
+      "
+
+  zookeeper:
+    image: zookeeper:3.9.7
+    container_name: ind-opik-zookeeper
+    hostname: zookeeper
+    user: root
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        mkdir -p /bitnami/zookeeper/data
+        chown -R zookeeper:zookeeper /bitnami/zookeeper
+        exec gosu zookeeper /docker-entrypoint.sh zkServer.sh start-foreground
+    environment:
+      JVMFLAGS: "-Xmx512m"
+      ZOO_4LW_COMMANDS_WHITELIST: "srvr,ruok"
+      ZOO_DATA_DIR: /bitnami/zookeeper/data
+      ZOO_DATA_LOG_DIR: /bitnami/zookeeper/data
+    healthcheck:
+      test: [ "CMD-SHELL", "echo ruok | nc localhost 2181 | grep -q imok" ]
+      interval: 1s
+      timeout: 1s
+      retries: 300
+    volumes:
+      - zookeeper:/bitnami/zookeeper
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.3.62.3-alpine
+    container_name: ind-opik-clickhouse
+    hostname: clickhouse
+    environment:
+      CLICKHOUSE_DB: opik
+      CLICKHOUSE_USER: opik
+      CLICKHOUSE_PASSWORD: opik
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+      - clickhouse-server:/var/log/clickhouse-server
+      - clickhouse-config:/etc/clickhouse-server/config.d
+      - ./clickhouse_config/users.d/enable_time_type.xml:/etc/clickhouse-server/users.d/enable_time_type.xml:ro
+      - ./clickhouse_config/users.d/distributed_insert_queue.xml:/etc/clickhouse-server/users.d/distributed_insert_queue.xml:ro
+    healthcheck:
+      test: [ "CMD", "wget", "--spider", "-q", "http://127.0.0.1:8123/ping" ]
+      interval: 1s
+      timeout: 1s
+      retries: 300
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+      clickhouse-init:
+        condition: service_completed_successfully
+
+  minio-init:
+    image: &minio-image docker.io/cloudpirates/image-minio:RELEASE.2025-10-15T17-29-55Z-hardened
+    container_name: ind-opik-minio-init
+    user: "0:0"
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: [ "chown -R --from=0 1001:1001 /data || true" ]
+    restart: "no"
+    volumes:
+      - minio-data:/data
+
+  minio:
+    image: *minio-image
+    container_name: ind-opik-minio
+    hostname: minio
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      MINIO_ROOT_USER: THAAIOSFODNN7EXAMPLE
+      MINIO_ROOT_PASSWORD: LESlrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: [ "mkdir -p /data && exec minio server --console-address ':9090' /data" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "MC_HOST_local=http://localhost:9000 mc ready local" ]
+      interval: 1s
+      timeout: 10s
+      retries: 30
+      start_period: 5s
+    volumes:
+      - minio-data:/data
+
+  mc:
+    image: *minio-image
+    container_name: ind-opik-mc
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MC_USER: THAAIOSFODNN7EXAMPLE
+      MC_PASSWORD: LESlrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+    entrypoint: >
+      /bin/sh -c "
+      set -e;
+      /usr/bin/mc alias set s3 http://minio:9000 $$MC_USER $$MC_PASSWORD --api S3v4 ;
+      /usr/bin/mc mb --ignore-existing s3/public;
+      /usr/bin/mc anonymous set download s3/public/;
+      "
+
+  backend:
+    image: ghcr.io/comet-ml/opik/opik-backend:2.3.9
+    container_name: ind-opik-backend
+    hostname: backend
+    command: [ "bash", "-c", "./run_db_migrations.sh && ./provision_agent_insights_readonly_user.sh && ./entrypoint.sh" ]
+    environment:
+      STATE_DB_PROTOCOL: "jdbc:mysql://"
+      STATE_DB_URL: "mysql:3306/opik?createDatabaseIfNotExist=true&rewriteBatchedStatements=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true"
+      STATE_DB_DATABASE_NAME: opik
+      STATE_DB_USER: opik
+      STATE_DB_PASS: opik
+      ANALYTICS_DB_MIGRATIONS_URL: "jdbc:clickhouse://clickhouse:8123"
+      ANALYTICS_DB_MIGRATIONS_USER: opik
+      ANALYTICS_DB_MIGRATIONS_PASS: opik
+      ANALYTICS_DB_PROTOCOL: "HTTP"
+      ANALYTICS_DB_HOST: "clickhouse"
+      ANALYTICS_DB_PORT: 8123
+      ANALYTICS_DB_DATABASE_NAME: opik
+      ANALYTICS_DB_USERNAME: opik
+      ANALYTICS_DB_PASS: opik
+      ANALYTICS_DB_HTTP_HEADERS_PROGRESS_INTERVAL_MS: 3000
+      JAVA_OPTS: "-Dliquibase.propertySubstitutionEnabled=true -XX:+UseG1GC -XX:MaxRAMPercentage=80.0"
+      REDIS_URL: redis://:opik@redis:6379/
+      OPIK_OTEL_SDK_ENABLED: "false"
+      OPIK_USAGE_REPORT_ENABLED: "false"
+      AWS_ACCESS_KEY_ID: THAAIOSFODNN7EXAMPLE
+      AWS_SECRET_ACCESS_KEY: LESlrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+      IS_MINIO: "true"
+      S3_URL: http://minio:9000
+      CORS: "false"
+      ATTACHMENTS_STRIP_MIN_SIZE: 256000
+      JACKSON_MAX_STRING_LENGTH: 104857600
+    ports:
+      - "127.0.0.1:44201:8080"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health-check" ]
+      interval: 2s
+      timeout: 10s
+      retries: 180
+      start_period: 5s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    tmpfs:
+      - /tmp
+
+  frontend:
+    image: ghcr.io/comet-ml/opik/opik-frontend:2.3.9
+    container_name: ind-opik-frontend
+    hostname: frontend
+    ports:
+      - "127.0.0.1:44200:5173"
+    volumes:
+      - ./nginx_default_local.conf:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "curl --fail --fail-early http://localhost:5173/health" ]
+      interval: 2s
+      timeout: 10s
+      retries: 30
+      start_period: 2s
+    environment:
+      OPIK_VERSION: "2.3.9"
+      NGINX_PORT: 5173
+      NGINX_CONF_SUFFIX: local
+      OTEL_TRACE: "off"
+
+networks:
+  default:
+
+volumes:
+  clickhouse:
+  clickhouse-server:
+  clickhouse-config:
+  mysql:
+  zookeeper:
+  redis-data:
+  minio-data:

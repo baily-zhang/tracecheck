@@ -1,0 +1,35 @@
+// Grafana Alloy default OTLP receiver config (no message size limits set).
+// Mirrors collector/otel-collector-default.yaml: receives OTLP gRPC & HTTP
+// with default receiver limits, forwards to debug exporter and a local JSON sink.
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+
+  output {
+    traces = [
+      otelcol.exporter.otlphttp.sink.input,
+      otelcol.exporter.debug.default.input,
+    ]
+  }
+}
+
+otelcol.exporter.otlphttp "sink" {
+  encoding = "json"
+
+  client {
+    endpoint    = "http://host.docker.internal:41460"
+    compression = "none"
+    timeout     = "30s"
+  }
+}
+
+otelcol.exporter.debug "default" {
+  verbosity           = "basic"
+  sampling_initial    = 1000
+  sampling_thereafter = 1
+}

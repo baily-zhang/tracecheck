@@ -1,0 +1,341 @@
+{
+  "versions": {
+    "logfire": "6.1.0",
+    "genai-prices": "0.2.5",
+    "anthropic": "2.15.0",
+    "openai": "3.61.0"
+  },
+  "rates": {
+    "anthropic/claude-sonnet-4-5": "$3/input MTok (+tiers), $15/output MTok (+tiers), $0.3/input cache read MTok (+tiers), $3.75/input cache write MTok (+tiers), $6/input 1h cache write MTok (+tiers), $10/web searches K",
+    "openai/gpt-5": "$1.25/input MTok, $10/output MTok, $0.125/input cache read MTok, $10/web searches K, $2.5/storage searches K"
+  },
+  "anthropic": [
+    {
+      "case": "create/cache_write",
+      "scenario": "cache_write",
+      "spans": [
+        {
+          "name": "Message with {request_data[model]!r}",
+          "scope": "logfire.anthropic",
+          "cost": 0.008901,
+          "in": 1937,
+          "out": 111,
+          "cache_read": null,
+          "cache_creation": 1900
+        }
+      ]
+    },
+    {
+      "case": "create/cache_read",
+      "scenario": "cache_read",
+      "spans": [
+        {
+          "name": "Message with {request_data[model]!r}",
+          "scope": "logfire.anthropic",
+          "cost": 0.00258675,
+          "in": 1954,
+          "out": 123,
+          "cache_read": 1900,
+          "cache_creation": 13
+        }
+      ]
+    },
+    {
+      "case": "create_stream/output_only",
+      "scenario": "cache_read",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.00258675,
+          "in": 1954,
+          "out": 123,
+          "cache_read": 1900,
+          "cache_creation": 13
+        }
+      ]
+    },
+    {
+      "case": "create_stream/cumulative",
+      "scenario": "cache_read",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.00258675,
+          "in": 1954,
+          "out": 123,
+          "cache_read": 1900,
+          "cache_creation": 13
+        }
+      ]
+    },
+    {
+      "case": "stream_helper/output_only",
+      "scenario": "cache_read",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.00258675,
+          "in": 1954,
+          "out": 123,
+          "cache_read": 1900,
+          "cache_creation": 13
+        }
+      ]
+    },
+    {
+      "case": "stream_helper/cumulative",
+      "scenario": "cache_read",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.00258675,
+          "in": 1954,
+          "out": 123,
+          "cache_read": 1900,
+          "cache_creation": 13
+        }
+      ]
+    },
+    {
+      "case": "create/thinking",
+      "scenario": "thinking",
+      "spans": [
+        {
+          "name": "Message with {request_data[model]!r}",
+          "scope": "logfire.anthropic",
+          "cost": 0.012087,
+          "in": 29,
+          "out": 800,
+          "cache_read": null,
+          "cache_creation": null
+        }
+      ]
+    },
+    {
+      "case": "create_stream/thinking",
+      "scenario": "thinking",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.012087,
+          "in": 29,
+          "out": 800,
+          "cache_read": null,
+          "cache_creation": null
+        }
+      ]
+    },
+    {
+      "case": "stream_helper/thinking",
+      "scenario": "thinking",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.012087,
+          "in": 29,
+          "out": 800,
+          "cache_read": null,
+          "cache_creation": null
+        }
+      ]
+    },
+    {
+      "case": "create/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "spans": [
+        {
+          "name": "Message with {request_data[model]!r}",
+          "scope": "logfire.anthropic",
+          "cost": 0.013176,
+          "in": 1937,
+          "out": 111,
+          "cache_read": null,
+          "cache_creation": 1900
+        }
+      ]
+    },
+    {
+      "case": "create/cache_write_mixed",
+      "scenario": "cache_write_mixed",
+      "spans": [
+        {
+          "name": "Message with {request_data[model]!r}",
+          "scope": "logfire.anthropic",
+          "cost": 0.012276,
+          "in": 1937,
+          "out": 111,
+          "cache_read": null,
+          "cache_creation": 1900
+        }
+      ]
+    },
+    {
+      "case": "create_stream/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.anthropic",
+          "cost": 0.013176,
+          "in": 1937,
+          "out": 111,
+          "cache_read": null,
+          "cache_creation": 1900
+        }
+      ]
+    }
+  ],
+  "openai": [
+    {
+      "case": "chat/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "Chat Completion with {request_data[model]!r}",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    },
+    {
+      "case": "chat/reasoning",
+      "scenario": "reasoning",
+      "spans": [
+        {
+          "name": "Chat Completion with {request_data[model]!r}",
+          "scope": "logfire.openai",
+          "cost": 0.00915,
+          "in": 120,
+          "out": 900,
+          "cache_read": null
+        }
+      ]
+    },
+    {
+      "case": "chat_stream_usage/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    },
+    {
+      "case": "chat_stream_usage/reasoning",
+      "scenario": "reasoning",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.openai",
+          "cost": 0.00915,
+          "in": 120,
+          "out": 900,
+          "cache_read": null
+        }
+      ]
+    },
+    {
+      "case": "chat_stream_no_usage/cached",
+      "scenario": "cached",
+      "spans": []
+    },
+    {
+      "case": "responses/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "Responses API with {gen_ai.request.model!r}",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    },
+    {
+      "case": "responses/reasoning",
+      "scenario": "reasoning",
+      "spans": [
+        {
+          "name": "Responses API with {gen_ai.request.model!r}",
+          "scope": "logfire.openai",
+          "cost": 0.00915,
+          "in": 120,
+          "out": 900,
+          "cache_read": null
+        }
+      ]
+    },
+    {
+      "case": "responses_stream/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    },
+    {
+      "case": "responses_stream/reasoning",
+      "scenario": "reasoning",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.openai",
+          "cost": 0.00915,
+          "in": 120,
+          "out": 900,
+          "cache_read": null
+        }
+      ]
+    },
+    {
+      "case": "async_chat/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "Chat Completion with {request_data[model]!r}",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    },
+    {
+      "case": "async_chat_stream_usage/cached",
+      "scenario": "cached",
+      "spans": [
+        {
+          "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+          "scope": "logfire.openai",
+          "cost": 0.0033475,
+          "in": 2006,
+          "out": 300,
+          "cache_read": 1920
+        }
+      ]
+    }
+  ]
+}

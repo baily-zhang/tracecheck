@@ -1,0 +1,685 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-01T09:31:26.921981+00:00",
+    "ports": {
+      "LF_WEB_PORT": 45300,
+      "LF_GW_PORT": 45301,
+      "LF_WORKER_PORT": 45302,
+      "LF_MINIO_PORT": 45303,
+      "LF_MINIO_CONSOLE_PORT": 45304,
+      "LF_CH_HTTP_PORT": 45305,
+      "LF_CH_NATIVE_PORT": 45306,
+      "LF_REDIS_PORT": 45307,
+      "LF_PG_PORT": 45308,
+      "ANTHROPIC_BRIDGE_PORT": 45311,
+      "OPENAI_BRIDGE_PORT": 45312,
+      "ANTHROPIC_MOCK_PORT": 45321,
+      "OPENAI_MOCK_PORT": 45322
+    },
+    "openai_sdk_version": "3.61.0",
+    "truth_openai_chat_cached": {
+      "input_tokens": 2006,
+      "cached_tokens": 1920,
+      "output_tokens": 300,
+      "total_tokens": 2306,
+      "cost_usd": 0.0033475
+    }
+  },
+  "setup": {
+    "budget_1000_key": {
+      "http_status": 200,
+      "id": "cmx4hz6m2000eo806ro10bz0w",
+      "name": null,
+      "displaySecretKey_prefix_only": "sk-lf-...3...",
+      "spendLimit": null,
+      "secretKey_present": true
+    }
+  },
+  "test_a_ingestion_mode_usage": {
+    "updateConfig_http_status": 200,
+    "updateConfig_result": {
+      "organizationId": "ind-lf-gw-org",
+      "defaultIngestionProjectId": "ind-lf-gw-proj",
+      "ingestionMode": "USAGE",
+      "createdAt": "2026-12-01T09:31:26.793Z",
+      "updatedAt": "2026-12-01T09:31:26.932Z"
+    },
+    "call": {
+      "label": "usage_mode_call",
+      "trace_id": "00000000000000000000000000c00002",
+      "http_status": 200,
+      "error": null,
+      "client_usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 2006,
+        "total_tokens": 2306,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1920,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "obs_count": 1,
+      "obs_summary": {
+        "id": "3c8bfa5bd5a96374",
+        "input": null,
+        "output": null,
+        "usageDetails": {
+          "input": 86,
+          "output": 300,
+          "total": 2306,
+          "input_audio_tokens": 0,
+          "input_cached_tokens": 1920,
+          "output_accepted_prediction_tokens": 0,
+          "output_audio_tokens": 0,
+          "output_reasoning_tokens": 0,
+          "output_rejected_prediction_tokens": 0
+        },
+        "costDetails": {
+          "input": 0.0001075,
+          "input_cached_tokens": 0.000239999999,
+          "output": 0.003,
+          "output_reasoning_tokens": 0,
+          "total": 0.0033475
+        },
+        "totalCost": 0.0033475
+      },
+      "redis_total_delta": 0.0033475,
+      "redis_changed_keys": {
+        "gateway-spend:{ind-lf-gw-org}:cmx4hz6mc000io806cihvcivs:1796117486916:1796083200": {
+          "before": 0.0,
+          "after": 0.0033475,
+          "delta": 0.0033475
+        }
+      },
+      "gateway_logs": [
+        "2026-12-01T09:31:29.176104Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=2 first_byte_ms=2 input_complete=false output_complete=true capture_complete=true otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"3\" gateway.request.id=\"01a230f1-e5ff-759f-9e46-e517c7f4f0c7\" http.request.body.size=74 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200",
+        "2026-12-01T09:31:29.176158Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"3\" gateway.request.id=\"01a230f1-e5ff-759f-9e46-e517c7f4f0c7\" http.request.body.size=74 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=2"
+      ]
+    }
+  },
+  "test_b_finding5_none_mode_budget": {
+    "step_b1_create_budget_key_in_none": {
+      "update_to_none_http_status": 200,
+      "create_key_response": {
+        "http_status": 400,
+        "error": "BAD_REQUEST: Please switch to ingestion mode usage to enable this"
+      }
+    },
+    "step_b2_create_budget_key_in_usage": {
+      "http_status": 200,
+      "id": "cmx4hza5e000ko806tk1nil38",
+      "name": null,
+      "displaySecretKey_prefix_only": "sk-lf-...d...",
+      "spendLimit": null,
+      "secretKey_present": true
+    },
+    "step_b3_switch_org_to_none": {
+      "http_status": 200,
+      "result": {
+        "organizationId": "ind-lf-gw-org",
+        "defaultIngestionProjectId": "ind-lf-gw-proj",
+        "ingestionMode": "NONE",
+        "createdAt": "2026-12-01T09:31:26.793Z",
+        "updatedAt": "2026-12-01T09:31:31.503Z"
+      }
+    },
+    "step_b4_calls_while_in_none": [
+      {
+        "label": "none_mode_budget_call_1",
+        "trace_id": "00000000000000000000000000c00003",
+        "http_status": 200,
+        "error": null,
+        "client_usage": {
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "total_tokens": 2306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1920,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "obs_count": 0,
+        "obs_summary": null,
+        "redis_total_delta": 0.0,
+        "redis_changed_keys": {},
+        "gateway_logs": [
+          "2026-12-01T09:31:34.080619Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=false otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"5\" gateway.request.id=\"01a230f1-f938-7580-9219-3de65b8c8c1b\" http.request.body.size=82 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200"
+        ]
+      },
+      {
+        "label": "none_mode_budget_call_2",
+        "trace_id": "00000000000000000000000000c00004",
+        "http_status": 200,
+        "error": null,
+        "client_usage": {
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "total_tokens": 2306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1920,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "obs_count": 0,
+        "obs_summary": null,
+        "redis_total_delta": 0.0,
+        "redis_changed_keys": {},
+        "gateway_logs": [
+          "2026-12-01T09:31:38.766785Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=false otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"7\" gateway.request.id=\"01a230f2-0b88-7702-9b5a-f8d2c40c8066\" http.request.body.size=82 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200"
+        ]
+      },
+      {
+        "label": "none_mode_budget_call_3",
+        "trace_id": "00000000000000000000000000c00005",
+        "http_status": 200,
+        "error": null,
+        "client_usage": {
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "total_tokens": 2306,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 1920,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "obs_count": 0,
+        "obs_summary": null,
+        "redis_total_delta": 0.0,
+        "redis_changed_keys": {},
+        "gateway_logs": [
+          "2026-12-01T09:31:43.267937Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=false otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"9\" gateway.request.id=\"01a230f2-1d20-7226-a185-148aa282eb16\" http.request.body.size=82 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200"
+        ]
+      }
+    ],
+    "step_b5_switch_back_to_usage": {
+      "http_status": 200,
+      "result": {
+        "organizationId": "ind-lf-gw-org",
+        "defaultIngestionProjectId": "ind-lf-gw-proj",
+        "ingestionMode": "USAGE",
+        "createdAt": "2026-12-01T09:31:26.793Z",
+        "updatedAt": "2026-12-01T09:31:47.925Z"
+      },
+      "calls": [
+        {
+          "label": "back_to_usage_budget_call_1",
+          "trace_id": "00000000000000000000000000c00006",
+          "http_status": 200,
+          "error": null,
+          "client_usage": {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "15f58e83b82846a9",
+            "input": null,
+            "output": null,
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "costDetails": {
+              "input": 0.0001075,
+              "input_cached_tokens": 0.000239999999,
+              "output": 0.003,
+              "output_reasoning_tokens": 0,
+              "total": 0.0033475
+            },
+            "totalCost": 0.0033475
+          },
+          "redis_total_delta": 0.0033475,
+          "redis_changed_keys": {
+            "gateway-spend:{ind-lf-gw-org}:cmx4hza5j000oo806y5ktpw2p:1796117491495:1796083200": {
+              "before": 0.0,
+              "after": 0.0033475,
+              "delta": 0.0033475
+            }
+          },
+          "gateway_logs": [
+            "2026-12-01T09:31:50.524264Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=true otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"12\" gateway.request.id=\"01a230f2-396f-73d7-a24e-83bce5461432\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200",
+            "2026-12-01T09:31:50.524307Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"12\" gateway.request.id=\"01a230f2-396f-73d7-a24e-83bce5461432\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+          ]
+        },
+        {
+          "label": "back_to_usage_budget_call_2",
+          "trace_id": "00000000000000000000000000c00007",
+          "http_status": 200,
+          "error": null,
+          "client_usage": {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "26cd9af0821200e8",
+            "input": null,
+            "output": null,
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "costDetails": {
+              "input": 0.0001075,
+              "input_cached_tokens": 0.000239999999,
+              "output": 0.003,
+              "output_reasoning_tokens": 0,
+              "total": 0.0033475
+            },
+            "totalCost": 0.0033475
+          },
+          "redis_total_delta": 1.0033475,
+          "redis_changed_keys": {
+            "gateway-spend:{ind-lf-gw-org}:cmx4hza5j000oo806y5ktpw2p:1796117491495:1796083200": {
+              "before": 0.0033475,
+              "after": 0.006695,
+              "delta": 0.0033475
+            },
+            "gateway-spend:{ind-lf-gw-org}:cmx4hza5j000oo806y5ktpw2p:1796117491495:1796083200:alerted:0.005": {
+              "before": 0.0,
+              "after": 1.0,
+              "delta": 1.0
+            }
+          },
+          "gateway_logs": [
+            "2026-12-01T09:31:52.326294Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=true otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"13\" gateway.request.id=\"01a230f2-4080-7493-ad02-6a457979d403\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200",
+            "2026-12-01T09:31:52.326319Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"13\" gateway.request.id=\"01a230f2-4080-7493-ad02-6a457979d403\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+          ]
+        },
+        {
+          "label": "back_to_usage_budget_call_3",
+          "trace_id": "00000000000000000000000000c00008",
+          "http_status": 429,
+          "error": "RateLimitError: Error code: 429 - This API key has spent $0.01 of its $0.01 daily budget. The budget resets at 2026-12-02T00:00:00Z.",
+          "client_usage": null,
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "dbee13e678c0a5aa",
+            "input": null,
+            "output": null,
+            "usageDetails": {},
+            "costDetails": {},
+            "totalCost": null
+          },
+          "redis_total_delta": 0.0,
+          "redis_changed_keys": {},
+          "gateway_logs": [
+            "2026-12-01T09:31:54.213636Z DEBUG http.server:resolution: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" duration_ms=0 input_complete=false output_complete=false capture_complete=false otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"14\" gateway.request.id=\"01a230f2-47e1-71ba-b02d-59464793690a\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" otel.kind=\"internal\" gateway.outcome=\"admitted\" gateway.outcome=\"spend_limit_exceeded\"",
+            "2026-12-01T09:31:54.213695Z DEBUG http.server: ai_gateway::http: gateway request rejected phase=\"resolution\" reason=\"spend_limit_exceeded\" error.origin=\"client\" status=429 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"14\" gateway.request.id=\"01a230f2-47e1-71ba-b02d-59464793690a\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\"",
+            "2026-12-01T09:31:54.213708Z  INFO http.server: ai_gateway::observability::http: gateway response started trace_id=12b464957b1b1d90b414cf8b5b84a1d0 span_id=b0b0154a04b96a2e status=429 duration_ms=3.8863589999999997 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"14\" gateway.request.id=\"01a230f2-47e1-71ba-b02d-59464793690a\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" error.origin=\"client\" error.type=\"spend_limit_exceeded\" http.response.status_code=429",
+            "2026-12-01T09:31:54.213717Z  INFO http.server: ai_gateway::observability::http: gateway response completed trace_id=12b464957b1b1d90b414cf8b5b84a1d0 span_id=b0b0154a04b96a2e stream_duration_ms=0.00725 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"14\" gateway.request.id=\"01a230f2-47e1-71ba-b02d-59464793690a\" http.request.body.size=86 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" error.origin=\"client\" error.type=\"spend_limit_exceeded\" http.response.status_code=429"
+          ]
+        }
+      ]
+    },
+    "step_b6_control_fresh_key_in_usage": {
+      "key": {
+        "http_status": 200,
+        "id": "cmx4hzt16000qo8064dl3d5gq",
+        "name": null,
+        "displaySecretKey_prefix_only": "sk-lf-...f...",
+        "spendLimit": null,
+        "secretKey_present": true
+      },
+      "calls": [
+        {
+          "label": "control_usage_only_call_1",
+          "trace_id": "00000000000000000000000000c00009",
+          "http_status": 200,
+          "error": null,
+          "client_usage": {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "5b74d5bd856e15fb",
+            "input": null,
+            "output": null,
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "costDetails": {
+              "input": 0.0001075,
+              "input_cached_tokens": 0.000239999999,
+              "output": 0.003,
+              "output_reasoning_tokens": 0,
+              "total": 0.0033475
+            },
+            "totalCost": 0.0033475
+          },
+          "redis_total_delta": 0.0033475,
+          "redis_changed_keys": {
+            "gateway-spend:{ind-lf-gw-org}:cmx4hzt1f000uo806jlobpmu6:1796117515971:1796083200": {
+              "before": 0.0,
+              "after": 0.0033475,
+              "delta": 0.0033475
+            }
+          },
+          "gateway_logs": [
+            "2026-12-01T09:31:56.123676Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=true otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"16\" gateway.request.id=\"01a230f2-4f51-77e2-9d1e-ed6416a54b0c\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200",
+            "2026-12-01T09:31:56.123699Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"16\" gateway.request.id=\"01a230f2-4f51-77e2-9d1e-ed6416a54b0c\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+          ]
+        },
+        {
+          "label": "control_usage_only_call_2",
+          "trace_id": "00000000000000000000000000c0000a",
+          "http_status": 200,
+          "error": null,
+          "client_usage": {
+            "completion_tokens": 300,
+            "prompt_tokens": 2006,
+            "total_tokens": 2306,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 1920,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "fe6bb70b84d2fb13",
+            "input": null,
+            "output": null,
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "costDetails": {
+              "input": 0.0001075,
+              "input_cached_tokens": 0.000239999999,
+              "output": 0.003,
+              "output_reasoning_tokens": 0,
+              "total": 0.0033475
+            },
+            "totalCost": 0.0033475
+          },
+          "redis_total_delta": 1.0033475,
+          "redis_changed_keys": {
+            "gateway-spend:{ind-lf-gw-org}:cmx4hzt1f000uo806jlobpmu6:1796117515971:1796083200": {
+              "before": 0.0033475,
+              "after": 0.006695,
+              "delta": 0.0033475
+            },
+            "gateway-spend:{ind-lf-gw-org}:cmx4hzt1f000uo806jlobpmu6:1796117515971:1796083200:alerted:0.005": {
+              "before": 0.0,
+              "after": 1.0,
+              "delta": 1.0
+            }
+          },
+          "gateway_logs": [
+            "2026-12-01T09:31:58.057375Z DEBUG http.server: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" http_status=200 duration_ms=1 first_byte_ms=1 input_complete=false output_complete=true capture_complete=true otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"17\" gateway.request.id=\"01a230f2-56e3-7132-8eec-c39da494c6e6\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200",
+            "2026-12-01T09:31:58.057418Z  INFO http.server: ai_gateway::spend: gateway spend charged cost_usd=0.0033475 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"17\" gateway.request.id=\"01a230f2-56e3-7132-8eec-c39da494c6e6\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" gateway.provider=\"openai\" gateway.provider.connection.id=\"cmx4hz6kz000co8061d2fj8t4\" gateway.provider.connection.name=\"mock-openai\" gateway.upstream.model=\"gpt-5\" http.response.status_code=200 gateway.outcome=\"eof\" gateway.first_byte_ms=1"
+          ]
+        },
+        {
+          "label": "control_usage_only_call_3",
+          "trace_id": "00000000000000000000000000c0000b",
+          "http_status": 429,
+          "error": "RateLimitError: Error code: 429 - This API key has spent $0.01 of its $0.01 daily budget. The budget resets at 2026-12-02T00:00:00Z.",
+          "client_usage": null,
+          "obs_count": 1,
+          "obs_summary": {
+            "id": "c2e49df448c8cbcd",
+            "input": null,
+            "output": null,
+            "usageDetails": {},
+            "costDetails": {},
+            "totalCost": null
+          },
+          "redis_total_delta": 0.0,
+          "redis_changed_keys": {},
+          "gateway_logs": [
+            "2026-12-01T09:32:00.809131Z DEBUG http.server:resolution: ai_gateway::telemetry: gateway response captured api_format=\"openai.chat-completions\" outcome=\"eof\" duration_ms=0 input_complete=false output_complete=false capture_complete=false otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"19\" gateway.request.id=\"01a230f2-61a4-7797-83a5-e267d4c9ad23\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" otel.kind=\"internal\" gateway.outcome=\"admitted\" gateway.outcome=\"spend_limit_exceeded\"",
+            "2026-12-01T09:32:00.809182Z DEBUG http.server: ai_gateway::http: gateway request rejected phase=\"resolution\" reason=\"spend_limit_exceeded\" error.origin=\"client\" status=429 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"19\" gateway.request.id=\"01a230f2-61a4-7797-83a5-e267d4c9ad23\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\"",
+            "2026-12-01T09:32:00.809197Z  INFO http.server: ai_gateway::observability::http: gateway response started trace_id=b4d9f559b8ddeb6c33e1dae4fe174271 span_id=c1eb8f929d408b6a status=429 duration_ms=4.624906 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"19\" gateway.request.id=\"01a230f2-61a4-7797-83a5-e267d4c9ad23\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" error.origin=\"client\" error.type=\"spend_limit_exceeded\" http.response.status_code=429",
+            "2026-12-01T09:32:00.809205Z  INFO http.server: ai_gateway::observability::http: gateway response completed trace_id=b4d9f559b8ddeb6c33e1dae4fe174271 span_id=c1eb8f929d408b6a stream_duration_ms=0.006834 otel.name=POST /openai/v1/chat/completions otel.kind=\"server\" http.request.method=\"POST\" http.route=\"/openai/v1/chat/completions\" gateway.connection.id=\"19\" gateway.request.id=\"01a230f2-61a4-7797-83a5-e267d4c9ad23\" http.request.body.size=84 langfuse.organization.id=\"ind-[REDACTED_GW_KEY]\" langfuse.project.id=\"ind-[REDACTED_GW_KEY]\" error.origin=\"client\" error.type=\"spend_limit_exceeded\" http.response.status_code=429"
+          ]
+        }
+      ]
+    }
+  },
+  "test_c_finding1_mitigation_control": {
+    "default_sdk_otel_enabled": {
+      "anthropic_version": "2.15.0",
+      "env_ANTHROPIC_OPEN_TELEMETRY": null,
+      "app_trace_id": "15fc134fc32fb9e14716d6fd5f91df2a",
+      "client_usage": {
+        "cache_creation": null,
+        "cache_creation_input_tokens": 13,
+        "cache_read_input_tokens": 1900,
+        "inference_geo": null,
+        "input_tokens": 41,
+        "output_tokens": 123,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null
+      },
+      "non_generation_spans_in_app_trace": [
+        {
+          "name": "app.create/cache_read",
+          "type": "SPAN"
+        }
+      ],
+      "generation_count": 2,
+      "same_trace_generation_count": 2,
+      "generation_scopes": [
+        "langfuse-ai-gateway",
+        "com.anthropic.sdk.python"
+      ],
+      "sum_tokens": 4154,
+      "truth_tokens": 2077,
+      "token_ratio": 2.0,
+      "sum_cost": 0.0051735,
+      "truth_cost": 0.00258675,
+      "cost_ratio": 2.0,
+      "generations": [
+        {
+          "id": "538e91bae20842a4",
+          "traceId": "15fc134fc32fb9e14716d6fd5f91df2a",
+          "same_as_app_trace": true,
+          "name": "anthropic.messages",
+          "scope": "langfuse-ai-gateway",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "totalCost": 0.00258675
+        },
+        {
+          "id": "fd1a24357489863a",
+          "traceId": "15fc134fc32fb9e14716d6fd5f91df2a",
+          "same_as_app_trace": true,
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13,
+            "total": 2077
+          },
+          "totalCost": 0.00258675
+        }
+      ]
+    },
+    "with_ANTHROPIC_OPEN_TELEMETRY_false": {
+      "anthropic_version": "2.15.0",
+      "env_ANTHROPIC_OPEN_TELEMETRY": "false",
+      "app_trace_id": "248533e44b8b59cf90344cf1ed56e85e",
+      "client_usage": {
+        "cache_creation": null,
+        "cache_creation_input_tokens": 13,
+        "cache_read_input_tokens": 1900,
+        "inference_geo": null,
+        "input_tokens": 41,
+        "output_tokens": 123,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null
+      },
+      "non_generation_spans_in_app_trace": [
+        {
+          "name": "app.create/cache_read",
+          "type": "SPAN"
+        }
+      ],
+      "generation_count": 1,
+      "same_trace_generation_count": 0,
+      "generation_scopes": [
+        "langfuse-ai-gateway"
+      ],
+      "sum_tokens": 2077,
+      "truth_tokens": 2077,
+      "token_ratio": 1.0,
+      "sum_cost": 0.00258675,
+      "truth_cost": 0.00258675,
+      "cost_ratio": 1.0,
+      "generations": [
+        {
+          "id": "288129a134dae5b9",
+          "traceId": "2882e6507589d37155b08feeb720150c",
+          "same_as_app_trace": false,
+          "name": "anthropic.messages",
+          "scope": "langfuse-ai-gateway",
+          "usageDetails": {
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900,
+            "input_tokens": 41,
+            "output_tokens": 123,
+            "total": 2077
+          },
+          "totalCost": 0.00258675
+        }
+      ]
+    }
+  }
+}

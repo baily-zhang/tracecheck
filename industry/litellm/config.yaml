@@ -1,0 +1,26 @@
+model_list:
+  - model_name: claude-sonnet-4-5
+    litellm_params:
+      model: anthropic/claude-sonnet-4-5
+      api_base: http://127.0.0.1:41001
+      api_key: mock-anthropic-key
+  - model_name: gpt-5
+    litellm_params:
+      model: openai/gpt-5
+      api_base: http://127.0.0.1:41002/v1
+      api_key: mock-openai-key
+  - model_name: gemini-2.5-pro
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_base: http://127.0.0.1:41003
+      api_key: mock-gemini-key
+
+litellm_settings:
+  callbacks: ["otel"]
+  drop_params: true
+
+general_settings:
+  master_key: test-key
+  database_url: postgresql://litellm:litellm@127.0.0.1:41054/litellm
+  forward_client_headers_to_llm_api: true
+  disable_spend_logs: false

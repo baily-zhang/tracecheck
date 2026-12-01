@@ -1,0 +1,1159 @@
+{
+  "image": "jaegertracing/jaeger:2.23.0",
+  "single_payload": [
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "elapsed_s": 8.832,
+      "sent_spans": 3,
+      "stored_spans": 2,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18345,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 16018295,
+          "max_attr": [
+            8008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18343,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "cc99b19601779bdf",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "82c55bdaea28e655",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [],
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 1.13s. Error details: grpc: received message larger than max (16019673 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16019673 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "batch",
+      "elapsed_s": 8.395,
+      "sent_spans": 3,
+      "stored_spans": 0,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18345,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 16018295,
+          "max_attr": [
+            8008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18343,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [],
+      "v2_read_check": [],
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 1.09s. Error details: grpc: received message larger than max (16058369 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16058369 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "simple",
+      "elapsed_s": 1.2,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18345,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 16018295,
+          "max_attr": [
+            8008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18343,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "50f100546dea7dad",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "5d4679abf880d54b",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8008928,
+          "fetched_len": 8008928,
+          "truncated": false
+        },
+        {
+          "span_id": "027a7070879f74c7",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "264647a08c922b0a8d78f3b28742a1b2",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 8008928
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "batch",
+      "elapsed_s": 1.301,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18346,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 16018296,
+          "max_attr": [
+            8008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18344,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "4e379cc941c0732e",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "60d04d77f1bb0c65",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8008928,
+          "fetched_len": 8008928,
+          "truncated": false
+        },
+        {
+          "span_id": "b9aaca1baec24199",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "2eaef667aca22883f450293af6dc3a20",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 8008928
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "simple",
+      "elapsed_s": 8.749,
+      "sent_spans": 6,
+      "stored_spans": 5,
+      "sent_span_sizes": [
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9001,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 8008976,
+          "max_attr": [
+            8000054,
+            "gen_ai.input.messages"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9000,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "e243d8b9f26c46a3",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "434fc1a17743189c",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        },
+        {
+          "span_id": "c112e9c9346057f9",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "ef920fbf60b5cb33",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "8525c6dab043d657",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [],
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 1.04s. Error details: grpc: received message larger than max (8009902 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8009902 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "batch",
+      "elapsed_s": 8.745,
+      "sent_spans": 6,
+      "stored_spans": 0,
+      "sent_span_sizes": [
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9001,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 8008976,
+          "max_attr": [
+            8000054,
+            "gen_ai.input.messages"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9000,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "attr_integrity": [],
+      "v2_read_check": [],
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 0.92s. Error details: grpc: received message larger than max (8031372 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8031372 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "simple",
+      "elapsed_s": 1.513,
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_span_sizes": [
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9001,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 8008976,
+          "max_attr": [
+            8000054,
+            "gen_ai.input.messages"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9000,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "801b91b8da3a4df7",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "a96018ff1a9a8de9",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        },
+        {
+          "span_id": "adea85b5ff430c26",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "306c4f94fe3d4414",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.input.messages",
+          "sent_len": 8000054,
+          "fetched_len": 8000054,
+          "truncated": false
+        },
+        {
+          "span_id": "1f34f5f204a0342a",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "1bc3ef4ff001b96e",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "774ccb2336fabcf427e42b9933d61510",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 8000054
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "batch",
+      "elapsed_s": 1.154,
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_span_sizes": [
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9001,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 8008976,
+          "max_attr": [
+            8000054,
+            "gen_ai.input.messages"
+          ]
+        },
+        {
+          "scope": "com.anthropic.sdk.python",
+          "attr_bytes": 165,
+          "max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "attr_bytes": 9000,
+          "max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "5faef407c244af2d",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "424299d22fa282cf",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        },
+        {
+          "span_id": "26385ab72a9f85d6",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "351a363f238a9ca7",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.input.messages",
+          "sent_len": 8000054,
+          "fetched_len": 8000054,
+          "truncated": false
+        },
+        {
+          "span_id": "89df0c14a2ce13aa",
+          "scope": "com.anthropic.sdk.python",
+          "key": "url.full",
+          "sent_len": 34,
+          "fetched_len": 34,
+          "truncated": false
+        },
+        {
+          "span_id": "2683a7cd2e73638d",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "key": "gen_ai.system_instructions",
+          "sent_len": 8733,
+          "fetched_len": 8733,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "e11d623d95efe8957ce05479c53989f5",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 8000054
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "elapsed_s": 1.634,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18346,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 4018296,
+          "max_attr": [
+            2008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18344,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "1eac0ca854bc506e",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "05157c687821b9be",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 2008928,
+          "fetched_len": 2008928,
+          "truncated": false
+        },
+        {
+          "span_id": "e26e405cc21e0631",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "0b435be779fd14875c164573368134f8",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 2008928
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "batch",
+      "elapsed_s": 1.154,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18346,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 4018296,
+          "max_attr": [
+            2008928,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18344,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "73c11bb084f267e2",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "90701fdb6368ca2d",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 2008928,
+          "fetched_len": 2008928,
+          "truncated": false
+        },
+        {
+          "span_id": "8ddcebf1afa341c0",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "2a9eda2901e5ffccd4698a716fba0d36",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 2008928
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "elapsed_s": 1.128,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18346,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 3018489,
+          "max_attr": [
+            3009072,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18344,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "f55b7d286d51ac1d",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "a576f680b3d9051e",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 3009072,
+          "fetched_len": 3009072,
+          "truncated": false
+        },
+        {
+          "span_id": "ff1f17c8874926d2",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "2dc352fd4cd9032e4bd51c6379118a71",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 3009072
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "simple",
+      "elapsed_s": 1.674,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_span_sizes": [
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18346,
+          "max_attr": [
+            8953,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 3018489,
+          "max_attr": [
+            3009072,
+            "input.value"
+          ]
+        },
+        {
+          "scope": "openinference.instrumentation.anthropic",
+          "attr_bytes": 18344,
+          "max_attr": [
+            8952,
+            "input.value"
+          ]
+        }
+      ],
+      "attr_integrity": [
+        {
+          "span_id": "91d766804a5e392e",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8953,
+          "fetched_len": 8953,
+          "truncated": false
+        },
+        {
+          "span_id": "8fc58d28cb7a7efd",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 3009072,
+          "fetched_len": 3009072,
+          "truncated": false
+        },
+        {
+          "span_id": "236620673e3b9db3",
+          "scope": "openinference.instrumentation.anthropic",
+          "key": "input.value",
+          "sent_len": 8952,
+          "fetched_len": 8952,
+          "truncated": false
+        }
+      ],
+      "v2_read_check": [
+        {
+          "trace_id": "93cdf9ba832f910380ddeccee5410176",
+          "v2_ok": true,
+          "v2_error": null,
+          "v2_max_tag_len": 3009072
+        }
+      ],
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    }
+  ],
+  "batch_accumulation": [
+    {
+      "label": "oi-10x250k-grpc",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "extra_env": {},
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "avg_span_attr_bytes": 512897,
+      "calls_elapsed_s": 0.022,
+      "shutdown_elapsed_s": 7.557,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 1.02s. Error details: grpc: received message larger than max (5138427 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5138427 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "oi-10x250k-grpc-gzip",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "extra_env": {
+        "OTEL_EXPORTER_OTLP_TRACES_COMPRESSION": "gzip"
+      },
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "avg_span_attr_bytes": 512897,
+      "calls_elapsed_s": 0.024,
+      "shutdown_elapsed_s": 7.609,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 0.87s. Error details: grpc: received message after decompression larger than max 4194304\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message after decompression larger than max 4194304",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "oi-10x250k-http",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 10,
+      "extra_env": {},
+      "sent_spans": 10,
+      "stored_spans": 10,
+      "total_attr_bytes": 5128970,
+      "avg_span_attr_bytes": 512897,
+      "calls_elapsed_s": 0.022,
+      "shutdown_elapsed_s": 0.024,
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "ollm-10x250k-grpc",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "extra_env": {},
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "total_attr_bytes": 2564780,
+      "avg_span_attr_bytes": 128239,
+      "calls_elapsed_s": 0.022,
+      "shutdown_elapsed_s": 0.016,
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "ollm-20x250k-grpc",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 20,
+      "extra_env": {},
+      "sent_spans": 40,
+      "stored_spans": 0,
+      "total_attr_bytes": 5129560,
+      "avg_span_attr_bytes": 128239,
+      "calls_elapsed_s": 0.039,
+      "shutdown_elapsed_s": 7.189,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41217, retrying in 0.92s. Error details: grpc: received message larger than max (5153259 vs. 4194304)\nFailed to export traces to 127.0.0.1:41217, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5153259 vs. 4194304)",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "ollm-10x250k-http",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 10,
+      "extra_env": {},
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "total_attr_bytes": 2564794,
+      "avg_span_attr_bytes": 128240,
+      "calls_elapsed_s": 0.023,
+      "shutdown_elapsed_s": 0.013,
+      "client_stderr": "",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "oi-45x250k-http",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 45,
+      "extra_env": {},
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080410,
+      "avg_span_attr_bytes": 512898,
+      "calls_elapsed_s": 0.092,
+      "shutdown_elapsed_s": 0.066,
+      "client_stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "jaeger_new_logs": []
+    },
+    {
+      "label": "oi-45x250k-http-gzip",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 45,
+      "extra_env": {
+        "OTEL_EXPORTER_OTLP_TRACES_COMPRESSION": "gzip"
+      },
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080410,
+      "avg_span_attr_bytes": 512898,
+      "calls_elapsed_s": 0.075,
+      "shutdown_elapsed_s": 0.105,
+      "client_stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "jaeger_new_logs": []
+    }
+  ],
+  "grpc_boundary": {
+    "cases": [
+      {
+        "label": "exact_4mib",
+        "serialized_bytes": 4194304,
+        "compression": "0",
+        "ok": true,
+        "error_code": null,
+        "error_details": null
+      },
+      {
+        "label": "4mib_plus_1",
+        "serialized_bytes": 4194305,
+        "compression": "0",
+        "ok": false,
+        "error_code": "StatusCode.RESOURCE_EXHAUSTED",
+        "error_details": "grpc: received message larger than max (4194305 vs. 4194304)"
+      },
+      {
+        "label": "4mib_plus_1_gzip",
+        "serialized_bytes": 4194305,
+        "compression": "2",
+        "ok": false,
+        "error_code": "StatusCode.RESOURCE_EXHAUSTED",
+        "error_details": "grpc: received message after decompression larger than max 4194304"
+      },
+      {
+        "label": "5mib_gzip",
+        "serialized_bytes": 5242880,
+        "compression": "2",
+        "ok": false,
+        "error_code": "StatusCode.RESOURCE_EXHAUSTED",
+        "error_details": "grpc: received message after decompression larger than max 4194304"
+      }
+    ],
+    "jaeger_new_logs": []
+  },
+  "http_boundary_and_large_attr": {
+    "http_boundary": [
+      {
+        "label": "exact_20mib",
+        "uncompressed_bytes": 20971520,
+        "wire_bytes": 20971520,
+        "gzip": false,
+        "http_status": 200,
+        "response_body": "{\"partialSuccess\":{}}",
+        "stored_in_jaeger": true,
+        "query_error": null
+      },
+      {
+        "label": "20mib_plus_1",
+        "uncompressed_bytes": 20971521,
+        "wire_bytes": 20971521,
+        "gzip": false,
+        "http_status": 400,
+        "response_body": "{\"code\":3, \"message\":\"http: request body too large\"}",
+        "stored_in_jaeger": false,
+        "query_error": "HTTP 404: {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+      },
+      {
+        "label": "20mib_plus_1_gzip",
+        "uncompressed_bytes": 20971521,
+        "wire_bytes": 20636,
+        "gzip": true,
+        "http_status": 400,
+        "response_body": "{\"code\":3, \"message\":\"http: request body too large\"}",
+        "stored_in_jaeger": false,
+        "query_error": "HTTP 404: {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+      },
+      {
+        "label": "25mib_gzip",
+        "uncompressed_bytes": 26214400,
+        "wire_bytes": 25740,
+        "gzip": true,
+        "http_status": 400,
+        "response_body": "{\"code\":3, \"message\":\"http: request body too large\"}",
+        "stored_in_jaeger": false,
+        "query_error": "HTTP 404: {\"error\":{\"httpCode\":404,\"message\":\"No traces found\"}}\n"
+      }
+    ],
+    "large_attr_18mib": {
+      "sent_attr_bytes": 18874368,
+      "expected_sha256": "3a1ca43f048d7f94526b2e660f6c70cb453796edc1140447b159ef808da60c23",
+      "post_status": 200,
+      "v3_query_error": null,
+      "v3_got_bytes": 18874368,
+      "v3_sha256_match": true,
+      "v3_token_preserved": 4500000,
+      "v2_query_error": null,
+      "v2_got_bytes": 18874368,
+      "v2_sha256_match": true
+    },
+    "jaeger_new_logs": []
+  }
+}

@@ -1,0 +1,434 @@
+[
+  {
+    "case": "anthropic/native/cache_write",
+    "span_names": [
+      "auth",
+      "proxy_pre_call",
+      "self",
+      "chat claude-sonnet-4-5",
+      "Received Proxy Server Request",
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/messages"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat claude-sonnet-4-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.007236,
+          "gen_ai.cost.cache_creation_cost": 0.007125,
+          "gen_ai.cost.output_cost": 0.001665,
+          "gen_ai.cost.total_cost": 0.008901000000000001,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.008901000000000001,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.cache_creation.input_tokens": 1900,
+          "gen_ai.usage.total_tokens": 2048,
+          "gen_ai.usage.output_tokens": 111,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.system_instructions": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\"}]}]",
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "anthropic/native/cache_read",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/messages",
+      "proxy_pre_call",
+      "self",
+      "chat claude-sonnet-4-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat claude-sonnet-4-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.00074175,
+          "gen_ai.cost.cache_read_cost": 0.00057,
+          "gen_ai.cost.cache_creation_cost": 4.875e-05,
+          "gen_ai.cost.output_cost": 0.001845,
+          "gen_ai.cost.total_cost": 0.00258675,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.00258675,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.cache_creation.input_tokens": 13,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.total_tokens": 2077,
+          "gen_ai.usage.output_tokens": 123,
+          "gen_ai.usage.input_tokens": 1954,
+          "gen_ai.system_instructions": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\"}]}]",
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "anthropic/native/thinking",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/messages",
+      "proxy_pre_call",
+      "self",
+      "chat claude-sonnet-4-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat claude-sonnet-4-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 8.7e-05,
+          "gen_ai.cost.output_cost": 0.012,
+          "gen_ai.cost.reasoning_cost": 0.00975,
+          "gen_ai.cost.total_cost": 0.012087,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.012087,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.total_tokens": 829,
+          "gen_ai.usage.output_tokens": 800,
+          "gen_ai.usage.input_tokens": 29,
+          "gen_ai.system_instructions": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\"}]}]",
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "anthropic/native/cache_write_1h",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/messages",
+      "proxy_pre_call",
+      "self",
+      "chat claude-sonnet-4-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat claude-sonnet-4-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.011511,
+          "gen_ai.cost.cache_creation_cost": 0.0114,
+          "gen_ai.cost.output_cost": 0.001665,
+          "gen_ai.cost.total_cost": 0.013176,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.013176,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.cache_creation.input_tokens": 1900,
+          "gen_ai.usage.total_tokens": 2048,
+          "gen_ai.usage.output_tokens": 111,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.system_instructions": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"\"}]}]",
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "openai/chat/cached",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/chat/completions",
+      "proxy_pre_call",
+      "router",
+      "self",
+      "router",
+      "chat gpt-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gpt-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.0003475,
+          "gen_ai.cost.cache_read_cost": 0.00023999999999999998,
+          "gen_ai.cost.output_cost": 0.003,
+          "gen_ai.cost.total_cost": 0.0033475,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.0033475,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "openai",
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "openai/chat/reasoning",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/chat/completions",
+      "proxy_pre_call",
+      "router",
+      "self",
+      "router",
+      "chat gpt-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gpt-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.00015000000000000001,
+          "gen_ai.cost.output_cost": 0.009000000000000001,
+          "gen_ai.cost.reasoning_cost": 0.0064,
+          "gen_ai.cost.total_cost": 0.009150000000000002,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.009150000000000002,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "openai",
+          "gen_ai.usage.total_tokens": 1020,
+          "gen_ai.usage.output_tokens": 900,
+          "gen_ai.usage.input_tokens": 120,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "openai/responses/cached",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/responses",
+      "proxy_pre_call",
+      "self",
+      "chat gpt-5",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gpt-5",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.0003475,
+          "gen_ai.cost.cache_read_cost": 0.00023999999999999998,
+          "gen_ai.cost.output_cost": 0.003,
+          "gen_ai.cost.total_cost": 0.0033475,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.0033475,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.system_instructions": "You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. ",
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "gemini/native_v1beta/cached",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1beta/models/{model_name}:generateContent",
+      "proxy_pre_call",
+      "chat gemini-2.5-pro",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gemini-2.5-pro",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.0003475,
+          "gen_ai.cost.cache_read_cost": 0.00023999999999999998,
+          "gen_ai.cost.output_cost": 0.003,
+          "gen_ai.cost.total_cost": 0.0033475,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.0033475,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.cache_read.input_tokens": 1920,
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "gemini/native_v1beta/thinking",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1beta/models/{model_name}:generateContent",
+      "proxy_pre_call",
+      "chat gemini-2.5-pro",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gemini-2.5-pro",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.00015000000000000001,
+          "gen_ai.cost.output_cost": 0.009000000000000001,
+          "gen_ai.cost.reasoning_cost": 0.0064,
+          "gen_ai.cost.total_cost": 0.009150000000000002,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.009150000000000002,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.total_tokens": 1020,
+          "gen_ai.usage.output_tokens": 900,
+          "gen_ai.usage.input_tokens": 120,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "gemini/native_v1beta/stream_thinking",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "POST /v1beta/models/{model_name}:streamGenerateContent",
+      "proxy_pre_call",
+      "chat gemini-2.5-pro",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gemini-2.5-pro",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.total_cost": 0.0,
+          "gen_ai.cost.input_cost": 0.0,
+          "gen_ai.cost.output_cost": 0.0,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.0,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "",
+          "gen_ai.usage.total_tokens": 1020,
+          "gen_ai.usage.output_tokens": 900,
+          "gen_ai.usage.input_tokens": 120,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  },
+  {
+    "case": "gemini/oai_compat/cached",
+    "span_names": [
+      "fastapi.dependencies",
+      "fastapi.endpoint",
+      "fastapi.serialization",
+      "POST /v1/chat/completions",
+      "proxy_pre_call",
+      "router",
+      "self",
+      "router",
+      "chat gemini-2.5-pro",
+      "Received Proxy Server Request"
+    ],
+    "raw_span_count": 0,
+    "usage_spans": [
+      {
+        "name": "chat gemini-2.5-pro",
+        "kind": "SPAN_KIND_CLIENT",
+        "attrs": {
+          "gen_ai.cost.input_cost": 0.0003475,
+          "gen_ai.cost.cache_read_cost": 0.00023999999999999998,
+          "gen_ai.cost.output_cost": 0.003,
+          "gen_ai.cost.total_cost": 0.0033475,
+          "gen_ai.cost.tool_usage_cost": 0.0,
+          "gen_ai.cost.original_cost": 0.0033475,
+          "gen_ai.cost.discount_percent": 0.0,
+          "gen_ai.cost.discount_amount": 0.0,
+          "gen_ai.cost.margin_percent": 0.0,
+          "gen_ai.cost.margin_fixed_amount": 0.0,
+          "gen_ai.cost.margin_total_amount": 0.0,
+          "gen_ai.provider.name": "gemini",
+          "gen_ai.usage.cache_read.input_tokens": 1920,
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.operation.name": "chat"
+        }
+      }
+    ]
+  }
+]

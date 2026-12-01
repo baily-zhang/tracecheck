@@ -1,0 +1,131 @@
+{
+  "parent_child_otlp": {
+    "trace_count": 1,
+    "traces": [
+      {
+        "trace_id": "tr-8b6b177f1ee4d8f1dfc7dd5576d41a55",
+        "token_usage": {
+          "input_tokens": 2006,
+          "output_tokens": 300,
+          "total_tokens": 2306,
+          "cache_read_input_tokens": 1920
+        },
+        "trace_cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+        "spans": [
+          {
+            "name": "manual.chat",
+            "parent_id": null,
+            "token_usage": {
+              "input_tokens": 2006,
+              "output_tokens": 300,
+              "total_tokens": 2306,
+              "cache_read_input_tokens": 1920
+            },
+            "cost": {
+              "input_cost": 0.0003475,
+              "output_cost": 0.003,
+              "total_cost": 0.0033475
+            }
+          },
+          {
+            "name": "auto.chat",
+            "parent_id": "fcc5a658a9a71099",
+            "token_usage": {
+              "input_tokens": 2006,
+              "output_tokens": 300,
+              "total_tokens": 2306,
+              "cache_read_input_tokens": 1920
+            },
+            "cost": {
+              "input_cost": 0.0003475,
+              "output_cost": 0.003,
+              "total_cost": 0.0033475
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "anth_provider_hybrid": {
+    "default_autolog_provider": {
+      "exp_id": "91",
+      "prov_before": "ProxyTracerProvider",
+      "prov_after": "ProxyTracerProvider"
+    },
+    "hybrid_global_otel_plus_autolog": [
+      {
+        "trace_id": "tr-8d575ab71c0a6cab70a9c71a528d3b91",
+        "token_usage": {
+          "input_tokens": 1954,
+          "output_tokens": 123,
+          "total_tokens": 2077,
+          "cache_read_input_tokens": 1900,
+          "cache_creation_input_tokens": 13
+        },
+        "trace_cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "parent_id": null
+          }
+        ]
+      },
+      {
+        "trace_id": "tr-a7e459a12b59c0bac24fea9cbe4ecd7f",
+        "token_usage": {
+          "input_tokens": 1954,
+          "output_tokens": 123,
+          "total_tokens": 2077,
+          "cache_read_input_tokens": 1900,
+          "cache_creation_input_tokens": 13
+        },
+        "trace_cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+        "spans": [
+          {
+            "name": "Messages.create",
+            "parent_id": null
+          }
+        ]
+      }
+    ]
+  },
+  "versions": {
+    "mlflow": "3.18.0",
+    "anthropic": "2.15.0",
+    "openai": "3.61.0",
+    "google-genai": "3.6.1",
+    "opentelemetry-sdk": "1.45.2",
+    "opentelemetry-exporter-otlp-proto-http": "1.45.2",
+    "opentelemetry-instrumentation-anthropic": "0.63.1",
+    "openinference-instrumentation-anthropic": "3.3.9",
+    "opentelemetry-instrumentation-openai": "0.63.1",
+    "openinference-instrumentation-openai": "0.1.77",
+    "opentelemetry-instrumentation-google-generativeai": "0.63.1",
+    "openinference-instrumentation-google-genai": "1.6.7"
+  },
+  "sqlite_storage": {
+    "db_size_bytes": 127471616,
+    "top_spans_content_bytes": [
+      [
+        "messages.create",
+        24029759
+      ],
+      [
+        "messages.create",
+        24029759
+      ],
+      [
+        "anthropic.chat",
+        16010571
+      ],
+      [
+        "anthropic.chat",
+        16010570
+      ],
+      [
+        "messages.create",
+        771515
+      ]
+    ]
+  }
+}

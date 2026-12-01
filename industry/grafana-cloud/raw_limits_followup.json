@@ -1,0 +1,109 @@
+{
+  "run_id": "1201044030",
+  "multi_6m_clean": {
+    "status": 200,
+    "body": "\n\u0000",
+    "resp_headers": {
+      "Content-Length": "2",
+      "Content-Type": "application/x-protobuf",
+      "Date": "Tue, 01 Dec 2026 09:40:31 GMT",
+      "Grafana-Trace-Id": "a1a4293efb7fa33bc07e77b306822f41",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    },
+    "trace_id": "57d55b26e0acbf558724a195b08f249d",
+    "raw_bytes": 6051202,
+    "wire_bytes": 18114,
+    "elapsed_s": 0.715,
+    "service_name": "gc-1201044030-multi6m-clean",
+    "tempo_read_status": 200,
+    "tempo_stored_spans": 0
+  },
+  "hooked_8m_batch": {
+    "service_name": "gc-1201044030-hook-8m-batch",
+    "use_batch": true,
+    "flush_ok": true,
+    "spans": [
+      {
+        "trace_id": "7afe57580c29be1ee25124a89c14d68d",
+        "attr_bytes": 18345
+      },
+      {
+        "trace_id": "670714f1e7bd4f82d879817c3e0c5cf6",
+        "attr_bytes": 16018295
+      },
+      {
+        "trace_id": "cdc7b8df889566006d7c798030beae57",
+        "attr_bytes": 18343
+      }
+    ],
+    "http_log": [],
+    "stderr": "Transient error Too Many Requests encountered while exporting spans batch, retrying in 1.03s.",
+    "tempo_details": [
+      {
+        "trace_id": "7afe57580c29be1ee25124a89c14d68d",
+        "attr_bytes": 18345,
+        "status": 200,
+        "stored": 1
+      },
+      {
+        "trace_id": "670714f1e7bd4f82d879817c3e0c5cf6",
+        "attr_bytes": 16018295,
+        "status": 200,
+        "stored": 0
+      },
+      {
+        "trace_id": "cdc7b8df889566006d7c798030beae57",
+        "attr_bytes": 18343,
+        "status": 200,
+        "stored": 1
+      }
+    ]
+  },
+  "hooked_8m_simple": {
+    "service_name": "gc-1201044030-hook-8m-simple",
+    "use_batch": false,
+    "flush_ok": true,
+    "spans": [
+      {
+        "trace_id": "d5ef884e0f8948612a26deaf2eb2d972",
+        "attr_bytes": 18345
+      },
+      {
+        "trace_id": "cc9705cb9b8d450857730d492727d68c",
+        "attr_bytes": 16018295
+      },
+      {
+        "trace_id": "5048069d32d06695ac126e99910a9823",
+        "attr_bytes": 18343
+      }
+    ],
+    "http_log": [],
+    "stderr": "Transient error Too Many Requests encountered while exporting spans batch, retrying in 1.09s.\nFailed to export spans batch code: 422, reason: Unprocessable Entity",
+    "tempo_details": [
+      {
+        "trace_id": "d5ef884e0f8948612a26deaf2eb2d972",
+        "attr_bytes": 18345,
+        "status": 200,
+        "stored": 1
+      },
+      {
+        "trace_id": "cc9705cb9b8d450857730d492727d68c",
+        "attr_bytes": 16018295,
+        "status": 200,
+        "stored": 0
+      },
+      {
+        "trace_id": "5048069d32d06695ac126e99910a9823",
+        "attr_bytes": 18343,
+        "status": 200,
+        "stored": 1
+      }
+    ]
+  },
+  "gem_olit_think_tql_recheck": {
+    "service_name": "gc-1201043246-gem-olit-think",
+    "status": 200,
+    "count": 1
+  }
+}

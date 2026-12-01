@@ -1,0 +1,392 @@
+{
+  "anthropic_sdk_only": [
+    {
+      "case": "create/cache_write",
+      "sent_attrs": {
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.usage.input_tokens": 1937,
+        "gen_ai.usage.cache_write.input_tokens": 1900,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.output_tokens": 111
+      },
+      "stored": {
+        "anthropic_message_stop_reason": "end_turn",
+        "gen_ai_operation_name": "chat",
+        "gen_ai_request_max_tokens": "200",
+        "gen_ai_request_model": "claude-sonnet-4-5",
+        "gen_ai_response_model": "claude-sonnet-4-5",
+        "gen_ai_usage_cache_read_input_tokens": 0,
+        "gen_ai_usage_cache_write_input_tokens": "1900",
+        "gen_ai_usage_cost": 0.007476,
+        "gen_ai_usage_cost_input": 0.005811,
+        "gen_ai_usage_cost_output": 0.001665,
+        "gen_ai_usage_input_tokens": 1937,
+        "gen_ai_usage_output_tokens": 111,
+        "gen_ai_usage_total_tokens": 2048,
+        "operation_name": "anthropic.messages.create"
+      }
+    },
+    {
+      "case": "create/cache_read",
+      "sent_attrs": {
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.usage.input_tokens": 1954,
+        "gen_ai.usage.cache_write.input_tokens": 13,
+        "gen_ai.usage.cache_read.input_tokens": 1900,
+        "gen_ai.usage.output_tokens": 123
+      },
+      "stored": {
+        "anthropic_message_stop_reason": "end_turn",
+        "gen_ai_operation_name": "chat",
+        "gen_ai_request_max_tokens": "200",
+        "gen_ai_request_model": "claude-sonnet-4-5",
+        "gen_ai_response_model": "claude-sonnet-4-5",
+        "gen_ai_usage_cache_read_input_tokens": 1900,
+        "gen_ai_usage_cache_write_input_tokens": "13",
+        "gen_ai_usage_cost": 0.002577,
+        "gen_ai_usage_cost_cache_read_input": 0.00057,
+        "gen_ai_usage_cost_cache_read_savings": 0.00513,
+        "gen_ai_usage_cost_estimated_without_cache": 0.007707,
+        "gen_ai_usage_cost_input": 0.000162,
+        "gen_ai_usage_cost_net_cache_impact": 0.00513,
+        "gen_ai_usage_cost_output": 0.001845,
+        "gen_ai_usage_input_tokens": 1954,
+        "gen_ai_usage_output_tokens": 123,
+        "gen_ai_usage_total_tokens": 2077,
+        "operation_name": "anthropic.messages.create"
+      }
+    },
+    {
+      "case": "create/thinking",
+      "sent_attrs": {
+        "gen_ai.request.max_tokens": 2000,
+        "anthropic.thinking.budget_tokens": 1024,
+        "gen_ai.usage.input_tokens": 29,
+        "gen_ai.usage.cache_write.input_tokens": 0,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.output_tokens": 800,
+        "gen_ai.usage.reasoning.output_tokens": 650
+      },
+      "stored": {
+        "anthropic_message_stop_reason": "end_turn",
+        "anthropic_thinking_budget_tokens": "1024",
+        "anthropic_thinking_type": "enabled",
+        "gen_ai_operation_name": "chat",
+        "gen_ai_request_max_tokens": "2000",
+        "gen_ai_request_model": "claude-sonnet-4-5",
+        "gen_ai_response_model": "claude-sonnet-4-5",
+        "gen_ai_usage_cache_read_input_tokens": 0,
+        "gen_ai_usage_cache_write_input_tokens": "0",
+        "gen_ai_usage_cost": 0.012087,
+        "gen_ai_usage_cost_input": 8.7e-05,
+        "gen_ai_usage_cost_output": 0.012,
+        "gen_ai_usage_input_tokens": 29,
+        "gen_ai_usage_output_tokens": 800,
+        "gen_ai_usage_reasoning_output_tokens": "650",
+        "gen_ai_usage_total_tokens": 829,
+        "operation_name": "anthropic.messages.create"
+      }
+    },
+    {
+      "case": "create/cache_write_1h",
+      "sent_attrs": {
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.usage.input_tokens": 1937,
+        "gen_ai.usage.cache_write.input_tokens": 1900,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+        "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+        "gen_ai.usage.output_tokens": 111
+      },
+      "stored": {
+        "anthropic_message_stop_reason": "end_turn",
+        "anthropic_usage_cache_creation_ephemeral_1h_input_tokens": "1900",
+        "anthropic_usage_cache_creation_ephemeral_5m_input_tokens": "0",
+        "gen_ai_operation_name": "chat",
+        "gen_ai_request_max_tokens": "200",
+        "gen_ai_request_model": "claude-sonnet-4-5",
+        "gen_ai_response_model": "claude-sonnet-4-5",
+        "gen_ai_usage_cache_read_input_tokens": 0,
+        "gen_ai_usage_cache_write_input_tokens": "1900",
+        "gen_ai_usage_cost": 0.007476,
+        "gen_ai_usage_cost_input": 0.005811,
+        "gen_ai_usage_cost_output": 0.001665,
+        "gen_ai_usage_input_tokens": 1937,
+        "gen_ai_usage_output_tokens": 111,
+        "gen_ai_usage_total_tokens": 2048,
+        "operation_name": "anthropic.messages.create"
+      }
+    },
+    {
+      "case": "create/cache_write_mixed",
+      "sent_attrs": {
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.usage.input_tokens": 1937,
+        "gen_ai.usage.cache_write.input_tokens": 1900,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+        "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+        "gen_ai.usage.output_tokens": 111
+      },
+      "stored": {
+        "anthropic_message_stop_reason": "end_turn",
+        "anthropic_usage_cache_creation_ephemeral_1h_input_tokens": "1500",
+        "anthropic_usage_cache_creation_ephemeral_5m_input_tokens": "400",
+        "gen_ai_operation_name": "chat",
+        "gen_ai_request_max_tokens": "200",
+        "gen_ai_request_model": "claude-sonnet-4-5",
+        "gen_ai_response_model": "claude-sonnet-4-5",
+        "gen_ai_usage_cache_read_input_tokens": 0,
+        "gen_ai_usage_cache_write_input_tokens": "1900",
+        "gen_ai_usage_cost": 0.007476,
+        "gen_ai_usage_cost_input": 0.005811,
+        "gen_ai_usage_cost_output": 0.001665,
+        "gen_ai_usage_input_tokens": 1937,
+        "gen_ai_usage_output_tokens": 111,
+        "gen_ai_usage_total_tokens": 2048,
+        "operation_name": "anthropic.messages.create"
+      }
+    }
+  ],
+  "synthetic": {
+    "C4_oai_zero_usage_with_content": {
+      "gen_ai_input_messages": "<len=8828>",
+      "gen_ai_operation_name": "chat",
+      "gen_ai_output_messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}]}]",
+      "gen_ai_provider_name": "openai",
+      "gen_ai_request_model": "gpt-5",
+      "gen_ai_response_model": "gpt-5",
+      "gen_ai_usage_cost": 0.0022725,
+      "gen_ai_usage_cost_input": 0.0022525,
+      "gen_ai_usage_cost_output": 2e-05,
+      "gen_ai_usage_input_tokens": 0,
+      "gen_ai_usage_output_tokens": 0,
+      "gen_ai_usage_total_tokens": 1804,
+      "operation_name": "C4_oai_zero_usage_with_content"
+    },
+    "C3_anth_no_usage_with_content": {
+      "gen_ai_input_messages": "<len=8828>",
+      "gen_ai_operation_name": "chat",
+      "gen_ai_output_messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}]}]",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cost": 0.005436,
+      "gen_ai_usage_cost_input": 0.005406,
+      "gen_ai_usage_cost_output": 3e-05,
+      "gen_ai_usage_input_tokens": 1802,
+      "gen_ai_usage_output_tokens": 2,
+      "gen_ai_usage_total_tokens": 1804,
+      "operation_name": "C3_anth_no_usage_with_content"
+    },
+    "C2_oai_no_usage_no_content": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "openai",
+      "gen_ai_request_model": "gpt-5",
+      "gen_ai_response_model": "gpt-5",
+      "gen_ai_usage_cost": -0.0,
+      "gen_ai_usage_input_tokens": 0,
+      "gen_ai_usage_output_tokens": 0,
+      "gen_ai_usage_total_tokens": 0,
+      "operation_name": "C2_oai_no_usage_no_content"
+    },
+    "C1_oai_no_usage_with_content": {
+      "gen_ai_input_messages": "<len=8828>",
+      "gen_ai_operation_name": "chat",
+      "gen_ai_output_messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}]}]",
+      "gen_ai_provider_name": "openai",
+      "gen_ai_request_model": "gpt-5",
+      "gen_ai_response_model": "gpt-5",
+      "gen_ai_usage_cost": 0.0022725,
+      "gen_ai_usage_cost_input": 0.0022525,
+      "gen_ai_usage_cost_output": 2e-05,
+      "gen_ai_usage_input_tokens": 1802,
+      "gen_ai_usage_output_tokens": 2,
+      "gen_ai_usage_total_tokens": 1804,
+      "operation_name": "C1_oai_no_usage_with_content"
+    },
+    "B8_openlit_exclusive_input": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_creation_input_tokens": 13,
+      "gen_ai_usage_cache_read_input_tokens": 1900,
+      "gen_ai_usage_cost": 0.00246375,
+      "gen_ai_usage_cost_cache_creation_input": 4.875e-05,
+      "gen_ai_usage_cost_cache_read_input": 0.00057,
+      "gen_ai_usage_cost_cache_read_savings": 0.00513,
+      "gen_ai_usage_cost_estimated_without_cache": 0.001968,
+      "gen_ai_usage_cost_net_cache_impact": -0.00049575,
+      "gen_ai_usage_cost_output": 0.001845,
+      "gen_ai_usage_input_tokens": 41,
+      "gen_ai_usage_output_tokens": 123,
+      "gen_ai_usage_total_tokens": 164,
+      "operation_name": "B8_openlit_exclusive_input"
+    },
+    "B7_modality_subcounts": {
+      "gen_ai_operation_name": "generate_content",
+      "gen_ai_provider_name": "gcp.vertex_ai",
+      "gen_ai_request_model": "gemini-2.5-pro",
+      "gen_ai_response_model": "gemini-2.5-pro",
+      "gen_ai_usage_cache_read_input_tokens": 1920,
+      "gen_ai_usage_cost": 0.0033475,
+      "gen_ai_usage_cost_cache_read_input": 0.00024,
+      "gen_ai_usage_cost_cache_read_savings": 0.00216,
+      "gen_ai_usage_cost_estimated_without_cache": 0.0055075,
+      "gen_ai_usage_cost_input": 0.0001075,
+      "gen_ai_usage_cost_net_cache_impact": 0.00216,
+      "gen_ai_usage_cost_output": 0.003,
+      "gen_ai_usage_input_tokens": 2006,
+      "gen_ai_usage_output_tokens": 300,
+      "gen_ai_usage_text_cache_read_input_tokens": "1920",
+      "gen_ai_usage_text_input_tokens": "2006",
+      "gen_ai_usage_text_output_tokens": "300",
+      "gen_ai_usage_total_tokens": 2306,
+      "operation_name": "B7_modality_subcounts"
+    },
+    "B6_openinference_cache_write": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_creation_input_tokens": 1900,
+      "gen_ai_usage_cost": 0.008901,
+      "gen_ai_usage_cost_cache_creation_input": 0.007125,
+      "gen_ai_usage_cost_estimated_without_cache": 0.007476,
+      "gen_ai_usage_cost_input": 0.000111,
+      "gen_ai_usage_cost_net_cache_impact": -0.001425,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "llm_model_name": "claude-sonnet-4-5",
+      "llm_provider": "anthropic",
+      "llm_token_count_completion": "111",
+      "llm_token_count_prompt": "1937",
+      "llm_token_count_prompt_details_cache_write": "1900",
+      "llm_token_count_total": "2048",
+      "operation_name": "B6_openinference_cache_write"
+    },
+    "B5_ollm_plus_1h_private": {
+      "anthropic_usage_cache_creation_ephemeral_1h_input_tokens": "1900",
+      "anthropic_usage_cache_creation_ephemeral_5m_input_tokens": "0",
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_creation_input_tokens": 1900,
+      "gen_ai_usage_cost": 0.008901,
+      "gen_ai_usage_cost_cache_creation_input": 0.007125,
+      "gen_ai_usage_cost_estimated_without_cache": 0.007476,
+      "gen_ai_usage_cost_input": 0.000111,
+      "gen_ai_usage_cost_net_cache_impact": -0.001425,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "operation_name": "B5_ollm_plus_1h_private"
+    },
+    "B4_spec_plus_1h_private": {
+      "anthropic_usage_cache_creation_ephemeral_1h_input_tokens": "1900",
+      "anthropic_usage_cache_creation_ephemeral_5m_input_tokens": "0",
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_write_input_tokens": "1900",
+      "gen_ai_usage_cost": 0.007476,
+      "gen_ai_usage_cost_input": 0.005811,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "operation_name": "B4_spec_plus_1h_private"
+    },
+    "B3_legacy_cache_creation_underscore": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_creation_input_tokens": 1900,
+      "gen_ai_usage_cache_read_input_tokens": 0,
+      "gen_ai_usage_cost": 0.007476,
+      "gen_ai_usage_cost_input": 0.005811,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "operation_name": "B3_legacy_cache_creation_underscore"
+    },
+    "B2_ollm_cache_creation": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_creation_input_tokens": 1900,
+      "gen_ai_usage_cache_read_input_tokens": 0,
+      "gen_ai_usage_cost": 0.008901,
+      "gen_ai_usage_cost_cache_creation_input": 0.007125,
+      "gen_ai_usage_cost_estimated_without_cache": 0.007476,
+      "gen_ai_usage_cost_input": 0.000111,
+      "gen_ai_usage_cost_net_cache_impact": -0.001425,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "operation_name": "B2_ollm_cache_creation"
+    },
+    "B1_spec_cache_write": {
+      "gen_ai_operation_name": "chat",
+      "gen_ai_provider_name": "anthropic",
+      "gen_ai_request_model": "claude-sonnet-4-5",
+      "gen_ai_response_model": "claude-sonnet-4-5",
+      "gen_ai_usage_cache_read_input_tokens": 0,
+      "gen_ai_usage_cache_write_input_tokens": "1900",
+      "gen_ai_usage_cost": 0.007476,
+      "gen_ai_usage_cost_input": 0.005811,
+      "gen_ai_usage_cost_output": 0.001665,
+      "gen_ai_usage_input_tokens": 1937,
+      "gen_ai_usage_output_tokens": 111,
+      "gen_ai_usage_total_tokens": 2048,
+      "operation_name": "B1_spec_cache_write"
+    }
+  },
+  "exact_boundaries": {
+    "grpc": [
+      {
+        "wire_bytes": 33554432,
+        "ok": true
+      },
+      {
+        "wire_bytes": 33554433,
+        "ok": false,
+        "code": "StatusCode.OUT_OF_RANGE",
+        "details": "Error, decoded message length too large: found 33554433 bytes, the limit is: 33554432 bytes"
+      }
+    ],
+    "http": [
+      {
+        "wire_bytes": 209715200,
+        "ok": true,
+        "status": 200
+      },
+      {
+        "wire_bytes": 209715201,
+        "ok": false,
+        "status": 413,
+        "body": "Failed to buffer the request body: length limit exceeded"
+      }
+    ]
+  },
+  "batch_over_32m_grpc": {
+    "case": "batch_70x250k/openinference/grpc",
+    "stream": "ind_bat_oi_grpc_70x250",
+    "sent_spans": 70,
+    "total_attr_bytes": 35902786,
+    "stored_spans": 0,
+    "app_stderr": "Transient error StatusCode.OUT_OF_RANGE encountered while exporting traces to 127.0.0.1:42081, retrying in 0.99s. Error details: Error, decoded message length too large: found 35967324 bytes, the limit is: 33554432 bytes\nFailed to export traces to 127.0.0.1:42081, error code: StatusCode.OUT_OF_RANGE, error details: Error, decoded message length too large: found 35967324 bytes, the limit is: 33554432 bytes",
+    "server_error_logs": [
+      "2026-12-01T06:30:00.820290025+00:00 ERROR search_service::cache: Error parsing sql: ErrorCode# {\"code\":20002,\"message\":\"Search stream not found: ind_bat_oi_grpc_70x250\",\"inner\":\"ind_bat_oi_grpc_70x250\"}",
+      "2026-12-01T06:30:00.820566235+00:00 ERROR openobserve_api_search::search: [trace_id 01a2304bc1737c939931883911c608d6] search error: ErrorCode# {\"code\":20002,\"message\":\"Search stream not found: ind_bat_oi_grpc_70x250\",\"inner\":\"ind_bat_oi_grpc_70x250\"}"
+    ]
+  }
+}

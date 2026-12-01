@@ -1,0 +1,2087 @@
+{
+  "anth_openlit_cache_read_no_sdk": {
+    "sent_cases": 1,
+    "sent_spans": 1,
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "41",
+        "sum_out": "123",
+        "sum_total_attr": "0",
+        "sum_client_usage": "164",
+        "sum_cache_read": "1900",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "13",
+        "sum_cost": 0.0025867499999999996
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.00258675,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.00258675,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "claude-sonnet-4-5",
+              "cost": 0.0025867499999999996
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 164,
+              "prompttokens": 41,
+              "completiontokens": 123,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 41
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 123
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 164,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "anth_openlit_cache_write_no_sdk": {
+    "sent_cases": 3,
+    "sent_spans": 3,
+    "platform": {
+      "ch_span_count": "3",
+      "ch_sums": {
+        "spans": "3",
+        "sum_in": "111",
+        "sum_out": "333",
+        "sum_total_attr": "0",
+        "sum_client_usage": "444",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "5700",
+        "sum_cost": 0.026702999999999998
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 3,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.026703,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.008901,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "claude-sonnet-4-5",
+              "cost": 0.026702999999999998
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 444,
+              "prompttokens": 111,
+              "completiontokens": 333,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 37
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 111
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 148,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 3,
+        "count": 3
+      }
+    }
+  },
+  "anth_openlit_cache_read_with_sdk_dup": {
+    "sent_cases": 1,
+    "sent_spans": 2,
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "1995",
+        "sum_out": "246",
+        "sum_total_attr": "0",
+        "sum_client_usage": "164",
+        "sum_cache_read": "3800",
+        "sum_cache_write": "13",
+        "sum_cache_creation": "13",
+        "sum_cost": 0.0025867499999999996
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.00258675,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.00258675,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "claude-sonnet-4-5",
+              "cost": 0.0025867499999999996
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 164,
+              "prompttokens": 1995,
+              "completiontokens": 246,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 997.5
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 123
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 164,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  },
+  "anth_openlit_default_cache_read": {
+    "sent_cases": 1,
+    "sent_spans": 2,
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "41",
+        "sum_out": "123",
+        "sum_total_attr": "0",
+        "sum_client_usage": "164",
+        "sum_cache_read": "1900",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "13",
+        "sum_cost": 0.0025867499999999996
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.00258675,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.00258675,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "claude-sonnet-4-5",
+              "cost": 0.0025867499999999996
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 164,
+              "prompttokens": 41,
+              "completiontokens": 123,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 41
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 123
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 164,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  },
+  "anth_openlit_cache_write_1h_no_sdk": {
+    "sent_cases": 1,
+    "sent_spans": 1,
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "37",
+        "sum_out": "111",
+        "sum_total_attr": "0",
+        "sum_client_usage": "148",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "1900",
+        "sum_cost": 0.008901
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.008901,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.008901,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "claude-sonnet-4-5",
+              "cost": 0.008901
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 148,
+              "prompttokens": 37,
+              "completiontokens": 111,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 37
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 111
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 148,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "anth_openllmetry_5cases": {
+    "sent_cases": 6,
+    "sent_spans": 12,
+    "platform": {
+      "ch_span_count": "12",
+      "ch_sums": {
+        "spans": "12",
+        "sum_in": "19496",
+        "sum_out": "2759",
+        "sum_total_attr": "11128",
+        "sum_client_usage": "0",
+        "sum_cache_read": "7600",
+        "sum_cache_write": "5726",
+        "sum_cache_creation": "5726",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 12,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 11128,
+              "prompttokens": 19496,
+              "completiontokens": 2759,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 1624.6666666666667
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 229.91666666666666
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 1854.6666,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 12,
+        "count": 12
+      }
+    }
+  },
+  "anth_openllmetry_no_sdk_cache_read": {
+    "sent_cases": 1,
+    "sent_spans": 1,
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "1954",
+        "sum_out": "123",
+        "sum_total_attr": "2077",
+        "sum_client_usage": "0",
+        "sum_cache_read": "1900",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "13",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 2077,
+              "prompttokens": 1954,
+              "completiontokens": 123,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 1954
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 123
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2077,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "anth_openinference_5cases": {
+    "sent_cases": 6,
+    "sent_spans": 6,
+    "platform": {
+      "ch_span_count": "6",
+      "ch_sums": {
+        "spans": "6",
+        "sum_in": "0",
+        "sum_out": "0",
+        "sum_total_attr": "0",
+        "sum_client_usage": "0",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 6,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 6,
+        "count": 6
+      }
+    }
+  },
+  "openai_openlit_stream_no_usage": {
+    "sent_cases": 1,
+    "sent_spans": 1,
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "4359",
+        "sum_out": "5",
+        "sum_total_attr": "0",
+        "sum_client_usage": "4364",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.00549875
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.00549875,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.00549875,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gpt-5",
+              "cost": 0.00549875
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 4364,
+              "prompttokens": 4359,
+              "completiontokens": 5,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 4359
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 5
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 4364,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "openai_openlit_chat_cached": {
+    "sent_cases": 2,
+    "sent_spans": 2,
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "4012",
+        "sum_out": "600",
+        "sum_total_attr": "0",
+        "sum_client_usage": "4612",
+        "sum_cache_read": "3840",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.006695
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.006695,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.0033475,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gpt-5",
+              "cost": 0.006695
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 4612,
+              "prompttokens": 4012,
+              "completiontokens": 600,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2006
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 300
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2306,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  },
+  "openai_openllmetry_3cases": {
+    "sent_cases": 4,
+    "sent_spans": 4,
+    "platform": {
+      "ch_span_count": "4",
+      "ch_sums": {
+        "spans": "4",
+        "sum_in": "4132",
+        "sum_out": "1500",
+        "sum_total_attr": "5632",
+        "sum_client_usage": "0",
+        "sum_cache_read": "3840",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 4,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 5632,
+              "prompttokens": 4132,
+              "completiontokens": 1500,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 1377.3333333333333
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 500
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 1877.3334,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 4,
+        "count": 4
+      }
+    }
+  },
+  "openai_openinference_3cases": {
+    "sent_cases": 4,
+    "sent_spans": 4,
+    "platform": {
+      "ch_span_count": "4",
+      "ch_sums": {
+        "spans": "4",
+        "sum_in": "0",
+        "sum_out": "0",
+        "sum_total_attr": "0",
+        "sum_client_usage": "0",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 4,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 4,
+        "count": 4
+      }
+    }
+  },
+  "gemini_openlit_thinking": {
+    "sent_cases": 2,
+    "sent_spans": 2,
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "240",
+        "sum_out": "520",
+        "sum_total_attr": "0",
+        "sum_client_usage": "760",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.0055000000000000005
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.0055,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.00275,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gemini-2.5-pro",
+              "cost": 0.0055000000000000005
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 760,
+              "prompttokens": 240,
+              "completiontokens": 520,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 120
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 260
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 380,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  },
+  "gemini_openlit_cached": {
+    "sent_cases": 1,
+    "sent_spans": 1,
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "2006",
+        "sum_out": "300",
+        "sum_total_attr": "0",
+        "sum_client_usage": "2306",
+        "sum_cache_read": "1920",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.0033475
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.0033475,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.0033475,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gemini-2.5-pro",
+              "cost": 0.0033475
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 2306,
+              "prompttokens": 2006,
+              "completiontokens": 300,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2006
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 300
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2306,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "gemini_openinference_thinking": {
+    "sent_cases": 2,
+    "sent_spans": 2,
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "0",
+        "sum_out": "0",
+        "sum_total_attr": "0",
+        "sum_client_usage": "0",
+        "sum_cache_read": "0",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": null,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": []
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": null,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  },
+  "native_openlit_init_openai_cached": {
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "2006",
+        "sum_out": "300",
+        "sum_total_attr": "0",
+        "sum_client_usage": "2306",
+        "sum_cache_read": "1920",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.0033475
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.0033475,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.0033475,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gpt-5",
+              "cost": 0.0033475
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 2306,
+              "prompttokens": 2006,
+              "completiontokens": 300,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2006
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 300
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2306,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "openlit_unreachable_pricing_json": {
+    "platform": {
+      "ch_span_count": "1",
+      "ch_sums": {
+        "spans": "1",
+        "sum_in": "2006",
+        "sum_out": "300",
+        "sum_total_attr": "0",
+        "sum_client_usage": "2306",
+        "sum_cache_read": "1920",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 1,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gpt-5",
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 2306,
+              "prompttokens": 2006,
+              "completiontokens": 300,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2006
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 300
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2306,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 1,
+        "count": 1
+      }
+    }
+  },
+  "nested_parent_child_cost_dedup": {
+    "platform": {
+      "ch_span_count": "2",
+      "ch_sums": {
+        "spans": "2",
+        "sum_in": "4012",
+        "sum_out": "600",
+        "sum_total_attr": "2306",
+        "sum_client_usage": "2306",
+        "sum_cache_read": "1920",
+        "sum_cache_write": "0",
+        "sum_cache_creation": "0",
+        "sum_cost": 0.006695
+      },
+      "request_total_llm": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_requests": 2,
+              "previous_total_requests": 0
+            }
+          ]
+        }
+      },
+      "cost_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_usage_cost": 0.006695,
+              "previous_total_usage_cost": 0
+            }
+          ]
+        }
+      },
+      "cost_avg": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "average_usage_cost": 0.0033475,
+              "previous_average_usage_cost": null
+            }
+          ]
+        }
+      },
+      "cost_by_model": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "model": "gpt-5",
+              "cost": 0.006695
+            }
+          ]
+        }
+      },
+      "token_time": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "totaltokens": 4612,
+              "prompttokens": 4012,
+              "completiontokens": 600,
+              "request_time": "2026/12/01 06:00"
+            }
+          ]
+        }
+      },
+      "token_avg_prompt": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2006
+            }
+          ]
+        }
+      },
+      "token_avg_completion": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 300
+            }
+          ]
+        }
+      },
+      "token_avg_total": {
+        "status": 200,
+        "body": {
+          "err": null,
+          "data": [
+            {
+              "total_tokens": 2306,
+              "previous_total_tokens": null
+            }
+          ]
+        }
+      },
+      "requests_list": {
+        "status": 200,
+        "total": 2,
+        "count": 2
+      }
+    }
+  }
+}

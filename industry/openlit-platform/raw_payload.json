@@ -1,0 +1,271 @@
+[
+  {
+    "test": "8m_openinference_grpc_simple",
+    "stack": "openinference",
+    "protocol": "grpc",
+    "processor": "Simple",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 16018295,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 0,
+      "sum_oi_in": 5862,
+      "max_attr_bytes": 8008928,
+      "max_span_attr_bytes": 16018295
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openinference_grpc_batch",
+    "stack": "openinference",
+    "protocol": "grpc",
+    "processor": "Batch",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 16018295,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 0,
+      "sum_oi_in": 5862,
+      "max_attr_bytes": 8008928,
+      "max_span_attr_bytes": 16018295
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openinference_http_simple",
+    "stack": "openinference",
+    "protocol": "http",
+    "processor": "Simple",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 16018295,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 0,
+      "sum_oi_in": 5862,
+      "max_attr_bytes": 8008928,
+      "max_span_attr_bytes": 16018295
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openinference_http_batch",
+    "stack": "openinference",
+    "protocol": "http",
+    "processor": "Batch",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 16018296,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 0,
+      "sum_oi_in": 5862,
+      "max_attr_bytes": 8008928,
+      "max_span_attr_bytes": 16018296
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openlit_grpc_simple",
+    "stack": "openlit",
+    "protocol": "grpc",
+    "processor": "Simple",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 8017996,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 123,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 8008886,
+      "max_span_attr_bytes": 8017989
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openlit_grpc_batch",
+    "stack": "openlit",
+    "protocol": "grpc",
+    "processor": "Batch",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 8017996,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 123,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 8008886,
+      "max_span_attr_bytes": 8017989
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openlit_http_simple",
+    "stack": "openlit",
+    "protocol": "http",
+    "processor": "Simple",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 8017995,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 123,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 8008886,
+      "max_span_attr_bytes": 8017988
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "8m_openlit_http_batch",
+    "stack": "openlit",
+    "protocol": "http",
+    "processor": "Batch",
+    "sent_spans": 3,
+    "max_sent_attr_bytes": 8017996,
+    "stored": {
+      "spans": 3,
+      "sum_genai_in": 123,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 8008886,
+      "max_span_attr_bytes": 8017989
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_10x250k_oi_grpc",
+    "stack": "openinference",
+    "protocol": "grpc",
+    "processor": "Batch",
+    "calls": 10,
+    "size_kib": 250,
+    "sent_spans": 10,
+    "total_sent_attr_bytes": 5128960,
+    "stored": {
+      "spans": 10,
+      "sum_genai_in": 0,
+      "sum_oi_in": 19540,
+      "max_attr_bytes": 256196,
+      "max_span_attr_bytes": 512896
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_10x250k_openlit_grpc",
+    "stack": "openlit",
+    "protocol": "grpc",
+    "processor": "Batch",
+    "calls": 10,
+    "size_kib": 250,
+    "sent_spans": 10,
+    "total_sent_attr_bytes": 2565246,
+    "stored": {
+      "spans": 10,
+      "sum_genai_in": 410,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 256154,
+      "max_span_attr_bytes": 256518
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_20x250k_openlit_grpc",
+    "stack": "openlit",
+    "protocol": "grpc",
+    "processor": "Batch",
+    "calls": 20,
+    "size_kib": 250,
+    "sent_spans": 20,
+    "total_sent_attr_bytes": 5130494,
+    "stored": {
+      "spans": 20,
+      "sum_genai_in": 820,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 256154,
+      "max_span_attr_bytes": 256518
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_10x250k_oi_http",
+    "stack": "openinference",
+    "protocol": "http",
+    "processor": "Batch",
+    "calls": 10,
+    "size_kib": 250,
+    "sent_spans": 10,
+    "total_sent_attr_bytes": 5128960,
+    "stored": {
+      "spans": 10,
+      "sum_genai_in": 0,
+      "sum_oi_in": 19540,
+      "max_attr_bytes": 256196,
+      "max_span_attr_bytes": 512896
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_10x250k_openlit_http",
+    "stack": "openlit",
+    "protocol": "http",
+    "processor": "Batch",
+    "calls": 10,
+    "size_kib": 250,
+    "sent_spans": 10,
+    "total_sent_attr_bytes": 2565248,
+    "stored": {
+      "spans": 10,
+      "sum_genai_in": 410,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 256154,
+      "max_span_attr_bytes": 256518
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_20x250k_openlit_http",
+    "stack": "openlit",
+    "protocol": "http",
+    "processor": "Batch",
+    "calls": 20,
+    "size_kib": 250,
+    "sent_spans": 20,
+    "total_sent_attr_bytes": 5130500,
+    "stored": {
+      "spans": 20,
+      "sum_genai_in": 820,
+      "sum_oi_in": 0,
+      "max_attr_bytes": 256154,
+      "max_span_attr_bytes": 256519
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  },
+  {
+    "test": "batch_40x250k_oi_http",
+    "stack": "openinference",
+    "protocol": "http",
+    "processor": "Batch",
+    "calls": 40,
+    "size_kib": 250,
+    "sent_spans": 40,
+    "total_sent_attr_bytes": 20515880,
+    "stored": {
+      "spans": 40,
+      "sum_genai_in": 0,
+      "sum_oi_in": 78160,
+      "max_attr_bytes": 256196,
+      "max_span_attr_bytes": 512897
+    },
+    "app_stderr": "",
+    "container_logs": ""
+  }
+]

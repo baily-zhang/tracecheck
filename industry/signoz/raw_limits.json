@@ -1,0 +1,561 @@
+{
+  "part_a_single_payloads": [
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_text_8m-openinference-grpc-simple",
+      "sent_spans": 3,
+      "stored_spans": 2,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8953,
+      "elapsed_s": 8.001,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 0.88s. Error details: grpc: received message larger than max (16019690 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16019690 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 2.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "batch",
+      "project": "tc-lim-r3-payload_text_8m-openinference-grpc-batch",
+      "sent_spans": 3,
+      "stored_spans": 0,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 0,
+      "elapsed_s": 8.766,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 1.08s. Error details: grpc: received message larger than max (16058385 vs. 4194304)\nTransient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 4.23s. Error details: grpc: received message larger than max (16058385 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16058385 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_text_8m-openinference-http-simple",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8008928,
+      "elapsed_s": 1.197,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 3.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "batch",
+      "project": "tc-lim-r3-payload_text_8m-openinference-http-batch",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8008928,
+      "elapsed_s": 1.053,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 3.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_text_8m-openllmetry-grpc-simple",
+      "sent_spans": 6,
+      "stored_spans": 5,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8733,
+      "elapsed_s": 7.279,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 1.00s. Error details: grpc: received message larger than max (8009919 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8009919 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 5.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "batch",
+      "project": "tc-lim-r3-payload_text_8m-openllmetry-grpc-batch",
+      "sent_spans": 6,
+      "stored_spans": 0,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 0,
+      "elapsed_s": 8.332,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 0.94s. Error details: grpc: received message larger than max (8031388 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8031388 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_text_8m-openllmetry-http-simple",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8000054,
+      "elapsed_s": 1.024,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 6.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "batch",
+      "project": "tc-lim-r3-payload_text_8m-openllmetry-http-batch",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8000054,
+      "elapsed_s": 1.056,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 6.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_text_2m-openinference-grpc-simple",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 2008928,
+      "stored_max_attr_bytes": 2008928,
+      "elapsed_s": 1.021,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 3.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "batch",
+      "project": "tc-lim-r3-payload_text_2m-openinference-grpc-batch",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 2008928,
+      "stored_max_attr_bytes": 2008928,
+      "elapsed_s": 1.035,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 3.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_image_3m-openinference-grpc-simple",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 3009072,
+      "stored_max_attr_bytes": 3009072,
+      "elapsed_s": 1.021,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 3.0
+      }
+    },
+    {
+      "kind": "single_payload",
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "simple",
+      "project": "tc-lim-r3-payload_image_3m-openinference-http-simple",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 3009072,
+      "stored_max_attr_bytes": 3009072,
+      "elapsed_s": 1.036,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 3.0
+      }
+    }
+  ],
+  "part_b_batch_accumulation": [
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "oi-10x250k-grpc",
+      "stack": "openinference",
+      "size_kib": 250,
+      "calls": 10,
+      "protocol": "grpc",
+      "gzip": false,
+      "project": "tc-batch-r3-oi-10x250k-grpc",
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.023,
+      "shutdown_s": 6.777,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 1.18s. Error details: grpc: received message larger than max (5138489 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5138489 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "oi-10x250k-grpc-gzip",
+      "stack": "openinference",
+      "size_kib": 250,
+      "calls": 10,
+      "protocol": "grpc",
+      "gzip": true,
+      "project": "tc-batch-r3-oi-10x250k-grpc-gzip",
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.021,
+      "shutdown_s": 6.299,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 0.92s. Error details: grpc: received message after decompression larger than max 4194304\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message after decompression larger than max 4194304",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "oi-10x250k-http",
+      "stack": "openinference",
+      "size_kib": 250,
+      "calls": 10,
+      "protocol": "http",
+      "gzip": false,
+      "project": "tc-batch-r3-oi-10x250k-http",
+      "sent_spans": 10,
+      "stored_spans": 10,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.021,
+      "shutdown_s": 0.016,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 10.0
+      }
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "ollm-10x250k-grpc",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "calls": 10,
+      "protocol": "grpc",
+      "gzip": false,
+      "project": "tc-batch-r3-ollm-10x250k-grpc",
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "total_attr_bytes": 2564780,
+      "calls_s": 0.02,
+      "shutdown_s": 0.011,
+      "client_stderr": "",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {
+        "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 20.0
+      }
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "ollm-20x250k-grpc",
+      "stack": "openllmetry",
+      "size_kib": 250,
+      "calls": 20,
+      "protocol": "grpc",
+      "gzip": false,
+      "project": "tc-batch-r3-ollm-20x250k-grpc",
+      "sent_spans": 40,
+      "stored_spans": 0,
+      "total_attr_bytes": 5129560,
+      "calls_s": 0.036,
+      "shutdown_s": 7.499,
+      "client_stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:44017, retrying in 0.86s. Error details: grpc: received message larger than max (5153319 vs. 4194304)\nFailed to export traces to 127.0.0.1:44017, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5153319 vs. 4194304)",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "oi-45x250k-http",
+      "stack": "openinference",
+      "size_kib": 250,
+      "calls": 45,
+      "protocol": "http",
+      "gzip": false,
+      "project": "tc-batch-r3-oi-45x250k-http",
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080407,
+      "calls_s": 0.067,
+      "shutdown_s": 0.057,
+      "client_stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    },
+    {
+      "kind": "batch_accumulation",
+      "scenario_id": "oi-45x250k-http-gzip",
+      "stack": "openinference",
+      "size_kib": 250,
+      "calls": 45,
+      "protocol": "http",
+      "gzip": true,
+      "project": "tc-batch-r3-oi-45x250k-http-gzip",
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080410,
+      "calls_s": 0.069,
+      "shutdown_s": 0.102,
+      "client_stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "collector_new_log_lines": 0,
+      "collector_error_logs": [],
+      "metrics_delta": {}
+    }
+  ],
+  "part_c_probes": {
+    "probes": {
+      "grpc_4mib_exact": {
+        "wire_uncompressed_bytes": 4194304,
+        "ok": true,
+        "error": null,
+        "project": "tc-probe-r3-grpc_4mib_exact",
+        "ch_row_count": 1
+      },
+      "grpc_4mib_plus1": {
+        "wire_uncompressed_bytes": 4194305,
+        "ok": false,
+        "code": "StatusCode.RESOURCE_EXHAUSTED",
+        "details": "grpc: received message larger than max (4194305 vs. 4194304)",
+        "project": "tc-probe-r3-grpc_4mib_plus1",
+        "ch_row_count": 0
+      },
+      "grpc_4mib_plus1_gzip": {
+        "wire_uncompressed_bytes": 4194305,
+        "ok": false,
+        "code": "StatusCode.RESOURCE_EXHAUSTED",
+        "details": "grpc: received message after decompression larger than max 4194304",
+        "project": "tc-probe-r3-grpc_4mib_plus1_gzip",
+        "ch_row_count": 0
+      },
+      "http_20mib_exact": {
+        "uncompressed_bytes": 20971520,
+        "wire_bytes": 20971520,
+        "status": 200,
+        "body": "\n\u0000",
+        "project": "tc-probe-r3-http_20mib_exact",
+        "ch": {
+          "cnt": 1,
+          "stored_len": 20971328
+        }
+      },
+      "http_20mib_plus1": {
+        "uncompressed_bytes": 20971521,
+        "wire_bytes": 20971521,
+        "status": 400,
+        "body": "\b\u0003\u0012\u001chttp: request body too large",
+        "project": "tc-probe-r3-http_20mib_plus1",
+        "ch_row_count": 0
+      },
+      "http_20mib_plus1_gzip": {
+        "uncompressed_bytes": 20971521,
+        "wire_bytes": 20603,
+        "status": 400,
+        "body": "\b\u0003\u0012\u001chttp: request body too large",
+        "project": "tc-probe-r3-http_20mib_plus1_gzip",
+        "ch_row_count": 0
+      },
+      "attr_18m": {
+        "status": 200,
+        "body": "\n\u0000",
+        "sent_bytes": 18874368,
+        "sent_sha256": "21675883cd1ceb7c33d2c4317380de829d602216c96ba3af5a4093de99f4a631",
+        "project": "tc-probe-r3-attr-18m",
+        "ch": {
+          "cnt": 1,
+          "stored_len": 18874368,
+          "stored_sha256": "21675883cd1ceb7c33d2c4317380de829d602216c96ba3af5a4093de99f4a631",
+          "in_tok": 9999
+        }
+      },
+      "utf8": {
+        "status": 200,
+        "sent_chars": 8500,
+        "sent_bytes": 26714,
+        "sent_sha256": "74b0bbd62d7776c52c97d95a13a750d53c826e5cc3fb7f94a3960bf0c3c18f8c",
+        "project": "tc-probe-r3-utf8",
+        "ch": {
+          "cnt": 1,
+          "stored_bytes": 26714,
+          "stored_chars": 8500,
+          "stored_sha256": "74b0bbd62d7776c52c97d95a13a750d53c826e5cc3fb7f94a3960bf0c3c18f8c"
+        }
+      },
+      "types": {
+        "status": 200,
+        "project": "tc-probe-r3-types",
+        "ch": {
+          "attributes_number": {
+            "probe.int_normal": 1937,
+            "probe.int_over_2p53": 9007199254740992,
+            "probe.double": 0.008901,
+            "probe.kvlist.ephemeral_1h": 1900,
+            "probe.kvlist.ephemeral_5m": 0
+          },
+          "attributes_string": {
+            "probe.array": "[\"end_turn\",\"stop\"]"
+          },
+          "attributes_bool": {
+            "probe.bool": true
+          },
+          "attr_json": "{\"probe\":{\"array\":[\"end_turn\",\"stop\"],\"bool\":true,\"double\":0.008901,\"int_normal\":1937,\"int_over_2p53\":9007199254740993,\"kvlist\":{\"ephemeral_1h\":1900,\"ephemeral_5m\":0}}}"
+        }
+      },
+      "proto_dup": {
+        "status1": 200,
+        "status2": 200,
+        "project": "tc-probe-r3-proto-dup",
+        "ch_row_count": 2
+      },
+      "edge_excl_cached_le_in": {
+        "status": 200,
+        "project": "tc-probe-r3-edge_excl_cached_le_in",
+        "ch_row_count": 1,
+        "ch_num": {
+          "signoz.gen_ai.usage.input_tokens.cost": 0.0057,
+          "signoz.gen_ai.usage.output_tokens.cost": 0.0015,
+          "signoz.gen_ai.usage.cache_read.input_tokens.cost": 3e-05,
+          "signoz.gen_ai.usage.cache_write.input_tokens.cost": 0,
+          "signoz.gen_ai.usage.tokens.cost": 0.0072299999999999994,
+          "gen_ai.usage.input_tokens": 2000,
+          "gen_ai.usage.cache_read.input_tokens": 100,
+          "gen_ai.usage.output_tokens": 100
+        },
+        "ch_str": {
+          "gen_ai.request.model": "claude-sonnet-4-5"
+        }
+      },
+      "edge_openlit_excl_cached_gt_in": {
+        "status": 200,
+        "project": "tc-probe-r3-edge_openlit_excl_cached_gt_in",
+        "ch_row_count": 1,
+        "ch_num": {
+          "gen_ai.usage.input_tokens": 41,
+          "signoz.gen_ai.usage.output_tokens.cost": 0.001845,
+          "signoz.gen_ai.usage.cache_read.input_tokens.cost": 0.00057,
+          "signoz.gen_ai.usage.cache_write.input_tokens.cost": 4.875e-05,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.cache_creation.input_tokens": 13,
+          "gen_ai.usage.output_tokens": 123,
+          "signoz.gen_ai.usage.input_tokens.cost": 0.000123,
+          "signoz.gen_ai.usage.tokens.cost": 0.0025867500000000005
+        },
+        "ch_str": {
+          "gen_ai.request.model": "claude-sonnet-4-5"
+        }
+      },
+      "edge_string_tokens": {
+        "status": 200,
+        "project": "tc-probe-r3-edge_string_tokens",
+        "ch_row_count": 1,
+        "ch_num": {},
+        "ch_str": {
+          "gen_ai.usage.output_tokens": "300",
+          "gen_ai.request.model": "gpt-5",
+          "gen_ai.usage.input_tokens": "2000"
+        }
+      },
+      "edge_spoofed_cost": {
+        "status": 200,
+        "project": "tc-probe-r3-edge_spoofed_cost",
+        "ch_row_count": 1,
+        "ch_num": {
+          "gen_ai.usage.input_tokens": 1000,
+          "gen_ai.usage.output_tokens": 100,
+          "signoz.gen_ai.usage.input_tokens.cost": 0.00125,
+          "signoz.gen_ai.usage.output_tokens.cost": 0.001,
+          "signoz.gen_ai.usage.cache_read.input_tokens.cost": 0,
+          "signoz.gen_ai.usage.cache_write.input_tokens.cost": 0,
+          "signoz.gen_ai.usage.tokens.cost": 0.0022500000000000003
+        },
+        "ch_str": {
+          "gen_ai.request.model": "gpt-5"
+        }
+      },
+      "edge_model_snapshot": {
+        "status": 200,
+        "project": "tc-probe-r3-edge_model_snapshot",
+        "ch_row_count": 1,
+        "ch_num": {
+          "gen_ai.usage.input_tokens": 1000,
+          "gen_ai.usage.output_tokens": 100,
+          "signoz.gen_ai.usage.input_tokens.cost": 0.003,
+          "signoz.gen_ai.usage.output_tokens.cost": 0.0015,
+          "signoz.gen_ai.usage.cache_read.input_tokens.cost": 0,
+          "signoz.gen_ai.usage.cache_write.input_tokens.cost": 0,
+          "signoz.gen_ai.usage.tokens.cost": 0.0045000000000000005
+        },
+        "ch_str": {
+          "gen_ai.request.model": "claude-sonnet-4-5-20250929"
+        }
+      }
+    },
+    "collector_new_log_lines": 0,
+    "collector_error_logs": [],
+    "metrics_delta": {
+      "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"grpc\"}": 1.0,
+      "otelcol_receiver_accepted_spans{receiver=\"otlp\",service_instance_id=\"c214b5d8-61f4-4bd8-8525-4b8e3ae1305b\",service_name=\"/signoz-otel-collector\",service_version=\"dev\",transport=\"http\"}": 11.0
+    }
+  }
+}

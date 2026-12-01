@@ -1,0 +1,245 @@
+name: ind-helicone
+
+services:
+  db:
+    image: postgres:17.4
+    container_name: ind-helicone-db
+    environment:
+      POSTGRES_DB: helicone_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: testpassword
+    ports:
+      - "127.0.0.1:45132:5432"
+    volumes:
+      - ind_helicone_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3.13.40
+    container_name: ind-helicone-clickhouse
+    ports:
+      - "127.0.0.1:45123:8123"
+      - "127.0.0.1:45190:9000"
+    volumes:
+      - ind_helicone_clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    environment:
+      CLICKHOUSE_DEFAULT_USER: default
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: ind-helicone-minio
+    ports:
+      - "127.0.0.1:45100:9000"
+      - "127.0.0.1:45101:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - ind_helicone_minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  minio-setup:
+    image: pgsty/mc:RELEASE.2026-09-16T00-00-00Z
+    container_name: ind-helicone-minio-setup
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set localminio http://minio:9000 minioadmin minioadmin;
+      /usr/bin/mc mb --ignore-existing localminio/request-response-storage;
+      /usr/bin/mc mb --ignore-existing localminio/prompt-body-storage;
+      /usr/bin/mc mb --ignore-existing localminio/hql-store;
+      exit 0;
+      "
+
+  migrations:
+    image: ind-helicone-migrations-img:local
+    container_name: ind-helicone-migrations
+    build:
+      context: ./upstream
+      dockerfile: docker/dockerfiles/dockerfile_migrations
+    depends_on:
+      db:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/helicone_test
+      FLYWAY_USER: postgres
+      FLYWAY_PASSWORD: testpassword
+      CLICKHOUSE_HOST: http://clickhouse:8123
+      CLICKHOUSE_USER: default
+    volumes:
+      - ./upstream/supabase:/app/supabase:ro
+      - ./upstream/clickhouse:/app/clickhouse:ro
+
+  postgrest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: ind-helicone-postgrest
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+    environment:
+      PGRST_DB_URI: postgres://postgres:testpassword@db:5432/helicone_test
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: postgres
+
+  jawn:
+    image: ind-helicone-jawn-img:local
+    container_name: ind-helicone-jawn
+    build:
+      context: ./upstream
+      dockerfile: ../Dockerfile.jawn
+    ports:
+      - "127.0.0.1:45185:8585"
+    depends_on:
+      db:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    environment:
+      PORT: "8585"
+      NEXT_PUBLIC_BETTER_AUTH: "true"
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_BUCKET_NAME: "request-response-storage"
+      S3_PROMPT_BUCKET_NAME: "prompt-body-storage"
+      S3_ENDPOINT_PUBLIC: http://127.0.0.1:45100
+      CLICKHOUSE_CREDS: |
+        {
+          "CLICKHOUSE_HOST": "http://clickhouse:8123",
+          "CLICKHOUSE_USER": "default",
+          "CLICKHOUSE_PASSWORD": "",
+          "CLICKHOUSE_HQL_USER": "hql_user",
+          "CLICKHOUSE_HQL_PASSWORD": ""
+        }
+      VERCEL_ENV: development
+      BETTER_AUTH_SECRET: local-test-secret-key
+      SUPABASE_DATABASE_URL: postgres://postgres:testpassword@db:5432/helicone_test
+      HELICONE_MANUAL_ACCESS_KEY: sk-helicone-rrrrrrr-xxxxxxx-vvvvvvv-wwwwwww
+      REQUEST_CACHE_KEY: "9984c295ec7d0f506b8af65e9d60773480eb0c9347a6bd8a2b08fb57b5117701"
+      REQUEST_CACHE_KEY_2: "9984c295ec7d0f506b8af65e9d60773480eb0c9347a6bd8a2b08fb57b5117701"
+
+  mock:
+    image: python:3.12-slim-bookworm
+    container_name: ind-helicone-mock
+    depends_on:
+      postgrest:
+        condition: service_started
+    ports:
+      - "127.0.0.1:45187:8787"
+      - "127.0.0.1:45188:8790"
+    volumes:
+      - ../../mock_anthropic.py:/tracecheck/mock_anthropic.py:ro
+      - ../../mock_openai.py:/tracecheck/mock_openai.py:ro
+      - ./mock_anthropic_realistic.py:/app/mock_anthropic_realistic.py:ro
+      - ./mock_sidecar.py:/app/mock_sidecar.py:ro
+    command: ["python3", "/app/mock_sidecar.py"]
+
+  worker-openai:
+    image: ind-helicone-worker-img:local
+    container_name: ind-helicone-worker-openai
+    build:
+      context: ./upstream
+      dockerfile: ../Dockerfile.worker
+    network_mode: "service:mock"
+    depends_on:
+      jawn:
+        condition: service_started
+      mock:
+        condition: service_started
+    environment:
+      PORT: "8787"
+      WORKER_TYPE: OPENAI_PROXY
+      WORKER_PORT: "8787"
+      INSPECTOR_PORT: "9229"
+      ENVIRONMENT: development
+      CLICKHOUSE_HOST: http://clickhouse:8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ""
+      VALHALLA_URL: http://jawn:8585
+      EU_VALHALLA_URL: http://jawn:8585
+      S3_ENDPOINT: http://minio:9000
+      STORAGE_URL: http://minio:9000
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_BUCKET_NAME: request-response-storage
+      S3_PROMPT_BUCKET_NAME: prompt-body-storage
+      S3_ENABLED: "true"
+      S3_REGION: us-west-2
+      SUPABASE_URL: http://127.0.0.1:45195
+      EU_SUPABASE_URL: http://127.0.0.1:45195
+      SUPABASE_SERVICE_ROLE_KEY: local-test-service-role
+      HELICONE_MANUAL_ACCESS_KEY: sk-helicone-rrrrrrr-xxxxxxx-vvvvvvv-wwwwwww
+
+  worker-anthropic:
+    image: ind-helicone-worker-img:local
+    container_name: ind-helicone-worker-anthropic
+    build:
+      context: ./upstream
+      dockerfile: ../Dockerfile.worker
+    network_mode: "service:mock"
+    depends_on:
+      worker-openai:
+        condition: service_started
+      jawn:
+        condition: service_started
+      mock:
+        condition: service_started
+    environment:
+      PORT: "8790"
+      WORKER_TYPE: ANTHROPIC_PROXY
+      WORKER_PORT: "8790"
+      INSPECTOR_PORT: "9230"
+      ENVIRONMENT: development
+      CLICKHOUSE_HOST: http://clickhouse:8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ""
+      VALHALLA_URL: http://jawn:8585
+      EU_VALHALLA_URL: http://jawn:8585
+      S3_ENDPOINT: http://minio:9000
+      STORAGE_URL: http://minio:9000
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_BUCKET_NAME: request-response-storage
+      S3_PROMPT_BUCKET_NAME: prompt-body-storage
+      S3_ENABLED: "true"
+      S3_REGION: us-west-2
+      SUPABASE_URL: http://127.0.0.1:45195
+      EU_SUPABASE_URL: http://127.0.0.1:45195
+      SUPABASE_SERVICE_ROLE_KEY: local-test-service-role
+      HELICONE_MANUAL_ACCESS_KEY: sk-helicone-rrrrrrr-xxxxxxx-vvvvvvv-wwwwwww
+
+volumes:
+  ind_helicone_postgres_data:
+    driver: local
+  ind_helicone_minio_data:
+    driver: local
+  ind_helicone_clickhouse_data:
+    driver: local

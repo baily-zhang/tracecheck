@@ -1,0 +1,883 @@
+{
+  "phase1_pre_flush": {
+    "synthetic": {
+      "zh_cut_2bytes": {
+        "meta": {
+          "trace_id": "62402855c2607da0c159657414e72290",
+          "orig_chars": 1000,
+          "orig_utf8_bytes": 3000
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2485,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {},
+          "spans": [
+            {
+              "name": "utf8.zh_cut_2bytes",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2052,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 2,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中��'",
+                  "tail_hex": "e4b8ade4b8adefbfbdefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2046-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "ade4b8ade4b8ade4b8ade4b8"
+        }
+      },
+      "zh_cut_1byte": {
+        "meta": {
+          "trace_id": "957141d207f458ca274b993a103618db",
+          "orig_chars": 1001,
+          "orig_utf8_bytes": 3001
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2483,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {},
+          "spans": [
+            {
+              "name": "utf8.zh_cut_1byte",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2050,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 1,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中中�'",
+                  "tail_hex": "e4b8ade4b8ade4b8adefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode byte 0xe4 in position 2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "b8ade4b8ade4b8ade4b8ade4"
+        }
+      },
+      "zh_exact_boundary": {
+        "meta": {
+          "trace_id": "760160e0a6971e5c998158f106038b31",
+          "orig_chars": 1002,
+          "orig_utf8_bytes": 3002
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2493,
+          "v1_raw_contains_fffd_bytes": false,
+          "v2_raw_contains_fffd_bytes": false,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {},
+          "spans": [
+            {
+              "name": "utf8.zh_exact_boundary",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2048,
+                  "has_replacement_char_U_FFFD": false,
+                  "fffd_count": 0,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中中中'",
+                  "tail_hex": "e4b8ade4b8ade4b8ade4b8ad",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": true
+        }
+      },
+      "emoji_cut_3bytes": {
+        "meta": {
+          "trace_id": "17cab519ecc8347e7f7c06f215e54283",
+          "orig_chars": 601,
+          "orig_utf8_bytes": 2401
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2491,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {},
+          "spans": [
+            {
+              "name": "utf8.emoji_cut_3bytes",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 515,
+                  "utf8_bytes": 2054,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 3,
+                  "tail_repr": "'😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀���'",
+                  "tail_hex": "9f9880efbfbdefbfbdefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2045-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "80f09f9880f09f9880f09f98"
+        }
+      },
+      "zh_json_prompt": {
+        "meta": {
+          "trace_id": "da6ca7df0a957924050888cf777af566",
+          "orig_chars": 2247,
+          "orig_utf8_bytes": 6675
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2487,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {},
+          "spans": [
+            {
+              "name": "utf8.zh_json_prompt",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 704,
+                  "utf8_bytes": 2052,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 2,
+                  "tail_repr": "'踪系统可观测性与链路追踪系统可观测性与链路追踪��'",
+                  "tail_hex": "e8bfbde8b8aaefbfbdefbfbd",
+                  "json_valid": false
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2046-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "bee8b7afe8bfbde8b8aae7b3"
+        }
+      }
+    },
+    "llm": {
+      "openllmetry": [
+        {
+          "sent": {
+            "trace_id": "1d5632170ef15552cc9a4f07ffed62ab",
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 1036,
+            "v1_raw_contains_fffd_bytes": false,
+            "v2_raw_contains_fffd_bytes": false,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {},
+            "spans": [
+              {
+                "name": "anthropic.messages.create",
+                "scope": "com.anthropic.sdk.python",
+                "token_attrs": {
+                  "gen_ai.request.max_tokens": {
+                    "intValue": "200"
+                  },
+                  "gen_ai.usage.input_tokens": {
+                    "intValue": "1954"
+                  },
+                  "gen_ai.usage.cache_write.input_tokens": {
+                    "intValue": "13"
+                  },
+                  "gen_ai.usage.cache_read.input_tokens": {
+                    "intValue": "1900"
+                  },
+                  "gen_ai.usage.output_tokens": {
+                    "intValue": "123"
+                  }
+                },
+                "long_attrs": {}
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1
+          }
+        },
+        {
+          "sent": {
+            "trace_id": "8823ee370e1c48169f57f36177c8b454",
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 3228,
+            "v1_raw_contains_fffd_bytes": false,
+            "v2_raw_contains_fffd_bytes": false,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {},
+            "spans": [
+              {
+                "name": "anthropic.chat",
+                "scope": "opentelemetry.instrumentation.anthropic",
+                "token_attrs": {
+                  "gen_ai.request.max_tokens": {
+                    "intValue": "200"
+                  },
+                  "gen_ai.usage.input_tokens": {
+                    "intValue": "1954"
+                  },
+                  "gen_ai.usage.output_tokens": {
+                    "intValue": "123"
+                  },
+                  "gen_ai.usage.total_tokens": {
+                    "intValue": "2077"
+                  },
+                  "gen_ai.usage.cache_read.input_tokens": {
+                    "intValue": "1900"
+                  },
+                  "gen_ai.usage.cache_creation.input_tokens": {
+                    "intValue": "13"
+                  }
+                },
+                "long_attrs": {
+                  "gen_ai.input.messages": {
+                    "chars": 2048,
+                    "utf8_bytes": 2048,
+                    "has_replacement_char_U_FFFD": false,
+                    "fffd_count": 0,
+                    "tail_repr": "'ef\\\\u89c2\\\\u6d4b\\\\u6027\\\\u8ff'",
+                    "tail_hex": "625c75363032375c75386666",
+                    "json_valid": false
+                  }
+                }
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1,
+            "proto_2048_field_valid_utf8": true
+          }
+        }
+      ],
+      "openinference": [
+        {
+          "sent": {
+            "trace_id": "e21729c871017957bf035269429a1db2",
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 6018,
+            "v1_raw_contains_fffd_bytes": true,
+            "v2_raw_contains_fffd_bytes": true,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {},
+            "spans": [
+              {
+                "name": "messages.create",
+                "scope": "openinference.instrumentation.anthropic",
+                "token_attrs": {
+                  "llm.token_count.prompt": {
+                    "intValue": "1954"
+                  },
+                  "llm.token_count.completion": {
+                    "intValue": "123"
+                  },
+                  "llm.token_count.prompt_details.cache_read": {
+                    "intValue": "1900"
+                  },
+                  "llm.token_count.prompt_details.cache_write": {
+                    "intValue": "13"
+                  },
+                  "llm.token_count.total": {
+                    "intValue": "2077"
+                  }
+                },
+                "long_attrs": {
+                  "input.value": {
+                    "chars": 754,
+                    "utf8_bytes": 2050,
+                    "has_replacement_char_U_FFFD": true,
+                    "fffd_count": 1,
+                    "tail_repr": "'需要关注属性截断与多字节字符编码边界问题。大模型�'",
+                    "tail_hex": "e5a4a7e6a8a1e59e8befbfbd",
+                    "json_valid": false
+                  },
+                  "llm.input_messages.1.message.content": {
+                    "chars": 684,
+                    "utf8_bytes": 2052,
+                    "has_replacement_char_U_FFFD": true,
+                    "fffd_count": 2,
+                    "tail_repr": "'字符编码边界问题。大模型可观测性追踪平台在处理��'",
+                    "tail_hex": "e5a484e79086efbfbdefbfbd",
+                    "json_valid": null
+                  }
+                }
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1,
+            "proto_2048_field_valid_utf8": false,
+            "proto_2048_field_decode_error": "'utf-8' codec can't decode byte 0xe5 in position 2047: unexpected end of data",
+            "proto_2048_field_tail_hex": "8082e5a4a7e6a8a1e59e8be5"
+          }
+        }
+      ]
+    }
+  },
+  "phase2_post_flush": {
+    "synthetic": {
+      "zh_cut_2bytes": {
+        "meta": {
+          "trace_id": "62402855c2607da0c159657414e72290",
+          "orig_chars": 1000,
+          "orig_utf8_bytes": 3000
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2483,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {
+            "inspectedBytes": "38255"
+          },
+          "spans": [
+            {
+              "name": "utf8.zh_cut_2bytes",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2052,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 2,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中��'",
+                  "tail_hex": "e4b8ade4b8adefbfbdefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2046-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "ade4b8ade4b8ade4b8ade4b8"
+        }
+      },
+      "zh_cut_1byte": {
+        "meta": {
+          "trace_id": "957141d207f458ca274b993a103618db",
+          "orig_chars": 1001,
+          "orig_utf8_bytes": 3001
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2481,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {
+            "inspectedBytes": "38255"
+          },
+          "spans": [
+            {
+              "name": "utf8.zh_cut_1byte",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2050,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 1,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中中�'",
+                  "tail_hex": "e4b8ade4b8ade4b8adefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode byte 0xe4 in position 2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "b8ade4b8ade4b8ade4b8ade4"
+        }
+      },
+      "zh_exact_boundary": {
+        "meta": {
+          "trace_id": "760160e0a6971e5c998158f106038b31",
+          "orig_chars": 1002,
+          "orig_utf8_bytes": 3002
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2491,
+          "v1_raw_contains_fffd_bytes": false,
+          "v2_raw_contains_fffd_bytes": false,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {
+            "inspectedBytes": "38255"
+          },
+          "spans": [
+            {
+              "name": "utf8.zh_exact_boundary",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 684,
+                  "utf8_bytes": 2048,
+                  "has_replacement_char_U_FFFD": false,
+                  "fffd_count": 0,
+                  "tail_repr": "'中中中中中中中中中中中中中中中中中中中中中中中中中'",
+                  "tail_hex": "e4b8ade4b8ade4b8ade4b8ad",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": true
+        }
+      },
+      "emoji_cut_3bytes": {
+        "meta": {
+          "trace_id": "17cab519ecc8347e7f7c06f215e54283",
+          "orig_chars": 601,
+          "orig_utf8_bytes": 2401
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2489,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {
+            "inspectedBytes": "38255"
+          },
+          "spans": [
+            {
+              "name": "utf8.emoji_cut_3bytes",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 515,
+                  "utf8_bytes": 2054,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 3,
+                  "tail_repr": "'😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀���'",
+                  "tail_hex": "9f9880efbfbdefbfbdefbfbd",
+                  "json_valid": null
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2045-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "80f09f9880f09f9880f09f98"
+        }
+      },
+      "zh_json_prompt": {
+        "meta": {
+          "trace_id": "da6ca7df0a957924050888cf777af566",
+          "orig_chars": 2247,
+          "orig_utf8_bytes": 6675
+        },
+        "readback": {
+          "v1_status": 200,
+          "v2_status": 200,
+          "v2_proto_status": 200,
+          "v2_proto_bytes": 2485,
+          "v1_raw_contains_fffd_bytes": true,
+          "v2_raw_contains_fffd_bytes": true,
+          "v2_proto_contains_e4b8_tail": false,
+          "v2_metrics": {
+            "inspectedBytes": "38255"
+          },
+          "spans": [
+            {
+              "name": "utf8.zh_json_prompt",
+              "scope": "utf8.probe",
+              "token_attrs": {
+                "gen_ai.usage.input_tokens": {
+                  "intValue": "1234"
+                },
+                "gen_ai.usage.output_tokens": {
+                  "intValue": "56"
+                }
+              },
+              "long_attrs": {
+                "gen_ai.prompt": {
+                  "chars": 704,
+                  "utf8_bytes": 2052,
+                  "has_replacement_char_U_FFFD": true,
+                  "fffd_count": 2,
+                  "tail_repr": "'踪系统可观测性与链路追踪系统可观测性与链路追踪��'",
+                  "tail_hex": "e8bfbde8b8aaefbfbdefbfbd",
+                  "json_valid": false
+                }
+              }
+            }
+          ],
+          "v2_batch_count": 0,
+          "v1_batch_count": 1,
+          "proto_2048_field_valid_utf8": false,
+          "proto_2048_field_decode_error": "'utf-8' codec can't decode bytes in position 2046-2047: unexpected end of data",
+          "proto_2048_field_tail_hex": "bee8b7afe8bfbde8b8aae7b3"
+        }
+      }
+    },
+    "llm": {
+      "openllmetry": [
+        {
+          "sent": {
+            "trace_id": "1d5632170ef15552cc9a4f07ffed62ab",
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 1034,
+            "v1_raw_contains_fffd_bytes": false,
+            "v2_raw_contains_fffd_bytes": false,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {
+              "inspectedBytes": "38255"
+            },
+            "spans": [
+              {
+                "name": "anthropic.messages.create",
+                "scope": "com.anthropic.sdk.python",
+                "token_attrs": {
+                  "gen_ai.request.max_tokens": {
+                    "intValue": "200"
+                  },
+                  "gen_ai.usage.input_tokens": {
+                    "intValue": "1954"
+                  },
+                  "gen_ai.usage.cache_write.input_tokens": {
+                    "intValue": "13"
+                  },
+                  "gen_ai.usage.cache_read.input_tokens": {
+                    "intValue": "1900"
+                  },
+                  "gen_ai.usage.output_tokens": {
+                    "intValue": "123"
+                  }
+                },
+                "long_attrs": {}
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1
+          }
+        },
+        {
+          "sent": {
+            "trace_id": "8823ee370e1c48169f57f36177c8b454",
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 3226,
+            "v1_raw_contains_fffd_bytes": false,
+            "v2_raw_contains_fffd_bytes": false,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {
+              "inspectedBytes": "38255"
+            },
+            "spans": [
+              {
+                "name": "anthropic.chat",
+                "scope": "opentelemetry.instrumentation.anthropic",
+                "token_attrs": {
+                  "gen_ai.request.max_tokens": {
+                    "intValue": "200"
+                  },
+                  "gen_ai.usage.input_tokens": {
+                    "intValue": "1954"
+                  },
+                  "gen_ai.usage.output_tokens": {
+                    "intValue": "123"
+                  },
+                  "gen_ai.usage.total_tokens": {
+                    "intValue": "2077"
+                  },
+                  "gen_ai.usage.cache_read.input_tokens": {
+                    "intValue": "1900"
+                  },
+                  "gen_ai.usage.cache_creation.input_tokens": {
+                    "intValue": "13"
+                  }
+                },
+                "long_attrs": {
+                  "gen_ai.input.messages": {
+                    "chars": 2048,
+                    "utf8_bytes": 2048,
+                    "has_replacement_char_U_FFFD": false,
+                    "fffd_count": 0,
+                    "tail_repr": "'ef\\\\u89c2\\\\u6d4b\\\\u6027\\\\u8ff'",
+                    "tail_hex": "625c75363032375c75386666",
+                    "json_valid": false
+                  }
+                }
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1,
+            "proto_2048_field_valid_utf8": true
+          }
+        }
+      ],
+      "openinference": [
+        {
+          "sent": {
+            "trace_id": "e21729c871017957bf035269429a1db2",
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic"
+          },
+          "readback": {
+            "v1_status": 200,
+            "v2_status": 200,
+            "v2_proto_status": 200,
+            "v2_proto_bytes": 6016,
+            "v1_raw_contains_fffd_bytes": true,
+            "v2_raw_contains_fffd_bytes": true,
+            "v2_proto_contains_e4b8_tail": false,
+            "v2_metrics": {
+              "inspectedBytes": "38255"
+            },
+            "spans": [
+              {
+                "name": "messages.create",
+                "scope": "openinference.instrumentation.anthropic",
+                "token_attrs": {
+                  "llm.token_count.prompt": {
+                    "intValue": "1954"
+                  },
+                  "llm.token_count.completion": {
+                    "intValue": "123"
+                  },
+                  "llm.token_count.prompt_details.cache_read": {
+                    "intValue": "1900"
+                  },
+                  "llm.token_count.prompt_details.cache_write": {
+                    "intValue": "13"
+                  },
+                  "llm.token_count.total": {
+                    "intValue": "2077"
+                  }
+                },
+                "long_attrs": {
+                  "input.value": {
+                    "chars": 754,
+                    "utf8_bytes": 2050,
+                    "has_replacement_char_U_FFFD": true,
+                    "fffd_count": 1,
+                    "tail_repr": "'需要关注属性截断与多字节字符编码边界问题。大模型�'",
+                    "tail_hex": "e5a4a7e6a8a1e59e8befbfbd",
+                    "json_valid": false
+                  },
+                  "llm.input_messages.1.message.content": {
+                    "chars": 684,
+                    "utf8_bytes": 2052,
+                    "has_replacement_char_U_FFFD": true,
+                    "fffd_count": 2,
+                    "tail_repr": "'字符编码边界问题。大模型可观测性追踪平台在处理��'",
+                    "tail_hex": "e5a484e79086efbfbdefbfbd",
+                    "json_valid": null
+                  }
+                }
+              }
+            ],
+            "v2_batch_count": 0,
+            "v1_batch_count": 1,
+            "proto_2048_field_valid_utf8": false,
+            "proto_2048_field_decode_error": "'utf-8' codec can't decode byte 0xe5 in position 2047: unexpected end of data",
+            "proto_2048_field_tail_hex": "8082e5a4a7e6a8a1e59e8be5"
+          }
+        }
+      ]
+    },
+    "traceql": {
+      "{resource.service.name=\"tempo-utf8-test\"}": {
+        "status": 200,
+        "matched_traces": 5,
+        "trace_ids": [
+          "da6ca7df0a957924050888cf777af566",
+          "17cab519ecc8347e7f7c06f215e54283",
+          "760160e0a6971e5c998158f106038b31",
+          "957141d207f458ca274b993a103618db",
+          "62402855c2607da0c159657414e72290"
+        ],
+        "metrics": {
+          "inspectedBytes": "104099",
+          "completedJobs": 3,
+          "totalJobs": 3
+        }
+      },
+      "{resource.service.name=~\"tempo-zh-llm-.*\"}": {
+        "status": 200,
+        "matched_traces": 3,
+        "trace_ids": [
+          "e21729c871017957bf035269429a1db2",
+          "1d5632170ef15552cc9a4f07ffed62ab",
+          "8823ee370e1c48169f57f36177c8b454"
+        ],
+        "metrics": {
+          "inspectedBytes": "104099",
+          "completedJobs": 3,
+          "totalJobs": 3
+        }
+      }
+    }
+  },
+  "blocks_ls": "OCI runtime exec failed: exec failed: unable to start container process: exec: \"sh\": executable file not found in $PATH\n",
+  "tempo_logs_tail": [
+    "level=warn ts=2026-12-01T06:08:18.680267836Z caller=rate_limited_logger.go:38 tenant=single-tenant msg=TRACE_TOO_LARGE max=5000000 traceSz=6051316 totalSize=6051316 trace=0f4de230ca348f3b16dcaf7b08b0fe4d insight=true",
+    "level=warn ts=2026-12-01T06:08:31.662449274Z caller=server.go:1247 method=/tempopb.BackendScheduler/Next duration=15.000174259s msg=gRPC err=\"rpc error: code = NotFound desc = no jobs found\"",
+    "level=error ts=2026-12-01T06:08:31.662899652Z caller=backendworker.go:543 msg=\"error calling scheduler\" err=\"rpc error: code = NotFound desc = no jobs found\" backoff=54.35933628s",
+    "level=info ts=2026-12-01T06:08:33.285422414Z caller=instance.go:652 tenant=single-tenant msg=\"opening newly completed block\" blockId=9341c76b-01c1-4669-9d20-f1e202b94f69",
+    "level=info ts=2026-12-01T06:08:33.285453581Z caller=instance.go:663 tenant=single-tenant msg=\"swapping wal block with newly completed block\"",
+    "level=info ts=2026-12-01T06:08:33.285523581Z caller=instance.go:704 tenant=single-tenant msg=\"completed block\" id=9341c76b-01c1-4669-9d20-f1e202b94f69",
+    "level=warn ts=2026-12-01T06:08:57.57096098Z caller=rate_limited_logger.go:38 msg=\"attributes truncated\" tenant=single-tenant total_truncated=1 max_size_bytes=2048 example_scope=span example_name=gen_ai.prompt example_field=value example_orig_size=3000",
+    "level=warn ts=2026-12-01T06:08:59.013089559Z caller=rate_limited_logger.go:38 msg=\"attributes truncated\" tenant=single-tenant total_truncated=1 max_size_bytes=2048 example_scope=span example_name=gen_ai.input.messages example_field=value example_orig_size=11810",
+    "level=warn ts=2026-12-01T06:09:00.4091192Z caller=rate_limited_logger.go:38 msg=\"attributes truncated\" tenant=single-tenant total_truncated=2 max_size_bytes=2048 example_scope=span example_name=input.value example_field=value example_orig_size=6099",
+    "level=info ts=2026-12-01T06:09:08.276560148Z caller=instance.go:652 tenant=single-tenant msg=\"opening newly completed block\" blockId=160a338f-bfdf-4ef7-9b02-94a97b3dc7f5",
+    "level=info ts=2026-12-01T06:09:08.276634315Z caller=instance.go:663 tenant=single-tenant msg=\"swapping wal block with newly completed block\"",
+    "level=info ts=2026-12-01T06:09:08.276799566Z caller=instance.go:704 tenant=single-tenant msg=\"completed block\" id=160a338f-bfdf-4ef7-9b02-94a97b3dc7f5",
+    "level=warn ts=2026-12-01T06:09:44.423441359Z caller=server.go:1247 method=/tempopb.BackendScheduler/Next duration=15.002236674s msg=gRPC err=\"rpc error: code = NotFound desc = no jobs found\"",
+    "level=error ts=2026-12-01T06:09:44.42374982Z caller=backendworker.go:543 msg=\"error calling scheduler\" err=\"rpc error: code = NotFound desc = no jobs found\" backoff=59.903090811s"
+  ]
+}

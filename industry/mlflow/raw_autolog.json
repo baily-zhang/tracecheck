@@ -1,0 +1,3523 @@
+{
+  "mlflow_version": "3.18.0",
+  "runs": [
+    {
+      "label": "anthropic",
+      "provider": "anthropic",
+      "extra_env": {},
+      "versions": {
+        "mlflow": "3.18.0",
+        "anthropic": "2.15.0",
+        "opentelemetry-sdk": "1.45.2"
+      },
+      "stderr_tail": "12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-create_stream/thinking' does not exist. Creating a new experiment.\n2026/12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-create/cache_write_1h' does not exist. Creating a new experiment.\n2026/12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-create/cache_write_mixed' does not exist. Creating a new experiment.\n2026/12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-create_stream/cache_write_1h' does not exist. Creating a new experiment.\n2026/12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-async_create/cache_read' does not exist. Creating a new experiment.\n2026/12/01 01:09:05 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-1796105334983-async_create_stream/cumulative' does not exist. Creating a new experiment.",
+      "cases": [
+        {
+          "case": "create/cache_write",
+          "scenario": "cache_write",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 1900,
+            "cache_creation_1h": 0,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.008901
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.008901,
+          "traces": [
+            {
+              "trace_id": "tr-a7367711d369d8477c408bf6f0b3fd7b",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.007236, \"output_cost\": 0.001665, \"total_cost\": 0.008901000000000001}",
+                "mlflow.trace.sizeBytes": "12533",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12533, \"num_spans\": 1, \"max\": 10390, \"p25\": 10390, \"p50\": 10390, \"p75\": 10390}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_1\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequence..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "5a54c9e0ac4df3b0",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900
+                  },
+                  "cost": {
+                    "input_cost": 0.007236,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.008901000000000001
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-a7367711d369d8477c408bf6f0b3fd7b",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.007236,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.008901000000000001
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_read",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00258675,
+          "traces": [
+            {
+              "trace_id": "tr-46d6d671884ad9b8556a5084f9bcc9af",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1954,
+                "output_tokens": 123,
+                "total_tokens": 2077,
+                "cache_read_input_tokens": 1900,
+                "cache_creation_input_tokens": 13
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+                "mlflow.trace.sizeBytes": "12535",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1954, \"output_tokens\": 123, \"total_tokens\": 2077, \"cache_read_input_tokens\": 1900, \"cache_creation_input_tokens\": 13}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12535, \"num_spans\": 1, \"max\": 10391, \"p25\": 10391, \"p50\": 10391, \"p75\": 10391}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_2\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequence..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "2893b5faeb3a3a95",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1954,
+                    "output_tokens": 123,
+                    "total_tokens": 2077,
+                    "cache_read_input_tokens": 1900,
+                    "cache_creation_input_tokens": 13
+                  },
+                  "cost": {
+                    "input_cost": 0.00074175,
+                    "output_cost": 0.001845,
+                    "total_cost": 0.00258675
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-46d6d671884ad9b8556a5084f9bcc9af",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1954,
+                      "output_tokens": 123,
+                      "total_tokens": 2077,
+                      "cache_read_input_tokens": 1900,
+                      "cache_creation_input_tokens": 13
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00074175,
+                      "output_cost": 0.001845,
+                      "total_cost": 0.00258675
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/output_only",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-6763c54c93f56fdbbba3302670d9c48b",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x1142602f0>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10906",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10906, \"num_spans\": 1, \"max\": 9729, \"p25\": 9729, \"p50\": 9729, \"p75\": 9729}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "9e1fb513178b0c09",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-6763c54c93f56fdbbba3302670d9c48b",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-d7a13bb784cabbb84c8082a70d2e5554",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x1145bde50>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10905",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10905, \"num_spans\": 1, \"max\": 9728, \"p25\": 9728, \"p50\": 9728, \"p75\": 9728}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "d8a7d02339b91fe6",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-d7a13bb784cabbb84c8082a70d2e5554",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "stream_helper/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 0,
+          "stored_spans": 0,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": []
+        },
+        {
+          "case": "create/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 29,
+            "regular_input": 29,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 0,
+            "output_tokens": 800,
+            "reasoning_tokens": 650,
+            "total_tokens": 829,
+            "cost_usd": 0.012087
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total_tokens": 829,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.012087,
+          "traces": [
+            {
+              "trace_id": "tr-07d6acd88320819bb8d8e35366ccdc2f",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 29,
+                "output_tokens": 800,
+                "total_tokens": 829,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 8.7e-05, \"output_cost\": 0.012, \"total_cost\": 0.012087}",
+                "mlflow.trace.sizeBytes": "12834",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 2000, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assis...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 29, \"output_tokens\": 800, \"total_tokens\": 829, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12834, \"num_spans\": 1, \"max\": 10572, \"p25\": 10572, \"p50\": 10572, \"p75\": 10572}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_6\", \"container\": null, \"content\": [{\"signature\": \"mock-signature\", \"thinking\": \"Let me think step by step.\", \"type\": \"thinking\"}, {\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-so..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "8a2071b89ac44545",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 29,
+                    "output_tokens": 800,
+                    "total_tokens": 829,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 8.7e-05,
+                    "output_cost": 0.012,
+                    "total_cost": 0.012087
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-07d6acd88320819bb8d8e35366ccdc2f",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 29,
+                      "output_tokens": 800,
+                      "total_tokens": 829,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 8.7e-05,
+                      "output_cost": 0.012,
+                      "total_cost": 0.012087
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 29,
+            "regular_input": 29,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 0,
+            "output_tokens": 800,
+            "reasoning_tokens": 650,
+            "total_tokens": 829,
+            "cost_usd": 0.012087
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-05ffb1a54c8315693f6667802f350b43",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x1145c7130>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10968",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 2000, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10968, \"num_spans\": 1, \"max\": 9791, \"p25\": 9791, \"p50\": 9791, \"p75\": 9791}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "dc2d6f31e8b0d4f5",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-05ffb1a54c8315693f6667802f350b43",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_write_1h",
+          "scenario": "cache_write_1h",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 1900,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.013176
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 1900
+          },
+          "stored_cost_sum": 0.013176,
+          "traces": [
+            {
+              "trace_id": "tr-1e9a971a97610db75776713a6ef8254e",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900,
+                "cache_creation_input_tokens_above_1hr": 1900
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.011511, \"output_cost\": 0.001665, \"total_cost\": 0.013176}",
+                "mlflow.trace.sizeBytes": "12784",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900, \"cache_creation_input_tokens_above_1hr\": 1900}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12784, \"num_spans\": 1, \"max\": 10526, \"p25\": 10526, \"p50\": 10526, \"p75\": 10526}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_8\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequence..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "ae817aa2fb4e633d",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900,
+                    "cache_creation_input_tokens_above_1hr": 1900
+                  },
+                  "cost": {
+                    "input_cost": 0.011511,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.013176
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-1e9a971a97610db75776713a6ef8254e",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900,
+                      "cache_creation_input_tokens_above_1hr": 1900
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.011511,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.013176
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_write_mixed",
+          "scenario": "cache_write_mixed",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 400,
+            "cache_creation_1h": 1500,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.012276
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 1500
+          },
+          "stored_cost_sum": 0.012276,
+          "traces": [
+            {
+              "trace_id": "tr-cfe4baf0af750023f16920345b9119b1",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900,
+                "cache_creation_input_tokens_above_1hr": 1500
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.010611, \"output_cost\": 0.001665, \"total_cost\": 0.012276}",
+                "mlflow.trace.sizeBytes": "12791",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900, \"cache_creation_input_tokens_above_1hr\": 1500}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12791, \"num_spans\": 1, \"max\": 10531, \"p25\": 10531, \"p50\": 10531, \"p75\": 10531}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_9\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequence..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "48b765a770c60911",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900,
+                    "cache_creation_input_tokens_above_1hr": 1500
+                  },
+                  "cost": {
+                    "input_cost": 0.010611,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.012276
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-cfe4baf0af750023f16920345b9119b1",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900,
+                      "cache_creation_input_tokens_above_1hr": 1500
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.010611,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.012276
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/cache_write_1h",
+          "scenario": "cache_write_1h",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 1900,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.013176
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-557aef67a9a37357761066742392a3d0",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x1146a1650>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10926",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10926, \"num_spans\": 1, \"max\": 9749, \"p25\": 9749, \"p50\": 9749, \"p75\": 9749}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "6e61d85f1d0b245c",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-557aef67a9a37357761066742392a3d0",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_create/cache_read",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00258675,
+          "traces": [
+            {
+              "trace_id": "tr-ca09857d3a5beb024360f449b0d264ea",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1954,
+                "output_tokens": 123,
+                "total_tokens": 2077,
+                "cache_read_input_tokens": 1900,
+                "cache_creation_input_tokens": 13
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+                "mlflow.trace.sizeBytes": "12548",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1954, \"output_tokens\": 123, \"total_tokens\": 2077, \"cache_read_input_tokens\": 1900, \"cache_creation_input_tokens\": 13}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12548, \"num_spans\": 1, \"max\": 10397, \"p25\": 10397, \"p50\": 10397, \"p75\": 10397}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_11\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncMessages.create",
+                  "span_id": "17bc763e6369e592",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1954,
+                    "output_tokens": 123,
+                    "total_tokens": 2077,
+                    "cache_read_input_tokens": 1900,
+                    "cache_creation_input_tokens": 13
+                  },
+                  "cost": {
+                    "input_cost": 0.00074175,
+                    "output_cost": 0.001845,
+                    "total_cost": 0.00258675
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-ca09857d3a5beb024360f449b0d264ea",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1954,
+                      "output_tokens": 123,
+                      "total_tokens": 2077,
+                      "cache_read_input_tokens": 1900,
+                      "cache_creation_input_tokens": 13
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00074175,
+                      "output_cost": 0.001845,
+                      "total_cost": 0.00258675
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_create_stream/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-1426f082b23c08092e15a98a25753fb7",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.AsyncStream object at 0x11443bcb0>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10930",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10930, \"num_spans\": 1, \"max\": 9738, \"p25\": 9738, \"p50\": 9738, \"p75\": 9738}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncMessages.create",
+                  "span_id": "cfa9c4d0cab527e2",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-1426f082b23c08092e15a98a25753fb7",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "anthropic_nosdk_otel",
+      "provider": "anthropic",
+      "extra_env": {
+        "ANTHROPIC_OPEN_TELEMETRY": "false"
+      },
+      "versions": {
+        "mlflow": "3.18.0",
+        "anthropic": "2.15.0",
+        "opentelemetry-sdk": "1.45.2"
+      },
+      "stderr_tail": "fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-create_stream/thinking' does not exist. Creating a new experiment.\n2026/12/01 01:09:08 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-create/cache_write_1h' does not exist. Creating a new experiment.\n2026/12/01 01:09:08 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-create/cache_write_mixed' does not exist. Creating a new experiment.\n2026/12/01 01:09:09 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-create_stream/cache_write_1h' does not exist. Creating a new experiment.\n2026/12/01 01:09:09 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-async_create/cache_read' does not exist. Creating a new experiment.\n2026/12/01 01:09:09 INFO mlflow.tracking.fluent: Experiment with name 'autolog-anth-nosdk-1796105334983-async_create_stream/cumulative' does not exist. Creating a new experiment.",
+      "cases": [
+        {
+          "case": "create/cache_write",
+          "scenario": "cache_write",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 1900,
+            "cache_creation_1h": 0,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.008901
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.008901,
+          "traces": [
+            {
+              "trace_id": "tr-7895c407f0da8b28101f7256fe3b94a0",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.007236, \"output_cost\": 0.001665, \"total_cost\": 0.008901000000000001}",
+                "mlflow.trace.sizeBytes": "12535",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12535, \"num_spans\": 1, \"max\": 10391, \"p25\": 10391, \"p50\": 10391, \"p75\": 10391}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_13\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "2a38ef64eade83e0",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900
+                  },
+                  "cost": {
+                    "input_cost": 0.007236,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.008901000000000001
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-7895c407f0da8b28101f7256fe3b94a0",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.007236,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.008901000000000001
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_read",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00258675,
+          "traces": [
+            {
+              "trace_id": "tr-a7890afc4a9d02c71177f637184639e3",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1954,
+                "output_tokens": 123,
+                "total_tokens": 2077,
+                "cache_read_input_tokens": 1900,
+                "cache_creation_input_tokens": 13
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+                "mlflow.trace.sizeBytes": "12537",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1954, \"output_tokens\": 123, \"total_tokens\": 2077, \"cache_read_input_tokens\": 1900, \"cache_creation_input_tokens\": 13}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12537, \"num_spans\": 1, \"max\": 10392, \"p25\": 10392, \"p50\": 10392, \"p75\": 10392}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_14\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "da1687e8d91d4c50",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1954,
+                    "output_tokens": 123,
+                    "total_tokens": 2077,
+                    "cache_read_input_tokens": 1900,
+                    "cache_creation_input_tokens": 13
+                  },
+                  "cost": {
+                    "input_cost": 0.00074175,
+                    "output_cost": 0.001845,
+                    "total_cost": 0.00258675
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-a7890afc4a9d02c71177f637184639e3",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1954,
+                      "output_tokens": 123,
+                      "total_tokens": 2077,
+                      "cache_read_input_tokens": 1900,
+                      "cache_creation_input_tokens": 13
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00074175,
+                      "output_cost": 0.001845,
+                      "total_cost": 0.00258675
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/output_only",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-d558e94f2118022a8d2b6e00ee391f67",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x1161e82f0>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10906",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10906, \"num_spans\": 1, \"max\": 9729, \"p25\": 9729, \"p50\": 9729, \"p75\": 9729}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "32e2746e9bbc060e",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-d558e94f2118022a8d2b6e00ee391f67",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-45023f1edf029f6f76e523f0efb5f043",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x11653de50>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10905",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10905, \"num_spans\": 1, \"max\": 9728, \"p25\": 9728, \"p50\": 9728, \"p75\": 9728}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "d2e7c4113ceee700",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-45023f1edf029f6f76e523f0efb5f043",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "stream_helper/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 0,
+          "stored_spans": 0,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": []
+        },
+        {
+          "case": "create/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 29,
+            "regular_input": 29,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 0,
+            "output_tokens": 800,
+            "reasoning_tokens": 650,
+            "total_tokens": 829,
+            "cost_usd": 0.012087
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total_tokens": 829,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.012087,
+          "traces": [
+            {
+              "trace_id": "tr-7417d7fa13b0c5e857d783c6b36fc77b",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 29,
+                "output_tokens": 800,
+                "total_tokens": 829,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 8.7e-05, \"output_cost\": 0.012, \"total_cost\": 0.012087}",
+                "mlflow.trace.sizeBytes": "12836",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 2000, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assis...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 29, \"output_tokens\": 800, \"total_tokens\": 829, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12836, \"num_spans\": 1, \"max\": 10573, \"p25\": 10573, \"p50\": 10573, \"p75\": 10573}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_18\", \"container\": null, \"content\": [{\"signature\": \"mock-signature\", \"thinking\": \"Let me think step by step.\", \"type\": \"thinking\"}, {\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-s..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "0b60ba808f8912a1",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 29,
+                    "output_tokens": 800,
+                    "total_tokens": 829,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 8.7e-05,
+                    "output_cost": 0.012,
+                    "total_cost": 0.012087
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-7417d7fa13b0c5e857d783c6b36fc77b",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 29,
+                      "output_tokens": 800,
+                      "total_tokens": 829,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 8.7e-05,
+                      "output_cost": 0.012,
+                      "total_cost": 0.012087
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 29,
+            "regular_input": 29,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 0,
+            "output_tokens": 800,
+            "reasoning_tokens": 650,
+            "total_tokens": 829,
+            "cost_usd": 0.012087
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-d5e08e2bc5e235a4b306bdfe6eafd05c",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x116547130>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10968",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 2000, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10968, \"num_spans\": 1, \"max\": 9791, \"p25\": 9791, \"p50\": 9791, \"p75\": 9791}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "91e1c5a3e79b9c08",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-d5e08e2bc5e235a4b306bdfe6eafd05c",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_write_1h",
+          "scenario": "cache_write_1h",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 1900,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.013176
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 1900
+          },
+          "stored_cost_sum": 0.013176,
+          "traces": [
+            {
+              "trace_id": "tr-9ceb1f9a41f0fabed038cf077a814adb",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900,
+                "cache_creation_input_tokens_above_1hr": 1900
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.011511, \"output_cost\": 0.001665, \"total_cost\": 0.013176}",
+                "mlflow.trace.sizeBytes": "12786",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900, \"cache_creation_input_tokens_above_1hr\": 1900}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12786, \"num_spans\": 1, \"max\": 10527, \"p25\": 10527, \"p50\": 10527, \"p75\": 10527}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_20\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "c4d0740c47f47226",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900,
+                    "cache_creation_input_tokens_above_1hr": 1900
+                  },
+                  "cost": {
+                    "input_cost": 0.011511,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.013176
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-9ceb1f9a41f0fabed038cf077a814adb",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900,
+                      "cache_creation_input_tokens_above_1hr": 1900
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.011511,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.013176
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create/cache_write_mixed",
+          "scenario": "cache_write_mixed",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 400,
+            "cache_creation_1h": 1500,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.012276
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_input_tokens_above_1hr": 1500
+          },
+          "stored_cost_sum": 0.012276,
+          "traces": [
+            {
+              "trace_id": "tr-8ec929da7221db1c4f4a7c435aad68ed",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1937,
+                "output_tokens": 111,
+                "total_tokens": 2048,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 1900,
+                "cache_creation_input_tokens_above_1hr": 1500
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.010611, \"output_cost\": 0.001665, \"total_cost\": 0.012276}",
+                "mlflow.trace.sizeBytes": "12793",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1937, \"output_tokens\": 111, \"total_tokens\": 2048, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 1900, \"cache_creation_input_tokens_above_1hr\": 1500}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12793, \"num_spans\": 1, \"max\": 10532, \"p25\": 10532, \"p50\": 10532, \"p75\": 10532}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_21\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "259d6022c8f25060",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1937,
+                    "output_tokens": 111,
+                    "total_tokens": 2048,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 1900,
+                    "cache_creation_input_tokens_above_1hr": 1500
+                  },
+                  "cost": {
+                    "input_cost": 0.010611,
+                    "output_cost": 0.001665,
+                    "total_cost": 0.012276
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-8ec929da7221db1c4f4a7c435aad68ed",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1937,
+                      "output_tokens": 111,
+                      "total_tokens": 2048,
+                      "cache_read_input_tokens": 0,
+                      "cache_creation_input_tokens": 1900,
+                      "cache_creation_input_tokens_above_1hr": 1500
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.010611,
+                      "output_cost": 0.001665,
+                      "total_cost": 0.012276
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "create_stream/cache_write_1h",
+          "scenario": "cache_write_1h",
+          "error": null,
+          "truth": {
+            "input_tokens": 1937,
+            "regular_input": 37,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 1900,
+            "cache_creation_5m": 0,
+            "cache_creation_1h": 1900,
+            "output_tokens": 111,
+            "reasoning_tokens": 0,
+            "total_tokens": 2048,
+            "cost_usd": 0.013176
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-1a7ee4e68846c3bbc464b5208d4eef46",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.Stream object at 0x116629650>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10926",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10926, \"num_spans\": 1, \"max\": 9749, \"p25\": 9749, \"p50\": 9749, \"p75\": 9749}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Messages.create",
+                  "span_id": "5484029900596c59",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-1a7ee4e68846c3bbc464b5208d4eef46",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_create/cache_read",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00258675,
+          "traces": [
+            {
+              "trace_id": "tr-ad1e4fd79be4f75118bad9fe0eff54b1",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 1954,
+                "output_tokens": 123,
+                "total_tokens": 2077,
+                "cache_read_input_tokens": 1900,
+                "cache_creation_input_tokens": 13
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00074175, \"output_cost\": 0.001845, \"total_cost\": 0.00258675}",
+                "mlflow.trace.sizeBytes": "12548",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assist...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 1954, \"output_tokens\": 123, \"total_tokens\": 2077, \"cache_read_input_tokens\": 1900, \"cache_creation_input_tokens\": 13}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12548, \"num_spans\": 1, \"max\": 10397, \"p25\": 10397, \"p50\": 10397, \"p75\": 10397}",
+                "mlflow.traceOutputs": "{\"id\": \"msg_mock_23\", \"container\": null, \"content\": [{\"citations\": null, \"text\": \"mock reply\", \"type\": \"text\"}], \"diagnostics\": null, \"model\": \"claude-sonnet-4-5\", \"role\": \"assistant\", \"stop_details\": null, \"stop_reason\": \"end_turn\", \"stop_sequenc..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncMessages.create",
+                  "span_id": "0f50be27e72664e5",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 1954,
+                    "output_tokens": 123,
+                    "total_tokens": 2077,
+                    "cache_read_input_tokens": 1900,
+                    "cache_creation_input_tokens": 13
+                  },
+                  "cost": {
+                    "input_cost": 0.00074175,
+                    "output_cost": 0.001845,
+                    "total_cost": 0.00258675
+                  },
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-ad1e4fd79be4f75118bad9fe0eff54b1",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 1954,
+                      "output_tokens": 123,
+                      "total_tokens": 2077,
+                      "cache_read_input_tokens": 1900,
+                      "cache_creation_input_tokens": 13
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00074175,
+                      "output_cost": 0.001845,
+                      "total_cost": 0.00258675
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_create_stream/cumulative",
+          "scenario": "cache_read",
+          "error": null,
+          "truth": {
+            "input_tokens": 1954,
+            "regular_input": 41,
+            "cache_read_input_tokens": 1900,
+            "cache_creation_input_tokens": 13,
+            "cache_creation_5m": 13,
+            "cache_creation_1h": 0,
+            "output_tokens": 123,
+            "reasoning_tokens": 0,
+            "total_tokens": 2077,
+            "cost_usd": 0.00258675
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-6d64f0e5712385c2354f3a325bc6cb89",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "\"<anthropic.AsyncStream object at 0x1163b5be0>\"",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "10930",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"max_tokens\": 200, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"model\": \"claude-sonnet-4-5\", \"stream\": true, \"system\": [{\"type\": \"text\", \"text\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are ...",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 10930, \"num_spans\": 1, \"max\": 9738, \"p25\": 9738, \"p50\": 9738, \"p75\": 9738}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncMessages.create",
+                  "span_id": "04d0bc8281c30cea",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "claude-sonnet-4-5",
+                  "provider": "anthropic",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-6d64f0e5712385c2354f3a325bc6cb89",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "mlflow.message.format": "anthropic",
+                    "mlflow.llm.model": "claude-sonnet-4-5",
+                    "mlflow.llm.provider": "anthropic",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "openai",
+      "provider": "openai",
+      "extra_env": {},
+      "versions": {
+        "mlflow": "3.18.0",
+        "openai": "3.61.0",
+        "opentelemetry-sdk": "1.45.2"
+      },
+      "stderr_tail": "a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-responses/cached' does not exist. Creating a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-responses/reasoning' does not exist. Creating a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-responses_stream/cached' does not exist. Creating a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-responses_stream/reasoning' does not exist. Creating a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-async_chat/cached' does not exist. Creating a new experiment.\n2026/12/01 01:09:19 INFO mlflow.tracking.fluent: Experiment with name 'autolog-oai-1796105334983-async_chat_stream_usage/cached' does not exist. Creating a new experiment.",
+      "cases": [
+        {
+          "case": "chat/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-ebfe4caefbfac3c3b30e86699ecc2b3a",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "12058",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12058, \"num_spans\": 1, \"max\": 10557, \"p25\": 10557, \"p50\": 10557, \"p75\": 10557}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-1\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], \"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Completions",
+                  "span_id": "9aba0ed6d45cc52b",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-ebfe4caefbfac3c3b30e86699ecc2b3a",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "chat/reasoning",
+          "scenario": "reasoning",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00915,
+          "traces": [
+            {
+              "trace_id": "tr-cd032d21b72004e3b5300ad9b68cdff2",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020,
+                "cache_read_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "12053",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020, \"cache_read_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12053, \"num_spans\": 1, \"max\": 10557, \"p25\": 10557, \"p50\": 10557, \"p75\": 10557}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-2\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], \"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Completions",
+                  "span_id": "faa32547dcc89820",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020,
+                    "cache_read_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-cd032d21b72004e3b5300ad9b68cdff2",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020,
+                      "cache_read_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "chat_stream_usage/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-8492aee9f42d9170299054321c0a063d",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "15150",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 15150, \"num_spans\": 1, \"max\": 13650, \"p25\": 13650, \"p50\": 13650, \"p75\": 13650}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-3\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], \"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Completions",
+                  "span_id": "eee82047c6372658",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-8492aee9f42d9170299054321c0a063d",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "chat_stream_usage/reasoning",
+          "scenario": "reasoning",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00915,
+          "traces": [
+            {
+              "trace_id": "tr-f3fb3b7451b0daee1e271e5ea379bc74",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020,
+                "cache_read_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "15144",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020, \"cache_read_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 15144, \"num_spans\": 1, \"max\": 13648, \"p25\": 13648, \"p50\": 13648, \"p75\": 13648}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-4\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], \"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Completions",
+                  "span_id": "f5bc054cb820b5d7",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020,
+                    "cache_read_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-f3fb3b7451b0daee1e271e5ea379bc74",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020,
+                      "cache_read_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "chat_stream_no_usage/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0,
+            "no_usage": true
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": [
+            {
+              "trace_id": "tr-23f280be5d9d194c9d05ddafd0fd0baa",
+              "state": "OK",
+              "token_usage": null,
+              "trace_metadata": {
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-5\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], \"...",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.sizeBytes": "13630",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 13630, \"num_spans\": 1, \"max\": 12268, \"p25\": 12268, \"p50\": 12268, \"p75\": 12268}",
+                "mlflow.user": "blithe"
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Completions",
+                  "span_id": "91546fc8ed737c84",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": null,
+                  "cost": null,
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-23f280be5d9d194c9d05ddafd0fd0baa",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.spanLogLevel": 20
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "responses/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-b5e0efe894f3025f66f2226d56c723a7",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "22299",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"instructions\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistan...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 22299, \"num_spans\": 1, \"max\": 19806, \"p25\": 19806, \"p50\": 19806, \"p75\": 19806}",
+                "mlflow.traceOutputs": "{\"id\": \"resp_6\", \"access_programs\": null, \"created_at\": 1796105359.0, \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"model\": \"gpt-5\", \"object\": \"response\", \"output\": [{\"id\": \"msg_mock\", \"content\": [{\"annotations\"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Responses",
+                  "span_id": "242369b50727b81e",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-b5e0efe894f3025f66f2226d56c723a7",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "responses/reasoning",
+          "scenario": "reasoning",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00915,
+          "traces": [
+            {
+              "trace_id": "tr-4c25470ee9a008f0d775ba1ff431e873",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020,
+                "cache_read_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "22294",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"instructions\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistan...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020, \"cache_read_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 22294, \"num_spans\": 1, \"max\": 19806, \"p25\": 19806, \"p50\": 19806, \"p75\": 19806}",
+                "mlflow.traceOutputs": "{\"id\": \"resp_7\", \"access_programs\": null, \"created_at\": 1796105359.0, \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"model\": \"gpt-5\", \"object\": \"response\", \"output\": [{\"id\": \"msg_mock\", \"content\": [{\"annotations\"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Responses",
+                  "span_id": "0d53b04001bd5c57",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020,
+                    "cache_read_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-4c25470ee9a008f0d775ba1ff431e873",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020,
+                      "cache_read_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "responses_stream/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-cc491acc1df842b4d13cc092f3f5bde1",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "25735",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"instructions\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistan...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 25735, \"num_spans\": 1, \"max\": 23242, \"p25\": 23242, \"p50\": 23242, \"p75\": 23242}",
+                "mlflow.traceOutputs": "{\"id\": \"resp_8\", \"access_programs\": null, \"created_at\": 1796105359.0, \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"model\": \"gpt-5\", \"object\": \"response\", \"output\": [{\"id\": \"msg_mock\", \"content\": [{\"annotations\"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Responses",
+                  "span_id": "2ac22ff1061bb010",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-cc491acc1df842b4d13cc092f3f5bde1",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "responses_stream/reasoning",
+          "scenario": "reasoning",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.00915,
+          "traces": [
+            {
+              "trace_id": "tr-266d1d65cf0637d573ede6c86ecb62a2",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020,
+                "cache_read_input_tokens": 0
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "25728",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"instructions\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistan...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020, \"cache_read_input_tokens\": 0}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 25728, \"num_spans\": 1, \"max\": 23240, \"p25\": 23240, \"p50\": 23240, \"p75\": 23240}",
+                "mlflow.traceOutputs": "{\"id\": \"resp_9\", \"access_programs\": null, \"created_at\": 1796105359.0, \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"model\": \"gpt-5\", \"object\": \"response\", \"output\": [{\"id\": \"msg_mock\", \"content\": [{\"annotations\"..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "Responses",
+                  "span_id": "ec6f1ec83fc9efdf",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020,
+                    "cache_read_input_tokens": 0
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-266d1d65cf0637d573ede6c86ecb62a2",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020,
+                      "cache_read_input_tokens": 0
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_chat/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-a0694a8ff1dd470759f8faf8d9f828af",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "12068",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 12068, \"num_spans\": 1, \"max\": 10563, \"p25\": 10563, \"p50\": 10563, \"p75\": 10563}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-10\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], ..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncCompletions",
+                  "span_id": "24384bf9f92a8e5f",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-a0694a8ff1dd470759f8faf8d9f828af",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_chat_stream_usage/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 1,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0033475,
+          "traces": [
+            {
+              "trace_id": "tr-5dd81bbd3c4e52de9db55fd5012ef868",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "15165",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful assistant....",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 15165, \"num_spans\": 1, \"max\": 13661, \"p25\": 13661, \"p50\": 13661, \"p75\": 13661}",
+                "mlflow.traceOutputs": "{\"id\": \"chatcmpl-11\", \"choices\": [{\"finish_reason\": \"stop\", \"index\": 0, \"logprobs\": null, \"message\": {\"content\": \"mock reply\", \"refusal\": null, \"role\": \"assistant\", \"annotations\": null, \"audio\": null, \"function_call\": null, \"tool_calls\": null}}], ..."
+              },
+              "span_count": 1,
+              "spans": [
+                {
+                  "name": "AsyncCompletions",
+                  "span_id": "a172fd8ec99e45f2",
+                  "parent_id": null,
+                  "span_type": "CHAT_MODEL",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gpt-5",
+                  "provider": null,
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-5dd81bbd3c4e52de9db55fd5012ef868",
+                    "mlflow.spanType": "CHAT_MODEL",
+                    "model": "gpt-5",
+                    "mlflow.message.format": "openai",
+                    "mlflow.llm.model": "gpt-5",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "gemini",
+      "provider": "gemini",
+      "extra_env": {},
+      "versions": {
+        "mlflow": "3.18.0",
+        "google-genai": "3.6.1",
+        "opentelemetry-sdk": "1.45.2"
+      },
+      "stderr_tail": "2026/12/01 01:09:30 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-generate/cached' does not exist. Creating a new experiment.\n2026/12/01 01:09:30 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-generate/thinking' does not exist. Creating a new experiment.\n2026/12/01 01:09:31 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-stream/cached' does not exist. Creating a new experiment.\n2026/12/01 01:09:31 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-stream/thinking' does not exist. Creating a new experiment.\n2026/12/01 01:09:31 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-async_generate/thinking' does not exist. Creating a new experiment.\n2026/12/01 01:09:31 INFO mlflow.tracking.fluent: Experiment with name 'autolog-gem-1796105334983-async_stream/thinking' does not exist. Creating a new experiment.",
+      "cases": [
+        {
+          "case": "generate/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 1,
+          "stored_spans": 2,
+          "stored_tokens_sum": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.006695,
+          "traces": [
+            {
+              "trace_id": "tr-2a241d50166c21691f96b2b216fa00d3",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 2006,
+                "output_tokens": 300,
+                "total_tokens": 2306,
+                "cache_read_input_tokens": 1920
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.0003475, \"output_cost\": 0.003, \"total_cost\": 0.0033475}",
+                "mlflow.trace.sizeBytes": "28426",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"model\": \"gemini-2.5-pro\", \"contents\": \"hi\", \"config\": {\"http_options\": null, \"should_return_http_response\": null, \"system_instruction\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful ass...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 2006, \"output_tokens\": 300, \"total_tokens\": 2306, \"cache_read_input_tokens\": 1920}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 28426, \"num_spans\": 2, \"max\": 12410, \"p25\": 12400, \"p50\": 12403, \"p75\": 12406}",
+                "mlflow.traceOutputs": "{\"sdk_http_response\": {\"headers\": {\"server\": \"BaseHTTP/0.6 Python/3.13.2\", \"date\": \"Tue, 01 Dec 2026 06:09:30 GMT\", \"content-type\": \"application/json\", \"content-length\": \"445\"}, \"body\": null}, \"candidates\": [{\"content\": {\"parts\": [{\"media_resoluti..."
+              },
+              "span_count": 2,
+              "spans": [
+                {
+                  "name": "Models.generate_content",
+                  "span_id": "a3634055e2b92fe2",
+                  "parent_id": null,
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-2a241d50166c21691f96b2b216fa00d3",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                },
+                {
+                  "name": "Models._generate_content",
+                  "span_id": "bda1bce9c86ca2d5",
+                  "parent_id": "a3634055e2b92fe2",
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 2006,
+                    "output_tokens": 300,
+                    "total_tokens": 2306,
+                    "cache_read_input_tokens": 1920
+                  },
+                  "cost": {
+                    "input_cost": 0.0003475,
+                    "output_cost": 0.003,
+                    "total_cost": 0.0033475
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-2a241d50166c21691f96b2b216fa00d3",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 2006,
+                      "output_tokens": 300,
+                      "total_tokens": 2306,
+                      "cache_read_input_tokens": 1920
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.0003475,
+                      "output_cost": 0.003,
+                      "total_cost": 0.0033475
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "generate/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 2,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0183,
+          "traces": [
+            {
+              "trace_id": "tr-ef7fbf9aa683d649be606c94cc1cc1ab",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "28221",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"model\": \"gemini-2.5-pro\", \"contents\": \"hi\", \"config\": {\"http_options\": null, \"should_return_http_response\": null, \"system_instruction\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful ass...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 28221, \"num_spans\": 2, \"max\": 12326, \"p25\": 12316, \"p50\": 12319, \"p75\": 12322}",
+                "mlflow.traceOutputs": "{\"sdk_http_response\": {\"headers\": {\"server\": \"BaseHTTP/0.6 Python/3.13.2\", \"date\": \"Tue, 01 Dec 2026 06:09:31 GMT\", \"content-type\": \"application/json\", \"content-length\": \"371\"}, \"body\": null}, \"candidates\": [{\"content\": {\"parts\": [{\"media_resoluti..."
+              },
+              "span_count": 2,
+              "spans": [
+                {
+                  "name": "Models.generate_content",
+                  "span_id": "355b0c30709bee85",
+                  "parent_id": null,
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-ef7fbf9aa683d649be606c94cc1cc1ab",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                },
+                {
+                  "name": "Models._generate_content",
+                  "span_id": "3587b22030b90ed7",
+                  "parent_id": "355b0c30709bee85",
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-ef7fbf9aa683d649be606c94cc1cc1ab",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "stream/cached",
+          "scenario": "cached",
+          "error": null,
+          "truth": {
+            "input_tokens": 2006,
+            "cache_read_input_tokens": 1920,
+            "output_tokens": 300,
+            "reasoning_tokens": 0,
+            "total_tokens": 2306,
+            "cost_usd": 0.0033475
+          },
+          "stored_traces": 0,
+          "stored_spans": 0,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": []
+        },
+        {
+          "case": "stream/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 0,
+          "stored_spans": 0,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": []
+        },
+        {
+          "case": "async_generate/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 1,
+          "stored_spans": 2,
+          "stored_tokens_sum": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0183,
+          "traces": [
+            {
+              "trace_id": "tr-af029d330e8e783476855efc96501a49",
+              "state": "OK",
+              "token_usage": {
+                "input_tokens": 120,
+                "output_tokens": 900,
+                "total_tokens": 1020
+              },
+              "trace_metadata": {
+                "mlflow.user": "blithe",
+                "mlflow.source.type": "LOCAL",
+                "mlflow.trace_schema.version": "3",
+                "mlflow.source.git.repoURL": "https://github.com/baily-zhang/tracecheck.git",
+                "mlflow.trace.infoFinalized": "true",
+                "mlflow.trace.cost": "{\"input_cost\": 0.00015000000000000001, \"output_cost\": 0.009000000000000001, \"total_cost\": 0.009150000000000002}",
+                "mlflow.trace.sizeBytes": "28236",
+                "mlflow.source.name": "./industry/mlflow/test_autolog.py",
+                "mlflow.source.git.commit": "5f4e50f45d163ded4639eb8f46fb3946f5d543ba",
+                "mlflow.traceInputs": "{\"model\": \"gemini-2.5-pro\", \"contents\": \"hi\", \"config\": {\"http_options\": null, \"should_return_http_response\": null, \"system_instruction\": \"You are a helpful assistant. You are a helpful assistant. You are a helpful assistant. You are a helpful ass...",
+                "mlflow.trace.tokenUsage": "{\"input_tokens\": 120, \"output_tokens\": 900, \"total_tokens\": 1020}",
+                "mlflow.source.git.branch": "main",
+                "mlflow.trace.sizeStats": "{\"total_size_bytes\": 28236, \"num_spans\": 2, \"max\": 12331, \"p25\": 12321, \"p50\": 12324, \"p75\": 12327}",
+                "mlflow.traceOutputs": "{\"sdk_http_response\": {\"headers\": {\"Server\": \"BaseHTTP/0.6 Python/3.13.2\", \"Date\": \"Tue, 01 Dec 2026 06:09:31 GMT\", \"Content-Type\": \"application/json\", \"Content-Length\": \"371\"}, \"body\": null}, \"candidates\": [{\"content\": {\"parts\": [{\"media_resoluti..."
+              },
+              "span_count": 2,
+              "spans": [
+                {
+                  "name": "AsyncModels.generate_content",
+                  "span_id": "eb9fb14051b52942",
+                  "parent_id": null,
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-af029d330e8e783476855efc96501a49",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                },
+                {
+                  "name": "AsyncModels._generate_content",
+                  "span_id": "b24a3f5fb3d9aaee",
+                  "parent_id": "eb9fb14051b52942",
+                  "span_type": "LLM",
+                  "status": "SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')",
+                  "token_usage": {
+                    "input_tokens": 120,
+                    "output_tokens": 900,
+                    "total_tokens": 1020
+                  },
+                  "cost": {
+                    "input_cost": 0.00015000000000000001,
+                    "output_cost": 0.009000000000000001,
+                    "total_cost": 0.009150000000000002
+                  },
+                  "model": "gemini-2.5-pro",
+                  "provider": "gemini",
+                  "attrs": {
+                    "mlflow.traceRequestId": "tr-af029d330e8e783476855efc96501a49",
+                    "mlflow.spanType": "LLM",
+                    "mlflow.message.format": "gemini",
+                    "mlflow.llm.model": "gemini-2.5-pro",
+                    "mlflow.llm.provider": "gemini",
+                    "mlflow.chat.tokenUsage": {
+                      "input_tokens": 120,
+                      "output_tokens": 900,
+                      "total_tokens": 1020
+                    },
+                    "mlflow.spanLogLevel": 20,
+                    "mlflow.llm.cost": {
+                      "input_cost": 0.00015000000000000001,
+                      "output_cost": 0.009000000000000001,
+                      "total_cost": 0.009150000000000002
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "async_stream/thinking",
+          "scenario": "thinking",
+          "error": null,
+          "truth": {
+            "input_tokens": 120,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 900,
+            "reasoning_tokens": 640,
+            "total_tokens": 1020,
+            "cost_usd": 0.00915
+          },
+          "stored_traces": 0,
+          "stored_spans": 0,
+          "stored_tokens_sum": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation_input_tokens_above_1hr": 0
+          },
+          "stored_cost_sum": 0.0,
+          "traces": []
+        }
+      ]
+    }
+  ]
+}

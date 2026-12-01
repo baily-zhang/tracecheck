@@ -1,0 +1,35 @@
+// Grafana Alloy control config: raise OTLP receiver limits to 64 MiB.
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint          = "0.0.0.0:4317"
+    max_recv_msg_size = "64MiB"
+  }
+
+  http {
+    endpoint              = "0.0.0.0:4318"
+    max_request_body_size = "64MiB"
+  }
+
+  output {
+    traces = [
+      otelcol.exporter.otlphttp.sink.input,
+      otelcol.exporter.debug.default.input,
+    ]
+  }
+}
+
+otelcol.exporter.otlphttp "sink" {
+  encoding = "json"
+
+  client {
+    endpoint    = "http://host.docker.internal:41460"
+    compression = "none"
+    timeout     = "30s"
+  }
+}
+
+otelcol.exporter.debug "default" {
+  verbosity           = "basic"
+  sampling_initial    = 1000
+  sampling_thereafter = 1
+}

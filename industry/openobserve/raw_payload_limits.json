@@ -1,0 +1,875 @@
+{
+  "text_8m": [
+    {
+      "case": "text_8m/openinference/http/simple",
+      "stream": "ind_p8m_op_http_s",
+      "sent_spans": 3,
+      "sent_max_attr_bytes": 16018295,
+      "stored_spans": 3,
+      "stored_summary": [
+        {
+          "span_id": "581a02d26e605561",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8847,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "cedb54b5fe0a88c7",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8008823,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "6f0a06182dcb363c",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8848,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:26:57.703388948+00:00 INFO search_service::cluster::flight: [trace_id 01a23048f6247cd3ab4cbc22ed6b8f84] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_s\", time_range: (1796106408650708, 1796106477681163), stream: default/traces/[Bare { table: \"ind_p8m_op_http_s\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    },
+    {
+      "case": "text_8m/openinference/http/batch",
+      "stream": "ind_p8m_op_http_b",
+      "sent_spans": 3,
+      "sent_max_attr_bytes": 16018295,
+      "stored_spans": 3,
+      "stored_summary": [
+        {
+          "span_id": "a4ed8f9ba3f50279",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8847,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "8983bead9e5e887e",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8008823,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "d9f62a4c83089d04",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8848,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:26:57.703388948+00:00 INFO search_service::cluster::flight: [trace_id 01a23048f6247cd3ab4cbc22ed6b8f84] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_s\", time_range: (1796106408650708, 1796106477681163), stream: default/traces/[Bare { table: \"ind_p8m_op_http_s\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:01.510476068+00:00 INFO search_service::cluster::flight: [trace_id 01a2304905047493baad1b2ae8ec430b] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_b\", time_range: (1796106412799392, 1796106481507390), stream: default/traces/[Bare { table: \"ind_p8m_op_http_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:01.520144135+00:00 INFO search_service::grpc::flight: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] flight->search: use_inverted_index: true, index_condition: Some(ALL), index_optimizer_rule: Some(SimpleSelect(50, false))",
+        "2026-12-01T06:27:01.520229844+00:00 INFO search_service::grpc::wal: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] wal->mem->search: load groups 1, files 1, scan_size 8032827, compressed_size 16077413",
+        "2026-12-01T06:27:01.522707944+00:00 INFO search::datafusion::peak_memory_pool: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] DataFusion peak memory usage: 24006637 bytes (22.89 MB)"
+      ]
+    },
+    {
+      "case": "text_8m/openinference/grpc/simple",
+      "stream": "ind_p8m_op_grpc_s",
+      "sent_spans": 3,
+      "sent_max_attr_bytes": 16018295,
+      "stored_spans": 3,
+      "stored_summary": [
+        {
+          "span_id": "8d640b84d4256505",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8847,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "ab23f449541f7326",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8008823,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "2f90d29ee12d4a97",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8848,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:01.510476068+00:00 INFO search_service::cluster::flight: [trace_id 01a2304905047493baad1b2ae8ec430b] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_b\", time_range: (1796106412799392, 1796106481507390), stream: default/traces/[Bare { table: \"ind_p8m_op_http_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:01.520144135+00:00 INFO search_service::grpc::flight: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] flight->search: use_inverted_index: true, index_condition: Some(ALL), index_optimizer_rule: Some(SimpleSelect(50, false))",
+        "2026-12-01T06:27:01.520229844+00:00 INFO search_service::grpc::wal: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] wal->mem->search: load groups 1, files 1, scan_size 8032827, compressed_size 16077413",
+        "2026-12-01T06:27:01.522707944+00:00 INFO search::datafusion::peak_memory_pool: [trace_id 01a2304905047493baad1b2ae8ec430b-TrTfmd6] DataFusion peak memory usage: 24006637 bytes (22.89 MB)",
+        "2026-12-01T06:27:05.919420058+00:00 INFO search_service::cluster::flight: [trace_id 01a23049163e75e380bff44edfee59f3] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_s\", time_range: (1796106416563664, 1796106485917770), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_s\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    },
+    {
+      "case": "text_8m/openinference/grpc/batch",
+      "stream": "ind_p8m_op_grpc_b",
+      "sent_spans": 3,
+      "sent_max_attr_bytes": 16018296,
+      "stored_spans": 3,
+      "stored_summary": [
+        {
+          "span_id": "bfe8cf66e225f6a2",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8847,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "34e0f4a45befb2f8",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8008823,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "0aff7f1baa4cde14",
+          "operation_name": "messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8848,
+              "gen_ai_input_messages"
+            ],
+            [
+              103,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "service_openinference_project_name"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:05.919420058+00:00 INFO search_service::cluster::flight: [trace_id 01a23049163e75e380bff44edfee59f3] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_s\", time_range: (1796106416563664, 1796106485917770), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_s\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:09.683237837+00:00 INFO search_service::cluster::flight: [trace_id 01a2304924f271938291e507f3c9a45a] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_b\", time_range: (1796106420968058, 1796106489677257), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:09.688539499+00:00 INFO search_service::grpc::wal: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] wal->mem->search: load groups 1, files 1, scan_size 8032827, compressed_size 16077413",
+        "2026-12-01T06:27:09.689340088+00:00 INFO search_service::grpc::flight::plan: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] flight->search: physical plan rewrite",
+        "2026-12-01T06:27:09.691118559+00:00 INFO search::datafusion::peak_memory_pool: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] DataFusion peak memory usage: 24006637 bytes (22.89 MB)"
+      ]
+    },
+    {
+      "case": "text_8m/openllmetry/http/batch",
+      "stream": "ind_p8m_op_http_b",
+      "sent_spans": 6,
+      "sent_max_attr_bytes": 8008976,
+      "stored_spans": 6,
+      "stored_summary": [
+        {
+          "span_id": "5dff21fa10ccce2c",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "efa542a7f9a565ea",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              78,
+              "gen_ai_input_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        },
+        {
+          "span_id": "7e760115439dde18",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "2b1425b4e2969fb1",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8000054,
+              "gen_ai_input_messages"
+            ],
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        },
+        {
+          "span_id": "e6f25473c76b5afe",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "9103edf9f16cc19f",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              79,
+              "gen_ai_input_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:09.683237837+00:00 INFO search_service::cluster::flight: [trace_id 01a2304924f271938291e507f3c9a45a] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_b\", time_range: (1796106420968058, 1796106489677257), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:09.688539499+00:00 INFO search_service::grpc::wal: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] wal->mem->search: load groups 1, files 1, scan_size 8032827, compressed_size 16077413",
+        "2026-12-01T06:27:09.689340088+00:00 INFO search_service::grpc::flight::plan: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] flight->search: physical plan rewrite",
+        "2026-12-01T06:27:09.691118559+00:00 INFO search::datafusion::peak_memory_pool: [trace_id 01a2304924f271938291e507f3c9a45a-eWB4Fbz] DataFusion peak memory usage: 24006637 bytes (22.89 MB)",
+        "2026-12-01T06:27:13.762923968+00:00 INFO search_service::cluster::flight: [trace_id 01a2304934e275528ff4953966425bdc] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_b\", time_range: (1796106424769666, 1796106493759755), stream: default/traces/[Bare { table: \"ind_p8m_op_http_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    },
+    {
+      "case": "text_8m/openllmetry/grpc/batch",
+      "stream": "ind_p8m_op_grpc_b",
+      "sent_spans": 6,
+      "sent_max_attr_bytes": 8008976,
+      "stored_spans": 6,
+      "stored_summary": [
+        {
+          "span_id": "987b98d074e8d5aa",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "c08af65febd32a74",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              78,
+              "gen_ai_input_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        },
+        {
+          "span_id": "0acbeb0faadaf3c2",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "25d725f2fa29664e",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8000054,
+              "gen_ai_input_messages"
+            ],
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        },
+        {
+          "span_id": "5d8c8e055ffc14b0",
+          "operation_name": "anthropic.messages.create",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.002577,
+          "largest_fields": [
+            [
+              36,
+              "service_service_instance_id"
+            ],
+            [
+              34,
+              "url_full"
+            ],
+            [
+              32,
+              "trace_id"
+            ],
+            [
+              32,
+              "service_openinference_project_name"
+            ]
+          ]
+        },
+        {
+          "span_id": "8c2bfb0363b4ea29",
+          "operation_name": "anthropic.chat",
+          "gen_ai_usage_input_tokens": 1954,
+          "gen_ai_usage_output_tokens": 123,
+          "gen_ai_usage_cost": 0.00258675,
+          "largest_fields": [
+            [
+              8733,
+              "gen_ai_system_instructions"
+            ],
+            [
+              102,
+              "gen_ai_output_messages"
+            ],
+            [
+              79,
+              "gen_ai_input_messages"
+            ],
+            [
+              36,
+              "service_service_instance_id"
+            ]
+          ]
+        }
+      ],
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:13.762923968+00:00 INFO search_service::cluster::flight: [trace_id 01a2304934e275528ff4953966425bdc] flight->search: start sql: SELECT * FROM \"ind_p8m_op_http_b\", time_range: (1796106424769666, 1796106493759755), stream: default/traces/[Bare { table: \"ind_p8m_op_http_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:17.799354007+00:00 INFO search_service::cache: [trace_id 01a2304944a674f3b2c27dadfbeada20] Qeury deltas are: [QueryDelta { delta_start_time: 1796106428828180, delta_end_time: 1796106497796640 }]",
+        "2026-12-01T06:27:17.799533300+00:00 INFO search_service::cluster::flight: [trace_id 01a2304944a674f3b2c27dadfbeada20] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_b\", time_range: (1796106428828180, 1796106497796640), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    }
+  ],
+  "batch": [
+    {
+      "case": "batch_10x250k/openinference/grpc",
+      "stream": "ind_bat_op_grpc_10x250",
+      "sent_spans": 10,
+      "total_attr_bytes": 5128970,
+      "stored_spans": 10,
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:17.799533300+00:00 INFO search_service::cluster::flight: [trace_id 01a2304944a674f3b2c27dadfbeada20] flight->search: start sql: SELECT * FROM \"ind_p8m_op_grpc_b\", time_range: (1796106428828180, 1796106497796640), stream: default/traces/[Bare { table: \"ind_p8m_op_grpc_b\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 50, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:23.390966468+00:00 INFO search_service::cluster::flight: [trace_id 01a230495a7d76a39c5874807a515967] flight->search: start sql: SELECT * FROM \"ind_bat_op_grpc_10x250\", time_range: (1796106432886932, 1796106503387909), stream: default/traces/[Bare { table: \"ind_bat_op_grpc_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:23.397454138+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230495a7d76a39c5874807a515967-q5jV66S] follow physical plan, is_super_cluster_follower_leader: false"
+      ]
+    },
+    {
+      "case": "batch_10x250k/openinference/http",
+      "stream": "ind_bat_op_http_10x250",
+      "sent_spans": 10,
+      "total_attr_bytes": 5128970,
+      "stored_spans": 10,
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:23.390966468+00:00 INFO search_service::cluster::flight: [trace_id 01a230495a7d76a39c5874807a515967] flight->search: start sql: SELECT * FROM \"ind_bat_op_grpc_10x250\", time_range: (1796106432886932, 1796106503387909), stream: default/traces/[Bare { table: \"ind_bat_op_grpc_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:23.397454138+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230495a7d76a39c5874807a515967-q5jV66S] follow physical plan, is_super_cluster_follower_leader: false",
+        "2026-12-01T06:27:28.237174316+00:00 INFO search_service::cluster::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11] flight->search: start sql: SELECT * FROM \"ind_bat_op_http_10x250\", time_range: (1796106438453374, 1796106508234738), stream: default/traces/[Bare { table: \"ind_bat_op_http_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:28.240413880+00:00 INFO search_service::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->search: use_inverted_index: true, index_condition: Some(ALL), index_optimizer_rule: Some(SimpleSelect(200, false))",
+        "2026-12-01T06:27:28.241330719+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->do_get: get_ctx_and_physical_plan took: 1 ms",
+        "2026-12-01T06:27:28.241331344+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->search: executing stream, is super cluster: false",
+        "2026-12-01T06:27:28.241331969+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] follow physical plan, is_super_cluster_follower_leader: false",
+        "2026-12-01T06:27:28.241373011+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] \\nSortPreservingMergeExec: [_timestamp@1 DESC NULLS LAST], fetch=200\\n  SortExec: TopK(fetch=200), expr=[_timestamp@1 DESC NULLS LAST], preserve_partitioning=[false]\\n    FilterExec: true AND _timestamp@1 >= 1796106438453374 AND _timestamp@1 < 1796106508234738, projection=[_o2_ingest_ts@0, _timestamp@1, duration@2, end_time@3, events@4, flags@5, gen_ai_agent_env@6, gen_ai_agent_id@7, gen_ai_agent_name@8, gen_ai_agent_version@9, gen_ai_conversation_id@10, gen_ai_input_messages@11, gen_ai_operation_name@12, gen_ai_output_messages@13, gen_ai_prompt_label@14, gen_ai_prompt_name@15, gen_ai_prompt_version@16, gen_ai_provider_name@17, gen_ai_request_max_tokens@18, gen_ai_request_model@19, gen_ai_response_model@20, gen_ai_response_time_to_first_chunk@21, gen_ai_system_instructions@22, gen_ai_tool_name@23, gen_ai_usage_cache_creation_input_tokens@24, gen_ai_usage_cache_read_input_tokens@25, gen_ai_usage_cost@26, gen_ai_usage_cost_cache_creation_input@27, gen_ai_usage_cost_cache_read_input@28, gen_ai_usage_cost_cache_read_savings@29, gen_ai_usage_cost_estimated_without_cache@30, gen_ai_usage_cost_input@31, gen_ai_usage_cost_net_cache_impact@32, gen_ai_usage_cost_output@33, gen_ai_usage_cost_status@34, gen_ai_usage_input_tokens@35, gen_ai_usage_output_tokens@36, gen_ai_usage_total_tokens@37, input_mime_type@38, links@39, llm_finish_reason@40, llm_invocation_parameters@41, llm_model_name@42, llm_provider@43, llm_request_model_name@44, llm_response_model_name@45, llm_system@46, llm_token_count_completion@47, llm_token_count_prompt@48, llm_token_count_prompt_details_cache_read@49, llm_token_count_prompt_details_cache_write@50, llm_token_count_total@51, openinference_span_kind@52, operation_name@53, output_mime_type@54, service_name@55, service_service_instance_id@56, service_telemetry_sdk_language@57, service_telemetry_sdk_name@58, service_telemetry_sdk_version@59, span_id@60, span_kind@61, span_status@62, start_time@63, status_code@64, status_message@65, trace_id@66, user_id@67]\\n      ProjectionExec: expr=[_o2_ingest_ts@0 as _o2_ingest_ts, _timestamp@1 as _timestamp, duration@2 as duration, end_time@3 as end_time, CAST(events@4 AS Utf8View) as events, flags@5 as flags, CAST(gen_ai_agent_env@6 AS Utf8View) as gen_ai_agent_env, CAST(gen_ai_agent_id@7 AS Utf8View) as gen_ai_agent_id, CAST(gen_ai_agent_name@8 AS Utf8View) as gen_ai_agent_name, CAST(gen_ai_agent_version@9 AS Utf8View) as gen_ai_agent_version, CAST(gen_ai_conversation_id@10 AS Utf8View) as gen_ai_conversation_id, CAST(gen_ai_input_messages@11 AS Utf8View) as gen_ai_input_messages, CAST(gen_ai_operation_name@12 AS Utf8View) as gen_ai_operation_name, CAST(gen_ai_output_messages@13 AS Utf8View) as gen_ai_output_messages, CAST(gen_ai_prompt_label@14 AS Utf8View) as gen_ai_prompt_label, CAST(gen_ai_prompt_name@15 AS Utf8View) as gen_ai_prompt_name, gen_ai_prompt_version@16 as gen_ai_prompt_version, CAST(gen_ai_provider_name@17 AS Utf8View) as gen_ai_provider_name, CAST(gen_ai_request_max_tokens@18 AS Utf8View) as gen_ai_request_max_tokens, CAST(gen_ai_request_model@19 AS Utf8View) as gen_ai_request_model, CAST(gen_ai_response_model@20 AS Utf8View) as gen_ai_response_model, gen_ai_response_time_to_first_chunk@21 as gen_ai_response_time_to_first_chunk, CAST(gen_ai_system_instructions@22 AS Utf8View) as gen_ai_system_instructions, CAST(gen_ai_tool_name@23 AS Utf8View) as gen_ai_tool_name, gen_ai_usage_cache_creation_input_tokens@24 as gen_ai_usage_cache_creation_input_tokens, gen_ai_usage_cache_read_input_tokens@25 as gen_ai_usage_cache_read_input_tokens, gen_ai_usage_cost@26 as gen_ai_usage_cost, gen_ai_usage_cost_cache_creation_input@27 as gen_ai_usage_cost_cache_creation_input, gen_ai_usage_cost_cache_read_input@28 as gen_ai_usage_cost_cache_read_input, gen_ai_usage_cost_cache_read_savings@29 as gen_ai_usage_cost_cache_read_savings, gen_ai_usage_cost_estimated_without_cache@30 as gen_ai_usage_cost_estimated_without_cache, gen_ai_usage_cost_input@31 as gen_ai_usage_cost_input, gen_ai_usage_cost_net_cache_impact@32 as gen_ai_usage_cost_net_cache_impact, gen_ai_usage_cost_output@33 as gen_ai_usage_cost_output, CAST(gen_ai_usage_cost_status@34 AS Utf8View) as gen_ai_usage_cost_status, gen_ai_usage_input_tokens@35 as gen_ai_usage_input_tokens, gen_ai_usage_output_tokens@36 as gen_ai_usage_output_tokens, gen_ai_usage_total_tokens@37 as gen_ai_usage_total_tokens, CAST(input_mime_type@38 AS Utf8View) as input_mime_type, CAST(links@39 AS Utf8View) as links, CAST(llm_finish_reason@40 AS Utf8View) as llm_finish_reason, CAST(llm_invocation_parameters@41 AS Utf8View) as llm_invocation_parameters, CAST(llm_model_name@42 AS Utf8View) as llm_model_name, CAST(llm_provider@43 AS Utf8View) as llm_provider, CAST(llm_request_model_name@44 AS Utf8View) as llm_request_model_name, CAST(llm_response_model_name@45 AS Utf8View) as llm_response_model_name, CAST(llm_system@46 AS Utf8View) as llm_system, CAST(llm_token_count_completion@47 AS Utf8View) as llm_token_count_completion, CAST(llm_token_count_prompt@48 AS Utf8View) as llm_token_count_prompt, CAST(llm_token_count_prompt_details_cache_read@49 AS Utf8View) as llm_token_count_prompt_details_cache_read, CAST(llm_token_count_prompt_details_cache_write@50 AS Utf8View) as llm_token_count_prompt_details_cache_write, CAST(llm_token_count_total@51 AS Utf8View) as llm_token_count_total, CAST(openinference_span_kind@52 AS Utf8View) as openinference_span_kind, CAST(operation_name@53 AS Utf8View) as operation_name, CAST(output_mime_type@54 AS Utf8View) as output_mime_type, CAST(service_name@55 AS Utf8View) as service_name, CAST(service_service_instance_id@56 AS Utf8View) as service_service_instance_id, CAST(service_telemetry_sdk_language@57 AS Utf8View) as service_telemetry_sdk_language, CAST(service_telemetry_sdk_name@58 AS Utf8View) as service_telemetry_sdk_name, CAST(service_telemetry_sdk_version@59 AS Utf8View) as service_telemetry_sdk_version, CAST(span_id@60 AS Utf8View) as span_id, CAST(span_kind@61 AS Utf8View) as span_kind, CAST(span_status@62 AS Utf8View) as span_status, start_time@63 as start_time, status_code@64 as status_code, CAST(status_message@65 AS Utf8View) as status_message, CAST(trace_id@66 AS Utf8View) as trace_id, CAST(user_id@67 AS Utf8View) as user_id]\\n        DataSourceExec: partitions=1, partition_sizes=[1]\\n"
+      ]
+    },
+    {
+      "case": "batch_10x250k/openllmetry/grpc",
+      "stream": "ind_bat_op_grpc_10x250",
+      "sent_spans": 20,
+      "total_attr_bytes": 2564780,
+      "stored_spans": 20,
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:28.237174316+00:00 INFO search_service::cluster::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11] flight->search: start sql: SELECT * FROM \"ind_bat_op_http_10x250\", time_range: (1796106438453374, 1796106508234738), stream: default/traces/[Bare { table: \"ind_bat_op_http_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:28.240413880+00:00 INFO search_service::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->search: use_inverted_index: true, index_condition: Some(ALL), index_optimizer_rule: Some(SimpleSelect(200, false))",
+        "2026-12-01T06:27:28.241330719+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->do_get: get_ctx_and_physical_plan took: 1 ms",
+        "2026-12-01T06:27:28.241331344+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] flight->search: executing stream, is super cluster: false",
+        "2026-12-01T06:27:28.241331969+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] follow physical plan, is_super_cluster_follower_leader: false",
+        "2026-12-01T06:27:28.241373011+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a230496d6c7af1ab8173666a2aec11-orlqrvc] \\nSortPreservingMergeExec: [_timestamp@1 DESC NULLS LAST], fetch=200\\n  SortExec: TopK(fetch=200), expr=[_timestamp@1 DESC NULLS LAST], preserve_partitioning=[false]\\n    FilterExec: true AND _timestamp@1 >= 1796106438453374 AND _timestamp@1 < 1796106508234738, projection=[_o2_ingest_ts@0, _timestamp@1, duration@2, end_time@3, events@4, flags@5, gen_ai_agent_env@6, gen_ai_agent_id@7, gen_ai_agent_name@8, gen_ai_agent_version@9, gen_ai_conversation_id@10, gen_ai_input_messages@11, gen_ai_operation_name@12, gen_ai_output_messages@13, gen_ai_prompt_label@14, gen_ai_prompt_name@15, gen_ai_prompt_version@16, gen_ai_provider_name@17, gen_ai_request_max_tokens@18, gen_ai_request_model@19, gen_ai_response_model@20, gen_ai_response_time_to_first_chunk@21, gen_ai_system_instructions@22, gen_ai_tool_name@23, gen_ai_usage_cache_creation_input_tokens@24, gen_ai_usage_cache_read_input_tokens@25, gen_ai_usage_cost@26, gen_ai_usage_cost_cache_creation_input@27, gen_ai_usage_cost_cache_read_input@28, gen_ai_usage_cost_cache_read_savings@29, gen_ai_usage_cost_estimated_without_cache@30, gen_ai_usage_cost_input@31, gen_ai_usage_cost_net_cache_impact@32, gen_ai_usage_cost_output@33, gen_ai_usage_cost_status@34, gen_ai_usage_input_tokens@35, gen_ai_usage_output_tokens@36, gen_ai_usage_total_tokens@37, input_mime_type@38, links@39, llm_finish_reason@40, llm_invocation_parameters@41, llm_model_name@42, llm_provider@43, llm_request_model_name@44, llm_response_model_name@45, llm_system@46, llm_token_count_completion@47, llm_token_count_prompt@48, llm_token_count_prompt_details_cache_read@49, llm_token_count_prompt_details_cache_write@50, llm_token_count_total@51, openinference_span_kind@52, operation_name@53, output_mime_type@54, service_name@55, service_service_instance_id@56, service_telemetry_sdk_language@57, service_telemetry_sdk_name@58, service_telemetry_sdk_version@59, span_id@60, span_kind@61, span_status@62, start_time@63, status_code@64, status_message@65, trace_id@66, user_id@67]\\n      ProjectionExec: expr=[_o2_ingest_ts@0 as _o2_ingest_ts, _timestamp@1 as _timestamp, duration@2 as duration, end_time@3 as end_time, CAST(events@4 AS Utf8View) as events, flags@5 as flags, CAST(gen_ai_agent_env@6 AS Utf8View) as gen_ai_agent_env, CAST(gen_ai_agent_id@7 AS Utf8View) as gen_ai_agent_id, CAST(gen_ai_agent_name@8 AS Utf8View) as gen_ai_agent_name, CAST(gen_ai_agent_version@9 AS Utf8View) as gen_ai_agent_version, CAST(gen_ai_conversation_id@10 AS Utf8View) as gen_ai_conversation_id, CAST(gen_ai_input_messages@11 AS Utf8View) as gen_ai_input_messages, CAST(gen_ai_operation_name@12 AS Utf8View) as gen_ai_operation_name, CAST(gen_ai_output_messages@13 AS Utf8View) as gen_ai_output_messages, CAST(gen_ai_prompt_label@14 AS Utf8View) as gen_ai_prompt_label, CAST(gen_ai_prompt_name@15 AS Utf8View) as gen_ai_prompt_name, gen_ai_prompt_version@16 as gen_ai_prompt_version, CAST(gen_ai_provider_name@17 AS Utf8View) as gen_ai_provider_name, CAST(gen_ai_request_max_tokens@18 AS Utf8View) as gen_ai_request_max_tokens, CAST(gen_ai_request_model@19 AS Utf8View) as gen_ai_request_model, CAST(gen_ai_response_model@20 AS Utf8View) as gen_ai_response_model, gen_ai_response_time_to_first_chunk@21 as gen_ai_response_time_to_first_chunk, CAST(gen_ai_system_instructions@22 AS Utf8View) as gen_ai_system_instructions, CAST(gen_ai_tool_name@23 AS Utf8View) as gen_ai_tool_name, gen_ai_usage_cache_creation_input_tokens@24 as gen_ai_usage_cache_creation_input_tokens, gen_ai_usage_cache_read_input_tokens@25 as gen_ai_usage_cache_read_input_tokens, gen_ai_usage_cost@26 as gen_ai_usage_cost, gen_ai_usage_cost_cache_creation_input@27 as gen_ai_usage_cost_cache_creation_input, gen_ai_usage_cost_cache_read_input@28 as gen_ai_usage_cost_cache_read_input, gen_ai_usage_cost_cache_read_savings@29 as gen_ai_usage_cost_cache_read_savings, gen_ai_usage_cost_estimated_without_cache@30 as gen_ai_usage_cost_estimated_without_cache, gen_ai_usage_cost_input@31 as gen_ai_usage_cost_input, gen_ai_usage_cost_net_cache_impact@32 as gen_ai_usage_cost_net_cache_impact, gen_ai_usage_cost_output@33 as gen_ai_usage_cost_output, CAST(gen_ai_usage_cost_status@34 AS Utf8View) as gen_ai_usage_cost_status, gen_ai_usage_input_tokens@35 as gen_ai_usage_input_tokens, gen_ai_usage_output_tokens@36 as gen_ai_usage_output_tokens, gen_ai_usage_total_tokens@37 as gen_ai_usage_total_tokens, CAST(input_mime_type@38 AS Utf8View) as input_mime_type, CAST(links@39 AS Utf8View) as links, CAST(llm_finish_reason@40 AS Utf8View) as llm_finish_reason, CAST(llm_invocation_parameters@41 AS Utf8View) as llm_invocation_parameters, CAST(llm_model_name@42 AS Utf8View) as llm_model_name, CAST(llm_provider@43 AS Utf8View) as llm_provider, CAST(llm_request_model_name@44 AS Utf8View) as llm_request_model_name, CAST(llm_response_model_name@45 AS Utf8View) as llm_response_model_name, CAST(llm_system@46 AS Utf8View) as llm_system, CAST(llm_token_count_completion@47 AS Utf8View) as llm_token_count_completion, CAST(llm_token_count_prompt@48 AS Utf8View) as llm_token_count_prompt, CAST(llm_token_count_prompt_details_cache_read@49 AS Utf8View) as llm_token_count_prompt_details_cache_read, CAST(llm_token_count_prompt_details_cache_write@50 AS Utf8View) as llm_token_count_prompt_details_cache_write, CAST(llm_token_count_total@51 AS Utf8View) as llm_token_count_total, CAST(openinference_span_kind@52 AS Utf8View) as openinference_span_kind, CAST(operation_name@53 AS Utf8View) as operation_name, CAST(output_mime_type@54 AS Utf8View) as output_mime_type, CAST(service_name@55 AS Utf8View) as service_name, CAST(service_service_instance_id@56 AS Utf8View) as service_service_instance_id, CAST(service_telemetry_sdk_language@57 AS Utf8View) as service_telemetry_sdk_language, CAST(service_telemetry_sdk_name@58 AS Utf8View) as service_telemetry_sdk_name, CAST(service_telemetry_sdk_version@59 AS Utf8View) as service_telemetry_sdk_version, CAST(span_id@60 AS Utf8View) as span_id, CAST(span_kind@61 AS Utf8View) as span_kind, CAST(span_status@62 AS Utf8View) as span_status, start_time@63 as start_time, status_code@64 as status_code, CAST(status_message@65 AS Utf8View) as status_message, CAST(trace_id@66 AS Utf8View) as trace_id, CAST(user_id@67 AS Utf8View) as user_id]\\n        DataSourceExec: partitions=1, partition_sizes=[1]\\n",
+        "2026-12-01T06:27:33.090674130+00:00 INFO search_service::cluster::flight: [trace_id 01a2304980627e00990140ea0e61f08f] flight->search: start sql: SELECT * FROM \"ind_bat_op_grpc_10x250\", time_range: (1796106443300159, 1796106513089068), stream: default/traces/[Bare { table: \"ind_bat_op_grpc_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    },
+    {
+      "case": "batch_20x250k/openinference/grpc",
+      "stream": "ind_bat_op_grpc_20x250",
+      "sent_spans": 20,
+      "total_attr_bytes": 10257940,
+      "stored_spans": 20,
+      "app_stderr": "",
+      "server_error_logs": [
+        "2026-12-01T06:27:33.090674130+00:00 INFO search_service::cluster::flight: [trace_id 01a2304980627e00990140ea0e61f08f] flight->search: start sql: SELECT * FROM \"ind_bat_op_grpc_10x250\", time_range: (1796106443300159, 1796106513089068), stream: default/traces/[Bare { table: \"ind_bat_op_grpc_10x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false",
+        "2026-12-01T06:27:37.250928068+00:00 INFO search_service::cluster::flight: [trace_id 01a2304990a17ed38c5a1cd28a731edc] flight->search: start sql: SELECT * FROM \"ind_bat_op_grpc_20x250\", time_range: (1796106448144479, 1796106517247215), stream: default/traces/[Bare { table: \"ind_bat_op_grpc_20x250\" }], has_match_all: false, equal_items: {}, aliases: [], limit: 200, offset: 0, group_by: [], order_by: [(\"_timestamp\", Desc)], histogram_interval: None, sorted_by_time: true, is_complex: false"
+      ]
+    }
+  ],
+  "probes": {
+    "grpc": [
+      {
+        "ok": true,
+        "wire_bytes": 4193498,
+        "error": null,
+        "probe_bytes": 4193280,
+        "server_logs_tail": [
+          "2026-12-01T06:27:37.256465856+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a2304990a17ed38c5a1cd28a731edc-KAQiRE9] follow physical plan, is_super_cluster_follower_leader: false",
+          "2026-12-01T06:27:37.256521440+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a2304990a17ed38c5a1cd28a731edc-KAQiRE9] \\nSortPreservingMergeExec: [_timestamp@1 DESC NULLS LAST], fetch=200\\n  SortExec: TopK(fetch=200), expr=[_timestamp@1 DESC NULLS LAST], preserve_partitioning=[false]\\n    FilterExec: true AND _timestamp@1 >= 1796106448144479 AND _timestamp@1 < 1796106517247215, projection=[_o2_ingest_ts@0, _timestamp@1, duration@2, end_time@3, events@4, flags@5, gen_ai_agent_env@6, gen_ai_agent_id@7, gen_ai_agent_name@8, gen_ai_agent_version@9, gen_ai_conversation_id@10, gen_ai_input_messages@11, gen_ai_operation_name@12, gen_ai_output_messages@13, gen_ai_prompt_label@14, gen_ai_prompt_name@15, gen_ai_prompt_version@16, gen_ai_provider_name@17, gen_ai_request_max_tokens@18, gen_ai_request_model@19, gen_ai_response_model@20, gen_ai_response_time_to_first_chunk@21, gen_ai_system_instructions@22, gen_ai_tool_name@23, gen_ai_usage_cache_creation_input_tokens@24, gen_ai_usage_cache_read_input_tokens@25, gen_ai_usage_cost@26, gen_ai_usage_cost_cache_creation_input@27, gen_ai_usage_cost_cache_read_input@28, gen_ai_usage_cost_cache_read_savings@29, gen_ai_usage_cost_estimated_without_cache@30, gen_ai_usage_cost_input@31, gen_ai_usage_cost_net_cache_impact@32, gen_ai_usage_cost_output@33, gen_ai_usage_cost_status@34, gen_ai_usage_input_tokens@35, gen_ai_usage_output_tokens@36, gen_ai_usage_total_tokens@37, input_mime_type@38, links@39, llm_finish_reason@40, llm_invocation_parameters@41, llm_model_name@42, llm_provider@43, llm_request_model_name@44, llm_response_model_name@45, llm_system@46, llm_token_count_completion@47, llm_token_count_prompt@48, llm_token_count_prompt_details_cache_read@49, llm_token_count_prompt_details_cache_write@50, llm_token_count_total@51, openinference_span_kind@52, operation_name@53, output_mime_type@54, service_name@55, service_service_instance_id@56, service_telemetry_sdk_language@57, service_telemetry_sdk_name@58, service_telemetry_sdk_version@59, span_id@60, span_kind@61, span_status@62, start_time@63, status_code@64, status_message@65, trace_id@66, user_id@67]\\n      ProjectionExec: expr=[_o2_ingest_ts@0 as _o2_ingest_ts, _timestamp@1 as _timestamp, duration@2 as duration, end_time@3 as end_time, CAST(events@4 AS Utf8View) as events, flags@5 as flags, CAST(gen_ai_agent_env@6 AS Utf8View) as gen_ai_agent_env, CAST(gen_ai_agent_id@7 AS Utf8View) as gen_ai_agent_id, CAST(gen_ai_agent_name@8 AS Utf8View) as gen_ai_agent_name, CAST(gen_ai_agent_version@9 AS Utf8View) as gen_ai_agent_version, CAST(gen_ai_conversation_id@10 AS Utf8View) as gen_ai_conversation_id, CAST(gen_ai_input_messages@11 AS Utf8View) as gen_ai_input_messages, CAST(gen_ai_operation_name@12 AS Utf8View) as gen_ai_operation_name, CAST(gen_ai_output_messages@13 AS Utf8View) as gen_ai_output_messages, CAST(gen_ai_prompt_label@14 AS Utf8View) as gen_ai_prompt_label, CAST(gen_ai_prompt_name@15 AS Utf8View) as gen_ai_prompt_name, gen_ai_prompt_version@16 as gen_ai_prompt_version, CAST(gen_ai_provider_name@17 AS Utf8View) as gen_ai_provider_name, CAST(gen_ai_request_max_tokens@18 AS Utf8View) as gen_ai_request_max_tokens, CAST(gen_ai_request_model@19 AS Utf8View) as gen_ai_request_model, CAST(gen_ai_response_model@20 AS Utf8View) as gen_ai_response_model, gen_ai_response_time_to_first_chunk@21 as gen_ai_response_time_to_first_chunk, CAST(gen_ai_system_instructions@22 AS Utf8View) as gen_ai_system_instructions, CAST(gen_ai_tool_name@23 AS Utf8View) as gen_ai_tool_name, gen_ai_usage_cache_creation_input_tokens@24 as gen_ai_usage_cache_creation_input_tokens, gen_ai_usage_cache_read_input_tokens@25 as gen_ai_usage_cache_read_input_tokens, gen_ai_usage_cost@26 as gen_ai_usage_cost, gen_ai_usage_cost_cache_creation_input@27 as gen_ai_usage_cost_cache_creation_input, gen_ai_usage_cost_cache_read_input@28 as gen_ai_usage_cost_cache_read_input, gen_ai_usage_cost_cache_read_savings@29 as gen_ai_usage_cost_cache_read_savings, gen_ai_usage_cost_estimated_without_cache@30 as gen_ai_usage_cost_estimated_without_cache, gen_ai_usage_cost_input@31 as gen_ai_usage_cost_input, gen_ai_usage_cost_net_cache_impact@32 as gen_ai_usage_cost_net_cache_impact, gen_ai_usage_cost_output@33 as gen_ai_usage_cost_output, CAST(gen_ai_usage_cost_status@34 AS Utf8View) as gen_ai_usage_cost_status, gen_ai_usage_input_tokens@35 as gen_ai_usage_input_tokens, gen_ai_usage_output_tokens@36 as gen_ai_usage_output_tokens, gen_ai_usage_total_tokens@37 as gen_ai_usage_total_tokens, CAST(input_mime_type@38 AS Utf8View) as input_mime_type, CAST(links@39 AS Utf8View) as links, CAST(llm_finish_reason@40 AS Utf8View) as llm_finish_reason, CAST(llm_invocation_parameters@41 AS Utf8View) as llm_invocation_parameters, CAST(llm_model_name@42 AS Utf8View) as llm_model_name, CAST(llm_provider@43 AS Utf8View) as llm_provider, CAST(llm_request_model_name@44 AS Utf8View) as llm_request_model_name, CAST(llm_response_model_name@45 AS Utf8View) as llm_response_model_name, CAST(llm_system@46 AS Utf8View) as llm_system, CAST(llm_token_count_completion@47 AS Utf8View) as llm_token_count_completion, CAST(llm_token_count_prompt@48 AS Utf8View) as llm_token_count_prompt, CAST(llm_token_count_prompt_details_cache_read@49 AS Utf8View) as llm_token_count_prompt_details_cache_read, CAST(llm_token_count_prompt_details_cache_write@50 AS Utf8View) as llm_token_count_prompt_details_cache_write, CAST(llm_token_count_total@51 AS Utf8View) as llm_token_count_total, CAST(openinference_span_kind@52 AS Utf8View) as openinference_span_kind, CAST(operation_name@53 AS Utf8View) as operation_name, CAST(output_mime_type@54 AS Utf8View) as output_mime_type, CAST(service_name@55 AS Utf8View) as service_name, CAST(service_service_instance_id@56 AS Utf8View) as service_service_instance_id, CAST(service_telemetry_sdk_language@57 AS Utf8View) as service_telemetry_sdk_language, CAST(service_telemetry_sdk_name@58 AS Utf8View) as service_telemetry_sdk_name, CAST(service_telemetry_sdk_version@59 AS Utf8View) as service_telemetry_sdk_version, CAST(span_id@60 AS Utf8View) as span_id, CAST(span_kind@61 AS Utf8View) as span_kind, CAST(span_status@62 AS Utf8View) as span_status, start_time@63 as start_time, status_code@64 as status_code, CAST(status_message@65 AS Utf8View) as status_message, CAST(trace_id@66 AS Utf8View) as trace_id, CAST(user_id@67 AS Utf8View) as user_id]\\n        DataSourceExec: partitions=1, partition_sizes=[1]\\n",
+          "2026-12-01T06:27:37.259438085+00:00 INFO openobserve_api_grpc::handler::grpc::flight::stream: [trace_id 01a2304990a17ed38c5a1cd28a731edc-KAQiRE9] flight->search: stream end, is_super: false, took: 2 ms",
+          "2026-12-01T06:27:37.259471835+00:00 INFO openobserve_api_grpc::handler::grpc::flight: Cleared session for trace_id: 01a2304990a17ed38c5a1cd28a731edc-KAQiRE9",
+          "2026-12-01T06:27:37.259473002+00:00 INFO openobserve_api_grpc::handler::grpc::flight::stream: [trace_id 01a2304990a17ed38c5a1cd28a731edc-KAQiRE9] flight->search: drop FlightEncoderStream, is_super: false"
+        ]
+      },
+      {
+        "ok": true,
+        "wire_bytes": 16776410,
+        "error": null,
+        "probe_bytes": 16776192,
+        "server_logs_tail": []
+      },
+      {
+        "ok": true,
+        "wire_bytes": 32506074,
+        "error": null,
+        "probe_bytes": 32505856,
+        "server_logs_tail": []
+      },
+      {
+        "ok": true,
+        "wire_bytes": 33553626,
+        "error": null,
+        "probe_bytes": 33553408,
+        "server_logs_tail": []
+      },
+      {
+        "ok": false,
+        "wire_bytes": 34603226,
+        "code": "StatusCode.OUT_OF_RANGE",
+        "details": "Error, decoded message length too large: found 34603226 bytes, the limit is: 33554432 bytes",
+        "probe_bytes": 34603008,
+        "server_logs_tail": []
+      }
+    ],
+    "http": [
+      {
+        "ok": true,
+        "status": 200,
+        "wire_bytes": 16777434,
+        "body": "",
+        "probe_bytes": 16777216,
+        "server_logs_tail": [
+          "2026-12-01T06:27:41.419350645+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"16777434\" \"-\" \"Python-urllib/3.13\" 0.025"
+        ]
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "wire_bytes": 33554650,
+        "body": "",
+        "probe_bytes": 33554432,
+        "server_logs_tail": [
+          "2026-12-01T06:27:41.419350645+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"16777434\" \"-\" \"Python-urllib/3.13\" 0.025",
+          "2026-12-01T06:27:42.162335450+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"33554650\" \"-\" \"Python-urllib/3.13\" 0.029"
+        ]
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "wire_bytes": 67109082,
+        "body": "",
+        "probe_bytes": 67108864,
+        "server_logs_tail": [
+          "2026-12-01T06:27:42.162335450+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"33554650\" \"-\" \"Python-urllib/3.13\" 0.029",
+          "2026-12-01T06:27:43.041002818+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"67109082\" \"-\" \"Python-urllib/3.13\" 0.139"
+        ]
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "wire_bytes": 104857818,
+        "body": "",
+        "probe_bytes": 104857600,
+        "server_logs_tail": [
+          "2026-12-01T06:27:43.041002818+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"67109082\" \"-\" \"Python-urllib/3.13\" 0.139",
+          "2026-12-01T06:27:43.973916561+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"104857818\" \"-\" \"Python-urllib/3.13\" 0.160"
+        ]
+      },
+      {
+        "ok": true,
+        "status": 200,
+        "wire_bytes": 209711322,
+        "body": "",
+        "probe_bytes": 209711104,
+        "server_logs_tail": [
+          "2026-12-01T06:27:45.184267473+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"209711322\" \"-\" \"Python-urllib/3.13\" 0.352"
+        ]
+      },
+      {
+        "ok": false,
+        "status": 413,
+        "wire_bytes": 214958298,
+        "body": "Failed to buffer the request body: length limit exceeded",
+        "probe_bytes": 214958080,
+        "server_logs_tail": [
+          "2026-12-01T06:27:45.184267473+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 200 - \"209711322\" \"-\" \"Python-urllib/3.13\" 0.352",
+          "2026-12-01T06:27:46.126646948+00:00 INFO config::axum::middlewares::access_log: 192.168.215.1 \"POST /api/default/v1/traces HTTP/1.1\" 413 - \"214958298\" \"-\" \"Python-urllib/3.13\" 0.053",
+          "2026-12-01T06:27:46.399476127+00:00 INFO ingester::immutable: [INGESTER:MEM:14] finish persist file: ./data/openobserve/wal/logs/0/default/traces/1796106177006594.wal, json_size: 370824075, arrow_size: 413715866, file_num: 38 batch_num: 62, records: 132, took: 198 ms"
+        ]
+      }
+    ]
+  }
+}

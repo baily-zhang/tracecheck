@@ -1,0 +1,665 @@
+{
+  "raw_logfire_details": {
+    "create/cache_write": [
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "id": "172a73c22ca828e3",
+        "parent": "548749f527fed2ad",
+        "trace": "01a23030afc127d86024cca17585eca3",
+        "attr_bytes": 192,
+        "has_input_messages": false,
+        "has_output_messages": false,
+        "has_system_instructions": false,
+        "all_keys": [
+          "anthropic.message.stop_reason",
+          "gen_ai.operation.name",
+          "gen_ai.provider.name",
+          "gen_ai.request.max_tokens",
+          "gen_ai.request.model",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.cache_write.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "http.request.method",
+          "http.response.status_code",
+          "http.route",
+          "logfire.msg",
+          "logfire.span_type",
+          "server.address",
+          "server.port",
+          "url.full",
+          "url.path",
+          "url.scheme"
+        ]
+      },
+      {
+        "name": "Message with {request_data[model]!r}",
+        "scope": "logfire.anthropic",
+        "id": "548749f527fed2ad",
+        "parent": null,
+        "trace": "01a23030afc127d86024cca17585eca3",
+        "attr_bytes": 9797,
+        "has_input_messages": true,
+        "has_output_messages": true,
+        "has_system_instructions": true,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.output.messages",
+          "gen_ai.provider.name",
+          "gen_ai.request.max_tokens",
+          "gen_ai.request.model",
+          "gen_ai.response.finish_reasons",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "gen_ai.system_instructions",
+          "gen_ai.usage.cache_creation.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw",
+          "logfire.json_schema",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      }
+    ],
+    "create_stream/cumulative": [
+      {
+        "name": "Message with {request_data[model]!r}",
+        "scope": "logfire.anthropic",
+        "id": "33dd27578064604d",
+        "parent": null,
+        "trace": "01a23030afe78aa0c5a4a66de56ecd5f",
+        "attr_bytes": 9275,
+        "has_input_messages": true,
+        "has_output_messages": false,
+        "has_system_instructions": true,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.provider.name",
+          "gen_ai.request.max_tokens",
+          "gen_ai.request.model",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "gen_ai.system_instructions",
+          "logfire.json_schema",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "id": "e57c0d33cbb27f70",
+        "parent": "33dd27578064604d",
+        "trace": "01a23030afe78aa0c5a4a66de56ecd5f",
+        "attr_bytes": 205,
+        "has_input_messages": false,
+        "has_output_messages": false,
+        "has_system_instructions": false,
+        "all_keys": [
+          "anthropic.message.stop_reason",
+          "gen_ai.operation.name",
+          "gen_ai.provider.name",
+          "gen_ai.request.max_tokens",
+          "gen_ai.request.model",
+          "gen_ai.request.stream",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.response.time_to_first_chunk",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.cache_write.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "http.request.method",
+          "http.response.status_code",
+          "http.route",
+          "logfire.msg",
+          "logfire.span_type",
+          "server.address",
+          "server.port",
+          "url.full",
+          "url.path",
+          "url.scheme"
+        ]
+      },
+      {
+        "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+        "scope": "logfire.anthropic",
+        "id": "cb56786acf3b98a8",
+        "parent": null,
+        "trace": "01a23030afe957aee340f4fec7a90fcd",
+        "attr_bytes": 9918,
+        "has_input_messages": true,
+        "has_output_messages": true,
+        "has_system_instructions": true,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "duration",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.output.messages",
+          "gen_ai.provider.name",
+          "gen_ai.request.max_tokens",
+          "gen_ai.request.model",
+          "gen_ai.response.finish_reasons",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "gen_ai.system_instructions",
+          "gen_ai.usage.cache_creation.input_tokens",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw",
+          "logfire.json_schema",
+          "logfire.level_num",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      }
+    ],
+    "openai_chat/cached": [
+      {
+        "name": "Chat Completion with {request_data[model]!r}",
+        "scope": "logfire.openai",
+        "id": "6758506319504c3a",
+        "parent": null,
+        "trace": "01a23030d68d241663a40fa5c02fec8c",
+        "attr_bytes": 9855,
+        "has_input_messages": true,
+        "has_output_messages": true,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.output.messages",
+          "gen_ai.provider.name",
+          "gen_ai.request.model",
+          "gen_ai.response.finish_reasons",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw",
+          "logfire.json_schema",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      }
+    ],
+    "openai_chat_stream_usage/cached": [
+      {
+        "name": "Chat Completion with {request_data[model]!r}",
+        "scope": "logfire.openai",
+        "id": "1dccd663e34248d6",
+        "parent": null,
+        "trace": "01a23030d6a30b3add68cf89bf38901d",
+        "attr_bytes": 9187,
+        "has_input_messages": true,
+        "has_output_messages": false,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.provider.name",
+          "gen_ai.request.model",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "logfire.json_schema",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      },
+      {
+        "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+        "scope": "logfire.openai",
+        "id": "768c4d3d541cf681",
+        "parent": null,
+        "trace": "01a23030d6a65d2324660ffc448beb72",
+        "attr_bytes": 9915,
+        "has_input_messages": true,
+        "has_output_messages": true,
+        "all_keys": [
+          "async",
+          "code.filepath",
+          "code.function",
+          "code.lineno",
+          "duration",
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.output.messages",
+          "gen_ai.provider.name",
+          "gen_ai.request.model",
+          "gen_ai.response.finish_reasons",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.system",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw",
+          "logfire.json_schema",
+          "logfire.level_num",
+          "logfire.msg",
+          "logfire.msg_template",
+          "logfire.span_type",
+          "logfire.tags",
+          "request_data"
+        ]
+      }
+    ]
+  },
+  "outer_span_logfire": {
+    "create": [
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "id": "75d0f7faa944be58",
+        "parent": "3be98a5739e4cfab",
+        "trace": "01a2303359b9f88bc2b76f0869df4755",
+        "usage_keys": [
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.cache_write.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens"
+        ]
+      },
+      {
+        "name": "Message with {request_data[model]!r}",
+        "scope": "logfire.anthropic",
+        "id": "3be98a5739e4cfab",
+        "parent": "98f7059a7676fe0a",
+        "trace": "01a2303359b9f88bc2b76f0869df4755",
+        "usage_keys": [
+          "gen_ai.usage.cache_creation.input_tokens",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw"
+        ]
+      },
+      {
+        "name": "app.request",
+        "scope": "app",
+        "id": "98f7059a7676fe0a",
+        "parent": null,
+        "trace": "01a2303359b9f88bc2b76f0869df4755",
+        "usage_keys": []
+      }
+    ],
+    "stream": [
+      {
+        "name": "Message with {request_data[model]!r}",
+        "scope": "logfire.anthropic",
+        "id": "37a4cfd77791ac57",
+        "parent": "442afc1a0bb055e3",
+        "trace": "01a2303359c10fc03847e0dabbdf0dd5",
+        "usage_keys": []
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "id": "086356c8fd36866b",
+        "parent": "37a4cfd77791ac57",
+        "trace": "01a2303359c10fc03847e0dabbdf0dd5",
+        "usage_keys": [
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.cache_write.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens"
+        ]
+      },
+      {
+        "name": "streaming response from {request_data[model]!r} took {duration:.2f}s",
+        "scope": "logfire.anthropic",
+        "id": "1d56c04c22f90220",
+        "parent": "442afc1a0bb055e3",
+        "trace": "01a2303359c10fc03847e0dabbdf0dd5",
+        "usage_keys": [
+          "gen_ai.usage.cache_creation.input_tokens",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.raw"
+        ]
+      },
+      {
+        "name": "app.request",
+        "scope": "app",
+        "id": "442afc1a0bb055e3",
+        "parent": null,
+        "trace": "01a2303359c10fc03847e0dabbdf0dd5",
+        "usage_keys": []
+      }
+    ]
+  },
+  "traceloop_vs_standalone": {
+    "traceloop_init": {
+      "spans": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "parent": "da2667e876bf09d2",
+          "trace": "88ff04d7419d55c1052790b7bc424211",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "5f92491c-fda7-4f02-bd2d-6dd16adf3eee",
+            "service.name": "diff-test"
+          },
+          "attr_keys": [
+            "anthropic.message.stop_reason",
+            "gen_ai.operation.name",
+            "gen_ai.provider.name",
+            "gen_ai.request.max_tokens",
+            "gen_ai.request.model",
+            "gen_ai.response.id",
+            "gen_ai.response.model",
+            "gen_ai.usage.cache_read.input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
+            "gen_ai.usage.input_tokens",
+            "gen_ai.usage.output_tokens",
+            "http.request.method",
+            "http.response.status_code",
+            "http.route",
+            "server.address",
+            "server.port",
+            "url.full",
+            "url.path",
+            "url.scheme"
+          ],
+          "attrs": {
+            "server.address": "127.0.0.1",
+            "server.port": "41504",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": "200",
+            "http.request.method": "POST",
+            "http.route": "/v1/messages",
+            "url.scheme": "http",
+            "url.path": "/v1/messages",
+            "url.full": "http://127.0.0.1:41504/v1/messages",
+            "gen_ai.usage.input_tokens": "1954",
+            "http.response.status_code": "200",
+            "gen_ai.response.id": "msg_mock_3",
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": "13",
+            "gen_ai.usage.cache_read.input_tokens": "1900",
+            "gen_ai.usage.output_tokens": "123",
+            "anthropic.message.stop_reason": "end_turn"
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "parent": "da2667e876bf09d2",
+          "trace": "88ff04d7419d55c1052790b7bc424211",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "5f92491c-fda7-4f02-bd2d-6dd16adf3eee",
+            "service.name": "diff-test"
+          },
+          "attr_keys": [
+            "gen_ai.input.messages",
+            "gen_ai.operation.name",
+            "gen_ai.output.messages",
+            "gen_ai.provider.name",
+            "gen_ai.request.max_tokens",
+            "gen_ai.request.model",
+            "gen_ai.response.finish_reasons",
+            "gen_ai.response.id",
+            "gen_ai.response.model",
+            "gen_ai.usage.cache_creation.input_tokens",
+            "gen_ai.usage.cache_read.input_tokens",
+            "gen_ai.usage.input_tokens",
+            "gen_ai.usage.output_tokens",
+            "gen_ai.usage.total_tokens"
+          ],
+          "attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": "200",
+            "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"hi\"}]}]",
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.response.id": "msg_mock_3",
+            "gen_ai.response.finish_reasons": "('stop',)",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+            "gen_ai.usage.input_tokens": "1954",
+            "gen_ai.usage.output_tokens": "123",
+            "gen_ai.usage.total_tokens": "2077",
+            "gen_ai.usage.cache_read.input_tokens": "1900",
+            "gen_ai.usage.cache_creation.input_tokens": "13"
+          }
+        },
+        {
+          "name": "app.request",
+          "scope": "app",
+          "parent": null,
+          "trace": "88ff04d7419d55c1052790b7bc424211",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "5f92491c-fda7-4f02-bd2d-6dd16adf3eee",
+            "service.name": "diff-test"
+          },
+          "attr_keys": [],
+          "attrs": {}
+        }
+      ],
+      "processors": [
+        "SimpleSpanProcessor"
+      ]
+    },
+    "standalone_anthropic": {
+      "spans": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "parent": "6bb0cec311e20416",
+          "trace": "b0a594d6b314619b3facce9dc5e1cb38",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "fb1ea9b8-5d86-4cff-a9b0-a9a9e0366548",
+            "service.name": "unknown_service:python"
+          },
+          "attr_keys": [
+            "anthropic.message.stop_reason",
+            "gen_ai.operation.name",
+            "gen_ai.provider.name",
+            "gen_ai.request.max_tokens",
+            "gen_ai.request.model",
+            "gen_ai.response.id",
+            "gen_ai.response.model",
+            "gen_ai.usage.cache_read.input_tokens",
+            "gen_ai.usage.cache_write.input_tokens",
+            "gen_ai.usage.input_tokens",
+            "gen_ai.usage.output_tokens",
+            "http.request.method",
+            "http.response.status_code",
+            "http.route",
+            "server.address",
+            "server.port",
+            "url.full",
+            "url.path",
+            "url.scheme"
+          ],
+          "attrs": {
+            "server.address": "127.0.0.1",
+            "server.port": "41504",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": "200",
+            "http.request.method": "POST",
+            "http.route": "/v1/messages",
+            "url.scheme": "http",
+            "url.path": "/v1/messages",
+            "url.full": "http://127.0.0.1:41504/v1/messages",
+            "gen_ai.usage.input_tokens": "1954",
+            "http.response.status_code": "200",
+            "gen_ai.response.id": "msg_mock_4",
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": "13",
+            "gen_ai.usage.cache_read.input_tokens": "1900",
+            "gen_ai.usage.output_tokens": "123",
+            "anthropic.message.stop_reason": "end_turn"
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "parent": "6bb0cec311e20416",
+          "trace": "b0a594d6b314619b3facce9dc5e1cb38",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "fb1ea9b8-5d86-4cff-a9b0-a9a9e0366548",
+            "service.name": "unknown_service:python"
+          },
+          "attr_keys": [
+            "gen_ai.input.messages",
+            "gen_ai.operation.name",
+            "gen_ai.output.messages",
+            "gen_ai.provider.name",
+            "gen_ai.request.max_tokens",
+            "gen_ai.request.model",
+            "gen_ai.response.finish_reasons",
+            "gen_ai.response.id",
+            "gen_ai.response.model",
+            "gen_ai.usage.cache_creation.input_tokens",
+            "gen_ai.usage.cache_read.input_tokens",
+            "gen_ai.usage.input_tokens",
+            "gen_ai.usage.output_tokens",
+            "gen_ai.usage.total_tokens"
+          ],
+          "attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": "200",
+            "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"hi\"}]}]",
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.response.id": "msg_mock_4",
+            "gen_ai.response.finish_reasons": "('stop',)",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"mock reply\"}], \"finish_reason\": \"stop\"}]",
+            "gen_ai.usage.input_tokens": "1954",
+            "gen_ai.usage.output_tokens": "123",
+            "gen_ai.usage.total_tokens": "2077",
+            "gen_ai.usage.cache_read.input_tokens": "1900",
+            "gen_ai.usage.cache_creation.input_tokens": "13"
+          }
+        },
+        {
+          "name": "app.request",
+          "scope": "app",
+          "parent": null,
+          "trace": "b0a594d6b314619b3facce9dc5e1cb38",
+          "resource": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "fb1ea9b8-5d86-4cff-a9b0-a9a9e0366548",
+            "service.name": "unknown_service:python"
+          },
+          "attr_keys": [],
+          "attrs": {}
+        }
+      ]
+    }
+  },
+  "otlp_wire_export": {
+    "traceloop_otlp_no_key": {
+      "rc": 0,
+      "stdout": "\u001b[39m",
+      "stderr": "",
+      "received": [
+        {
+          "path": "/v1/traces",
+          "content_type": "application/x-protobuf",
+          "bytes": 1016,
+          "has_auth": false
+        },
+        {
+          "path": "/v1/traces",
+          "content_type": "application/x-protobuf",
+          "bytes": 1037,
+          "has_auth": false
+        },
+        {
+          "path": "/v1/metrics",
+          "content_type": "application/x-protobuf",
+          "bytes": 1889,
+          "has_auth": false
+        }
+      ]
+    },
+    "logfire_otlp": {
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "received": [
+        {
+          "path": "/v1/traces",
+          "content_type": "application/x-protobuf",
+          "bytes": 1531,
+          "has_auth": false
+        },
+        {
+          "path": "/v1/traces",
+          "content_type": "application/x-protobuf",
+          "bytes": 2335,
+          "has_auth": false
+        }
+      ]
+    }
+  }
+}

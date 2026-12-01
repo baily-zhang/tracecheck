@@ -1,0 +1,1174 @@
+[
+  {
+    "kind": "anthropic",
+    "stack": "sdk_only",
+    "pkg_versions": {
+      "anthropic": "2.15.0"
+    },
+    "cases": [
+      {
+        "case": "create/cache_write",
+        "app_trace_id": "d116e5e5cdfddea08cee946e7a57e90a",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 4096,
+        "truth_tokens": 2048,
+        "token_ratio": 2.0,
+        "sum_cost": 0.017802,
+        "truth_cost": 0.008901,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "b88bc8fa5364c420",
+            "traceId": "d116e5e5cdfddea08cee946e7a57e90a",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "total": 2048
+            },
+            "totalCost": 0.008901
+          },
+          {
+            "id": "0f5c65989331cb9d",
+            "traceId": "d116e5e5cdfddea08cee946e7a57e90a",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.008901
+          }
+        ]
+      },
+      {
+        "case": "create/cache_read",
+        "app_trace_id": "83b40d1c4e6df91255833aa625b899fa",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 4154,
+        "truth_tokens": 2077,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0051735,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "3f0d5e219a410db5",
+            "traceId": "83b40d1c4e6df91255833aa625b899fa",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "9a700eed5e70972f",
+            "traceId": "83b40d1c4e6df91255833aa625b899fa",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          }
+        ]
+      },
+      {
+        "case": "create_stream/cumulative",
+        "app_trace_id": "f78ed0831cb65bc45926150594285c85",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 4154,
+        "truth_tokens": 2077,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0051735,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "15f9c67890784163",
+            "traceId": "f78ed0831cb65bc45926150594285c85",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "7e10038d8b170e97",
+            "traceId": "f78ed0831cb65bc45926150594285c85",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          }
+        ]
+      },
+      {
+        "case": "create/thinking",
+        "app_trace_id": "9be4468f96a7a89142474d4f8ba82efb",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 1658,
+        "truth_tokens": 829,
+        "token_ratio": 2.0,
+        "sum_cost": 0.024174,
+        "truth_cost": 0.012087,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "d3324cce25d16cc9",
+            "traceId": "9be4468f96a7a89142474d4f8ba82efb",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 29,
+              "output_tokens": 800,
+              "total": 829
+            },
+            "totalCost": 0.012087
+          },
+          {
+            "id": "102f9fa961dc6a13",
+            "traceId": "9be4468f96a7a89142474d4f8ba82efb",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 29,
+              "output": 150,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 0,
+              "output_reasoning_tokens": 650,
+              "total": 829
+            },
+            "totalCost": 0.012087
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_1h",
+        "app_trace_id": "7050a4a7ed837e13025bed3331205165",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 4096,
+        "truth_tokens": 2048,
+        "token_ratio": 2.0,
+        "sum_cost": 0.026352,
+        "truth_cost": 0.013176,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "12946886c13452e7",
+            "traceId": "7050a4a7ed837e13025bed3331205165",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "input_cache_creation_5m": 0,
+              "input_cache_creation_1h": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.013176
+          },
+          {
+            "id": "a05ff5b12f235ba1",
+            "traceId": "7050a4a7ed837e13025bed3331205165",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 0,
+              "input_cache_creation_5m": 0,
+              "input_cache_creation_1h": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.013176
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "anthropic",
+    "stack": "openllmetry",
+    "pkg_versions": {
+      "anthropic": "2.15.0",
+      "openllmetry": "0.63.1"
+    },
+    "cases": [
+      {
+        "case": "create/cache_write",
+        "app_trace_id": "7e5221d5f0d2538f93d207a3798a907c",
+        "gen_count": 3,
+        "same_trace_count": 3,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "opentelemetry.instrumentation.anthropic",
+          "com.anthropic.sdk.python"
+        ],
+        "sum_tokens": 6144,
+        "truth_tokens": 2048,
+        "token_ratio": 3.0,
+        "sum_cost": 0.026703,
+        "truth_cost": 0.008901,
+        "cost_ratio": 3.0,
+        "generations": [
+          {
+            "id": "6680f48a2c8d6cd7",
+            "traceId": "7e5221d5f0d2538f93d207a3798a907c",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "total": 2048
+            },
+            "totalCost": 0.008901
+          },
+          {
+            "id": "bfafe6d3dfb5cbe4",
+            "traceId": "7e5221d5f0d2538f93d207a3798a907c",
+            "same_as_app_trace": true,
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "total": 2048,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 1900
+            },
+            "totalCost": 0.008901
+          },
+          {
+            "id": "8afab2897126d3fd",
+            "traceId": "7e5221d5f0d2538f93d207a3798a907c",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.008901
+          }
+        ]
+      },
+      {
+        "case": "create/cache_read",
+        "app_trace_id": "05d66dc8d38b20920ac56997206cea8c",
+        "gen_count": 3,
+        "same_trace_count": 3,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python",
+          "opentelemetry.instrumentation.anthropic"
+        ],
+        "sum_tokens": 6231,
+        "truth_tokens": 2077,
+        "token_ratio": 3.0,
+        "sum_cost": 0.00776025,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 3.0,
+        "generations": [
+          {
+            "id": "edc7d6b92aeb8c8e",
+            "traceId": "05d66dc8d38b20920ac56997206cea8c",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "81aafdd66959d3ed",
+            "traceId": "05d66dc8d38b20920ac56997206cea8c",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "d2bfc88597039176",
+            "traceId": "05d66dc8d38b20920ac56997206cea8c",
+            "same_as_app_trace": true,
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "total": 2077,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13
+            },
+            "totalCost": 0.00258675
+          }
+        ]
+      },
+      {
+        "case": "create_stream/cumulative",
+        "app_trace_id": "7761eaaa150f324db50e4134ca0e521e",
+        "gen_count": 3,
+        "same_trace_count": 3,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python",
+          "opentelemetry.instrumentation.anthropic"
+        ],
+        "sum_tokens": 6232,
+        "truth_tokens": 2077,
+        "token_ratio": 3.0,
+        "sum_cost": 0.00777525,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 3.006,
+        "generations": [
+          {
+            "id": "a821a9b178254572",
+            "traceId": "7761eaaa150f324db50e4134ca0e521e",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "e435b743fa5553cd",
+            "traceId": "7761eaaa150f324db50e4134ca0e521e",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "b5f3d4c5e98a4550",
+            "traceId": "7761eaaa150f324db50e4134ca0e521e",
+            "same_as_app_trace": true,
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 41,
+              "output": 124,
+              "total": 2078,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13
+            },
+            "totalCost": 0.00260175
+          }
+        ]
+      },
+      {
+        "case": "create/thinking",
+        "app_trace_id": "ecc6255873e5173e4aa8c6e1c5af7138",
+        "gen_count": 3,
+        "same_trace_count": 3,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python",
+          "opentelemetry.instrumentation.anthropic"
+        ],
+        "sum_tokens": 2487,
+        "truth_tokens": 829,
+        "token_ratio": 3.0,
+        "sum_cost": 0.036261,
+        "truth_cost": 0.012087,
+        "cost_ratio": 3.0,
+        "generations": [
+          {
+            "id": "3d0f336243d88051",
+            "traceId": "ecc6255873e5173e4aa8c6e1c5af7138",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 29,
+              "output_tokens": 800,
+              "total": 829
+            },
+            "totalCost": 0.012087
+          },
+          {
+            "id": "e6c796fd3706082a",
+            "traceId": "ecc6255873e5173e4aa8c6e1c5af7138",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 29,
+              "output": 150,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 0,
+              "output_reasoning_tokens": 650,
+              "total": 829
+            },
+            "totalCost": 0.012087
+          },
+          {
+            "id": "76c33a491f5e5c0b",
+            "traceId": "ecc6255873e5173e4aa8c6e1c5af7138",
+            "same_as_app_trace": true,
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 29,
+              "output": 800,
+              "total": 829,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 0
+            },
+            "totalCost": 0.012087
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_1h",
+        "app_trace_id": "83c49a7202fdf5e1bd95ec3e00f854cf",
+        "gen_count": 3,
+        "same_trace_count": 3,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "com.anthropic.sdk.python",
+          "opentelemetry.instrumentation.anthropic"
+        ],
+        "sum_tokens": 6144,
+        "truth_tokens": 2048,
+        "token_ratio": 3.0,
+        "sum_cost": 0.035253,
+        "truth_cost": 0.013176,
+        "cost_ratio": 2.676,
+        "generations": [
+          {
+            "id": "949fa9c885dcd227",
+            "traceId": "83c49a7202fdf5e1bd95ec3e00f854cf",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "input_cache_creation_5m": 0,
+              "input_cache_creation_1h": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.013176
+          },
+          {
+            "id": "29e93c64a87d1b58",
+            "traceId": "83c49a7202fdf5e1bd95ec3e00f854cf",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages.create",
+            "scope": "com.anthropic.sdk.python",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 0,
+              "input_cache_creation_5m": 0,
+              "input_cache_creation_1h": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.013176
+          },
+          {
+            "id": "5b6c8aa1dfffc1d7",
+            "traceId": "83c49a7202fdf5e1bd95ec3e00f854cf",
+            "same_as_app_trace": true,
+            "name": "anthropic.chat",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "total": 2048,
+              "input_cached_tokens": 0,
+              "input_cache_creation": 1900
+            },
+            "totalCost": 0.008901
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "anthropic",
+    "stack": "openinference",
+    "pkg_versions": {
+      "anthropic": "2.15.0",
+      "openinference": "3.3.9"
+    },
+    "cases": [
+      {
+        "case": "create/cache_write",
+        "app_trace_id": "459fbd69f52e9b85624daeb409ab7db3",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.anthropic"
+        ],
+        "sum_tokens": 4096,
+        "truth_tokens": 2048,
+        "token_ratio": 2.0,
+        "sum_cost": 0.017802,
+        "truth_cost": 0.008901,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "67eaa697824f5e6e",
+            "traceId": "459fbd69f52e9b85624daeb409ab7db3",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "total": 2048
+            },
+            "totalCost": 0.008901
+          },
+          {
+            "id": "54c0832e173cca9b",
+            "traceId": "459fbd69f52e9b85624daeb409ab7db3",
+            "same_as_app_trace": true,
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "total": 2048,
+              "input_cache_creation": 1900
+            },
+            "totalCost": 0.008901
+          }
+        ]
+      },
+      {
+        "case": "create/cache_read",
+        "app_trace_id": "da87dd09b20b744d84e640850823993d",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.anthropic"
+        ],
+        "sum_tokens": 4154,
+        "truth_tokens": 2077,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0051735,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "35d3a152f8cbbcc6",
+            "traceId": "da87dd09b20b744d84e640850823993d",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "5dfaaf0a3fe93897",
+            "traceId": "da87dd09b20b744d84e640850823993d",
+            "same_as_app_trace": true,
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "total": 2077,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13
+            },
+            "totalCost": 0.00258675
+          }
+        ]
+      },
+      {
+        "case": "create_stream/cumulative",
+        "app_trace_id": "b974f9d454360f32cb71e94b42db470e",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.anthropic"
+        ],
+        "sum_tokens": 4154,
+        "truth_tokens": 2077,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0051735,
+        "truth_cost": 0.00258675,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "634ec5be4c739571",
+            "traceId": "b974f9d454360f32cb71e94b42db470e",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "input_tokens": 41,
+              "output_tokens": 123,
+              "total": 2077
+            },
+            "totalCost": 0.00258675
+          },
+          {
+            "id": "56615cd6d20fb895",
+            "traceId": "b974f9d454360f32cb71e94b42db470e",
+            "same_as_app_trace": true,
+            "name": "messages.stream",
+            "scope": "openinference.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 41,
+              "output": 123,
+              "total": 2077,
+              "input_cached_tokens": 1900,
+              "input_cache_creation": 13
+            },
+            "totalCost": 0.00258675
+          }
+        ]
+      },
+      {
+        "case": "create/thinking",
+        "app_trace_id": "93aea12b9c9c1854e853a4543ed40c6b",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.anthropic"
+        ],
+        "sum_tokens": 1658,
+        "truth_tokens": 829,
+        "token_ratio": 2.0,
+        "sum_cost": 0.024174,
+        "truth_cost": 0.012087,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "a5d7b2c67a8c2926",
+            "traceId": "93aea12b9c9c1854e853a4543ed40c6b",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 29,
+              "output_tokens": 800,
+              "total": 829
+            },
+            "totalCost": 0.012087
+          },
+          {
+            "id": "29b31886a36f53a5",
+            "traceId": "93aea12b9c9c1854e853a4543ed40c6b",
+            "same_as_app_trace": true,
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 29,
+              "output": 150,
+              "total": 829,
+              "output_reasoning_tokens": 650
+            },
+            "totalCost": 0.012087
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_1h",
+        "app_trace_id": "92290b9f76842e50e62716a82cd2ae9a",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.anthropic"
+        ],
+        "sum_tokens": 4096,
+        "truth_tokens": 2048,
+        "token_ratio": 2.0,
+        "sum_cost": 0.022077,
+        "truth_cost": 0.013176,
+        "cost_ratio": 1.676,
+        "generations": [
+          {
+            "id": "c03d6f15b901ac5b",
+            "traceId": "92290b9f76842e50e62716a82cd2ae9a",
+            "same_as_app_trace": true,
+            "name": "anthropic.messages",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "cache_read_input_tokens": 0,
+              "input_tokens": 37,
+              "output_tokens": 111,
+              "input_cache_creation_5m": 0,
+              "input_cache_creation_1h": 1900,
+              "total": 2048
+            },
+            "totalCost": 0.013176
+          },
+          {
+            "id": "8bf3798d70714038",
+            "traceId": "92290b9f76842e50e62716a82cd2ae9a",
+            "same_as_app_trace": true,
+            "name": "messages.create",
+            "scope": "openinference.instrumentation.anthropic",
+            "usageDetails": {
+              "input": 37,
+              "output": 111,
+              "total": 2048,
+              "input_cache_creation": 1900
+            },
+            "totalCost": 0.008901
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "openai",
+    "stack": "openllmetry",
+    "pkg_versions": {
+      "openai": "3.61.0",
+      "openllmetry": "0.63.1"
+    },
+    "cases": [
+      {
+        "case": "chat/cached",
+        "app_trace_id": "fbcf8d80a087bd722c05ebeaf604350e",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "opentelemetry.instrumentation.openai.v1"
+        ],
+        "sum_tokens": 4612,
+        "truth_tokens": 2306,
+        "token_ratio": 2.0,
+        "sum_cost": 0.006695,
+        "truth_cost": 0.0033475,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "21f9717ebf42f6af",
+            "traceId": "fbcf8d80a087bd722c05ebeaf604350e",
+            "same_as_app_trace": true,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.0033475
+          },
+          {
+            "id": "bc39bbab8a4b5b2f",
+            "traceId": "fbcf8d80a087bd722c05ebeaf604350e",
+            "same_as_app_trace": true,
+            "name": "openai.chat",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "usageDetails": {
+              "reasoning_tokens": 0,
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_cached_tokens": 1920
+            },
+            "totalCost": 0.0033475
+          }
+        ]
+      },
+      {
+        "case": "chat/reasoning",
+        "app_trace_id": "bd4ba51ed2fb0c42fcd0636957ef073c",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "opentelemetry.instrumentation.openai.v1"
+        ],
+        "sum_tokens": 2040,
+        "truth_tokens": 1020,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0247,
+        "truth_cost": 0.00915,
+        "cost_ratio": 2.699,
+        "generations": [
+          {
+            "id": "c174b4468a007483",
+            "traceId": "bd4ba51ed2fb0c42fcd0636957ef073c",
+            "same_as_app_trace": true,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 120,
+              "output": 260,
+              "total": 1020,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 0,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 640,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.00915
+          },
+          {
+            "id": "e30a52053b4c4146",
+            "traceId": "bd4ba51ed2fb0c42fcd0636957ef073c",
+            "same_as_app_trace": true,
+            "name": "openai.chat",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "usageDetails": {
+              "reasoning_tokens": 640,
+              "input": 120,
+              "output": 900,
+              "total": 1020,
+              "input_cached_tokens": 0
+            },
+            "totalCost": 0.01555
+          }
+        ]
+      },
+      {
+        "case": "chat_stream_no_usage/cached",
+        "app_trace_id": "2a30bc8eafe673d576eeb15ea41f1ba7",
+        "gen_count": 2,
+        "same_trace_count": 2,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "opentelemetry.instrumentation.openai.v1"
+        ],
+        "sum_tokens": 4612,
+        "truth_tokens": 2306,
+        "token_ratio": 2.0,
+        "sum_cost": 0.006695,
+        "truth_cost": 0.0033475,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "8753c7faa262a1e6",
+            "traceId": "2a30bc8eafe673d576eeb15ea41f1ba7",
+            "same_as_app_trace": true,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.0033475
+          },
+          {
+            "id": "2853eb786ab64689",
+            "traceId": "2a30bc8eafe673d576eeb15ea41f1ba7",
+            "same_as_app_trace": true,
+            "name": "openai.chat",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_cached_tokens": 1920
+            },
+            "totalCost": 0.0033475
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "openai",
+    "stack": "openinference",
+    "pkg_versions": {
+      "openai": "3.61.0",
+      "openinference": "0.1.77"
+    },
+    "cases": [
+      {
+        "case": "chat/cached",
+        "app_trace_id": "f4c6cafd901c72035d29bd76e16b7714",
+        "gen_count": 2,
+        "same_trace_count": 1,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.openai"
+        ],
+        "sum_tokens": 4612,
+        "truth_tokens": 2306,
+        "token_ratio": 2.0,
+        "sum_cost": 0.006695,
+        "truth_cost": 0.0033475,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "822cd09cc349bd75",
+            "traceId": "151c311cc0c2c6dfd87755059e1feea8",
+            "same_as_app_trace": false,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.0033475
+          },
+          {
+            "id": "e94ed22b4198005f",
+            "traceId": "f4c6cafd901c72035d29bd76e16b7714",
+            "same_as_app_trace": true,
+            "name": "ChatCompletion",
+            "scope": "openinference.instrumentation.openai",
+            "usageDetails": {
+              "prompt_details.audio": 0,
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_cached_tokens": 1920,
+              "output_reasoning_tokens": 0,
+              "output_audio_tokens": 0
+            },
+            "totalCost": 0.0033475
+          }
+        ]
+      },
+      {
+        "case": "chat/reasoning",
+        "app_trace_id": "2076bf08af1a9cb15a44aed627045d1a",
+        "gen_count": 2,
+        "same_trace_count": 1,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.openai"
+        ],
+        "sum_tokens": 2040,
+        "truth_tokens": 1020,
+        "token_ratio": 2.0,
+        "sum_cost": 0.0183,
+        "truth_cost": 0.00915,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "2f1732bd7e9dd950",
+            "traceId": "b1ee603dce1ed689421f25fdf9eea044",
+            "same_as_app_trace": false,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 120,
+              "output": 260,
+              "total": 1020,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 0,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 640,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.00915
+          },
+          {
+            "id": "39641574f977ccf4",
+            "traceId": "2076bf08af1a9cb15a44aed627045d1a",
+            "same_as_app_trace": true,
+            "name": "ChatCompletion",
+            "scope": "openinference.instrumentation.openai",
+            "usageDetails": {
+              "prompt_details.audio": 0,
+              "input": 120,
+              "output": 260,
+              "total": 1020,
+              "input_cached_tokens": 0,
+              "output_reasoning_tokens": 640,
+              "output_audio_tokens": 0
+            },
+            "totalCost": 0.00915
+          }
+        ]
+      },
+      {
+        "case": "chat_stream_no_usage/cached",
+        "app_trace_id": "f3fada82ce92c321e5c6c73798768337",
+        "gen_count": 2,
+        "same_trace_count": 1,
+        "scopes": [
+          "langfuse-ai-gateway",
+          "openinference.instrumentation.openai"
+        ],
+        "sum_tokens": 4612,
+        "truth_tokens": 2306,
+        "token_ratio": 2.0,
+        "sum_cost": 0.006695,
+        "truth_cost": 0.0033475,
+        "cost_ratio": 2.0,
+        "generations": [
+          {
+            "id": "61b8766268b89fa2",
+            "traceId": "6c274e64366444b2c5fe5ceca572ade6",
+            "same_as_app_trace": false,
+            "name": "openai.chat-completions",
+            "scope": "langfuse-ai-gateway",
+            "usageDetails": {
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_audio_tokens": 0,
+              "input_cached_tokens": 1920,
+              "output_accepted_prediction_tokens": 0,
+              "output_audio_tokens": 0,
+              "output_reasoning_tokens": 0,
+              "output_rejected_prediction_tokens": 0
+            },
+            "totalCost": 0.0033475
+          },
+          {
+            "id": "3ec4cd2d73cd0819",
+            "traceId": "f3fada82ce92c321e5c6c73798768337",
+            "same_as_app_trace": true,
+            "name": "ChatCompletion",
+            "scope": "openinference.instrumentation.openai",
+            "usageDetails": {
+              "prompt_details.audio": 0,
+              "input": 86,
+              "output": 300,
+              "total": 2306,
+              "input_cached_tokens": 1920,
+              "output_reasoning_tokens": 0,
+              "output_audio_tokens": 0
+            },
+            "totalCost": 0.0033475
+          }
+        ]
+      }
+    ]
+  }
+]

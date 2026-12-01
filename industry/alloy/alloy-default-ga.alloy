@@ -1,0 +1,25 @@
+// Grafana Alloy default OTLP receiver config using only GA components
+// (no --stability.level=experimental needed).
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+
+  output {
+    traces = [otelcol.exporter.otlphttp.sink.input]
+  }
+}
+
+otelcol.exporter.otlphttp "sink" {
+  encoding = "json"
+
+  client {
+    endpoint    = "http://host.docker.internal:41460"
+    compression = "none"
+    timeout     = "30s"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "openai/responses_raw_stream/cached": {
+    "client_usage": {
+      "input_tokens": 2006,
+      "input_tokens_details": {
+        "cache_write_tokens": null,
+        "cached_tokens": 1920,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 300,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2306
+    },
+    "obs_count": 1,
+    "usageDetails": {
+      "input": 86,
+      "output": 300,
+      "total": 2306,
+      "input_cached_tokens": 1920,
+      "output_reasoning_tokens": 0
+    },
+    "costDetails": {
+      "input": 0.0001075,
+      "input_cached_tokens": 0.000239999999,
+      "output": 0.003,
+      "output_reasoning_tokens": 0,
+      "total": 0.0033475
+    },
+    "totalCost": 0.0033475,
+    "redis_delta": 0.0033475
+  },
+  "openai/responses_raw_stream/reasoning": {
+    "client_usage": {
+      "input_tokens": 120,
+      "input_tokens_details": {
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 900,
+      "output_tokens_details": {
+        "reasoning_tokens": 640
+      },
+      "total_tokens": 1020
+    },
+    "obs_count": 1,
+    "usageDetails": {
+      "input": 120,
+      "output": 260,
+      "total": 1020,
+      "input_cached_tokens": 0,
+      "output_reasoning_tokens": 640
+    },
+    "costDetails": {
+      "input": 0.00015,
+      "input_cached_tokens": 0,
+      "output": 0.0026,
+      "output_reasoning_tokens": 0.0064,
+      "total": 0.00915
+    },
+    "totalCost": 0.00915,
+    "redis_delta": 0.00915
+  },
+  "anthropic/slow_early_stop": {
+    "client_seen_events": [
+      "message_start"
+    ],
+    "obs_count": 1,
+    "usageDetails": {
+      "cache_creation_input_tokens": 13,
+      "cache_read_input_tokens": 1900,
+      "input_tokens": 41,
+      "output_tokens": 123,
+      "total": 2077
+    },
+    "costDetails": {
+      "cache_creation_input_tokens": 4.875e-05,
+      "cache_read_input_tokens": 0.00057,
+      "input_tokens": 0.000123,
+      "output_tokens": 0.001845,
+      "total": 0.00258675
+    },
+    "totalCost": 0.00258675,
+    "level": "DEFAULT",
+    "statusMessage": "",
+    "redis_delta": 0.00258675
+  },
+  "payload/8m_anthropic": {
+    "error": null,
+    "obs_count": 1,
+    "usageDetails": {
+      "cache_creation_input_tokens": 13,
+      "cache_read_input_tokens": 1900,
+      "input_tokens": 41,
+      "output_tokens": 123,
+      "total": 2077
+    },
+    "totalCost": 0.00258675,
+    "stored_input_json_len": 0,
+    "redis_delta": 0.00258675
+  },
+  "payload/17m_anthropic": {
+    "error": "ContentTooLargeError: Error code: 413 - {'type': 'error', 'error': {'type': 'request_too_large', 'message': 'Request body exceeds gateway limit'}, 'request_id': '01a23099-022c-7088-b94a-63fbc7f902bf'}"
+  },
+  "gemini_prefix/mock-openai:gemini-2.5-pro": {
+    "ok": true,
+    "usage": {
+      "completion_tokens": 900,
+      "prompt_tokens": 120,
+      "total_tokens": 1020,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 640,
+        "rejected_prediction_tokens": 0,
+        "text_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "gemini_prefix/mock-openai/gemini-2.5-pro": {
+    "ok": false,
+    "error": "BadRequestError: Error code: 400 - Invalid gateway model"
+  },
+  "gemini_prefix_obs": [
+    {
+      "usageDetails": {
+        "input": 120,
+        "output": 260,
+        "total": 1020,
+        "input_audio_tokens": 0,
+        "input_cached_tokens": 0,
+        "output_accepted_prediction_tokens": 0,
+        "output_audio_tokens": 0,
+        "output_reasoning_tokens": 640,
+        "output_rejected_prediction_tokens": 0
+      },
+      "costDetails": {
+        "input": 0.00015,
+        "input_cached_tokens": 0,
+        "output": 0.0026,
+        "output_reasoning_tokens": 0.0064,
+        "total": 0.00915
+      },
+      "totalCost": 0.00915,
+      "model": null
+    }
+  ]
+}

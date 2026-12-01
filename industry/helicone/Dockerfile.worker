@@ -1,0 +1,21 @@
+FROM node:20-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates python3 && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /usr/src/app
+COPY ./shared ./shared
+COPY ./packages ./packages
+COPY ./package.json ./package.json
+COPY ./yarn.lock ./yarn.lock
+COPY ./valhalla/jawn/package.json ./valhalla/jawn/package.json
+COPY ./worker ./worker
+
+WORKDIR /usr/src/app/worker
+RUN find /usr/src/app/worker -name ".env.*" -exec rm {} \; && rm -rf ./.wrangler
+RUN yarn --frozen-lockfile --ignore-scripts --network-timeout 300000 && yarn --cwd /usr/src/app add -W --ignore-scripts @smithy/eventstream-codec @upstash/kafka
+
+# Create a containerless local wrangler config so wrangler dev --local runs
+# inside Docker without needing a nested Docker daemon for RequestBodyBufferContainer.
+RUN python3 -c "import re; t = open('wrangler.toml').read(); t = re.sub(r'containers\s*=\s*\[.*?\]', '', t, flags=re.S); t = re.sub(r'\s*\{\s*name\s*=\s*\"REQUEST_BODY_BUFFER\".*?\},?', '', t); open('wrangler.local.toml', 'w').write(t)"
+
+CMD ["/bin/sh", "-c", "env > .dev.vars && npx wrangler dev --config wrangler.local.toml --local --var WORKER_TYPE:${WORKER_TYPE} --ip 0.0.0.0 --port ${WORKER_PORT} --inspector-port ${INSPECTOR_PORT:-9229}"]

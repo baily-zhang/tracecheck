@@ -1,0 +1,1241 @@
+[
+  {
+    "label": "anthropic/openllmetry",
+    "only": "create/cache_write,create/cache_read,create_stream/cumulative,create/thinking,create/cache_write_1h",
+    "client_results": [
+      {
+        "case": "create/cache_write",
+        "scenario": "cache_write",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "bf35cf02f7bfa44e",
+            "parent": null,
+            "trace": "38f77857c99c6f07f0bc160e824c79e0",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.cache_write.input_tokens": 1900,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.output_tokens": 111
+            },
+            "status": "OK",
+            "attr_bytes": 164,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "db9856d39b539241",
+            "parent": null,
+            "trace": "8cd055e13716ffd7511adb88c3a60b07",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.output_tokens": 111,
+              "gen_ai.usage.total_tokens": 2048,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.cache_creation.input_tokens": 1900
+            },
+            "status": "OK",
+            "attr_bytes": 8985,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_read",
+        "scenario": "cache_read",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "1a0be35042dfd9dd",
+            "parent": null,
+            "trace": "f2270ef9c404757e81540076f4949637",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.cache_write.input_tokens": 13,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 123
+            },
+            "status": "OK",
+            "attr_bytes": 165,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "69c710125ec52e0e",
+            "parent": null,
+            "trace": "025c9ea2926e49236cbc04afb2f07003",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.usage.total_tokens": 2077,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "status": "OK",
+            "attr_bytes": 8986,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create_stream/cumulative",
+        "scenario": "cache_read",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "302f6df21fc7d807",
+            "parent": null,
+            "trace": "2d6d50604fe21710096f17c8f81f487c",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.cache_write.input_tokens": 13,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 123,
+              "gen_ai.usage.input_tokens": 1954
+            },
+            "status": "OK",
+            "attr_bytes": 177,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "9af92fd1fa5fcdab",
+            "parent": null,
+            "trace": "64196b17d6c7be789653cf87da07339f",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1954,
+              "gen_ai.usage.output_tokens": 124,
+              "gen_ai.usage.total_tokens": 2078,
+              "gen_ai.usage.cache_read.input_tokens": 1900,
+              "gen_ai.usage.cache_creation.input_tokens": 13
+            },
+            "status": "OK",
+            "attr_bytes": 8990,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/thinking",
+        "scenario": "thinking",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "ff351ce6d2e63d18",
+            "parent": null,
+            "trace": "ce9347eda1d74fbc01b0f8ee77490f88",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 2000,
+              "anthropic.thinking.budget_tokens": 1024,
+              "gen_ai.usage.input_tokens": 29,
+              "gen_ai.usage.cache_write.input_tokens": 0,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.output_tokens": 800,
+              "gen_ai.usage.reasoning.output_tokens": 650
+            },
+            "status": "OK",
+            "attr_bytes": 174,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "48975997a166a288",
+            "parent": null,
+            "trace": "e18f48e5528ac5ba8bbc5414a75b7100",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 2000,
+              "gen_ai.usage.input_tokens": 29,
+              "gen_ai.usage.output_tokens": 800,
+              "gen_ai.usage.total_tokens": 829,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.cache_creation.input_tokens": 0
+            },
+            "status": "OK",
+            "attr_bytes": 9044,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_1h",
+        "scenario": "cache_write_1h",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "39597643b8ef28b8",
+            "parent": null,
+            "trace": "f36a2a5b6613d1b7735a482121dab084",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.cache_write.input_tokens": 1900,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+              "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+              "gen_ai.usage.output_tokens": 111
+            },
+            "status": "OK",
+            "attr_bytes": 169,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "fbbdbb86b5cce363",
+            "parent": null,
+            "trace": "2ff9a285d55cb424828968cdd170e2d4",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.output_tokens": 111,
+              "gen_ai.usage.total_tokens": 2048,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.cache_creation.input_tokens": 1900
+            },
+            "status": "OK",
+            "attr_bytes": 8985,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_mixed",
+        "scenario": "cache_write_mixed",
+        "error": null,
+        "spans": [
+          {
+            "name": "anthropic.messages.create",
+            "id": "e9e386b8f89c5824",
+            "parent": null,
+            "trace": "7535b091833003481b7428fd58967cfc",
+            "scope": "com.anthropic.sdk.python",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.cache_write.input_tokens": 1900,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+              "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+              "gen_ai.usage.output_tokens": 111
+            },
+            "status": "OK",
+            "attr_bytes": 171,
+            "max_attr": [
+              34,
+              "url.full"
+            ]
+          },
+          {
+            "name": "anthropic.chat",
+            "id": "9825ba42e0eb9618",
+            "parent": null,
+            "trace": "d16204aa62928b886fe4007d8a3e3c64",
+            "scope": "opentelemetry.instrumentation.anthropic",
+            "attributes": {
+              "gen_ai.request.max_tokens": 200,
+              "gen_ai.usage.input_tokens": 1937,
+              "gen_ai.usage.output_tokens": 111,
+              "gen_ai.usage.total_tokens": 2048,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.cache_creation.input_tokens": 1900
+            },
+            "status": "OK",
+            "attr_bytes": 8985,
+            "max_attr": [
+              8733,
+              "gen_ai.system_instructions"
+            ]
+          }
+        ]
+      }
+    ],
+    "collector_client_usage_spans": [
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "OPd4V8mcbwfwvBYOgkx54A==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.cache_write.input_tokens": 1900,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.output_tokens": 111
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "jNBV4TcW/9dRGtuIw6YLBw==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.output_tokens": 111,
+          "gen_ai.usage.total_tokens": 2048,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.cache_creation.input_tokens": 1900
+        }
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "8icO+cQEdX6BVAB29JSWNw==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1954,
+          "gen_ai.usage.cache_write.input_tokens": 13,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.output_tokens": 123
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "AlyeopJuSSNsvASvsvBwAw==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1954,
+          "gen_ai.usage.output_tokens": 123,
+          "gen_ai.usage.total_tokens": 2077,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.cache_creation.input_tokens": 13
+        }
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "LW1QYE/iFxAJbxfI+B9IfA==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.cache_write.input_tokens": 13,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.output_tokens": 123,
+          "gen_ai.usage.input_tokens": 1954
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "ZBlrF9bHvniWU8+H2gcznw==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1954,
+          "gen_ai.usage.output_tokens": 124,
+          "gen_ai.usage.total_tokens": 2078,
+          "gen_ai.usage.cache_read.input_tokens": 1900,
+          "gen_ai.usage.cache_creation.input_tokens": 13
+        }
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "zpNH7aHXT7wBsPjud0kPiA==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 2000,
+          "anthropic.thinking.budget_tokens": 1024,
+          "gen_ai.usage.input_tokens": 29,
+          "gen_ai.usage.cache_write.input_tokens": 0,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.output_tokens": 800,
+          "gen_ai.usage.reasoning.output_tokens": 650
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "4Y9I5VKKxbqLvFQUp1txAA==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 2000,
+          "gen_ai.usage.input_tokens": 29,
+          "gen_ai.usage.output_tokens": 800,
+          "gen_ai.usage.total_tokens": 829,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.cache_creation.input_tokens": 0
+        }
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "82oqW2YT0bdzWkghIdqwhA==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.cache_write.input_tokens": 1900,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+          "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+          "gen_ai.usage.output_tokens": 111
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "L/mihdVctCSCiWjN0XDi1A==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.output_tokens": 111,
+          "gen_ai.usage.total_tokens": 2048,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.cache_creation.input_tokens": 1900
+        }
+      },
+      {
+        "name": "anthropic.messages.create",
+        "scope": "com.anthropic.sdk.python",
+        "trace_id": "dTWwkYMwA0gbdCj9WJZ8/A==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.cache_write.input_tokens": 1900,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+          "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+          "gen_ai.usage.output_tokens": 111
+        }
+      },
+      {
+        "name": "anthropic.chat",
+        "scope": "opentelemetry.instrumentation.anthropic",
+        "trace_id": "0WIEqmKSi4hv5AB9ij48ZA==",
+        "attrs": {
+          "gen_ai.request.max_tokens": 200,
+          "gen_ai.usage.input_tokens": 1937,
+          "gen_ai.usage.output_tokens": 111,
+          "gen_ai.usage.total_tokens": 2048,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.cache_creation.input_tokens": 1900
+        }
+      }
+    ],
+    "collector_proxy_usage_spans": [
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "OPd4V8mcbwfwvBYOgkx54A==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.008901000000000001,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "8icO+cQEdX6BVAB29JSWNw==",
+        "input": 1954,
+        "output": 123,
+        "total_cost": 0.00258675,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "LW1QYE/iFxAJbxfI+B9IfA==",
+        "input": 1954,
+        "output": 123,
+        "total_cost": 0.00258675,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "zpNH7aHXT7wBsPjud0kPiA==",
+        "input": 29,
+        "output": 800,
+        "total_cost": 0.012087,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "82oqW2YT0bdzWkghIdqwhA==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.013176,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "dTWwkYMwA0gbdCj9WJZ8/A==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.012276,
+        "model": "claude-sonnet-4-5"
+      }
+    ],
+    "shared_trace_count": 6
+  },
+  {
+    "label": "anthropic/openinference",
+    "only": "create/cache_write,create/cache_read,create_stream/cumulative,create/thinking,create/cache_write_1h",
+    "client_results": [
+      {
+        "case": "create/cache_write",
+        "scenario": "cache_write",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "756bbd7cc10a5cfe",
+            "parent": null,
+            "trace": "fa39224aa04ff20f30ce353872b2db8c",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 1937,
+              "llm.token_count.completion": 111,
+              "llm.token_count.prompt_details.cache_write": 1900,
+              "llm.token_count.total": 2048
+            },
+            "status": "OK",
+            "attr_bytes": 18314,
+            "max_attr": [
+              8939,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_read",
+        "scenario": "cache_read",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "67c0eb68dd53f739",
+            "parent": null,
+            "trace": "0aece454d3c6262a237d616a24b5e430",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 1954,
+              "llm.token_count.completion": 123,
+              "llm.token_count.prompt_details.cache_read": 1900,
+              "llm.token_count.prompt_details.cache_write": 13,
+              "llm.token_count.total": 2077
+            },
+            "status": "OK",
+            "attr_bytes": 18316,
+            "max_attr": [
+              8938,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create_stream/cumulative",
+        "scenario": "cache_read",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "7fc2bf354f802796",
+            "parent": null,
+            "trace": "d2375d469ce5307061a681f6886e4fa4",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 1954,
+              "llm.token_count.completion": 123,
+              "llm.token_count.prompt_details.cache_read": 1900,
+              "llm.token_count.prompt_details.cache_write": 13,
+              "llm.token_count.total": 2077
+            },
+            "status": "OK",
+            "attr_bytes": 18390,
+            "max_attr": [
+              8996,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/thinking",
+        "scenario": "thinking",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "1feb29f993577d92",
+            "parent": null,
+            "trace": "1aeb0504a5e9e5c17afb2d2866e0683c",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 29,
+              "llm.token_count.completion": 800,
+              "llm.token_count.completion_details.reasoning": 650,
+              "llm.token_count.total": 829
+            },
+            "status": "OK",
+            "attr_bytes": 18575,
+            "max_attr": [
+              8993,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_1h",
+        "scenario": "cache_write_1h",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "5534dd17a33fdfd1",
+            "parent": null,
+            "trace": "a079314516836a792b13209f389f741a",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 1937,
+              "llm.token_count.completion": 111,
+              "llm.token_count.prompt_details.cache_write": 1900,
+              "llm.token_count.total": 2048
+            },
+            "status": "OK",
+            "attr_bytes": 18390,
+            "max_attr": [
+              8955,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "create/cache_write_mixed",
+        "scenario": "cache_write_mixed",
+        "error": null,
+        "spans": [
+          {
+            "name": "messages.create",
+            "id": "e21008cfcb8c9a36",
+            "parent": null,
+            "trace": "cf34f07afb7866a36c5a92452b119ac5",
+            "scope": "openinference.instrumentation.anthropic",
+            "attributes": {
+              "llm.token_count.prompt": 1937,
+              "llm.token_count.completion": 111,
+              "llm.token_count.prompt_details.cache_write": 1900,
+              "llm.token_count.total": 2048
+            },
+            "status": "OK",
+            "attr_bytes": 18395,
+            "max_attr": [
+              8958,
+              "input.value"
+            ]
+          }
+        ]
+      }
+    ],
+    "collector_client_usage_spans": [
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "+jkiSqBP8g8wzjU4crLbjA==",
+        "attrs": {
+          "llm.token_count.prompt": 1937,
+          "llm.token_count.completion": 111,
+          "llm.token_count.prompt_details.cache_write": 1900,
+          "llm.token_count.total": 2048
+        }
+      },
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "CuzkVNPGJiojfWFqJLXkMA==",
+        "attrs": {
+          "llm.token_count.prompt": 1954,
+          "llm.token_count.completion": 123,
+          "llm.token_count.prompt_details.cache_read": 1900,
+          "llm.token_count.prompt_details.cache_write": 13,
+          "llm.token_count.total": 2077
+        }
+      },
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "0jddRpzlMHBhpoH2iG5PpA==",
+        "attrs": {
+          "llm.token_count.prompt": 1954,
+          "llm.token_count.completion": 123,
+          "llm.token_count.prompt_details.cache_read": 1900,
+          "llm.token_count.prompt_details.cache_write": 13,
+          "llm.token_count.total": 2077
+        }
+      },
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "GusFBKXp5cF6+y0oZuBoPA==",
+        "attrs": {
+          "llm.token_count.prompt": 29,
+          "llm.token_count.completion": 800,
+          "llm.token_count.completion_details.reasoning": 650,
+          "llm.token_count.total": 829
+        }
+      },
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "oHkxRRaDankrEyCfOJ90Gg==",
+        "attrs": {
+          "llm.token_count.prompt": 1937,
+          "llm.token_count.completion": 111,
+          "llm.token_count.prompt_details.cache_write": 1900,
+          "llm.token_count.total": 2048
+        }
+      },
+      {
+        "name": "messages.create",
+        "scope": "openinference.instrumentation.anthropic",
+        "trace_id": "zzTwevt4ZqNsWpJFKxGaxQ==",
+        "attrs": {
+          "llm.token_count.prompt": 1937,
+          "llm.token_count.completion": 111,
+          "llm.token_count.prompt_details.cache_write": 1900,
+          "llm.token_count.total": 2048
+        }
+      }
+    ],
+    "collector_proxy_usage_spans": [
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "+jkiSqBP8g8wzjU4crLbjA==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.008901000000000001,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "CuzkVNPGJiojfWFqJLXkMA==",
+        "input": 1954,
+        "output": 123,
+        "total_cost": 0.00258675,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "0jddRpzlMHBhpoH2iG5PpA==",
+        "input": 1954,
+        "output": 123,
+        "total_cost": 0.00258675,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "GusFBKXp5cF6+y0oZuBoPA==",
+        "input": 29,
+        "output": 800,
+        "total_cost": 0.012087,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "oHkxRRaDankrEyCfOJ90Gg==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.013176,
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "zzTwevt4ZqNsWpJFKxGaxQ==",
+        "input": 1937,
+        "output": 111,
+        "total_cost": 0.012276,
+        "model": "claude-sonnet-4-5"
+      }
+    ],
+    "shared_trace_count": 6
+  },
+  {
+    "label": "openai/openllmetry",
+    "only": "chat/cached,chat/reasoning,chat_stream_no_usage/cached",
+    "client_results": [
+      {
+        "case": "chat/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "openai.chat",
+            "id": "f4ab393eb6228a2d",
+            "parent": null,
+            "trace": "cd85c34fd197305b06636b591af41af4",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "attributes": {
+              "gen_ai.usage.total_tokens": 2306,
+              "gen_ai.usage.output_tokens": 300,
+              "gen_ai.usage.input_tokens": 2006,
+              "gen_ai.usage.cache_read.input_tokens": 1920,
+              "gen_ai.usage.reasoning_tokens": 0
+            },
+            "status": "UNSET",
+            "attr_bytes": 9052,
+            "max_attr": [
+              8828,
+              "gen_ai.input.messages"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "chat/reasoning",
+        "scenario": "reasoning",
+        "error": null,
+        "spans": [
+          {
+            "name": "openai.chat",
+            "id": "63271b6a2b27e0f3",
+            "parent": null,
+            "trace": "874e35a15df90bd8d4fcc47a0820207a",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "attributes": {
+              "gen_ai.usage.total_tokens": 1020,
+              "gen_ai.usage.output_tokens": 900,
+              "gen_ai.usage.input_tokens": 120,
+              "gen_ai.usage.cache_read.input_tokens": 0,
+              "gen_ai.usage.reasoning_tokens": 640
+            },
+            "status": "UNSET",
+            "attr_bytes": 9053,
+            "max_attr": [
+              8828,
+              "gen_ai.input.messages"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "chat_stream_no_usage/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "openai.chat",
+            "id": "fa0666940f21909a",
+            "parent": null,
+            "trace": "cbac03cfff1394a824532d54afbf99f4",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "attributes": {},
+            "status": "OK",
+            "attr_bytes": 9035,
+            "max_attr": [
+              8828,
+              "gen_ai.input.messages"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "async_chat/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "openai.chat",
+            "id": "5662448520965352",
+            "parent": null,
+            "trace": "87b8ce0ca46874bbdce57d3a3621200d",
+            "scope": "opentelemetry.instrumentation.openai.v1",
+            "attributes": {
+              "gen_ai.usage.total_tokens": 2306,
+              "gen_ai.usage.output_tokens": 300,
+              "gen_ai.usage.input_tokens": 2006,
+              "gen_ai.usage.cache_read.input_tokens": 1920,
+              "gen_ai.usage.reasoning_tokens": 0
+            },
+            "status": "UNSET",
+            "attr_bytes": 9052,
+            "max_attr": [
+              8828,
+              "gen_ai.input.messages"
+            ]
+          }
+        ]
+      }
+    ],
+    "collector_client_usage_spans": [
+      {
+        "name": "openai.chat",
+        "scope": "opentelemetry.instrumentation.openai.v1",
+        "trace_id": "zYXDT9GXMFsGY2tZGvQa9A==",
+        "attrs": {
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.usage.cache_read.input_tokens": 1920,
+          "gen_ai.usage.reasoning_tokens": 0
+        }
+      },
+      {
+        "name": "openai.chat",
+        "scope": "opentelemetry.instrumentation.openai.v1",
+        "trace_id": "h041oV35C9jU/MR6CCAgeg==",
+        "attrs": {
+          "gen_ai.usage.total_tokens": 1020,
+          "gen_ai.usage.output_tokens": 900,
+          "gen_ai.usage.input_tokens": 120,
+          "gen_ai.usage.cache_read.input_tokens": 0,
+          "gen_ai.usage.reasoning_tokens": 640
+        }
+      },
+      {
+        "name": "openai.chat",
+        "scope": "opentelemetry.instrumentation.openai.v1",
+        "trace_id": "h7jODKRodLvc5X06NiEgDQ==",
+        "attrs": {
+          "gen_ai.usage.total_tokens": 2306,
+          "gen_ai.usage.output_tokens": 300,
+          "gen_ai.usage.input_tokens": 2006,
+          "gen_ai.usage.cache_read.input_tokens": 1920,
+          "gen_ai.usage.reasoning_tokens": 0
+        }
+      }
+    ],
+    "collector_proxy_usage_spans": [
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "zYXDT9GXMFsGY2tZGvQa9A==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "h041oV35C9jU/MR6CCAgeg==",
+        "input": 120,
+        "output": 900,
+        "total_cost": 0.009150000000000002,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "y6wDz/8TlKgkUy1Ur7+Z9A==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "h7jODKRodLvc5X06NiEgDQ==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      }
+    ],
+    "shared_trace_count": 3
+  },
+  {
+    "label": "openai/openinference",
+    "only": "chat/cached,chat/reasoning,chat_stream_no_usage/cached",
+    "client_results": [
+      {
+        "case": "chat/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "ChatCompletion",
+            "id": "86712e69cdf56267",
+            "parent": null,
+            "trace": "5e03ad2b6aba22cd901eee0cb2aa36db",
+            "scope": "openinference.instrumentation.openai",
+            "attributes": {
+              "llm.token_count.total": 2306,
+              "llm.token_count.prompt": 2006,
+              "llm.token_count.completion": 300,
+              "llm.token_count.prompt_details.cache_read": 1920,
+              "llm.token_count.prompt_details.audio": 0,
+              "llm.token_count.completion_details.reasoning": 0,
+              "llm.token_count.completion_details.audio": 0
+            },
+            "status": "OK",
+            "attr_bytes": 18148,
+            "max_attr": [
+              8802,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "chat/reasoning",
+        "scenario": "reasoning",
+        "error": null,
+        "spans": [
+          {
+            "name": "ChatCompletion",
+            "id": "1890cd1b0a6d7f95",
+            "parent": null,
+            "trace": "4b95050e6eb7725c15f97cd426e825e8",
+            "scope": "openinference.instrumentation.openai",
+            "attributes": {
+              "llm.token_count.total": 1020,
+              "llm.token_count.prompt": 120,
+              "llm.token_count.completion": 900,
+              "llm.token_count.prompt_details.cache_read": 0,
+              "llm.token_count.prompt_details.audio": 0,
+              "llm.token_count.completion_details.reasoning": 640,
+              "llm.token_count.completion_details.audio": 0
+            },
+            "status": "OK",
+            "attr_bytes": 18144,
+            "max_attr": [
+              8802,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "chat_stream_no_usage/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "ChatCompletion",
+            "id": "d86e62739d0f6785",
+            "parent": null,
+            "trace": "81466ec1456d30ce29d345a2a7498110",
+            "scope": "openinference.instrumentation.openai",
+            "attributes": {},
+            "status": "OK",
+            "attr_bytes": 17855,
+            "max_attr": [
+              8818,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "async_chat/cached",
+        "scenario": "cached",
+        "error": null,
+        "spans": [
+          {
+            "name": "ChatCompletion",
+            "id": "3767261127be213d",
+            "parent": null,
+            "trace": "52fb6a58e3ed2799c446eafff65e6657",
+            "scope": "openinference.instrumentation.openai",
+            "attributes": {
+              "llm.token_count.total": 2306,
+              "llm.token_count.prompt": 2006,
+              "llm.token_count.completion": 300,
+              "llm.token_count.prompt_details.cache_read": 1920,
+              "llm.token_count.prompt_details.audio": 0,
+              "llm.token_count.completion_details.reasoning": 0,
+              "llm.token_count.completion_details.audio": 0
+            },
+            "status": "OK",
+            "attr_bytes": 18148,
+            "max_attr": [
+              8802,
+              "input.value"
+            ]
+          }
+        ]
+      }
+    ],
+    "collector_client_usage_spans": [
+      {
+        "name": "ChatCompletion",
+        "scope": "openinference.instrumentation.openai",
+        "trace_id": "XgOtK2q6Is2QHu4Msqo22w==",
+        "attrs": {
+          "llm.token_count.total": 2306,
+          "llm.token_count.prompt": 2006,
+          "llm.token_count.completion": 300,
+          "llm.token_count.prompt_details.cache_read": 1920,
+          "llm.token_count.prompt_details.audio": 0,
+          "llm.token_count.completion_details.reasoning": 0,
+          "llm.token_count.completion_details.audio": 0
+        }
+      },
+      {
+        "name": "ChatCompletion",
+        "scope": "openinference.instrumentation.openai",
+        "trace_id": "S5UFDm63clwV+XzUJugl6A==",
+        "attrs": {
+          "llm.token_count.total": 1020,
+          "llm.token_count.prompt": 120,
+          "llm.token_count.completion": 900,
+          "llm.token_count.prompt_details.cache_read": 0,
+          "llm.token_count.prompt_details.audio": 0,
+          "llm.token_count.completion_details.reasoning": 640,
+          "llm.token_count.completion_details.audio": 0
+        }
+      },
+      {
+        "name": "ChatCompletion",
+        "scope": "openinference.instrumentation.openai",
+        "trace_id": "UvtqWOPtJ5nERur/9l5mVw==",
+        "attrs": {
+          "llm.token_count.total": 2306,
+          "llm.token_count.prompt": 2006,
+          "llm.token_count.completion": 300,
+          "llm.token_count.prompt_details.cache_read": 1920,
+          "llm.token_count.prompt_details.audio": 0,
+          "llm.token_count.completion_details.reasoning": 0,
+          "llm.token_count.completion_details.audio": 0
+        }
+      }
+    ],
+    "collector_proxy_usage_spans": [
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "JOUeSmcYxC4t+jK6iZB5Mw==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "rvcUUU5KtmdAuJNrKC/qig==",
+        "input": 120,
+        "output": 900,
+        "total_cost": 0.009150000000000002,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "dGzW7k71slfj2c2v0RCI9Q==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      },
+      {
+        "name": "litellm_request",
+        "scope": "litellm",
+        "trace_id": "6b+oJokK9CNXEjSVZuRFOA==",
+        "input": 2006,
+        "output": 300,
+        "total_cost": 0.0033475,
+        "model": "gpt-5"
+      }
+    ],
+    "shared_trace_count": 0
+  },
+  {
+    "label": "gemini/openinference_default_v1",
+    "only": "generate/thinking",
+    "client_results": [
+      {
+        "case": "generate/thinking",
+        "scenario": "thinking",
+        "error": "ClientError: 405 None. {'detail': 'Method Not Allowed'}",
+        "spans": [
+          {
+            "name": "GenerateContent",
+            "id": "cbc8cf0406576478",
+            "parent": null,
+            "trace": "40a3b9cb72189fa59e9168485906eb13",
+            "scope": "openinference.instrumentation.google_genai",
+            "attributes": {},
+            "status": "ERROR",
+            "attr_bytes": 17600,
+            "max_attr": [
+              8849,
+              "input.value"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "async_generate/thinking",
+        "scenario": "thinking",
+        "error": "ClientError: 405 None. {'detail': 'Method Not Allowed'}",
+        "spans": [
+          {
+            "name": "AsyncGenerateContent",
+            "id": "13ecaa19d4bc1482",
+            "parent": null,
+            "trace": "044b8b3fbc0d5c68d9dfc2773495025f",
+            "scope": "openinference.instrumentation.google_genai",
+            "attributes": {},
+            "status": "ERROR",
+            "attr_bytes": 17600,
+            "max_attr": [
+              8849,
+              "input.value"
+            ]
+          }
+        ]
+      }
+    ],
+    "collector_client_usage_spans": [],
+    "collector_proxy_usage_spans": [],
+    "shared_trace_count": 0
+  }
+]

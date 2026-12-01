@@ -1,0 +1,3648 @@
+{
+  "clickhouse_version": "26.10.3.7",
+  "schema_ddl": "CREATE TABLE default.otel_traces\n(\n    `Timestamp` DateTime64(9) CODEC(Delta(8), ZSTD(3)),\n    `TraceId` String CODEC(ZSTD(3)),\n    `SpanId` String CODEC(ZSTD(3)),\n    `ParentSpanId` String CODEC(ZSTD(3)),\n    `TraceState` String CODEC(ZSTD(3)),\n    `SpanName` LowCardinality(String) CODEC(ZSTD(3)),\n    `SpanKind` LowCardinality(String) CODEC(ZSTD(3)),\n    `ServiceName` LowCardinality(String) CODEC(ZSTD(3)),\n    `ResourceAttributes` Map(LowCardinality(String), String) CODEC(ZSTD(3)),\n    `ScopeName` String CODEC(ZSTD(3)),\n    `ScopeVersion` String CODEC(ZSTD(3)),\n    `SpanAttributes` Map(LowCardinality(String), String) CODEC(ZSTD(3)),\n    `Duration` UInt64 CODEC(ZSTD(3)),\n    `StatusCode` LowCardinality(String) CODEC(ZSTD(3)),\n    `StatusMessage` String CODEC(ZSTD(3)),\n    `Events.Timestamp` Array(DateTime64(9)) CODEC(ZSTD(3)),\n    `Events.Name` Array(LowCardinality(String)) CODEC(ZSTD(3)),\n    `Events.Attributes` Array(Map(LowCardinality(String), String)) CODEC(ZSTD(3)),\n    `Links.TraceId` Array(String) CODEC(ZSTD(3)),\n    `Links.SpanId` Array(String) CODEC(ZSTD(3)),\n    `Links.TraceState` Array(String) CODEC(ZSTD(3)),\n    `Links.Attributes` Array(Map(LowCardinality(String), String)) CODEC(ZSTD(3)),\n    `__hdx_materialized_rum.sessionId` String MATERIALIZED ResourceAttributes['rum.sessionId'] CODEC(ZSTD(3)),\n    `SampleRate` UInt64 MATERIALIZED greatest(toUInt64OrZero(SpanAttributes['SampleRate']), 1) CODEC(T64, ZSTD(3)),\n    `ResourceAttributeItems` Array(String) ALIAS arrayMap(arr -> concat(arr.1, '=', arr.2), CAST(ResourceAttributes, 'Array(Tuple(String, String))')),\n    `SpanAttributeItems` Array(String) ALIAS arrayMap(arr -> concat(arr.1, '=', arr.2), CAST(SpanAttributes, 'Array(Tuple(String, String))')),\n    INDEX idx_trace_id TraceId TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_rum_session_id __hdx_materialized_rum.sessionId TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_res_attr_key mapKeys(ResourceAttributes) TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_res_attr_items ResourceAttributeItems TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_span_attr_key mapKeys(SpanAttributes) TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_span_attr_items SpanAttributeItems TYPE text(tokenizer = 'array') GRANULARITY 100000000,\n    INDEX idx_duration Duration TYPE minmax GRANULARITY 1,\n    INDEX idx_lower_span_name SpanName TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = lower(SpanName)) GRANULARITY 100000000\n)\nENGINE = MergeTree\nPARTITION BY toDate(Timestamp)\nORDER BY (ServiceName, SpanName, toDateTime(Timestamp))\nTTL toDate(Timestamp) + toIntervalDay(30)\nSETTINGS index_granularity = 8192, ttl_only_drop_parts = 1, text_index_dictionary_block_size = 8192",
+  "columns": [
+    {
+      "name": "Timestamp",
+      "type": "DateTime64(9)"
+    },
+    {
+      "name": "TraceId",
+      "type": "String"
+    },
+    {
+      "name": "SpanId",
+      "type": "String"
+    },
+    {
+      "name": "ParentSpanId",
+      "type": "String"
+    },
+    {
+      "name": "TraceState",
+      "type": "String"
+    },
+    {
+      "name": "SpanName",
+      "type": "LowCardinality(String)"
+    },
+    {
+      "name": "SpanKind",
+      "type": "LowCardinality(String)"
+    },
+    {
+      "name": "ServiceName",
+      "type": "LowCardinality(String)"
+    },
+    {
+      "name": "ResourceAttributes",
+      "type": "Map(LowCardinality(String), String)"
+    },
+    {
+      "name": "ScopeName",
+      "type": "String"
+    },
+    {
+      "name": "ScopeVersion",
+      "type": "String"
+    },
+    {
+      "name": "SpanAttributes",
+      "type": "Map(LowCardinality(String), String)"
+    },
+    {
+      "name": "Duration",
+      "type": "UInt64"
+    },
+    {
+      "name": "StatusCode",
+      "type": "LowCardinality(String)"
+    },
+    {
+      "name": "StatusMessage",
+      "type": "String"
+    },
+    {
+      "name": "Events.Timestamp",
+      "type": "Array(DateTime64(9))"
+    },
+    {
+      "name": "Events.Name",
+      "type": "Array(LowCardinality(String))"
+    },
+    {
+      "name": "Events.Attributes",
+      "type": "Array(Map(LowCardinality(String), String))"
+    },
+    {
+      "name": "Links.TraceId",
+      "type": "Array(String)"
+    },
+    {
+      "name": "Links.SpanId",
+      "type": "Array(String)"
+    },
+    {
+      "name": "Links.TraceState",
+      "type": "Array(String)"
+    },
+    {
+      "name": "Links.Attributes",
+      "type": "Array(Map(LowCardinality(String), String))"
+    },
+    {
+      "name": "__hdx_materialized_rum.sessionId",
+      "type": "String"
+    },
+    {
+      "name": "SampleRate",
+      "type": "UInt64"
+    },
+    {
+      "name": "ResourceAttributeItems",
+      "type": "Array(String)"
+    },
+    {
+      "name": "SpanAttributeItems",
+      "type": "Array(String)"
+    }
+  ],
+  "records": [
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write",
+      "scenario": "cache_write",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 1900,
+        "cache_write_1h": 0,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.008901
+      },
+      "attr_checks": [
+        {
+          "span_id": "886283f885dd83bb",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "62cbd5ed7ac2e933",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3874,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3874,
+        "uncached_input_tokens": 3874,
+        "output_tokens": 222,
+        "reasoning_tokens": 0,
+        "total_tokens": 4096,
+        "cost_usd": 0.014952,
+        "per_span": [
+          {
+            "TraceId": "601847e11fd05c7af0b0c845a451d097",
+            "SpanId": "886283f885dd83bb",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          },
+          {
+            "TraceId": "63271edbe90def546bc5863d4b4d3e69",
+            "SpanId": "62cbd5ed7ac2e933",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_read",
+      "scenario": "cache_read",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1954,
+        "uncached_input": 41,
+        "cache_read": 1900,
+        "cache_write": 13,
+        "cache_write_5m": 13,
+        "cache_write_1h": 0,
+        "output": 123,
+        "reasoning": 0,
+        "total": 2077,
+        "cost_usd": 0.00258675
+      },
+      "attr_checks": [
+        {
+          "span_id": "48f2630edda74c87",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "a7b34c75fd725a87",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2077,
+              "sent_type": "int",
+              "stored": "2077",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3908,
+        "cached_input_tokens": 3800,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3908,
+        "uncached_input_tokens": 108,
+        "output_tokens": 246,
+        "reasoning_tokens": 0,
+        "total_tokens": 4154,
+        "cost_usd": 0.005154,
+        "per_span": [
+          {
+            "TraceId": "13185b3efc06fb8d36c3b948ac8d0d2a",
+            "SpanId": "a7b34c75fd725a87",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.0025770000000000003
+          },
+          {
+            "TraceId": "b5ec69b01f390d855f43a01ac24fc46d",
+            "SpanId": "48f2630edda74c87",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.0025770000000000003
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create_stream/cumulative",
+      "scenario": "cache_read",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1954,
+        "uncached_input": 41,
+        "cache_read": 1900,
+        "cache_write": 13,
+        "cache_write_5m": 13,
+        "cache_write_1h": 0,
+        "output": 123,
+        "reasoning": 0,
+        "total": 2077,
+        "cost_usd": 0.00258675
+      },
+      "attr_checks": [
+        {
+          "span_id": "c9e7d9fd8f1ec039",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "8229ec8a44bb9dd7",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 124,
+              "sent_type": "int",
+              "stored": "124",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2078,
+              "sent_type": "int",
+              "stored": "2078",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3908,
+        "cached_input_tokens": 3800,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3908,
+        "uncached_input_tokens": 108,
+        "output_tokens": 247,
+        "reasoning_tokens": 0,
+        "total_tokens": 4155,
+        "cost_usd": 0.005169,
+        "per_span": [
+          {
+            "TraceId": "0f2ff929f79f6832bc5009752a1df5b0",
+            "SpanId": "c9e7d9fd8f1ec039",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.0025770000000000003
+          },
+          {
+            "TraceId": "a3fa03a53ff180d51335cd19b257b093",
+            "SpanId": "8229ec8a44bb9dd7",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 124,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2078,
+            "cs_cost_usd": 0.002592
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 29,
+        "uncached_input": 29,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 800,
+        "reasoning": 650,
+        "total": 829,
+        "cost_usd": 0.012087
+      },
+      "attr_checks": [
+        {
+          "span_id": "d8a36957144855af",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 2000,
+              "sent_type": "int",
+              "stored": "2000",
+              "stored_type": "str"
+            },
+            "anthropic.thinking.budget_tokens": {
+              "sent": 1024,
+              "sent_type": "int",
+              "stored": "1024",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 29,
+              "sent_type": "int",
+              "stored": "29",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 800,
+              "sent_type": "int",
+              "stored": "800",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.reasoning.output_tokens": {
+              "sent": 650,
+              "sent_type": "int",
+              "stored": "650",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "1f9e85387129b491",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 2000,
+              "sent_type": "int",
+              "stored": "2000",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 29,
+              "sent_type": "int",
+              "stored": "29",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 800,
+              "sent_type": "int",
+              "stored": "800",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 829,
+              "sent_type": "int",
+              "stored": "829",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 58,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 58,
+        "uncached_input_tokens": 58,
+        "output_tokens": 1600,
+        "reasoning_tokens": 650,
+        "total_tokens": 1658,
+        "cost_usd": 0.024174,
+        "per_span": [
+          {
+            "TraceId": "0b504f55896b4a23d0a1c8ca0e072311",
+            "SpanId": "d8a36957144855af",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 29,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 29,
+            "cs_uncached_input_tokens": 29,
+            "cs_output_tokens": 800,
+            "cs_reasoning_tokens": 650,
+            "cs_total_tokens": 829,
+            "cs_cost_usd": 0.012087
+          },
+          {
+            "TraceId": "2c4b719d85c0e86009a5036f7a68a3e3",
+            "SpanId": "1f9e85387129b491",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 29,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 29,
+            "cs_uncached_input_tokens": 29,
+            "cs_output_tokens": 800,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 829,
+            "cs_cost_usd": 0.012087
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 0,
+        "cache_write_1h": 1900,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.013176
+      },
+      "attr_checks": [
+        {
+          "span_id": "204121918a6aed56",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "d04bfea50ab0f416",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3874,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3874,
+        "uncached_input_tokens": 3874,
+        "output_tokens": 222,
+        "reasoning_tokens": 0,
+        "total_tokens": 4096,
+        "cost_usd": 0.014952,
+        "per_span": [
+          {
+            "TraceId": "02941ea6a3ccbcdec92723a8483120b3",
+            "SpanId": "204121918a6aed56",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          },
+          {
+            "TraceId": "ff1c617d4f48fc7b25e044332154cdb2",
+            "SpanId": "d04bfea50ab0f416",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write_mixed",
+      "scenario": "cache_write_mixed",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 400,
+        "cache_write_1h": 1500,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.012276
+      },
+      "attr_checks": [
+        {
+          "span_id": "4ebb73eb367e5bb4",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": {
+              "sent": 400,
+              "sent_type": "int",
+              "stored": "400",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": {
+              "sent": 1500,
+              "sent_type": "int",
+              "stored": "1500",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "05c1ac54e0bf1324",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3874,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3874,
+        "uncached_input_tokens": 3874,
+        "output_tokens": 222,
+        "reasoning_tokens": 0,
+        "total_tokens": 4096,
+        "cost_usd": 0.014952,
+        "per_span": [
+          {
+            "TraceId": "6f7538567353d77f5d0a22c33de3933f",
+            "SpanId": "05c1ac54e0bf1324",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          },
+          {
+            "TraceId": "c9297210006a19b5ba476afae96e79fd",
+            "SpanId": "4ebb73eb367e5bb4",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write",
+      "scenario": "cache_write",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 1900,
+        "cache_write_1h": 0,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.008901
+      },
+      "attr_checks": [
+        {
+          "span_id": "a79fc45f8d0d4ed3",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8939,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8939,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1937,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 1900,
+        "effective_input_tokens": 1937,
+        "uncached_input_tokens": 37,
+        "output_tokens": 111,
+        "reasoning_tokens": 0,
+        "total_tokens": 2048,
+        "cost_usd": 0.008901,
+        "per_span": [
+          {
+            "TraceId": "bab98d290873042cef659cf16928773c",
+            "SpanId": "a79fc45f8d0d4ed3",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 1900,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 37,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.008901000000000001
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_read",
+      "scenario": "cache_read",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1954,
+        "uncached_input": 41,
+        "cache_read": 1900,
+        "cache_write": 13,
+        "cache_write_5m": 13,
+        "cache_write_1h": 0,
+        "output": 123,
+        "reasoning": 0,
+        "total": 2077,
+        "cost_usd": 0.00258675
+      },
+      "attr_checks": [
+        {
+          "span_id": "7749004346fcc145",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_read": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2077,
+              "sent_type": "int",
+              "stored": "2077",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8938,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8938,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1954,
+        "cached_input_tokens": 1900,
+        "cache_write_input_tokens": 13,
+        "effective_input_tokens": 1954,
+        "uncached_input_tokens": 41,
+        "output_tokens": 123,
+        "reasoning_tokens": 0,
+        "total_tokens": 2077,
+        "cost_usd": 0.00258675,
+        "per_span": [
+          {
+            "TraceId": "f4c4e7092a73f05add9f2e4bf44b4f3b",
+            "SpanId": "7749004346fcc145",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 13,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 41,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.00258675
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create_stream/cumulative",
+      "scenario": "cache_read",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1954,
+        "uncached_input": 41,
+        "cache_read": 1900,
+        "cache_write": 13,
+        "cache_write_5m": 13,
+        "cache_write_1h": 0,
+        "output": 123,
+        "reasoning": 0,
+        "total": 2077,
+        "cost_usd": 0.00258675
+      },
+      "attr_checks": [
+        {
+          "span_id": "34f614ec7fcb53ab",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_read": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2077,
+              "sent_type": "int",
+              "stored": "2077",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8996,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8996,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1954,
+        "cached_input_tokens": 1900,
+        "cache_write_input_tokens": 13,
+        "effective_input_tokens": 1954,
+        "uncached_input_tokens": 41,
+        "output_tokens": 123,
+        "reasoning_tokens": 0,
+        "total_tokens": 2077,
+        "cost_usd": 0.00258675,
+        "per_span": [
+          {
+            "TraceId": "32d3078b4b40abbf7745fc7260f8cc70",
+            "SpanId": "34f614ec7fcb53ab",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 13,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 41,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.00258675
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 29,
+        "uncached_input": 29,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "output": 800,
+        "reasoning": 650,
+        "total": 829,
+        "cost_usd": 0.012087
+      },
+      "attr_checks": [
+        {
+          "span_id": "47947913b2c5176b",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 29,
+              "sent_type": "int",
+              "stored": "29",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 800,
+              "sent_type": "int",
+              "stored": "800",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 650,
+              "sent_type": "int",
+              "stored": "650",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 829,
+              "sent_type": "int",
+              "stored": "829",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8993,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8993,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 29,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 29,
+        "uncached_input_tokens": 29,
+        "output_tokens": 800,
+        "reasoning_tokens": 650,
+        "total_tokens": 829,
+        "cost_usd": 0.012087,
+        "per_span": [
+          {
+            "TraceId": "ee084f2c7c9d1293550203e7efb816b7",
+            "SpanId": "47947913b2c5176b",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 29,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 29,
+            "cs_uncached_input_tokens": 29,
+            "cs_output_tokens": 800,
+            "cs_reasoning_tokens": 650,
+            "cs_total_tokens": 829,
+            "cs_cost_usd": 0.012087
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 0,
+        "cache_write_1h": 1900,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.013176
+      },
+      "attr_checks": [
+        {
+          "span_id": "3fe9800d6dc78671",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8955,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8955,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1937,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 1900,
+        "effective_input_tokens": 1937,
+        "uncached_input_tokens": 37,
+        "output_tokens": 111,
+        "reasoning_tokens": 0,
+        "total_tokens": 2048,
+        "cost_usd": 0.008901,
+        "per_span": [
+          {
+            "TraceId": "1e92411963e4dd2ba6efe229d263caee",
+            "SpanId": "3fe9800d6dc78671",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 1900,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 37,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.008901000000000001
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "create/cache_write_mixed",
+      "scenario": "cache_write_mixed",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 400,
+        "cache_write_1h": 1500,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.012276
+      },
+      "attr_checks": [
+        {
+          "span_id": "23c522155f5659e1",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8958,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8958,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1937,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 1900,
+        "effective_input_tokens": 1937,
+        "uncached_input_tokens": 37,
+        "output_tokens": 111,
+        "reasoning_tokens": 0,
+        "total_tokens": 2048,
+        "cost_usd": 0.008901,
+        "per_span": [
+          {
+            "TraceId": "8e74c46938f7d5dff75e29f21d77e11f",
+            "SpanId": "23c522155f5659e1",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 1900,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 37,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.008901000000000001
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "outer_span": false,
+      "case": "create/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "error": null,
+      "sent_spans": 2,
+      "stored_spans": 2,
+      "trace_count": 2,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 0,
+        "cache_write_1h": 1900,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.013176
+      },
+      "attr_checks": [
+        {
+          "span_id": "e6c9b4e32fdb5541",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "64df4ec56a1eacce",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3874,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3874,
+        "uncached_input_tokens": 3874,
+        "output_tokens": 222,
+        "reasoning_tokens": 0,
+        "total_tokens": 4096,
+        "cost_usd": 0.014952,
+        "per_span": [
+          {
+            "TraceId": "60bcf8efb35650a1ac215d17c251164e",
+            "SpanId": "e6c9b4e32fdb5541",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          },
+          {
+            "TraceId": "aa27748ceecd6f59efa27591b10e3737",
+            "SpanId": "64df4ec56a1eacce",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 1937,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.007476
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "outer_span": false,
+      "case": "create/cache_write_1h",
+      "scenario": "cache_write_1h",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1937,
+        "uncached_input": 37,
+        "cache_read": 0,
+        "cache_write": 1900,
+        "cache_write_5m": 0,
+        "cache_write_1h": 1900,
+        "output": 111,
+        "reasoning": 0,
+        "total": 2048,
+        "cost_usd": 0.013176
+      },
+      "attr_checks": [
+        {
+          "span_id": "34a8c93916576290",
+          "scope": "openinference.instrumentation.anthropic",
+          "stored_scope": "openinference.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 1937,
+              "sent_type": "int",
+              "stored": "1937",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 111,
+              "sent_type": "int",
+              "stored": "111",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_write": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 2048,
+              "sent_type": "int",
+              "stored": "2048",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8955,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8955,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 1937,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 1900,
+        "effective_input_tokens": 1937,
+        "uncached_input_tokens": 37,
+        "output_tokens": 111,
+        "reasoning_tokens": 0,
+        "total_tokens": 2048,
+        "cost_usd": 0.008901,
+        "per_span": [
+          {
+            "TraceId": "a721f2717213876862d78964e38f1465",
+            "SpanId": "34a8c93916576290",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.anthropic",
+            "SpanName": "messages.create",
+            "ScopeName": "openinference.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1937,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 1900,
+            "cs_effective_input_tokens": 1937,
+            "cs_uncached_input_tokens": 37,
+            "cs_output_tokens": 111,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2048,
+            "cs_cost_usd": 0.008901000000000001
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": true,
+      "case": "create/cache_read",
+      "scenario": "cache_read",
+      "error": null,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "trace_count": 1,
+      "truth": {
+        "model": "claude-sonnet-4-5",
+        "input": 1954,
+        "uncached_input": 41,
+        "cache_read": 1900,
+        "cache_write": 13,
+        "cache_write_5m": 13,
+        "cache_write_1h": 0,
+        "output": 123,
+        "reasoning": 0,
+        "total": 2077,
+        "cost_usd": 0.00258675
+      },
+      "attr_checks": [
+        {
+          "span_id": "eddbefd7fb89886c",
+          "scope": "com.anthropic.sdk.python",
+          "stored_scope": "com.anthropic.sdk.python",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_write.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            34,
+            "url.full"
+          ],
+          "stored_max_attr": [
+            34,
+            "url.full"
+          ]
+        },
+        {
+          "span_id": "63f911e3c86b2ed3",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "stored_scope": "opentelemetry.instrumentation.anthropic",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.request.max_tokens": {
+              "sent": 200,
+              "sent_type": "int",
+              "stored": "200",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 1954,
+              "sent_type": "int",
+              "stored": "1954",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 123,
+              "sent_type": "int",
+              "stored": "123",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 2077,
+              "sent_type": "int",
+              "stored": "2077",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1900,
+              "sent_type": "int",
+              "stored": "1900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_creation.input_tokens": {
+              "sent": 13,
+              "sent_type": "int",
+              "stored": "13",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        },
+        {
+          "span_id": "dcb1a79990689e15",
+          "scope": "tracecheck.app",
+          "stored_scope": "tracecheck.app",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {},
+          "token_diffs": [],
+          "sent_max_attr": [
+            0,
+            null
+          ],
+          "stored_max_attr": [
+            0,
+            null
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 2,
+        "reported_token_spans": 2,
+        "input_tokens": 3908,
+        "cached_input_tokens": 3800,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 3908,
+        "uncached_input_tokens": 108,
+        "output_tokens": 246,
+        "reasoning_tokens": 0,
+        "total_tokens": 4154,
+        "cost_usd": 0.005154,
+        "per_span": [
+          {
+            "TraceId": "a7036237a2939fd6dfab5eea25c7c07a",
+            "SpanId": "dcb1a79990689e15",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "app.request",
+            "ScopeName": "tracecheck.app",
+            "is_llm_span": 0,
+            "has_reported_tokens": 0,
+            "cs_model": "",
+            "cs_input_tokens": 0,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 0,
+            "cs_uncached_input_tokens": 0,
+            "cs_output_tokens": 0,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 0,
+            "cs_cost_usd": 0
+          },
+          {
+            "TraceId": "a7036237a2939fd6dfab5eea25c7c07a",
+            "SpanId": "63f911e3c86b2ed3",
+            "ParentSpanId": "dcb1a79990689e15",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.chat",
+            "ScopeName": "opentelemetry.instrumentation.anthropic",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.0025770000000000003
+          },
+          {
+            "TraceId": "a7036237a2939fd6dfab5eea25c7c07a",
+            "SpanId": "eddbefd7fb89886c",
+            "ParentSpanId": "dcb1a79990689e15",
+            "ServiceName": "tracecheck-openllmetry.anthropic",
+            "SpanName": "anthropic.messages.create",
+            "ScopeName": "com.anthropic.sdk.python",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "claude-sonnet-4-5",
+            "cs_input_tokens": 1954,
+            "cs_cached_input_tokens": 1900,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 1954,
+            "cs_uncached_input_tokens": 54,
+            "cs_output_tokens": 123,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2077,
+            "cs_cost_usd": 0.0025770000000000003
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 2006,
+        "uncached_input": 86,
+        "cache_read": 1920,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "total": 2306,
+        "cost_usd": 0.0033475
+      },
+      "attr_checks": [
+        {
+          "span_id": "05f5536973142380",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "stored_scope": "opentelemetry.instrumentation.openai.v1",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.usage.total_tokens": {
+              "sent": 2306,
+              "sent_type": "int",
+              "stored": "2306",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 300,
+              "sent_type": "int",
+              "stored": "300",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 2006,
+              "sent_type": "int",
+              "stored": "2006",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1920,
+              "sent_type": "int",
+              "stored": "1920",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.reasoning_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ],
+          "stored_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 2006,
+        "cached_input_tokens": 1920,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 2006,
+        "uncached_input_tokens": 86,
+        "output_tokens": 300,
+        "reasoning_tokens": 0,
+        "total_tokens": 2306,
+        "cost_usd": 0.0033475,
+        "per_span": [
+          {
+            "TraceId": "86ca5a4ea89bb5456e7a5fe793335a88",
+            "SpanId": "05f5536973142380",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.openai",
+            "SpanName": "openai.chat",
+            "ScopeName": "opentelemetry.instrumentation.openai.v1",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 2006,
+            "cs_cached_input_tokens": 1920,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 2006,
+            "cs_uncached_input_tokens": 86,
+            "cs_output_tokens": 300,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2306,
+            "cs_cost_usd": 0.0033475
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat/reasoning",
+      "scenario": "reasoning",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "714aea774b24c624",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "stored_scope": "opentelemetry.instrumentation.openai.v1",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.usage.total_tokens": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.reasoning_tokens": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ],
+          "stored_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "0e9d26df4700b2c3268fe8aaa7c89e8c",
+            "SpanId": "714aea774b24c624",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.openai",
+            "SpanName": "openai.chat",
+            "ScopeName": "opentelemetry.instrumentation.openai.v1",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat_stream_no_usage/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": null,
+        "uncached_input": null,
+        "cache_read": null,
+        "cache_write": null,
+        "output": null,
+        "reasoning": null,
+        "total": null,
+        "cost_usd": null,
+        "note": "API sends no usage without stream_options.include_usage"
+      },
+      "attr_checks": [
+        {
+          "span_id": "3d5870607dbf600a",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "stored_scope": "opentelemetry.instrumentation.openai.v1",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {},
+          "token_diffs": [],
+          "sent_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ],
+          "stored_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 0,
+        "uncached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "per_span": [
+          {
+            "TraceId": "fd54fda67ea8978f47373491847ffe42",
+            "SpanId": "3d5870607dbf600a",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.openai",
+            "SpanName": "openai.chat",
+            "ScopeName": "opentelemetry.instrumentation.openai.v1",
+            "is_llm_span": 1,
+            "has_reported_tokens": 0,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 0,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 0,
+            "cs_uncached_input_tokens": 0,
+            "cs_output_tokens": 0,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 0,
+            "cs_cost_usd": 0
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "async_chat/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 2006,
+        "uncached_input": 86,
+        "cache_read": 1920,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "total": 2306,
+        "cost_usd": 0.0033475
+      },
+      "attr_checks": [
+        {
+          "span_id": "c7565d2aef00c2fd",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "stored_scope": "opentelemetry.instrumentation.openai.v1",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.usage.total_tokens": {
+              "sent": 2306,
+              "sent_type": "int",
+              "stored": "2306",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 300,
+              "sent_type": "int",
+              "stored": "300",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 2006,
+              "sent_type": "int",
+              "stored": "2006",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.cache_read.input_tokens": {
+              "sent": 1920,
+              "sent_type": "int",
+              "stored": "1920",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.reasoning_tokens": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ],
+          "stored_max_attr": [
+            8828,
+            "gen_ai.input.messages"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 2006,
+        "cached_input_tokens": 1920,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 2006,
+        "uncached_input_tokens": 86,
+        "output_tokens": 300,
+        "reasoning_tokens": 0,
+        "total_tokens": 2306,
+        "cost_usd": 0.0033475,
+        "per_span": [
+          {
+            "TraceId": "c274cf7b9abefc7f0341b9961ee039d0",
+            "SpanId": "c7565d2aef00c2fd",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.openai",
+            "SpanName": "openai.chat",
+            "ScopeName": "opentelemetry.instrumentation.openai.v1",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 2006,
+            "cs_cached_input_tokens": 1920,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 2006,
+            "cs_uncached_input_tokens": 86,
+            "cs_output_tokens": 300,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2306,
+            "cs_cost_usd": 0.0033475
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 2006,
+        "uncached_input": 86,
+        "cache_read": 1920,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "total": 2306,
+        "cost_usd": 0.0033475
+      },
+      "attr_checks": [
+        {
+          "span_id": "e822734d257cac2e",
+          "scope": "openinference.instrumentation.openai",
+          "stored_scope": "openinference.instrumentation.openai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.total": {
+              "sent": 2306,
+              "sent_type": "int",
+              "stored": "2306",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt": {
+              "sent": 2006,
+              "sent_type": "int",
+              "stored": "2006",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 300,
+              "sent_type": "int",
+              "stored": "300",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_read": {
+              "sent": 1920,
+              "sent_type": "int",
+              "stored": "1920",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8802,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8802,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 2006,
+        "cached_input_tokens": 1920,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 2006,
+        "uncached_input_tokens": 86,
+        "output_tokens": 300,
+        "reasoning_tokens": 0,
+        "total_tokens": 2306,
+        "cost_usd": 0.0033475,
+        "per_span": [
+          {
+            "TraceId": "513243371fbeaf36d3ddf5e95721d648",
+            "SpanId": "e822734d257cac2e",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.openai",
+            "SpanName": "ChatCompletion",
+            "ScopeName": "openinference.instrumentation.openai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 2006,
+            "cs_cached_input_tokens": 1920,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 2006,
+            "cs_uncached_input_tokens": 86,
+            "cs_output_tokens": 300,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2306,
+            "cs_cost_usd": 0.0033475
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat/reasoning",
+      "scenario": "reasoning",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "d9603cc82f282a4e",
+          "scope": "openinference.instrumentation.openai",
+          "stored_scope": "openinference.instrumentation.openai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.total": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_read": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8802,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8802,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "eed8b34d290cdb113fb10ebe08a2704e",
+            "SpanId": "d9603cc82f282a4e",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.openai",
+            "SpanName": "ChatCompletion",
+            "ScopeName": "openinference.instrumentation.openai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "chat_stream_no_usage/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": null,
+        "uncached_input": null,
+        "cache_read": null,
+        "cache_write": null,
+        "output": null,
+        "reasoning": null,
+        "total": null,
+        "cost_usd": null,
+        "note": "API sends no usage without stream_options.include_usage"
+      },
+      "attr_checks": [
+        {
+          "span_id": "69059d80c8325ad9",
+          "scope": "openinference.instrumentation.openai",
+          "stored_scope": "openinference.instrumentation.openai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {},
+          "token_diffs": [],
+          "sent_max_attr": [
+            8818,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8818,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 0,
+        "uncached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0,
+        "per_span": [
+          {
+            "TraceId": "984d0653ee2f8a3a8da6c79a8f8f6335",
+            "SpanId": "69059d80c8325ad9",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.openai",
+            "SpanName": "ChatCompletion",
+            "ScopeName": "openinference.instrumentation.openai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 0,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 0,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 0,
+            "cs_uncached_input_tokens": 0,
+            "cs_output_tokens": 0,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 0,
+            "cs_cost_usd": 0
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "async_chat/cached",
+      "scenario": "cached",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gpt-5",
+        "input": 2006,
+        "uncached_input": 86,
+        "cache_read": 1920,
+        "cache_write": 0,
+        "output": 300,
+        "reasoning": 0,
+        "total": 2306,
+        "cost_usd": 0.0033475
+      },
+      "attr_checks": [
+        {
+          "span_id": "74bfa8fc0581ffee",
+          "scope": "openinference.instrumentation.openai",
+          "stored_scope": "openinference.instrumentation.openai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.total": {
+              "sent": 2306,
+              "sent_type": "int",
+              "stored": "2306",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt": {
+              "sent": 2006,
+              "sent_type": "int",
+              "stored": "2006",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 300,
+              "sent_type": "int",
+              "stored": "300",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.cache_read": {
+              "sent": 1920,
+              "sent_type": "int",
+              "stored": "1920",
+              "stored_type": "str"
+            },
+            "llm.token_count.prompt_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.audio": {
+              "sent": 0,
+              "sent_type": "int",
+              "stored": "0",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8802,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8802,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 2006,
+        "cached_input_tokens": 1920,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 2006,
+        "uncached_input_tokens": 86,
+        "output_tokens": 300,
+        "reasoning_tokens": 0,
+        "total_tokens": 2306,
+        "cost_usd": 0.0033475,
+        "per_span": [
+          {
+            "TraceId": "fcafbcc4e706587e05d16a5684f230de",
+            "SpanId": "74bfa8fc0581ffee",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.openai",
+            "SpanName": "ChatCompletion",
+            "ScopeName": "openinference.instrumentation.openai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gpt-5",
+            "cs_input_tokens": 2006,
+            "cs_cached_input_tokens": 1920,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 2006,
+            "cs_uncached_input_tokens": 86,
+            "cs_output_tokens": 300,
+            "cs_reasoning_tokens": 0,
+            "cs_total_tokens": 2306,
+            "cs_cost_usd": 0.0033475
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "gemini",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "generate/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gemini-2.5-pro",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "d8d2589a2abb5463",
+          "scope": "openinference.instrumentation.google_genai",
+          "stored_scope": "openinference.instrumentation.google_genai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8849,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8849,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "5147695f8d0f3a15d6049f2af12a24ef",
+            "SpanId": "d8d2589a2abb5463",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.gemini",
+            "SpanName": "GenerateContent",
+            "ScopeName": "openinference.instrumentation.google_genai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gemini-2.5-pro",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "gemini",
+      "stack": "openinference",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "async_generate/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gemini-2.5-pro",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "7b4c6a605a7935f1",
+          "scope": "openinference.instrumentation.google_genai",
+          "stored_scope": "openinference.instrumentation.google_genai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "llm.token_count.prompt": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion_details.reasoning": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            },
+            "llm.token_count.completion": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "llm.token_count.total": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8849,
+            "input.value"
+          ],
+          "stored_max_attr": [
+            8849,
+            "input.value"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "1e9ce93c15371cefb32df5ac532fc67a",
+            "SpanId": "7b4c6a605a7935f1",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openinference.gemini",
+            "SpanName": "AsyncGenerateContent",
+            "ScopeName": "openinference.instrumentation.google_genai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gemini-2.5-pro",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "gemini",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "generate/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gemini-2.5-pro",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "a985d1db5ef057b1",
+          "scope": "opentelemetry.instrumentation.google_generativeai",
+          "stored_scope": "opentelemetry.instrumentation.google_generativeai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.usage.reasoning_tokens": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "fce2bf50bc419d6b5b183fae88d0fa99",
+            "SpanId": "a985d1db5ef057b1",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.gemini",
+            "SpanName": "generate_content gemini-2.5-pro",
+            "ScopeName": "opentelemetry.instrumentation.google_generativeai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gemini-2.5-pro",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "provider": "gemini",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "outer_span": false,
+      "case": "async_generate/thinking",
+      "scenario": "thinking",
+      "error": null,
+      "sent_spans": 1,
+      "stored_spans": 1,
+      "trace_count": 1,
+      "truth": {
+        "model": "gemini-2.5-pro",
+        "input": 120,
+        "uncached_input": 120,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 900,
+        "reasoning": 640,
+        "total": 1020,
+        "cost_usd": 0.00915
+      },
+      "attr_checks": [
+        {
+          "span_id": "7385a66781418784",
+          "scope": "opentelemetry.instrumentation.google_generativeai",
+          "stored_scope": "opentelemetry.instrumentation.google_generativeai",
+          "attr_col_type": "Map(LowCardinality(String), String)",
+          "token_attrs": {
+            "gen_ai.usage.reasoning_tokens": {
+              "sent": 640,
+              "sent_type": "int",
+              "stored": "640",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.total_tokens": {
+              "sent": 1020,
+              "sent_type": "int",
+              "stored": "1020",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.output_tokens": {
+              "sent": 900,
+              "sent_type": "int",
+              "stored": "900",
+              "stored_type": "str"
+            },
+            "gen_ai.usage.input_tokens": {
+              "sent": 120,
+              "sent_type": "int",
+              "stored": "120",
+              "stored_type": "str"
+            }
+          },
+          "token_diffs": [],
+          "sent_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ],
+          "stored_max_attr": [
+            8733,
+            "gen_ai.system_instructions"
+          ]
+        }
+      ],
+      "clickstack_llm_eval": {
+        "llm_spans_matched": 1,
+        "reported_token_spans": 1,
+        "input_tokens": 120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "effective_input_tokens": 120,
+        "uncached_input_tokens": 120,
+        "output_tokens": 900,
+        "reasoning_tokens": 640,
+        "total_tokens": 1020,
+        "cost_usd": 0.00915,
+        "per_span": [
+          {
+            "TraceId": "749a5b3d1631e1c0a62c74b91218c267",
+            "SpanId": "7385a66781418784",
+            "ParentSpanId": "",
+            "ServiceName": "tracecheck-openllmetry.gemini",
+            "SpanName": "generate_content gemini-2.5-pro",
+            "ScopeName": "opentelemetry.instrumentation.google_generativeai",
+            "is_llm_span": 1,
+            "has_reported_tokens": 1,
+            "cs_model": "gemini-2.5-pro",
+            "cs_input_tokens": 120,
+            "cs_cached_input_tokens": 0,
+            "cs_cache_write_input_tokens": 0,
+            "cs_effective_input_tokens": 120,
+            "cs_uncached_input_tokens": 120,
+            "cs_output_tokens": 900,
+            "cs_reasoning_tokens": 640,
+            "cs_total_tokens": 1020,
+            "cs_cost_usd": 0.009150000000000002
+          }
+        ]
+      },
+      "stderr": ""
+    }
+  ]
+}

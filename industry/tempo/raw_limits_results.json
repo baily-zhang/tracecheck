@@ -1,0 +1,289 @@
+{
+  "large_payloads": [
+    {
+      "proto": "grpc",
+      "stack": "openllmetry",
+      "processor": "simple",
+      "case": "payload/text_2m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 2000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.89,
+      "exporter_error": ""
+    },
+    {
+      "proto": "grpc",
+      "stack": "openllmetry",
+      "processor": "simple",
+      "case": "payload/text_8m",
+      "sent_spans": 6,
+      "stored_spans": 5,
+      "sent_max_attr": 8000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 8.77,
+      "exporter_error": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 0.81s. Error details: grpc: received message larger than max (8009902 vs. 4194304) | Failed to export traces to 127.0.0.1:41317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8009902 vs. 4194304)"
+    },
+    {
+      "proto": "grpc",
+      "stack": "openllmetry",
+      "processor": "batch",
+      "case": "payload/text_2m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 2000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.1,
+      "exporter_error": ""
+    },
+    {
+      "proto": "grpc",
+      "stack": "openllmetry",
+      "processor": "batch",
+      "case": "payload/text_8m",
+      "sent_spans": 6,
+      "stored_spans": 0,
+      "sent_max_attr": 8000054,
+      "stored_max_attr_bytes": 0,
+      "elapsed_s": 9.24,
+      "exporter_error": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 1.02s. Error details: grpc: received message larger than max (8031372 vs. 4194304) | Failed to export traces to 127.0.0.1:41317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8031372 vs. 4194304)"
+    },
+    {
+      "proto": "grpc",
+      "stack": "openinference",
+      "processor": "simple",
+      "case": "payload/text_2m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 2008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.55,
+      "exporter_error": ""
+    },
+    {
+      "proto": "grpc",
+      "stack": "openinference",
+      "processor": "simple",
+      "case": "payload/text_8m",
+      "sent_spans": 3,
+      "stored_spans": 2,
+      "sent_max_attr": 8008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 9.07,
+      "exporter_error": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 1.16s. Error details: grpc: received message larger than max (16019675 vs. 4194304) | Failed to export traces to 127.0.0.1:41317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16019675 vs. 4194304)"
+    },
+    {
+      "proto": "grpc",
+      "stack": "openinference",
+      "processor": "batch",
+      "case": "payload/text_2m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 2008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.15,
+      "exporter_error": ""
+    },
+    {
+      "proto": "grpc",
+      "stack": "openinference",
+      "processor": "batch",
+      "case": "payload/text_8m",
+      "sent_spans": 3,
+      "stored_spans": 0,
+      "sent_max_attr": 8008928,
+      "stored_max_attr_bytes": 0,
+      "elapsed_s": 8.67,
+      "exporter_error": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 1.07s. Error details: grpc: received message larger than max (16058372 vs. 4194304) | Failed to export traces to 127.0.0.1:41317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16058372 vs. 4194304)"
+    },
+    {
+      "proto": "http",
+      "stack": "openllmetry",
+      "processor": "simple",
+      "case": "payload/text_2m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 2000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.47,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openllmetry",
+      "processor": "simple",
+      "case": "payload/text_8m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 8000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.12,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openllmetry",
+      "processor": "batch",
+      "case": "payload/text_2m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 2000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.04,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openllmetry",
+      "processor": "batch",
+      "case": "payload/text_8m",
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr": 8000054,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.23,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openinference",
+      "processor": "simple",
+      "case": "payload/text_2m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 2008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.46,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openinference",
+      "processor": "simple",
+      "case": "payload/text_8m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 8008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.09,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openinference",
+      "processor": "batch",
+      "case": "payload/text_2m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 2008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.08,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openinference",
+      "processor": "batch",
+      "case": "payload/text_8m",
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr": 8008928,
+      "stored_max_attr_bytes": 2048,
+      "elapsed_s": 1.11,
+      "exporter_error": ""
+    }
+  ],
+  "batch_10x250kib": [
+    {
+      "proto": "grpc",
+      "stack": "openinference",
+      "calls": 10,
+      "size_kib": 250,
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "elapsed_s": 8.45,
+      "exporter_error": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 0.98s. Error details: grpc: received message larger than max (5138426 vs. 4194304) | Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 3.97s. Error details: grpc: received message larger than max (5138426 vs. 4194304) | Fail"
+    },
+    {
+      "proto": "grpc",
+      "stack": "openllmetry",
+      "calls": 10,
+      "size_kib": 250,
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "elapsed_s": 1.62,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openinference",
+      "calls": 10,
+      "size_kib": 250,
+      "sent_spans": 10,
+      "stored_spans": 10,
+      "elapsed_s": 1.44,
+      "exporter_error": ""
+    },
+    {
+      "proto": "http",
+      "stack": "openllmetry",
+      "calls": 10,
+      "size_kib": 250,
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "elapsed_s": 1.35,
+      "exporter_error": ""
+    }
+  ],
+  "boundaries": {
+    "grpc_boundary": {
+      "cases": {
+        "3.9MiB": {
+          "trace_id": "c03eb0af0d43420a560e136db9a563a1",
+          "stored_spans": 1
+        },
+        "4.1MiB": {
+          "trace_id": "e2395d75a75fc414675d32277ac997c7",
+          "stored_spans": 0
+        }
+      },
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:41317, retrying in 0.86s. Error details: grpc: received message larger than max (4250327 vs. 4194304) | Failed to export traces to 127.0.0.1:41317, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (4250327 vs. 4194304)"
+    },
+    "http_boundary": {
+      "cases": {
+        "19MiB": {
+          "trace_id": "fb43cdbdefb148288412409dd77d7d32",
+          "stored_spans": 1
+        },
+        "21MiB": {
+          "trace_id": "8be68381dc2b357d03115dc8744a8602",
+          "stored_spans": 0
+        }
+      },
+      "stderr": "Failed to export spans batch code: 400, reason: Bad Request"
+    },
+    "trace_5mb_many_attrs": {
+      "cases": {
+        "3MB_1500x2000": {
+          "trace_id": "85b83fdfeb783dcef7a95bc0caced517",
+          "stored_spans": 1
+        },
+        "6MB_3000x2000": {
+          "trace_id": "0f4de230ca348f3b16dcaf7b08b0fe4d",
+          "stored_spans": 0
+        }
+      },
+      "stderr": ""
+    },
+    "http_raw_20mib_probe": {
+      "20MiB_exact": {
+        "status": 400,
+        "body": "\b\u0003\u0012+proto: Link: illegal field=0 (tag=0, pos=1)"
+      },
+      "20MiB_plus_1": {
+        "status": 400,
+        "body": "\b\u0003\u0012\u001chttp: request body too large"
+      }
+    }
+  }
+}

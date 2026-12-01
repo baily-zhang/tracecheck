@@ -1,0 +1,233 @@
+{
+  "missing_header": {
+    "status": 422,
+    "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"x-mlflow-experiment-id\"],\"msg\":\"Field required\",\"input\":null}]}"
+  },
+  "outer_span_dup": {
+    "test": "outer_span_same_trace_dup",
+    "trace_count": 1,
+    "traces": [
+      {
+        "trace_id": "tr-cc72872cb7fe610567164700d9bfab2f",
+        "token_usage": {
+          "input_tokens": 3908,
+          "output_tokens": 246,
+          "total_tokens": 4154,
+          "cache_read_input_tokens": 3800,
+          "cache_creation_input_tokens": 26
+        },
+        "trace_cost": "{\"input_cost\": 0.0014835, \"output_cost\": 0.00369, \"total_cost\": 0.0051735}",
+        "spans": [
+          {
+            "name": "app.request",
+            "parent_id": null,
+            "span_type": null,
+            "token_usage": null,
+            "cost": null
+          },
+          {
+            "name": "anthropic.chat",
+            "parent_id": "49d0998eb2df61a1",
+            "span_type": "CHAT_MODEL",
+            "token_usage": {
+              "input_tokens": 1954,
+              "output_tokens": 123,
+              "total_tokens": 2077,
+              "cache_read_input_tokens": 1900,
+              "cache_creation_input_tokens": 13
+            },
+            "cost": {
+              "input_cost": 0.00074175,
+              "output_cost": 0.001845,
+              "total_cost": 0.00258675
+            }
+          },
+          {
+            "name": "anthropic.messages.create",
+            "parent_id": "49d0998eb2df61a1",
+            "span_type": "CHAT_MODEL",
+            "token_usage": {
+              "input_tokens": 1954,
+              "output_tokens": 123,
+              "total_tokens": 2077,
+              "cache_read_input_tokens": 1900,
+              "cache_creation_input_tokens": 13
+            },
+            "cost": {
+              "input_cost": 0.00074175,
+              "output_cost": 0.001845,
+              "total_cost": 0.00258675
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "payload_8m": [
+    {
+      "test": "payload_8m_openinference_http_simple",
+      "stack": "openinference",
+      "protocol": "http",
+      "batch": false,
+      "elapsed_s": 1.945,
+      "run_error": null,
+      "stderr": "",
+      "sent_spans": 3,
+      "sent_max_attr": 8008928,
+      "sent_max_span_bytes": 16018295,
+      "stored_traces": 3,
+      "stored_spans": 3,
+      "stored_in_tokens": 5862,
+      "stored_out_tokens": 369,
+      "stored_cost": 0.00776025,
+      "max_stored_spanInputs_len": 8008928,
+      "max_stored_single_attr_len": 8008928
+    },
+    {
+      "test": "payload_8m_openinference_http_batch",
+      "stack": "openinference",
+      "protocol": "http",
+      "batch": true,
+      "elapsed_s": 1.452,
+      "run_error": null,
+      "stderr": "",
+      "sent_spans": 3,
+      "sent_max_attr": 8008928,
+      "sent_max_span_bytes": 16018295,
+      "stored_traces": 3,
+      "stored_spans": 3,
+      "stored_in_tokens": 5862,
+      "stored_out_tokens": 369,
+      "stored_cost": 0.00776025,
+      "max_stored_spanInputs_len": 8008928,
+      "max_stored_single_attr_len": 8008928
+    },
+    {
+      "test": "payload_8m_openllmetry_http_simple",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "batch": false,
+      "elapsed_s": 1.429,
+      "run_error": null,
+      "stderr": "",
+      "sent_spans": 6,
+      "sent_max_attr": 8000054,
+      "sent_max_span_bytes": 8008975,
+      "stored_traces": 6,
+      "stored_spans": 6,
+      "stored_in_tokens": 11724,
+      "stored_out_tokens": 738,
+      "stored_cost": 0.0155205,
+      "max_stored_spanInputs_len": 8000054,
+      "max_stored_single_attr_len": 8000054
+    },
+    {
+      "test": "payload_8m_openllmetry_http_batch",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "batch": true,
+      "elapsed_s": 1.225,
+      "run_error": null,
+      "stderr": "",
+      "sent_spans": 6,
+      "sent_max_attr": 8000054,
+      "sent_max_span_bytes": 8008976,
+      "stored_traces": 6,
+      "stored_spans": 6,
+      "stored_in_tokens": 11724,
+      "stored_out_tokens": 738,
+      "stored_cost": 0.0155205,
+      "max_stored_spanInputs_len": 8000054,
+      "max_stored_single_attr_len": 8000054
+    },
+    {
+      "test": "payload_8m_openinference_grpc_simple",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "batch": false,
+      "elapsed_s": 23.471,
+      "run_error": null,
+      "stderr": "export traces to 127.0.0.1:41100, error code: StatusCode.UNAVAILABLE, error details: failed to connect to all addresses; last error: PERMISSION_DENIED: ipv4:127.0.0.1:41100: Failed parsing HTTP/2 (Expected SETTINGS frame as the first frame, got frame type 80) (Trying to connect an http1.x server (HTTP status 403))\nTransient error StatusCode.UNAVAILABLE encountered while exporting traces to 127.0.0.1:41100, retrying in 0.93s. Error details: failed to connect to all addresses; last error: PERMISSION_DENIED: ipv4:127.0.0.1:41100: Failed parsing HTTP/2 (Expected SETTINGS frame as the first frame, got frame type 80) (Trying to connect an http1.x server (HTTP status 403))\nFailed to export traces to 127.0.0.1:41100, error code: StatusCode.UNAVAILABLE, error details: failed to connect to all addresses; last error: PERMISSION_DENIED: ipv4:127.0.0.1:41100: Failed parsing HTTP/2 (Expected SETTINGS frame as the first frame, got frame type 80) (Trying to connect an http1.x server (HTTP status 403))",
+      "sent_spans": 3,
+      "sent_max_attr": 8008928,
+      "sent_max_span_bytes": 16018296,
+      "stored_traces": 0,
+      "stored_spans": 0,
+      "stored_in_tokens": 0,
+      "stored_out_tokens": 0,
+      "stored_cost": 0.0,
+      "max_stored_spanInputs_len": 0,
+      "max_stored_single_attr_len": 0
+    }
+  ],
+  "batch": [
+    {
+      "test": "batch_openinference_http_10x250k",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 10,
+      "sent_spans": 10,
+      "total_attr_bytes": 5128970,
+      "max_span_attr_bytes": 512897,
+      "calls_s": 0.021,
+      "shutdown_s": 0.061,
+      "stored_traces": 10,
+      "stored_spans": 10,
+      "stored_in_tokens": 19540,
+      "stored_out_tokens": 1230,
+      "stderr": ""
+    },
+    {
+      "test": "batch_openllmetry_http_10x250k",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 10,
+      "sent_spans": 20,
+      "total_attr_bytes": 2564780,
+      "max_span_attr_bytes": 256313,
+      "calls_s": 0.023,
+      "shutdown_s": 0.054,
+      "stored_traces": 20,
+      "stored_spans": 20,
+      "stored_in_tokens": 39080,
+      "stored_out_tokens": 2460,
+      "stderr": ""
+    },
+    {
+      "test": "batch_openinference_http_40x250k",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 40,
+      "sent_spans": 40,
+      "total_attr_bytes": 20515880,
+      "max_span_attr_bytes": 512897,
+      "calls_s": 0.072,
+      "shutdown_s": 0.237,
+      "stored_traces": 40,
+      "stored_spans": 40,
+      "stored_in_tokens": 78160,
+      "stored_out_tokens": 4920,
+      "stderr": ""
+    },
+    {
+      "test": "batch_openinference_grpc_10x250k",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "sent_spans": 10,
+      "total_attr_bytes": 5128970,
+      "max_span_attr_bytes": 512897,
+      "calls_s": 0.023,
+      "shutdown_s": 6.691,
+      "stored_traces": 0,
+      "stored_spans": 0,
+      "stored_in_tokens": 0,
+      "stored_out_tokens": 0,
+      "stderr": "Transient error StatusCode.UNAVAILABLE encountered while exporting traces to 127.0.0.1:41100, retrying in 0.89s. Error details: failed to connect to all addresses; last error: PERMISSION_DENIED: ipv4:127.0.0.1:41100: Failed parsing HTTP/2 (Expected SETTINGS frame as the first frame, got frame type 80) (Trying to connect an http1.x server (HTTP status 403))\nFailed to export traces to 127.0.0.1:41100, error code: StatusCode.UNAVAILABLE, error details: failed to connect to all addresses; last error: PERMISSION_DENIED: ipv4:127.0.0.1:41100: Failed parsing HTTP/2 (Expected SETTINGS frame as the first frame, got frame type 80) (Trying to connect an http1.x server (HTTP status 403))"
+    }
+  ]
+}

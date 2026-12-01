@@ -1,0 +1,464 @@
+{
+  "track_openai_explicit_provider": [
+    {
+      "case": "chat/cached",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.total_tokens": 2306,
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "original_usage.prompt_tokens": 2006,
+          "original_usage.completion_tokens_details.accepted_prediction_tokens": 0,
+          "original_usage.prompt_tokens_details.cached_tokens": 1920,
+          "total_tokens": 2306,
+          "original_usage.completion_tokens_details.reasoning_tokens": 0,
+          "original_usage.completion_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens": 300,
+          "original_usage.prompt_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens_details.rejected_prediction_tokens": 0
+        }
+      ],
+      "cost": 0.0033475,
+      "truth": 0.0033475,
+      "ratio": 1.0
+    },
+    {
+      "case": "chat/reasoning",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.total_tokens": 1020,
+          "completion_tokens": 900,
+          "prompt_tokens": 120,
+          "original_usage.prompt_tokens": 120,
+          "original_usage.completion_tokens_details.accepted_prediction_tokens": 0,
+          "original_usage.prompt_tokens_details.cached_tokens": 0,
+          "total_tokens": 1020,
+          "original_usage.completion_tokens_details.reasoning_tokens": 640,
+          "original_usage.completion_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens": 900,
+          "original_usage.prompt_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens_details.rejected_prediction_tokens": 0
+        }
+      ],
+      "cost": 0.00915,
+      "truth": 0.009150000000000002,
+      "ratio": 0.9999999999999998
+    },
+    {
+      "case": "chat_stream_usage/cached",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.total_tokens": 2306,
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "original_usage.prompt_tokens": 2006,
+          "original_usage.completion_tokens_details.accepted_prediction_tokens": 0,
+          "original_usage.prompt_tokens_details.cached_tokens": 1920,
+          "total_tokens": 2306,
+          "original_usage.completion_tokens_details.reasoning_tokens": 0,
+          "original_usage.completion_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens": 300,
+          "original_usage.prompt_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens_details.rejected_prediction_tokens": 0
+        }
+      ],
+      "cost": 0.0033475,
+      "truth": 0.0033475,
+      "ratio": 1.0
+    },
+    {
+      "case": "chat_stream_usage/reasoning",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.total_tokens": 1020,
+          "completion_tokens": 900,
+          "prompt_tokens": 120,
+          "original_usage.prompt_tokens": 120,
+          "original_usage.completion_tokens_details.accepted_prediction_tokens": 0,
+          "original_usage.prompt_tokens_details.cached_tokens": 0,
+          "total_tokens": 1020,
+          "original_usage.completion_tokens_details.reasoning_tokens": 640,
+          "original_usage.completion_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens": 900,
+          "original_usage.prompt_tokens_details.audio_tokens": 0,
+          "original_usage.completion_tokens_details.rejected_prediction_tokens": 0
+        }
+      ],
+      "cost": 0.00915,
+      "truth": 0.009150000000000002,
+      "ratio": 0.9999999999999998
+    },
+    {
+      "case": "chat_stream_no_usage/cached",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        null
+      ],
+      "cost": 0.0,
+      "truth": 0.0,
+      "ratio": 0.0
+    },
+    {
+      "case": "responses/cached",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.output_tokens_details.reasoning_tokens": 0,
+          "original_usage.total_tokens": 2306,
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "original_usage.input_tokens_details.cached_tokens": 1920,
+          "total_tokens": 2306,
+          "original_usage.output_tokens": 300,
+          "original_usage.input_tokens": 2006
+        }
+      ],
+      "cost": 0.0033475,
+      "truth": 0.0033475,
+      "ratio": 1.0
+    },
+    {
+      "case": "responses/reasoning",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.output_tokens_details.reasoning_tokens": 640,
+          "original_usage.total_tokens": 1020,
+          "completion_tokens": 900,
+          "prompt_tokens": 120,
+          "original_usage.input_tokens_details.cached_tokens": 0,
+          "total_tokens": 1020,
+          "original_usage.output_tokens": 900,
+          "original_usage.input_tokens": 120
+        }
+      ],
+      "cost": 0.00915,
+      "truth": 0.009150000000000002,
+      "ratio": 0.9999999999999998
+    },
+    {
+      "case": "responses_stream/cached",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.output_tokens_details.reasoning_tokens": 0,
+          "original_usage.total_tokens": 2306,
+          "completion_tokens": 300,
+          "prompt_tokens": 2006,
+          "original_usage.input_tokens_details.cached_tokens": 1920,
+          "total_tokens": 2306,
+          "original_usage.output_tokens": 300,
+          "original_usage.input_tokens": 2006
+        }
+      ],
+      "cost": 0.0033475,
+      "truth": 0.0033475,
+      "ratio": 1.0
+    },
+    {
+      "case": "responses_stream/reasoning",
+      "spans": 1,
+      "model": [
+        "gpt-5"
+      ],
+      "provider": [
+        "openai"
+      ],
+      "usage": [
+        {
+          "original_usage.output_tokens_details.reasoning_tokens": 640,
+          "original_usage.total_tokens": 1020,
+          "completion_tokens": 900,
+          "prompt_tokens": 120,
+          "original_usage.input_tokens_details.cached_tokens": 0,
+          "total_tokens": 1020,
+          "original_usage.output_tokens": 900,
+          "original_usage.input_tokens": 120
+        }
+      ],
+      "cost": 0.00915,
+      "truth": 0.009150000000000002,
+      "ratio": 0.9999999999999998
+    }
+  ],
+  "parent_child": {
+    "spans": [
+      {
+        "name": "parent_llm",
+        "parent": null,
+        "usage": {
+          "total_tokens": 2306,
+          "completion_tokens": 300,
+          "cache_read.input_tokens": 1920,
+          "prompt_tokens": 2006
+        },
+        "cost": 0.0033475
+      },
+      {
+        "name": "child_llm",
+        "parent": "01a2306f-8402-7c81-9a1a-db8764dcab17",
+        "usage": {
+          "total_tokens": 2306,
+          "completion_tokens": 300,
+          "cache_read.input_tokens": 1920,
+          "prompt_tokens": 2006
+        },
+        "cost": 0.0033475
+      }
+    ],
+    "traces": [
+      {
+        "name": "parent_llm",
+        "span_count": 2,
+        "usage": {
+          "cache_read.input_tokens": 3840,
+          "completion_tokens": 600,
+          "prompt_tokens": 4012,
+          "total_tokens": 4612
+        },
+        "cost": 0.006695
+      }
+    ],
+    "stderr": ""
+  },
+  "oi_diag": [
+    {
+      "name": "otel_keys_no_provider",
+      "model": "gpt-5",
+      "provider": null,
+      "usage": {
+        "total_tokens": 2306,
+        "completion_tokens": 300,
+        "cache_read.input_tokens": 1920,
+        "prompt_tokens": 2006
+      },
+      "cost": null
+    },
+    {
+      "name": "oi_keys_with_provider",
+      "model": "gpt-5",
+      "provider": "openai",
+      "usage": {
+        "completion": 300,
+        "prompt_details.cache_read": 1920,
+        "total": 2306,
+        "prompt": 2006
+      },
+      "cost": 0.0033475
+    }
+  ],
+  "single_payloads": [
+    {
+      "stack": "openinference",
+      "case": "payload/text_2m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        18345,
+        4018295,
+        18343
+      ],
+      "stored_input_json_bytes": [
+        18364,
+        4018316,
+        18366
+      ],
+      "stored_costs": [
+        null,
+        null,
+        null
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    },
+    {
+      "stack": "openinference",
+      "case": "payload/text_8m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        18345,
+        16018295,
+        18343
+      ],
+      "stored_input_json_bytes": [
+        18364,
+        16018316,
+        18366
+      ],
+      "stored_costs": [
+        null,
+        null,
+        null
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    },
+    {
+      "stack": "openinference",
+      "case": "payload/image_3m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        18345,
+        3018488,
+        18343
+      ],
+      "stored_input_json_bytes": [
+        18364,
+        3018748,
+        18366
+      ],
+      "stored_costs": [
+        null,
+        null,
+        null
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    },
+    {
+      "stack": "openllmetry_nosdk",
+      "case": "payload/text_2m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        9001,
+        2008976,
+        9000
+      ],
+      "stored_input_json_bytes": [
+        8876,
+        2008852,
+        8877
+      ],
+      "stored_costs": [
+        0.00258675,
+        0.00258675,
+        0.00258675
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    },
+    {
+      "stack": "openllmetry_nosdk",
+      "case": "payload/text_8m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        9001,
+        8008976,
+        9000
+      ],
+      "stored_input_json_bytes": [
+        8876,
+        8008852,
+        8877
+      ],
+      "stored_costs": [
+        0.00258675,
+        0.00258675,
+        0.00258675
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    },
+    {
+      "stack": "openllmetry_nosdk",
+      "case": "payload/image_3m",
+      "sent": 3,
+      "stored": 3,
+      "sent_attr_bytes": [
+        9001,
+        3009084,
+        9000
+      ],
+      "stored_input_json_bytes": [
+        8876,
+        3008960,
+        8877
+      ],
+      "stored_costs": [
+        0.00258675,
+        0.00258675,
+        0.00258675
+      ],
+      "has_attachment_or_data_ref": false,
+      "stderr": ""
+    }
+  ],
+  "batch_payloads": [
+    {
+      "count": 10,
+      "kib": 250,
+      "approx_attr_mib": 4.88,
+      "sent": 10,
+      "stored": 10,
+      "call_sec": 0.022,
+      "flush_sec": 0.306,
+      "stderr": ""
+    },
+    {
+      "count": 45,
+      "kib": 250,
+      "approx_attr_mib": 21.97,
+      "sent": 45,
+      "stored": 45,
+      "call_sec": 0.073,
+      "flush_sec": 0.65,
+      "stderr": ""
+    }
+  ]
+}

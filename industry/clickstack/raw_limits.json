@@ -1,0 +1,568 @@
+{
+  "payload_results": [
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "Simple",
+      "elapsed_s": 8.404,
+      "sent_spans": 3,
+      "stored_spans": 2,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8953,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 1.05s. Error details: grpc: received message larger than max (16019673 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16019673 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106539.3087926,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "Batch",
+      "elapsed_s": 7.919,
+      "sent_spans": 3,
+      "stored_spans": 0,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 0,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 1.00s. Error details: grpc: received message larger than max (16058369 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (16058369 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "Simple",
+      "elapsed_s": 1.472,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8008928,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "Batch",
+      "elapsed_s": 1.063,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 8008928,
+      "stored_max_attr_bytes": 8008928,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106569.3308942,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "Simple",
+      "elapsed_s": 8.738,
+      "sent_spans": 6,
+      "stored_spans": 5,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8733,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 1.04s. Error details: grpc: received message larger than max (8009902 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8009902 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "processor": "Batch",
+      "elapsed_s": 8.009,
+      "sent_spans": 6,
+      "stored_spans": 0,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 0,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 1.10s. Error details: grpc: received message larger than max (8031372 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (8031372 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 2,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106599.341726,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ],
+        "/var/log/app.log": [
+          "[APP] (node:334) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [Server]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit",
+          "[APP] (Use `node --trace-warnings ...` to show where the warning was created)"
+        ]
+      }
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "Simple",
+      "elapsed_s": 1.678,
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8000054,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/text_8m",
+      "stack": "openllmetry",
+      "protocol": "http",
+      "processor": "Batch",
+      "elapsed_s": 1.169,
+      "sent_spans": 6,
+      "stored_spans": 6,
+      "sent_max_attr_bytes": 8000054,
+      "stored_max_attr_bytes": 8000054,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "Simple",
+      "elapsed_s": 1.464,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 2008928,
+      "stored_max_attr_bytes": 2008928,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106629.355261,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "case": "payload/text_2m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "Batch",
+      "elapsed_s": 1.033,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 2008928,
+      "stored_max_attr_bytes": 2008928,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "processor": "Simple",
+      "elapsed_s": 1.21,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 3009072,
+      "stored_max_attr_bytes": 3009072,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "case": "payload/image_3m",
+      "stack": "openinference",
+      "protocol": "http",
+      "processor": "Simple",
+      "elapsed_s": 1.628,
+      "sent_spans": 3,
+      "stored_spans": 3,
+      "sent_max_attr_bytes": 3009072,
+      "stored_max_attr_bytes": 3009072,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    }
+  ],
+  "batch_results": [
+    {
+      "label": "oi-10x250k-grpc",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "gzip": false,
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.02,
+      "shutdown_s": 7.032,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 1.12s. Error details: grpc: received message larger than max (5138427 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5138427 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106659.3734639,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "label": "oi-10x250k-grpc-gzip",
+      "stack": "openinference",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "gzip": true,
+      "sent_spans": 10,
+      "stored_spans": 0,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.027,
+      "shutdown_s": 6.964,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 0.82s. Error details: grpc: received message after decompression larger than max 4194304\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message after decompression larger than max 4194304",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "label": "oi-10x250k-http",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 10,
+      "gzip": false,
+      "sent_spans": 10,
+      "stored_spans": 10,
+      "total_attr_bytes": 5128970,
+      "calls_s": 0.025,
+      "shutdown_s": 0.062,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106689.3872213,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "label": "ollm-10x250k-grpc",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 10,
+      "gzip": false,
+      "sent_spans": 20,
+      "stored_spans": 20,
+      "total_attr_bytes": 2564780,
+      "calls_s": 0.023,
+      "shutdown_s": 0.016,
+      "stderr": "",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "label": "ollm-20x250k-grpc",
+      "stack": "openllmetry",
+      "protocol": "grpc",
+      "size_kib": 250,
+      "calls": 20,
+      "gzip": false,
+      "sent_spans": 40,
+      "stored_spans": 0,
+      "total_attr_bytes": 5129560,
+      "calls_s": 0.054,
+      "shutdown_s": 7.029,
+      "stderr": "Transient error StatusCode.RESOURCE_EXHAUSTED encountered while exporting traces to 127.0.0.1:42117, retrying in 0.93s. Error details: grpc: received message larger than max (5153259 vs. 4194304)\nFailed to export traces to 127.0.0.1:42117, error code: StatusCode.RESOURCE_EXHAUSTED, error details: grpc: received message larger than max (5153259 vs. 4194304)",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106719.4477699,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    {
+      "label": "oi-45x250k-http",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 45,
+      "gzip": false,
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080407,
+      "calls_s": 0.091,
+      "shutdown_s": 0.264,
+      "stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    {
+      "label": "oi-45x250k-http-gzip",
+      "stack": "openinference",
+      "protocol": "http",
+      "size_kib": 250,
+      "calls": 45,
+      "gzip": true,
+      "sent_spans": 45,
+      "stored_spans": 0,
+      "total_attr_bytes": 23080410,
+      "calls_s": 0.09,
+      "shutdown_s": 0.101,
+      "stderr": "Failed to export spans batch code: 400, reason: Bad Request",
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106749.4719956,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    }
+  ],
+  "grpc_probes": [
+    {
+      "label": "grpc_exact_4mib",
+      "service": "probe-grpc_exact_4mib",
+      "trace_id": "1727101f59d37f17f098ed278ff87a38",
+      "wire_serialized_bytes": 4194304,
+      "gzip": false,
+      "ok": true,
+      "error": null,
+      "stored_rows": 1
+    },
+    {
+      "label": "grpc_4mib_plus_1b",
+      "service": "probe-grpc_4mib_plus_1b",
+      "trace_id": "c114082c3160856c35d670b05f41dd1c",
+      "wire_serialized_bytes": 4194305,
+      "gzip": false,
+      "ok": false,
+      "error": "StatusCode.RESOURCE_EXHAUSTED: grpc: received message larger than max (4194305 vs. 4194304)",
+      "stored_rows": 0
+    },
+    {
+      "label": "grpc_4mib_plus_1b_gzip",
+      "service": "probe-grpc_4mib_plus_1b_gzip",
+      "trace_id": "354c3f7141f5987363fec8f73c38f9d9",
+      "wire_serialized_bytes": 4194305,
+      "gzip": true,
+      "ok": false,
+      "error": "StatusCode.RESOURCE_EXHAUSTED: grpc: received message after decompression larger than max 4194304",
+      "stored_rows": 0
+    }
+  ],
+  "grpc_probe_logs": {
+    "deltas": {
+      "/var/log/otel-collector.log": 0,
+      "/var/log/clickhouse.log": 0,
+      "/var/log/app.log": 0,
+      "docker_logs": 0
+    },
+    "new_logs": {}
+  },
+  "http_probes": {
+    "http_exact_20mib": {
+      "status": 200,
+      "body": "{\"partialSuccess\":{}}",
+      "raw_bytes": 20971520,
+      "wire_bytes": 20971520,
+      "trace_id": "354c9452d0b2aa0aece33c1b6597b6af",
+      "stored_rows": 1,
+      "stored_payload_len": 20971020,
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    "http_20mib_plus_1b": {
+      "status": 400,
+      "body": "{\"code\":3,\"message\":\"http: request body too large\"}",
+      "raw_bytes": 20971521,
+      "wire_bytes": 20971521,
+      "trace_id": "aca5c0cbd65dfdbde99ff986143ee7a0",
+      "stored_rows": 0,
+      "stored_payload_len": 0,
+      "log_deltas": {
+        "/var/log/otel-collector.log": 0,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {}
+    },
+    "http_20mib_plus_1b_gzip": {
+      "status": 400,
+      "body": "{\"code\":3,\"message\":\"http: request body too large\"}",
+      "raw_bytes": 20971521,
+      "wire_bytes": 20721,
+      "trace_id": "660c4f795730fd2febb75b93d8cafd8d",
+      "stored_rows": 0,
+      "stored_payload_len": 0,
+      "log_deltas": {
+        "/var/log/otel-collector.log": 1,
+        "/var/log/clickhouse.log": 0,
+        "/var/log/app.log": 0,
+        "docker_logs": 0
+      },
+      "new_logs": {
+        "/var/log/otel-collector.log": [
+          "{\"level\":\"info\",\"ts\":1796106779.4879143,\"logger\":\"supervisor\",\"caller\":\"supervisor/supervisor.go:1074\",\"msg\":\"Connected to the OpAMP server.\"}"
+        ]
+      }
+    },
+    "single_attr_18mib": {
+      "http_status": 200,
+      "sent_bytes": 18874368,
+      "sent_sha256": "7bd4b859b178d141b8d0af590b4e12858c168257665409359b89f442ea48b3df",
+      "stored": [
+        {
+          "len_b": 18874368,
+          "sha256": "7bd4b859b178d141b8d0af590b4e12858c168257665409359b89f442ea48b3df",
+          "in_tok": "9999"
+        }
+      ],
+      "sha256_match": true
+    },
+    "protocol_duplicate_identical": {
+      "post1_status": 200,
+      "post2_status": 200,
+      "stored_rows": 2,
+      "rows": [
+        {
+          "TraceId": "e9ed142c4d19ad4d21d6da915de2f8e3",
+          "SpanId": "a2c62581564f0c02",
+          "in_tok": "500"
+        },
+        {
+          "TraceId": "e9ed142c4d19ad4d21d6da915de2f8e3",
+          "SpanId": "a2c62581564f0c02",
+          "in_tok": "500"
+        }
+      ]
+    },
+    "no_auth_header_probe": {
+      "http_status": 200,
+      "body": "{\"partialSuccess\":{}}",
+      "stored_rows": 1
+    },
+    "utf8_chinese_probe": {
+      "http_status": 200,
+      "sent_bytes": 26000,
+      "sent_chars": 8500,
+      "sent_sha256": "455cb9e27a4024bb6de9ab430b2bcd0b6410e1473dae00b39272f1d3c718d63c",
+      "stored": [
+        {
+          "byte_len": 26000,
+          "char_len": 8500,
+          "sha256": "455cb9e27a4024bb6de9ab430b2bcd0b6410e1473dae00b39272f1d3c718d63c"
+        }
+      ],
+      "exact_match": true
+    }
+  },
+  "sql_pitfalls": {
+    "direct_sum_error": "Received exception from server (version 26.10.3):\nCode: 43. DB::Exception: Received from localhost:9000. DB::Exception: Illegal type String of argument for aggregate function sum. (ILLEGAL_TYPE_OF_ARGUMENT)\n(query: SELECT sum(SpanAttributes['gen_ai.usage.input_tokens']) FROM default.otel_traces)",
+    "lexical_gt_check": {
+      "str_900_gt_2006": 1,
+      "int_900_gt_2006": 0
+    }
+  }
+}

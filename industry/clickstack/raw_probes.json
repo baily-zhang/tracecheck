@@ -1,0 +1,113 @@
+{
+  "otlp_types_in_clickhouse": [
+    {
+      "SpanAttributes": {
+        "t.array": "[\"end_turn\",\"stop\"]",
+        "t.bool": "true",
+        "t.double": "0.008901",
+        "t.int": "1937",
+        "t.int_large": "9007199254740993",
+        "t.kvlist": "{\"ephemeral_1h\":1900,\"ephemeral_5m\":0}",
+        "t.string": "claude-sonnet-4-5"
+      },
+      "col_type": "Map(LowCardinality(String), String)",
+      "val_type": "String"
+    }
+  ],
+  "cache_write_key_ab": [
+    {
+      "TraceId": "495837da4477d567929723e69689b334",
+      "SpanId": "6081992125d85e17",
+      "ParentSpanId": "",
+      "ServiceName": "probe-cw-keys",
+      "SpanName": "otel_spec_cache_write",
+      "ScopeName": "tracecheck.probe",
+      "is_llm_span": 1,
+      "has_reported_tokens": 1,
+      "cs_model": "claude-sonnet-4-5",
+      "cs_input_tokens": 1937,
+      "cs_cached_input_tokens": 0,
+      "cs_cache_write_input_tokens": 0,
+      "cs_effective_input_tokens": 1937,
+      "cs_uncached_input_tokens": 1937,
+      "cs_output_tokens": 111,
+      "cs_reasoning_tokens": 0,
+      "cs_total_tokens": 2048,
+      "cs_cost_usd": 0.007476
+    },
+    {
+      "TraceId": "582e8daaa3008c9e4372262546dd7e99",
+      "SpanId": "1239851dd67df3fa",
+      "ParentSpanId": "",
+      "ServiceName": "probe-cw-keys",
+      "SpanName": "openllmetry_dot_cache_creation",
+      "ScopeName": "tracecheck.probe",
+      "is_llm_span": 1,
+      "has_reported_tokens": 1,
+      "cs_model": "claude-sonnet-4-5",
+      "cs_input_tokens": 1937,
+      "cs_cached_input_tokens": 0,
+      "cs_cache_write_input_tokens": 0,
+      "cs_effective_input_tokens": 1937,
+      "cs_uncached_input_tokens": 1937,
+      "cs_output_tokens": 111,
+      "cs_reasoning_tokens": 0,
+      "cs_total_tokens": 2048,
+      "cs_cost_usd": 0.007476
+    },
+    {
+      "TraceId": "9727ea8cccb0a7522b978739a3943576",
+      "SpanId": "e2b1b92fe9477d3e",
+      "ParentSpanId": "",
+      "ServiceName": "probe-cw-keys",
+      "SpanName": "legacy_underscore_cache_creation",
+      "ScopeName": "tracecheck.probe",
+      "is_llm_span": 1,
+      "has_reported_tokens": 1,
+      "cs_model": "claude-sonnet-4-5",
+      "cs_input_tokens": 1937,
+      "cs_cached_input_tokens": 0,
+      "cs_cache_write_input_tokens": 1900,
+      "cs_effective_input_tokens": 1937,
+      "cs_uncached_input_tokens": 37,
+      "cs_output_tokens": 111,
+      "cs_reasoning_tokens": 0,
+      "cs_total_tokens": 2048,
+      "cs_cost_usd": 0.008901000000000001
+    },
+    {
+      "TraceId": "5f0ef365dfabdea9394dba9721a76ed9",
+      "SpanId": "9f3e46601fdcb871",
+      "ParentSpanId": "",
+      "ServiceName": "probe-cw-keys",
+      "SpanName": "openinference_cache_write",
+      "ScopeName": "tracecheck.probe",
+      "is_llm_span": 1,
+      "has_reported_tokens": 1,
+      "cs_model": "claude-sonnet-4-5",
+      "cs_input_tokens": 1937,
+      "cs_cached_input_tokens": 0,
+      "cs_cache_write_input_tokens": 1900,
+      "cs_effective_input_tokens": 1937,
+      "cs_uncached_input_tokens": 37,
+      "cs_output_tokens": 111,
+      "cs_reasoning_tokens": 0,
+      "cs_total_tokens": 2048,
+      "cs_cost_usd": 0.008901000000000001
+    }
+  ],
+  "ei_dedup_ab": {
+    "neither_has_cost": {
+      "raw_rows": 2,
+      "ei_calls": 2,
+      "ei_total_tokens": 4612,
+      "ei_cost_usd": 0.006695
+    },
+    "one_has_cost": {
+      "raw_rows": 2,
+      "ei_calls": 1,
+      "ei_total_tokens": 2306,
+      "ei_cost_usd": 0.0033475
+    }
+  }
+}

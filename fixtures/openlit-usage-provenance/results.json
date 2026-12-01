@@ -4,8 +4,18 @@
   "endorsement_disclaimer": "Synthetic fixture generated against a local mock OpenAI server; not an OpenLIT endorsement.",
   "upstream_references": [
     "openlit/openlit#2051",
-    "openlit/openlit#1543"
+    "openlit/openlit#1543",
+    "openlit/openlit#2052"
   ],
+  "contract": {
+    "proposed_by": "Roy Tong (openlit/openlit#2051)",
+    "statement": "Absence of provider usage must not populate gen_ai.usage.* as if reported, while any estimate goes to derived.*.",
+    "convention_reference": "openlit/openlit#1543 (.reported / gen_ai.usage.derived.*)",
+    "accepted_compliant_implementations": [
+      "Omit provider-reported usage/cost attributes when provider usage is absent and emit no heuristic estimates (e.g., PR openlit/openlit#2052).",
+      "Leave provider-reported gen_ai.usage.* fields unset (optionally emitting .reported=false markers per openlit/openlit#1543) and write any heuristic estimates exclusively under derived.* (e.g., gen_ai.usage.derived.*)."
+    ]
+  },
   "environment": {
     "python": "3.13.9",
     "openlit": "1.45.0",
@@ -19,12 +29,11 @@
     "heuristic_estimation_toggle_exists": false,
     "semcov_reported_markers_in_installed_version": [],
     "semcov_derived_attributes_in_installed_version": [],
-    "estimation_formula": "math.ceil(len(text) / 2)",
-    "code_paths": [
-      "openlit/__helpers.py:general_tokens",
-      "openlit/instrumentation/openai/utils.py:common_chat_logic",
-      "openlit/instrumentation/openai/utils.py:common_response_logic"
-    ],
+    "openai_utils_general_tokens_check": {
+      "module_imports_general_tokens": true,
+      "common_chat_logic_calls_general_tokens": true,
+      "common_response_logic_calls_general_tokens": true
+    },
     "openlit_init_parameter_count": 22,
     "openlit_config_field_count": 17
   },
@@ -40,11 +49,15 @@
           "include_usage": true
         },
         "mock_scenario": "cached",
+        "provider_usage_present": true,
         "provider_usage_sent": {
           "prompt_tokens": 2006,
           "completion_tokens": 300,
           "prompt_tokens_details": {
             "cached_tokens": 1920
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
           }
         }
       },
@@ -54,9 +67,9 @@
           "gen_ai.usage.output_tokens": 300,
           "gen_ai.usage.cache_read.input_tokens": 1920
         },
-        "provenance_contract_1543_analogy": {
-          "note": "By analogy with PR openlit/openlit#1543 (.reported marker on reasoning tokens), provider-reported usage should remain distinguishable from estimated or missing usage (e.g. gen_ai.usage.input_tokens.reported=true, gen_ai.usage.output_tokens.reported=true).",
-          "present_in_openlit_1_45_0": false
+        "provenance_contract": {
+          "rule": "Provider-reported usage values match the provider response and carry no contradictory .reported=false marker.",
+          "reported_markers_present_in_installed_version": false
         }
       },
       "observed_usage_attributes": {
@@ -91,8 +104,27 @@
           "gen_ai.usage.output_tokens": 300
         }
       },
+      "contract_evaluation": {
+        "verdict": "PASS",
+        "reason": "Provider-reported usage attributes match the mock provider response (gen_ai.usage.cache_read.input_tokens=1920, gen_ai.usage.input_tokens=2006, gen_ai.usage.output_tokens=300). No .reported provenance markers were emitted, so a downstream consumer cannot prove from this span alone that these counts came from the provider. Also observed gen_ai.usage.cache_creation.input_tokens=0 although the provider sent no cache-write count (unknown-vs-measured 0 collapse; semantic-conventions-genai v0.1.0 renamed this attribute to gen_ai.usage.cache_write.input_tokens).",
+        "compliance_mode": "provider_reported_matched",
+        "checked": {
+          "provider_usage_present": true,
+          "require_estimate_in_derived": false,
+          "reported_like_usage_attributes": {
+            "gen_ai.client.token.usage": 2306,
+            "gen_ai.usage.cache_creation.input_tokens": 0,
+            "gen_ai.usage.cache_read.input_tokens": 1920,
+            "gen_ai.usage.cost": 0.0033475,
+            "gen_ai.usage.input_tokens": 2006,
+            "gen_ai.usage.output_tokens": 300
+          },
+          "derived_attributes": {},
+          "reported_markers": {}
+        }
+      },
       "verdict": "PASS",
-      "verdict_rationale": "Observed OTel GenAI usage values (input=2006, output=300, cache_read=1920) match the provider response exactly. Note: OpenLIT 1.45.0 emits no .reported provenance marker, so a downstream consumer cannot prove from this span alone that these numbers were provider-reported rather than estimated. Also, gen_ai.usage.cache_creation.input_tokens=0 is emitted although the provider response contains no cache-write count (OpenLIT defaults the missing field to 0), so an unreported value is indistinguishable from a measured 0, the same unknown-vs-measured collapse #1543 fixed for reasoning tokens. (semantic-conventions-genai v0.1.0 renamed this attribute to gen_ai.usage.cache_write.input_tokens.)"
+      "verdict_rationale": "Provider-reported usage attributes match the mock provider response (gen_ai.usage.cache_read.input_tokens=1920, gen_ai.usage.input_tokens=2006, gen_ai.usage.output_tokens=300). No .reported provenance markers were emitted, so a downstream consumer cannot prove from this span alone that these counts came from the provider. Also observed gen_ai.usage.cache_creation.input_tokens=0 although the provider sent no cache-write count (unknown-vs-measured 0 collapse; semantic-conventions-genai v0.1.0 renamed this attribute to gen_ai.usage.cache_write.input_tokens)."
     },
     {
       "id": "control_non_streaming_provider_usage_present",
@@ -103,11 +135,15 @@
         "stream": false,
         "stream_options": null,
         "mock_scenario": "cached",
+        "provider_usage_present": true,
         "provider_usage_sent": {
           "prompt_tokens": 2006,
           "completion_tokens": 300,
           "prompt_tokens_details": {
             "cached_tokens": 1920
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
           }
         }
       },
@@ -117,9 +153,9 @@
           "gen_ai.usage.output_tokens": 300,
           "gen_ai.usage.cache_read.input_tokens": 1920
         },
-        "provenance_contract_1543_analogy": {
-          "note": "Identical to Case 1: provider-reported usage with no .reported marker in 1.45.0.",
-          "present_in_openlit_1_45_0": false
+        "provenance_contract": {
+          "rule": "Same as Case 1 on the non-streaming path.",
+          "reported_markers_present_in_installed_version": false
         }
       },
       "observed_usage_attributes": {
@@ -154,8 +190,27 @@
           "gen_ai.usage.output_tokens": 300
         }
       },
+      "contract_evaluation": {
+        "verdict": "PASS",
+        "reason": "Provider-reported usage attributes match the mock provider response (gen_ai.usage.cache_read.input_tokens=1920, gen_ai.usage.input_tokens=2006, gen_ai.usage.output_tokens=300). No .reported provenance markers were emitted, so a downstream consumer cannot prove from this span alone that these counts came from the provider. Also observed gen_ai.usage.cache_creation.input_tokens=0 although the provider sent no cache-write count (unknown-vs-measured 0 collapse; semantic-conventions-genai v0.1.0 renamed this attribute to gen_ai.usage.cache_write.input_tokens).",
+        "compliance_mode": "provider_reported_matched",
+        "checked": {
+          "provider_usage_present": true,
+          "require_estimate_in_derived": false,
+          "reported_like_usage_attributes": {
+            "gen_ai.client.token.usage": 2306,
+            "gen_ai.usage.cache_creation.input_tokens": 0,
+            "gen_ai.usage.cache_read.input_tokens": 1920,
+            "gen_ai.usage.cost": 0.0033475,
+            "gen_ai.usage.input_tokens": 2006,
+            "gen_ai.usage.output_tokens": 300
+          },
+          "derived_attributes": {},
+          "reported_markers": {}
+        }
+      },
       "verdict": "PASS",
-      "verdict_rationale": "Non-streaming control matches Case 1 identically on all gen_ai.usage.* attributes (input=2006, output=300, cache_read=1920, cost=0.0033475)."
+      "verdict_rationale": "Provider-reported usage attributes match the mock provider response (gen_ai.usage.cache_read.input_tokens=1920, gen_ai.usage.input_tokens=2006, gen_ai.usage.output_tokens=300). No .reported provenance markers were emitted, so a downstream consumer cannot prove from this span alone that these counts came from the provider. Also observed gen_ai.usage.cache_creation.input_tokens=0 although the provider sent no cache-write count (unknown-vs-measured 0 collapse; semantic-conventions-genai v0.1.0 renamed this attribute to gen_ai.usage.cache_write.input_tokens)."
     },
     {
       "id": "case_2_provider_usage_absent",
@@ -166,22 +221,14 @@
         "stream": true,
         "stream_options": null,
         "mock_scenario": "cached",
+        "provider_usage_present": false,
         "provider_usage_sent": null
       },
       "expected": {
-        "otel_genai_semconv": {
-          "gen_ai.usage.input_tokens": null,
-          "gen_ai.usage.output_tokens": null,
-          "gen_ai.usage.cache_read.input_tokens": null,
-          "note": "Provider returned no usage object. OTel GenAI semantic conventions (semantic-conventions-genai v0.1.0) define gen_ai.usage.input_tokens / output_tokens as the counts reported by the provider and name no client-side estimation source or flag. Leaving them unset is our reading of that definition, not an explicit MUST NOT in the spec."
-        },
-        "provenance_contract_1543_analogy": {
-          "note": "Per PR openlit/openlit#1543's unknown-vs-measured principle, absent provider usage should either omit gen_ai.usage.input_tokens / output_tokens or emit explicit .reported=false markers, never write heuristic guesses into gen_ai.usage.input_tokens / output_tokens / cost.",
-          "expected_absent_attributes": [
-            "gen_ai.usage.input_tokens",
-            "gen_ai.usage.output_tokens",
-            "gen_ai.usage.cost"
-          ]
+        "provenance_contract": {
+          "rule": "Absence of provider usage must not populate gen_ai.usage.* as if reported, while any estimate goes to derived.*.",
+          "compliant_option_a": "Omit gen_ai.usage.* and gen_ai.client.token.usage and emit no heuristic estimates (e.g., PR openlit/openlit#2052).",
+          "compliant_option_b": "Keep gen_ai.usage.* reported fields unset (optionally emit .reported=false markers per #1543) and write any heuristic estimates only under derived.* (e.g., gen_ai.usage.derived.*)."
         }
       },
       "observed_usage_attributes": {
@@ -212,32 +259,44 @@
           "gen_ai.usage.output_tokens": 5
         }
       },
+      "contract_evaluation": {
+        "verdict": "FAIL",
+        "reason": "Contract violation: populated reported-style usage attributes (gen_ai.client.token.usage=4364, gen_ai.usage.cost=0.00549875, gen_ai.usage.input_tokens=4359, gen_ai.usage.output_tokens=5) while provider usage was absent. No .reported markers were emitted. No derived.* attributes were emitted.",
+        "compliance_mode": "contract_violation",
+        "checked": {
+          "provider_usage_present": false,
+          "require_estimate_in_derived": false,
+          "reported_like_usage_attributes": {
+            "gen_ai.client.token.usage": 4364,
+            "gen_ai.usage.cost": 0.00549875,
+            "gen_ai.usage.input_tokens": 4359,
+            "gen_ai.usage.output_tokens": 5
+          },
+          "derived_attributes": {},
+          "reported_markers": {}
+        }
+      },
       "verdict": "FAIL",
-      "verdict_rationale": "Provider sent no usage, yet OpenLIT 1.45.0 silently fell back to general_tokens(text) = ceil(len(text) / 2) and wrote gen_ai.usage.input_tokens=4359, gen_ai.usage.output_tokens=5, gen_ai.client.token.usage=4364, and gen_ai.usage.cost=0.00549875 directly to the standard usage attributes with zero provenance or estimation markers. Provenance is lost: a downstream backend has no attribute distinguishing the heuristic estimate from provider-reported usage."
+      "verdict_rationale": "Contract violation: populated reported-style usage attributes (gen_ai.client.token.usage=4364, gen_ai.usage.cost=0.00549875, gen_ai.usage.input_tokens=4359, gen_ai.usage.output_tokens=5) while provider usage was absent. No .reported markers were emitted. No derived.* attributes were emitted."
     },
     {
       "id": "case_3_heuristic_estimation_enabled",
-      "title": "Heuristic estimation enabled (always on in OpenLIT 1.45.0)",
+      "title": "Heuristic estimation enabled (no toggle in openlit 1.45.0; evaluated on Case 2 span)",
       "request": {
         "api": "chat.completions.create",
         "model": "gpt-5",
         "stream": true,
         "stream_options": null,
+        "mock_scenario": "cached",
+        "provider_usage_present": false,
+        "provider_usage_sent": null,
         "observed_from": "case_2_provider_usage_absent",
         "toggle_tested": null,
-        "toggle_available_in_openlit_1_45_0": false
+        "toggle_available_in_installed_version": false
       },
       "expected": {
-        "otel_genai_semconv_plus_1543_analogy": {
-          "note": "When heuristic estimation is enabled, it should keep provider-reported fields clean (or explicitly mark .reported=false) and place heuristic estimates in a separate derived namespace analogous to PR #1543's gen_ai.usage.derived.* (e.g. gen_ai.usage.derived.estimated_input_tokens, gen_ai.usage.derived.estimated_output_tokens; hypothetical names, not defined by OpenLIT or OTel) so they can never be mistaken for provider-reported billing counts.",
-          "expected_absent_provider_reported_attributes": [
-            "gen_ai.usage.input_tokens",
-            "gen_ai.usage.output_tokens"
-          ],
-          "expected_provenance_markers": {
-            "gen_ai.usage.input_tokens.reported": false,
-            "gen_ai.usage.output_tokens.reported": false
-          }
+        "provenance_contract": {
+          "rule": "When heuristic estimation runs, provider-reported gen_ai.usage.* fields must remain unset (optionally marked .reported=false) and all estimates must be written only under derived.* (e.g., gen_ai.usage.derived.* per openlit/openlit#1543). If an implementation omits heuristic estimation altogether (e.g., PR #2052) and exposes no toggle, this case is UNPROVABLE while Case 2 PASSes."
         }
       },
       "observed_usage_attributes": {
@@ -248,8 +307,25 @@
       },
       "observed_provenance_markers": {},
       "redacted_span": null,
+      "contract_evaluation": {
+        "verdict": "FAIL",
+        "reason": "Contract violation: populated reported-style usage attributes (gen_ai.client.token.usage=4364, gen_ai.usage.cost=0.00549875, gen_ai.usage.input_tokens=4359, gen_ai.usage.output_tokens=5) while provider usage was absent. No .reported markers were emitted. No derived.* attributes were emitted.",
+        "compliance_mode": "contract_violation",
+        "checked": {
+          "provider_usage_present": false,
+          "require_estimate_in_derived": true,
+          "reported_like_usage_attributes": {
+            "gen_ai.client.token.usage": 4364,
+            "gen_ai.usage.cost": 0.00549875,
+            "gen_ai.usage.input_tokens": 4359,
+            "gen_ai.usage.output_tokens": 5
+          },
+          "derived_attributes": {},
+          "reported_markers": {}
+        }
+      },
       "verdict": "FAIL",
-      "verdict_rationale": "OpenLIT 1.45.0 has no parameter, OpenlitConfig field, or environment variable for heuristic token estimation; estimation is always enabled and runs whenever provider usage is absent (capture_message_content=False does not change this). This case is therefore evaluated on the Case 2 span (no separate run). Against the Case 3 expectation, the estimates (input=4359, output=5, cost=0.00549875) are written to gen_ai.usage.input_tokens / output_tokens / cost with no gen_ai.usage.derived.* attribute and no .reported=false marker, so the expectation is not met. Only the existence of an opt-in/opt-out switch is untestable on this version, because none exists."
+      "verdict_rationale": "Contract violation: populated reported-style usage attributes (gen_ai.client.token.usage=4364, gen_ai.usage.cost=0.00549875, gen_ai.usage.input_tokens=4359, gen_ai.usage.output_tokens=5) while provider usage was absent. No .reported markers were emitted. No derived.* attributes were emitted."
     }
   ]
 }

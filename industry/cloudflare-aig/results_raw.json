@@ -1,0 +1,3274 @@
+{
+  "run_id": "r20261201232949",
+  "timestamp_utc": "2026-12-01T23:30:33.903499+00:00",
+  "gateway_id": "tracecheck",
+  "gateway_create": null,
+  "gateway_delete": null,
+  "cases": [
+    {
+      "id": "compat_llama_nonstream",
+      "description": "OpenAI compat non-streaming (Meta Llama 3.2 11B)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/meta/llama-3.2-11b-vision-instruct",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 403,
+      "elapsed_ms": 448.9,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-event-id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+        "cf-aig-log-id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+        "cf-aig-request-id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "6eb867377d424d30a67fff355e54f33a",
+        "cf-ray": "a635e04a0c8c31ac-YUL"
+      },
+      "log_id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+      "cache_status_header": null,
+      "response_usage": null,
+      "parsed": {
+        "model": null,
+        "usage": null,
+        "content_preview": null,
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+        "created_at": "2026-12-01T23:29:49.130Z",
+        "updated_at": "2026-12-01 23:29:49",
+        "event_id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 396,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 403,
+        "response_content_type": "",
+        "success": false,
+        "cached": false,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "compat_llama_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 395.78481899999315,
+          "latency": 143.4991689999879
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "workersai_v1_llama_nonstream",
+      "description": "Workers AI OpenAI-compat path via gateway non-streaming (Meta Llama 3.2 11B)",
+      "endpoint_mode": "gateway",
+      "path": "workers-ai/v1/chat/completions",
+      "request_model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 403,
+      "elapsed_ms": 300.3,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-event-id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+        "cf-aig-log-id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+        "cf-aig-request-id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "ae8790ccd1f14ef99683ffba1829de08",
+        "cf-ray": "a635e04cce32a29e-YUL"
+      },
+      "log_id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+      "cache_status_header": null,
+      "response_usage": null,
+      "parsed": {
+        "model": null,
+        "usage": null,
+        "content_preview": null,
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+        "created_at": "2026-12-01T23:29:49.576Z",
+        "updated_at": "2026-12-01 23:29:49",
+        "event_id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "model_type": "text-generation",
+        "path": "v1/chat/completions",
+        "duration": 177,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 403,
+        "response_content_type": "",
+        "success": false,
+        "cached": false,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "workersai_v1_llama_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 176.77629999999772,
+          "latency": 49.19890800000576
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "rest_airun_llama_nonstream",
+      "description": "REST API /ai/run/@cf/... with cf-aig-gateway-id non-streaming (Meta Llama 3.2 11B)",
+      "endpoint_mode": "rest_api",
+      "path": "ai/run/@cf/meta/llama-3.2-11b-vision-instruct",
+      "request_model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 403,
+      "elapsed_ms": 284.6,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-event-id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+        "cf-aig-log-id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+        "cf-aig-request-id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "56d3dadbe4c34ff8a65249e16aef5aae",
+        "cf-ray": "a635e04eaa78f429-YUL"
+      },
+      "log_id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+      "cache_status_header": null,
+      "response_usage": null,
+      "parsed": {
+        "model": null,
+        "usage": null,
+        "content_preview": null,
+        "reasoning_preview": null,
+        "errors": [
+          {
+            "message": "AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting \u2018agree\u2019, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and Acceptable Use Policy https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/USE_POLICY.md and you represent that you are not an individual domiciled in, or a company with a principal place of business in, the European Union. (6386738f-a17f-4ebf-a803-c22baccf0170)",
+            "code": 5016
+          }
+        ],
+        "success": false
+      },
+      "gateway_log": {
+        "id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+        "created_at": "2026-12-01T23:29:49.898Z",
+        "updated_at": "2026-12-01 23:29:50",
+        "event_id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "model_type": "text-generation",
+        "path": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "duration": 209,
+        "request_type": "workers-ai",
+        "request_content_type": "application/json",
+        "status_code": 403,
+        "response_content_type": "",
+        "success": false,
+        "cached": false,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "rest_airun_llama_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 208.00800999999046,
+          "latency": 68.3823109997902
+        },
+        "location": {
+          "region": "",
+          "colo": ""
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "compat_llama_stream_usage",
+      "description": "OpenAI compat streaming WITH include_usage=true (Meta Llama 3.2 11B)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/meta/llama-3.2-11b-vision-instruct",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "cache_ttl_header": null,
+      "http_status": 403,
+      "elapsed_ms": 240.3,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-event-id": "01a233f1-6e46-760f-9330-69801c147352",
+        "cf-aig-log-id": "01a233f1-6e46-760f-9330-69801c147352",
+        "cf-aig-request-id": "01a233f1-6e46-760f-9330-69801c147352",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "3b3e04a29b334e2586adacfc161c823b",
+        "cf-ray": "a635e05069b32bc5-YUL"
+      },
+      "log_id": "01a233f1-6e46-760f-9330-69801c147352",
+      "cache_status_header": null,
+      "response_usage": null,
+      "parsed": {
+        "model": null,
+        "usage": null,
+        "content_preview": null,
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-6e46-760f-9330-69801c147352",
+        "created_at": "2026-12-01T23:29:50.151Z",
+        "updated_at": "2026-12-01 23:29:50",
+        "event_id": "01a233f1-6e46-760f-9330-69801c147352",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 166,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 403,
+        "response_content_type": "",
+        "success": false,
+        "cached": false,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "compat_llama_stream_usage",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 165.2853330001235,
+          "latency": 49.16936000017449
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "compat_llama_stream_no_usage",
+      "description": "OpenAI compat streaming WITHOUT include_usage (Meta Llama 3.2 11B)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/meta/llama-3.2-11b-vision-instruct",
+      "stream": true,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 403,
+      "elapsed_ms": 208.6,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-event-id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+        "cf-aig-log-id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+        "cf-aig-request-id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "d7ee4be3f8d94aecbdf14fa67ccf2cc9",
+        "cf-ray": "a635e051ee65efb9-YUL"
+      },
+      "log_id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+      "cache_status_header": null,
+      "response_usage": null,
+      "parsed": {
+        "model": null,
+        "usage": null,
+        "content_preview": null,
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+        "created_at": "2026-12-01T23:29:50.391Z",
+        "updated_at": "2026-12-01 23:29:50",
+        "event_id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 166,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 403,
+        "response_content_type": "",
+        "success": false,
+        "cached": false,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "compat_llama_stream_no_usage",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 165.84777199989185,
+          "latency": 39.376405000220984
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "workersai_v1_granite_stream_usage",
+      "description": "Workers AI v1 path streaming WITH include_usage=true (Granite 4.0 Micro)",
+      "endpoint_mode": "gateway",
+      "path": "workers-ai/v1/chat/completions",
+      "request_model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 1364.2,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-700b-7309-9d0a-574368e2e017",
+        "cf-aig-log-id": "01a233f1-700b-7309-9d0a-574368e2e017",
+        "cf-aig-request-id": "01a233f1-700b-7309-9d0a-574368e2e017",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "a34485a8c76f4de0bd0191918c1f3510",
+        "cf-ray": "a635e053496131ac-YUL"
+      },
+      "log_id": "01a233f1-700b-7309-9d0a-574368e2e017",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 13,
+        "total_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.19218303635716438
+      },
+      "parsed": {
+        "event_count": 16,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/ibm-granite/granite-4.0-h-micro"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 39,
+            "completion_tokens": 13,
+            "total_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.19218303635716438
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 13,
+          "total_tokens": 52,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.19218303635716438
+        },
+        "content_preview": "Red, blue, and yellow are the three primary colors.",
+        "reasoning_preview": "",
+        "last_event": {
+          "id": "id-1796167790964",
+          "object": "chat.completion.chunk",
+          "created": 1796167790,
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 39,
+            "completion_tokens": 13,
+            "total_tokens": 52,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.19218303635716438
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-700b-7309-9d0a-574368e2e017",
+        "created_at": "2026-12-01T23:29:50.604Z",
+        "updated_at": "2026-12-01 23:29:52",
+        "event_id": "01a233f1-700b-7309-9d0a-574368e2e017",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "v1/chat/completions",
+        "duration": 1308,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": false,
+        "tokens_in": 39,
+        "tokens_out": 13,
+        "metadata": {
+          "case": "workersai_v1_granite_stream_usage",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 1307.0518719999818,
+          "latency": 239.9349570000777
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 2.114013399928808e-06,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 39,
+          "output_tokens": 13,
+          "total_tokens": 52,
+          "input_cached_tokens": 0,
+          "neurons": 0.19218303635716438
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "workersai_v1_granite_stream_no_usage",
+      "description": "Workers AI v1 path streaming WITHOUT include_usage (Granite 4.0 Micro)",
+      "endpoint_mode": "gateway",
+      "path": "workers-ai/v1/chat/completions",
+      "request_model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": true,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 785.1,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+        "cf-aig-log-id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+        "cf-aig-request-id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "0801556d85b4495abe5ce1670eba09eb",
+        "cf-ray": "a635e05bcd501fde-YUL"
+      },
+      "log_id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 9,
+        "total_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.15000805258750916
+      },
+      "parsed": {
+        "event_count": 12,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/ibm-granite/granite-4.0-h-micro"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 38,
+            "completion_tokens": 9,
+            "total_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.15000805258750916
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 9,
+          "total_tokens": 47,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.15000805258750916
+        },
+        "content_preview": "Mercury, Venus, and Earth.",
+        "reasoning_preview": "",
+        "last_event": {
+          "id": "id-1796167792118",
+          "object": "chat.completion.chunk",
+          "created": 1796167792,
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 38,
+            "completion_tokens": 9,
+            "total_tokens": 47,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.15000805258750916
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+        "created_at": "2026-12-01T23:29:51.968Z",
+        "updated_at": "2026-12-01 23:29:52",
+        "event_id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "v1/chat/completions",
+        "duration": 742,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": false,
+        "tokens_in": 38,
+        "tokens_out": 9,
+        "metadata": {
+          "case": "workersai_v1_granite_stream_no_usage",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 741.9732389999554,
+          "latency": 93.92279700003564
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 1.6500885784626006e-06,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 38,
+          "output_tokens": 9,
+          "total_tokens": 47,
+          "input_cached_tokens": 0,
+          "neurons": 0.15000805258750916
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "rest_airun_granite_stream",
+      "description": "REST API /ai/run/@cf/... streaming with cf-aig-gateway-id (Granite 4.0 Micro)",
+      "endpoint_mode": "rest_api",
+      "path": "ai/run/@cf/ibm-granite/granite-4.0-h-micro",
+      "request_model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": true,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 1022.4,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+        "cf-aig-log-id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+        "cf-aig-request-id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "77c996168de144e6bf75b452d18752c0",
+        "cf-ray": "a635e060af71a2a6-YUL"
+      },
+      "log_id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 8,
+        "total_tokens": 46,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.1398497223854065
+      },
+      "parsed": {
+        "event_count": 11,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/ibm-granite/granite-4.0-h-micro"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 38,
+            "completion_tokens": 0,
+            "total_tokens": 38,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.058583080768585205
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 1,
+            "total_tokens": 1,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.010158330202102661
+          },
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 38,
+            "completion_tokens": 8,
+            "total_tokens": 46,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.1398497223854065
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 8,
+          "total_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.1398497223854065
+        },
+        "content_preview": "The Pacific and Atlantic Oceans.",
+        "reasoning_preview": "",
+        "last_event": {
+          "response": "",
+          "usage": {
+            "prompt_tokens": 38,
+            "completion_tokens": 8,
+            "total_tokens": 46,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.1398497223854065
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+        "created_at": "2026-12-01T23:29:52.775Z",
+        "updated_at": "2026-12-01 23:29:53",
+        "event_id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "@cf/ibm-granite/granite-4.0-h-micro",
+        "duration": 950,
+        "request_type": "workers-ai",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": false,
+        "tokens_in": 38,
+        "tokens_out": 8,
+        "metadata": {
+          "case": "rest_airun_granite_stream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 949.976321999915,
+          "latency": 287.1931419998873
+        },
+        "location": {
+          "region": "",
+          "colo": ""
+        },
+        "cost": 1.5383469462394715e-06,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 38,
+          "output_tokens": 8,
+          "total_tokens": 46,
+          "input_cached_tokens": 0,
+          "neurons": 0.1398497223854065
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "compat_gptoss20b_reasoning_nonstream",
+      "description": "Reasoning model non-streaming via /compat (OpenAI gpt-oss-20b, effort=low)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/openai/gpt-oss-20b",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 557.9,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+        "cf-aig-log-id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+        "cf-aig-request-id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "1f433552669c44a783786b2f451e11ef",
+        "cf-ray": "a635e0673e29a2a3-YUL"
+      },
+      "log_id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 84,
+        "completion_tokens": 30,
+        "total_tokens": 114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 2.3454522000000004
+      },
+      "parsed": {
+        "model": "@cf/openai/gpt-oss-20b",
+        "usage": {
+          "prompt_tokens": 84,
+          "completion_tokens": 30,
+          "total_tokens": 114,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 2.3454522000000004
+        },
+        "content_preview": "437",
+        "reasoning_preview": "Compute 23*19 = 23*(20-1)=460-23=437.",
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+        "created_at": "2026-12-01T23:29:53.802Z",
+        "updated_at": "2026-12-01 23:29:54",
+        "event_id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+        "provider": "workers-ai",
+        "model": "@cf/openai/gpt-oss-20b",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 480,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": false,
+        "tokens_in": 84,
+        "tokens_out": 30,
+        "metadata": {
+          "case": "compat_gptoss20b_reasoning_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 479.848696999994,
+          "latency": 335.0855270000029
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 2.5799974200000002e-05,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 84,
+          "output_tokens": 30,
+          "total_tokens": 114,
+          "input_cached_tokens": 0,
+          "neurons": 2.3454522000000004
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "compat_gptoss20b_reasoning_stream",
+      "description": "Reasoning model streaming WITH include_usage via /compat (OpenAI gpt-oss-20b, effort=low)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/openai/gpt-oss-20b",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 511.6,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+        "cf-aig-log-id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+        "cf-aig-request-id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "b0b968fb5f524c3a9f83128853a54b0f",
+        "cf-ray": "a635e06abdd1de44-YYZ"
+      },
+      "log_id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 84,
+        "completion_tokens": 19,
+        "total_tokens": 103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 2.0454524999999997
+      },
+      "parsed": {
+        "event_count": 15,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/openai/gpt-oss-20b"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 84,
+            "completion_tokens": 19,
+            "total_tokens": 103,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 2.0454524999999997
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 84,
+          "completion_tokens": 19,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 2.0454524999999997
+        },
+        "content_preview": "408",
+        "reasoning_preview": "Compute 17*24=408.",
+        "last_event": {
+          "id": "id-1796167794630",
+          "object": "chat.completion.chunk",
+          "created": 1796167794,
+          "model": "@cf/openai/gpt-oss-20b",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 84,
+            "completion_tokens": 19,
+            "total_tokens": 103,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 2.0454524999999997
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+        "created_at": "2026-12-01T23:29:54.356Z",
+        "updated_at": "2026-12-01 23:29:55",
+        "event_id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+        "provider": "workers-ai",
+        "model": "@cf/openai/gpt-oss-20b",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 443,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": false,
+        "tokens_in": 84,
+        "tokens_out": 19,
+        "metadata": {
+          "case": "compat_gptoss20b_reasoning_stream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 442.4977430002764,
+          "latency": 200.20576999988407
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YYZ"
+        },
+        "cost": 2.2499977499999996e-05,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 84,
+          "output_tokens": 19,
+          "total_tokens": 103,
+          "input_cached_tokens": 0,
+          "neurons": 2.0454524999999997
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "compat_gemma4_reasoning_nonstream",
+      "description": "Reasoning model non-streaming via /compat (Google Gemma 4 26B A4B)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 11050.5,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+        "cf-aig-log-id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+        "cf-aig-request-id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "fcbb0989f2824201a372cc919541a653",
+        "cf-ray": "a635e06dcd4d5683-YUL"
+      },
+      "log_id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 200,
+        "total_tokens": 233,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 5.75454568862915
+      },
+      "parsed": {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "usage": {
+          "prompt_tokens": 33,
+          "completion_tokens": 200,
+          "total_tokens": 233,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 5.75454568862915
+        },
+        "content_preview": "",
+        "reasoning_preview": "The user wants to know the product of 14 and 18.\n\n    *   Method 1: Standard multiplication\n        14 * 18 = 14 * (10 + 8)\n        = 14 * 10 + 14 * 8\n        = 140 + (10 * 8 + 4 * 8)\n        = 140 + (80 + 32)\n        = 140 + 112\n        = 252\n\n    *   Method 2: Difference of squares\n        14 * 18",
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+        "created_at": "2026-12-01T23:29:54.847Z",
+        "updated_at": "2026-12-01 23:30:06",
+        "event_id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+        "provider": "workers-ai",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 11002,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": false,
+        "tokens_in": 33,
+        "tokens_out": 200,
+        "metadata": {
+          "case": "compat_gemma4_reasoning_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 11001.582956999991,
+          "latency": 10879.508740999998
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 6.330000257492066e-05,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 33,
+          "output_tokens": 200,
+          "total_tokens": 233,
+          "input_cached_tokens": 0,
+          "neurons": 5.75454568862915
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "cache_nonstream_miss",
+      "description": "Gateway cache MISS non-streaming (cf-aig-cache-ttl: 300, Granite 4.0 Micro)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": "300",
+      "http_status": 200,
+      "elapsed_ms": 808.1,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+        "cf-aig-log-id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+        "cf-aig-request-id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "37a35e2fde2747c093409863cb9a797d",
+        "cf-ray": "a635e0b30f5a0c69-YYZ"
+      },
+      "log_id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 55,
+        "completion_tokens": 2,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.10510796308517456
+      },
+      "parsed": {
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 2,
+          "total_tokens": 57,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.10510796308517456
+        },
+        "content_preview": "Blue",
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+        "created_at": "2026-12-01T23:30:05.928Z",
+        "updated_at": "2026-12-01 23:30:06",
+        "event_id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "chat/completions",
+        "duration": 727,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": false,
+        "tokens_in": 55,
+        "tokens_out": 2,
+        "metadata": {
+          "case": "cache_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 726.5501800000202,
+          "latency": 629.3065400000196
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YYZ"
+        },
+        "cost": 1.1561875939369201e-06,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 55,
+          "output_tokens": 2,
+          "total_tokens": 57,
+          "input_cached_tokens": 0,
+          "neurons": 0.10510796308517456
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "cache_nonstream_hit",
+      "description": "Gateway cache HIT non-streaming (identical to 12a, cf-aig-cache-ttl: 300)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": "300",
+      "http_status": 200,
+      "elapsed_ms": 175.0,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "HIT",
+        "cf-aig-event-id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+        "cf-aig-log-id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+        "cf-aig-request-id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "c47f9b58ad11439aa7339932e0f6ae76",
+        "cf-ray": "a635e0cb28300d24-YUL"
+      },
+      "log_id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+      "cache_status_header": "HIT",
+      "response_usage": {
+        "prompt_tokens": 55,
+        "completion_tokens": 2,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.10510796308517456
+      },
+      "parsed": {
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "usage": {
+          "prompt_tokens": 55,
+          "completion_tokens": 2,
+          "total_tokens": 57,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.10510796308517456
+        },
+        "content_preview": "Blue",
+        "reasoning_preview": null,
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+        "created_at": "2026-12-01T23:30:09.788Z",
+        "updated_at": "2026-12-01 23:30:09",
+        "event_id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "chat/completions",
+        "duration": 47,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": true,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "cache_nonstream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 46.08313299994916,
+          "latency": 0
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "cache_stream_miss",
+      "description": "Gateway cache MISS streaming (cf-aig-cache-ttl: 300, Granite 4.0 Micro)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "cache_ttl_header": "300",
+      "http_status": 200,
+      "elapsed_ms": 635.4,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+        "cf-aig-log-id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+        "cf-aig-request-id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "95a1cb8ae9c24132b7762ae9b624cf87",
+        "cf-ray": "a635e0cbbd445b05-YUL"
+      },
+      "log_id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 53,
+        "completion_tokens": 2,
+        "total_tokens": 55,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.10202464461326599
+      },
+      "parsed": {
+        "event_count": 5,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/ibm-granite/granite-4.0-h-micro"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 53,
+            "completion_tokens": 2,
+            "total_tokens": 55,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.10202464461326599
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 53,
+          "completion_tokens": 2,
+          "total_tokens": 55,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.10202464461326599
+        },
+        "content_preview": "Green",
+        "reasoning_preview": "",
+        "last_event": {
+          "id": "id-1796167810089",
+          "object": "chat.completion.chunk",
+          "created": 1796167810,
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 53,
+            "completion_tokens": 2,
+            "total_tokens": 55,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.10202464461326599
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+        "created_at": "2026-12-01T23:30:09.878Z",
+        "updated_at": "2026-12-01 23:30:10",
+        "event_id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "chat/completions",
+        "duration": 596,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": false,
+        "tokens_in": 53,
+        "tokens_out": 2,
+        "metadata": {
+          "case": "cache_stream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 595.3777459999546,
+          "latency": 151.1376480003819
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 1.1222710907459258e-06,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 53,
+          "output_tokens": 2,
+          "total_tokens": 55,
+          "input_cached_tokens": 0,
+          "neurons": 0.10202464461326599
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "cache_stream_hit",
+      "description": "Gateway cache HIT streaming (identical to 13a, cf-aig-cache-ttl: 300)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/ibm-granite/granite-4.0-h-micro",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "cache_ttl_header": "300",
+      "http_status": 200,
+      "elapsed_ms": 51.6,
+      "cf_headers": {
+        "content-type": "text/event-stream",
+        "cf-aig-cache-status": "HIT",
+        "cf-aig-event-id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+        "cf-aig-log-id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+        "cf-aig-request-id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "59b4d58fb87741a8b86165f67aa7566e",
+        "cf-ray": "a635e0e27d00255a-YUL"
+      },
+      "log_id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+      "cache_status_header": "HIT",
+      "response_usage": {
+        "prompt_tokens": 53,
+        "completion_tokens": 2,
+        "total_tokens": 55,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 0.10202464461326599
+      },
+      "parsed": {
+        "event_count": 5,
+        "done_seen": true,
+        "models_seen": [
+          "@cf/ibm-granite/granite-4.0-h-micro"
+        ],
+        "usage_events": [
+          {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0
+          },
+          {
+            "prompt_tokens": 53,
+            "completion_tokens": 2,
+            "total_tokens": 55,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.10202464461326599
+          }
+        ],
+        "final_usage": {
+          "prompt_tokens": 53,
+          "completion_tokens": 2,
+          "total_tokens": 55,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 0.10202464461326599
+        },
+        "content_preview": "Green",
+        "reasoning_preview": "",
+        "last_event": {
+          "id": "id-1796167810089",
+          "object": "chat.completion.chunk",
+          "created": 1796167810,
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 53,
+            "completion_tokens": 2,
+            "total_tokens": 55,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "neurons": 0.10202464461326599
+          }
+        }
+      },
+      "gateway_log": {
+        "id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+        "created_at": "2026-12-01T23:30:13.517Z",
+        "updated_at": "2026-12-01 23:30:13",
+        "event_id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+        "provider": "workers-ai",
+        "model": "@cf/ibm-granite/granite-4.0-h-micro",
+        "model_type": "",
+        "path": "chat/completions",
+        "duration": 12,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "text/event-stream",
+        "success": true,
+        "cached": true,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "metadata": {
+          "case": "cache_stream",
+          "run": "r20261201232949"
+        },
+        "step": 0,
+        "timings": {
+          "total": 11.809115000069141,
+          "latency": 0
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": null,
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    }
+  ],
+  "all_logs_http_status": 200,
+  "all_logs_result_info": {
+    "count": 22,
+    "page": 1,
+    "per_page": 50,
+    "total_count": 22
+  },
+  "all_logs": [
+    {
+      "id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+      "created_at": "2026-12-01T23:30:13.517Z",
+      "updated_at": "2026-12-01 23:30:13",
+      "event_id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "chat/completions",
+      "duration": 12,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "cache_stream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 11.809115000069141,
+        "latency": 0
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+      "created_at": "2026-12-01T23:30:09.878Z",
+      "updated_at": "2026-12-01 23:30:10",
+      "event_id": "01a233f1-bb55-77f5-a092-c4215e20872e",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "chat/completions",
+      "duration": 596,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": false,
+      "tokens_in": 53,
+      "tokens_out": 2,
+      "metadata": {
+        "case": "cache_stream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 595.3777459999546,
+        "latency": 151.1376480003819
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 1.1222710907459258e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 53,
+        "output_tokens": 2,
+        "total_tokens": 55,
+        "input_cached_tokens": 0,
+        "neurons": 0.10202464461326599
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+      "created_at": "2026-12-01T23:30:09.788Z",
+      "updated_at": "2026-12-01 23:30:09",
+      "event_id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "chat/completions",
+      "duration": 47,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "cache_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 46.08313299994916,
+        "latency": 0
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+      "created_at": "2026-12-01T23:30:05.928Z",
+      "updated_at": "2026-12-01 23:30:06",
+      "event_id": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "chat/completions",
+      "duration": 727,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 55,
+      "tokens_out": 2,
+      "metadata": {
+        "case": "cache_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 726.5501800000202,
+        "latency": 629.3065400000196
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YYZ"
+      },
+      "cost": 1.1561875939369201e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 55,
+        "output_tokens": 2,
+        "total_tokens": 57,
+        "input_cached_tokens": 0,
+        "neurons": 0.10510796308517456
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+      "created_at": "2026-12-01T23:29:54.847Z",
+      "updated_at": "2026-12-01 23:30:06",
+      "event_id": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+      "provider": "workers-ai",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 11002,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 33,
+      "tokens_out": 200,
+      "metadata": {
+        "case": "compat_gemma4_reasoning_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 11001.582956999991,
+        "latency": 10879.508740999998
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 6.330000257492066e-05,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 33,
+        "output_tokens": 200,
+        "total_tokens": 233,
+        "input_cached_tokens": 0,
+        "neurons": 5.75454568862915
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+      "created_at": "2026-12-01T23:29:54.356Z",
+      "updated_at": "2026-12-01 23:29:55",
+      "event_id": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+      "provider": "workers-ai",
+      "model": "@cf/openai/gpt-oss-20b",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 443,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": false,
+      "tokens_in": 84,
+      "tokens_out": 19,
+      "metadata": {
+        "case": "compat_gptoss20b_reasoning_stream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 442.4977430002764,
+        "latency": 200.20576999988407
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YYZ"
+      },
+      "cost": 2.2499977499999996e-05,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 84,
+        "output_tokens": 19,
+        "total_tokens": 103,
+        "input_cached_tokens": 0,
+        "neurons": 2.0454524999999997
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+      "created_at": "2026-12-01T23:29:53.802Z",
+      "updated_at": "2026-12-01 23:29:54",
+      "event_id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+      "provider": "workers-ai",
+      "model": "@cf/openai/gpt-oss-20b",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 480,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 84,
+      "tokens_out": 30,
+      "metadata": {
+        "case": "compat_gptoss20b_reasoning_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 479.848696999994,
+        "latency": 335.0855270000029
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 2.5799974200000002e-05,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 84,
+        "output_tokens": 30,
+        "total_tokens": 114,
+        "input_cached_tokens": 0,
+        "neurons": 2.3454522000000004
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+      "created_at": "2026-12-01T23:29:52.775Z",
+      "updated_at": "2026-12-01 23:29:53",
+      "event_id": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "@cf/ibm-granite/granite-4.0-h-micro",
+      "duration": 950,
+      "request_type": "workers-ai",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": false,
+      "tokens_in": 38,
+      "tokens_out": 8,
+      "metadata": {
+        "case": "rest_airun_granite_stream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 949.976321999915,
+        "latency": 287.1931419998873
+      },
+      "location": {
+        "region": "",
+        "colo": ""
+      },
+      "cost": 1.5383469462394715e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 38,
+        "output_tokens": 8,
+        "total_tokens": 46,
+        "input_cached_tokens": 0,
+        "neurons": 0.1398497223854065
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+      "created_at": "2026-12-01T23:29:51.968Z",
+      "updated_at": "2026-12-01 23:29:52",
+      "event_id": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "v1/chat/completions",
+      "duration": 742,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": false,
+      "tokens_in": 38,
+      "tokens_out": 9,
+      "metadata": {
+        "case": "workersai_v1_granite_stream_no_usage",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 741.9732389999554,
+        "latency": 93.92279700003564
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 1.6500885784626006e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 38,
+        "output_tokens": 9,
+        "total_tokens": 47,
+        "input_cached_tokens": 0,
+        "neurons": 0.15000805258750916
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-700b-7309-9d0a-574368e2e017",
+      "created_at": "2026-12-01T23:29:50.604Z",
+      "updated_at": "2026-12-01 23:29:52",
+      "event_id": "01a233f1-700b-7309-9d0a-574368e2e017",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "v1/chat/completions",
+      "duration": 1308,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "text/event-stream",
+      "success": true,
+      "cached": false,
+      "tokens_in": 39,
+      "tokens_out": 13,
+      "metadata": {
+        "case": "workersai_v1_granite_stream_usage",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 1307.0518719999818,
+        "latency": 239.9349570000777
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 2.114013399928808e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 39,
+        "output_tokens": 13,
+        "total_tokens": 52,
+        "input_cached_tokens": 0,
+        "neurons": 0.19218303635716438
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+      "created_at": "2026-12-01T23:29:50.391Z",
+      "updated_at": "2026-12-01 23:29:50",
+      "event_id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 166,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 403,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "compat_llama_stream_no_usage",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 165.84777199989185,
+        "latency": 39.376405000220984
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-6e46-760f-9330-69801c147352",
+      "created_at": "2026-12-01T23:29:50.151Z",
+      "updated_at": "2026-12-01 23:29:50",
+      "event_id": "01a233f1-6e46-760f-9330-69801c147352",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 166,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 403,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "compat_llama_stream_usage",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 165.2853330001235,
+        "latency": 49.16936000017449
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+      "created_at": "2026-12-01T23:29:49.898Z",
+      "updated_at": "2026-12-01 23:29:50",
+      "event_id": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "model_type": "text-generation",
+      "path": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "duration": 209,
+      "request_type": "workers-ai",
+      "request_content_type": "application/json",
+      "status_code": 403,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "rest_airun_llama_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 208.00800999999046,
+        "latency": 68.3823109997902
+      },
+      "location": {
+        "region": "",
+        "colo": ""
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+      "created_at": "2026-12-01T23:29:49.576Z",
+      "updated_at": "2026-12-01 23:29:49",
+      "event_id": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "model_type": "text-generation",
+      "path": "v1/chat/completions",
+      "duration": 177,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 403,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "workersai_v1_llama_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 176.77629999999772,
+        "latency": 49.19890800000576
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+      "created_at": "2026-12-01T23:29:49.130Z",
+      "updated_at": "2026-12-01 23:29:49",
+      "event_id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "model_type": "text-generation",
+      "path": "chat/completions",
+      "duration": 396,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 403,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "compat_llama_nonstream",
+        "run": "r20261201232949"
+      },
+      "step": 0,
+      "timings": {
+        "total": 395.78481899999315,
+        "latency": 143.4991689999879
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ef-e30f-7022-884e-5eec53a68eb8",
+      "created_at": "2026-12-01T23:28:08.977Z",
+      "updated_at": "2026-12-01 23:28:10",
+      "event_id": "01a233ef-e30f-7022-884e-5eec53a68eb8",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "@cf/ibm-granite/granite-4.0-h-micro",
+      "duration": 768,
+      "request_type": "workers-ai",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 32,
+      "tokens_out": 10,
+      "metadata": {
+        "case": "probe_rest_ai_run"
+      },
+      "step": 0,
+      "timings": {
+        "total": 767.1982300002128,
+        "latency": 662.3131530000828
+      },
+      "location": {
+        "region": "",
+        "colo": ""
+      },
+      "cost": 1.660080701112747e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 32,
+        "output_tokens": 10,
+        "total_tokens": 42,
+        "input_cached_tokens": 0,
+        "neurons": 0.1509164273738861
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ef-dec0-7374-88f4-5d60c3972a84",
+      "created_at": "2026-12-01T23:28:07.872Z",
+      "updated_at": "2026-12-01 23:28:09",
+      "event_id": "01a233ef-dec0-7374-88f4-5d60c3972a84",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "v1/chat/completions",
+      "duration": 1021,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 32,
+      "tokens_out": 10,
+      "metadata": {
+        "case": "probe_workersai_v1_chat"
+      },
+      "step": 0,
+      "timings": {
+        "total": 1020.9137699999847,
+        "latency": 894.4621909998823
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 1.660080701112747e-06,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 32,
+        "output_tokens": 10,
+        "total_tokens": 42,
+        "input_cached_tokens": 0,
+        "neurons": 0.1509164273738861
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ef-ddce-77af-89aa-4bb62be03f30",
+      "created_at": "2026-12-01T23:28:07.630Z",
+      "updated_at": "2026-12-01 23:28:07",
+      "event_id": "01a233ef-ddce-77af-89aa-4bb62be03f30",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "@cf/ibm-granite/granite-4.0-h-micro",
+      "duration": 173,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 401,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "probe_native_aig_auth_only"
+      },
+      "step": 0,
+      "timings": {
+        "total": 172.73062099982053,
+        "latency": 13.738610000349581
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YYZ"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ef-4a68-7256-b413-a695d3e03679",
+      "created_at": "2026-12-01T23:27:29.898Z",
+      "updated_at": "2026-12-01 23:27:30",
+      "event_id": "01a233ef-4a68-7256-b413-a695d3e03679",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "@cf/ibm-granite/granite-4.0-h-micro",
+      "duration": 149,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 401,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "probe_native_granite"
+      },
+      "step": 0,
+      "timings": {
+        "total": 148.15212700003758,
+        "latency": 36.253194000106305
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ee-f882-72e6-9f30-d3b7bdbd42d5",
+      "created_at": "2026-12-01T23:27:08.931Z",
+      "updated_at": "2026-12-01 23:27:09",
+      "event_id": "01a233ee-f882-72e6-9f30-d3b7bdbd42d5",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "chat/completions",
+      "duration": 675,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 36,
+      "tokens_out": 2,
+      "metadata": {
+        "case": "probe_compat_chat"
+      },
+      "step": 0,
+      "timings": {
+        "total": 674.8009469998069,
+        "latency": 554.4117150004022
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YUL"
+      },
+      "cost": 8.339806497097016e-07,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 36,
+        "output_tokens": 2,
+        "total_tokens": 38,
+        "input_cached_tokens": 0,
+        "neurons": 0.07581642270088196
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ee-f4b0-7347-b932-131b6ab73fa5",
+      "created_at": "2026-12-01T23:27:07.956Z",
+      "updated_at": "2026-12-01 23:27:09",
+      "event_id": "01a233ee-f4b0-7347-b932-131b6ab73fa5",
+      "provider": "workers-ai",
+      "model": "@cf/ibm-granite/granite-4.0-h-micro",
+      "model_type": "",
+      "path": "@cf/ibm-granite/granite-4.0-h-micro",
+      "duration": 888,
+      "request_type": "workers-ai",
+      "request_content_type": "application/json",
+      "status_code": 200,
+      "response_content_type": "application/json",
+      "success": true,
+      "cached": false,
+      "tokens_in": 36,
+      "tokens_out": 2,
+      "metadata": {
+        "case": "probe_rest_v1_chat"
+      },
+      "step": 0,
+      "timings": {
+        "total": 887.618896999862,
+        "latency": 642.5637280000374
+      },
+      "location": {
+        "region": "",
+        "colo": ""
+      },
+      "cost": 8.339806497097016e-07,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": {
+        "input_tokens": 36,
+        "output_tokens": 2,
+        "total_tokens": 38,
+        "input_cached_tokens": 0,
+        "neurons": 0.07581642270088196
+      },
+      "dlp_action": null,
+      "dlp_profiles": null
+    },
+    {
+      "id": "01a233ed-996f-71c0-882f-8b00d27adbd4",
+      "created_at": "2026-12-01T23:25:39.056Z",
+      "updated_at": "2026-12-01 23:25:39",
+      "event_id": "01a233ed-996f-71c0-882f-8b00d27adbd4",
+      "provider": "workers-ai",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "model_type": "text-generation",
+      "path": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "duration": 289,
+      "request_type": "provider",
+      "request_content_type": "application/json",
+      "status_code": 401,
+      "response_content_type": "",
+      "success": false,
+      "cached": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "metadata": {
+        "case": "probe_native_llama"
+      },
+      "step": 0,
+      "timings": {
+        "total": 288.16223599994555,
+        "latency": 14.980087999952957
+      },
+      "location": {
+        "region": "Ontario",
+        "colo": "YYZ"
+      },
+      "cost": 0,
+      "custom_cost": false,
+      "feedback": null,
+      "score": null,
+      "request": "",
+      "response": "",
+      "prompts": null,
+      "guardrails": null,
+      "authentication": true,
+      "wholesale": false,
+      "byok": null,
+      "user_agent": "curl/8.7.1",
+      "rejection_reason": null,
+      "collect_log_payload": true,
+      "usage_metadata": null,
+      "dlp_action": null,
+      "dlp_profiles": null
+    }
+  ],
+  "log_details": {
+    "01a233f1-6a49-777d-a42c-22eb743b3130": {
+      "http_status": 200,
+      "body": {
+        "success": true,
+        "result": {
+          "id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+          "created_at": "2026-12-01T23:29:49.130Z",
+          "updated_at": "2026-12-01 23:29:49",
+          "event_id": "01a233f1-6a49-777d-a42c-22eb743b3130",
+          "provider": "workers-ai",
+          "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+          "model_type": "text-generation",
+          "path": "chat/completions",
+          "duration": 396,
+          "request_type": "provider",
+          "request_content_type": "application/json",
+          "status_code": 403,
+          "response_content_type": "",
+          "success": false,
+          "cached": false,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "metadata": {
+            "case": "compat_llama_nonstream",
+            "run": "r20261201232949"
+          },
+          "step": 0,
+          "timings": {
+            "total": 395.78481899999315,
+            "latency": 143.4991689999879
+          },
+          "location": {
+            "region": "Ontario",
+            "colo": "YUL"
+          },
+          "cost": 0,
+          "custom_cost": false,
+          "feedback": null,
+          "score": null,
+          "request": "",
+          "response": "",
+          "prompts": null,
+          "guardrails": null,
+          "authentication": true,
+          "wholesale": false,
+          "byok": null,
+          "user_agent": "curl/8.7.1",
+          "rejection_reason": null,
+          "collect_log_payload": true,
+          "usage_metadata": null,
+          "dlp_action": null,
+          "dlp_profiles": null,
+          "request_size": 186,
+          "request_head": "{\"model\": \"workers-ai/@cf/meta/llama-3.2-11b-vision-instruct\", \"messages\": [{\"role\": \"user\", \"content\": \"Reply with exactly two words: blue ocean.\"}], \"max_tokens\": 20, \"temperature\": 0}",
+          "request_head_complete": true,
+          "response_size": 1165,
+          "response_head": "{\"name\":\"AiError\",\"internalCode\":5016,\"httpCode\":403,\"message\":\"AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting \u2018agree\u2019, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and Acceptable Use Policy https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/USE_POLICY.md and you represent that you are not an individual domiciled in, or a company with a principal place of business in, the European Union. (2183e407-23b1-4196-8414-0a71d8938036)\",\"description\":\"Prior to using this model, you must submit the prompt 'agree'. By submitting \u2018agree\u2019, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and Acceptable Use Policy https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/USE_POLICY.md and you represent that you are not an individual domiciled in, or a company with a principal place of business in, the European Union.\",\"requestId\":\"2183e407-23b1-4196-8414-0a71d8938036\"}",
+          "response_head_complete": true
+        }
+      }
+    },
+    "01a233f1-6f36-74ef-bea7-edd55073a95c": {
+      "http_status": 200,
+      "body": {
+        "success": true,
+        "result": {
+          "id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+          "created_at": "2026-12-01T23:29:50.391Z",
+          "updated_at": "2026-12-01 23:29:50",
+          "event_id": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+          "provider": "workers-ai",
+          "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+          "model_type": "text-generation",
+          "path": "chat/completions",
+          "duration": 166,
+          "request_type": "provider",
+          "request_content_type": "application/json",
+          "status_code": 403,
+          "response_content_type": "",
+          "success": false,
+          "cached": false,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "metadata": {
+            "case": "compat_llama_stream_no_usage",
+            "run": "r20261201232949"
+          },
+          "step": 0,
+          "timings": {
+            "total": 165.84777199989185,
+            "latency": 39.376405000220984
+          },
+          "location": {
+            "region": "Ontario",
+            "colo": "YUL"
+          },
+          "cost": 0,
+          "custom_cost": false,
+          "feedback": null,
+          "score": null,
+          "request": "",
+          "response": "",
+          "prompts": null,
+          "guardrails": null,
+          "authentication": true,
+          "wholesale": false,
+          "byok": null,
+          "user_agent": "curl/8.7.1",
+          "rejection_reason": null,
+          "collect_log_payload": true,
+          "usage_metadata": null,
+          "dlp_action": null,
+          "dlp_profiles": null,
+          "request_size": 200,
+          "request_head": "{\"model\": \"workers-ai/@cf/meta/llama-3.2-11b-vision-instruct\", \"messages\": [{\"role\": \"user\", \"content\": \"Count from 6 to 10 separated by commas.\"}], \"max_tokens\": 30, \"temperature\": 0, \"stream\": true}",
+          "request_head_complete": true,
+          "response_size": 1165,
+          "response_head": "{\"name\":\"AiError\",\"internalCode\":5016,\"httpCode\":403,\"message\":\"AiError: Model Agreement: Prior to using this model, you must submit the prompt 'agree'. By submitting \u2018agree\u2019, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and Acceptable Use Policy https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/USE_POLICY.md and you represent that you are not an individual domiciled in, or a company with a principal place of business in, the European Union. (9398f1e4-3e22-4dc7-97f1-dd745617b891)\",\"description\":\"Prior to using this model, you must submit the prompt 'agree'. By submitting \u2018agree\u2019, you  hereby agree to the llama-3.2-11b-vision-instruct Community License https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE and Acceptable Use Policy https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/USE_POLICY.md and you represent that you are not an individual domiciled in, or a company with a principal place of business in, the European Union.\",\"requestId\":\"9398f1e4-3e22-4dc7-97f1-dd745617b891\"}",
+          "response_head_complete": true
+        }
+      }
+    },
+    "01a233f1-7c89-7057-9dee-06a584f21ec9": {
+      "http_status": 200,
+      "body": {
+        "success": true,
+        "result": {
+          "id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+          "created_at": "2026-12-01T23:29:53.802Z",
+          "updated_at": "2026-12-01 23:29:54",
+          "event_id": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+          "provider": "workers-ai",
+          "model": "@cf/openai/gpt-oss-20b",
+          "model_type": "text-generation",
+          "path": "chat/completions",
+          "duration": 480,
+          "request_type": "provider",
+          "request_content_type": "application/json",
+          "status_code": 200,
+          "response_content_type": "application/json",
+          "success": true,
+          "cached": false,
+          "tokens_in": 84,
+          "tokens_out": 30,
+          "metadata": {
+            "case": "compat_gptoss20b_reasoning_nonstream",
+            "run": "r20261201232949"
+          },
+          "step": 0,
+          "timings": {
+            "total": 479.848696999994,
+            "latency": 335.0855270000029
+          },
+          "location": {
+            "region": "Ontario",
+            "colo": "YUL"
+          },
+          "cost": 2.5799974200000002e-05,
+          "custom_cost": false,
+          "feedback": null,
+          "score": null,
+          "request": "",
+          "response": "",
+          "prompts": null,
+          "guardrails": null,
+          "authentication": true,
+          "wholesale": false,
+          "byok": null,
+          "user_agent": "curl/8.7.1",
+          "rejection_reason": null,
+          "collect_log_payload": true,
+          "usage_metadata": {
+            "input_tokens": 84,
+            "output_tokens": 30,
+            "total_tokens": 114,
+            "input_cached_tokens": 0,
+            "neurons": 2.3454522000000004
+          },
+          "dlp_action": null,
+          "dlp_profiles": null,
+          "request_size": 208,
+          "request_head": "{\"model\": \"workers-ai/@cf/openai/gpt-oss-20b\", \"messages\": [{\"role\": \"user\", \"content\": \"What is 23 * 19? Reply with only the final integer.\"}], \"reasoning_effort\": \"low\", \"max_tokens\": 200, \"temperature\": 0}",
+          "request_head_complete": true,
+          "response_size": 540,
+          "response_head": "{\"id\":\"id-1796167794271\",\"object\":\"chat.completion\",\"created\":1796167794,\"model\":\"@cf/openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"437\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"tool_calls\":[],\"reasoning_content\":\"Compute 23*19 = 23*(20-1)=460-23=437.\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null}],\"usage\":{\"prompt_tokens\":84,\"completion_tokens\":30,\"total_tokens\":114,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":2.3454522000000004}}",
+          "response_head_complete": true
+        }
+      }
+    },
+    "01a233f1-bafb-7092-a632-8ba98f3dc2d9": {
+      "http_status": 200,
+      "body": {
+        "success": true,
+        "result": {
+          "id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+          "created_at": "2026-12-01T23:30:09.788Z",
+          "updated_at": "2026-12-01 23:30:09",
+          "event_id": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+          "provider": "workers-ai",
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "model_type": "",
+          "path": "chat/completions",
+          "duration": 47,
+          "request_type": "provider",
+          "request_content_type": "application/json",
+          "status_code": 200,
+          "response_content_type": "application/json",
+          "success": true,
+          "cached": true,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "metadata": {
+            "case": "cache_nonstream",
+            "run": "r20261201232949"
+          },
+          "step": 0,
+          "timings": {
+            "total": 46.08313299994916,
+            "latency": 0
+          },
+          "location": {
+            "region": "Ontario",
+            "colo": "YUL"
+          },
+          "cost": 0,
+          "custom_cost": false,
+          "feedback": null,
+          "score": null,
+          "request": "",
+          "response": "",
+          "prompts": null,
+          "guardrails": null,
+          "authentication": true,
+          "wholesale": false,
+          "byok": null,
+          "user_agent": "curl/8.7.1",
+          "rejection_reason": null,
+          "collect_log_payload": true,
+          "usage_metadata": null,
+          "dlp_action": null,
+          "dlp_profiles": null,
+          "request_size": 220,
+          "request_head": "{\"model\": \"workers-ai/@cf/ibm-granite/granite-4.0-h-micro\", \"messages\": [{\"role\": \"user\", \"content\": \"Answer in exactly 3 words: what color is a clear sky? [tag:r20261201232949-ns]\"}], \"max_tokens\": 20, \"temperature\": 0}",
+          "request_head_complete": true,
+          "response_size": 541,
+          "response_head": "{\"id\":\"id-1796167806631\",\"object\":\"chat.completion\",\"created\":1796167806,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Blue\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null,\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"usage\":{\"prompt_tokens\":55,\"completion_tokens\":2,\"total_tokens\":57,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":0.10510796308517456}}",
+          "response_head_complete": true
+        }
+      }
+    },
+    "01a233f1-c98c-71bd-a9ba-13e1eb33636f": {
+      "http_status": 200,
+      "body": {
+        "success": true,
+        "result": {
+          "id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+          "created_at": "2026-12-01T23:30:13.517Z",
+          "updated_at": "2026-12-01 23:30:13",
+          "event_id": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+          "provider": "workers-ai",
+          "model": "@cf/ibm-granite/granite-4.0-h-micro",
+          "model_type": "",
+          "path": "chat/completions",
+          "duration": 12,
+          "request_type": "provider",
+          "request_content_type": "application/json",
+          "status_code": 200,
+          "response_content_type": "text/event-stream",
+          "success": true,
+          "cached": true,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "metadata": {
+            "case": "cache_stream",
+            "run": "r20261201232949"
+          },
+          "step": 0,
+          "timings": {
+            "total": 11.809115000069141,
+            "latency": 0
+          },
+          "location": {
+            "region": "Ontario",
+            "colo": "YUL"
+          },
+          "cost": 0,
+          "custom_cost": false,
+          "feedback": null,
+          "score": null,
+          "request": "",
+          "response": "",
+          "prompts": null,
+          "guardrails": null,
+          "authentication": true,
+          "wholesale": false,
+          "byok": null,
+          "user_agent": "curl/8.7.1",
+          "rejection_reason": null,
+          "collect_log_payload": true,
+          "usage_metadata": null,
+          "dlp_action": null,
+          "dlp_profiles": null,
+          "request_size": 279,
+          "request_head": "{\"model\": \"workers-ai/@cf/ibm-granite/granite-4.0-h-micro\", \"messages\": [{\"role\": \"user\", \"content\": \"Answer in exactly 3 words: what color is fresh grass? [tag:r20261201232949-st]\"}], \"max_tokens\": 20, \"temperature\": 0, \"stream\": true, \"stream_options\": {\"include_usage\": true}}",
+          "request_head_complete": true,
+          "response_size": 1904,
+          "response_head": "{\"id\":\"id-1796167810089\",\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null},{\"index\":0,\"delta\":{\"content\":\"Green\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null},{\"index\":0,\"delta\":{},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null},{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":53,\"completion_tokens\":2,\"total_tokens\":55,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":0.10202464461326599},\"streamed_data\":[{\"id\":\"id-1796167810089\",\"created\":1796167810,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}]},{\"id\":\"id-1796167810089\",\"created\":1796167810,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Green\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]},{\"id\":\"id-1796167810089\",\"created\":1796167810,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null}]},{\"id\":\"id-1796167810089\",\"object\":\"chat.completion.chunk\",\"created\":1796167810,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":0}},{\"id\":\"id-1796167810089\",\"object\":\"chat.completion.chunk\",\"created\":1796167810,\"model\":\"@cf/ibm-granite/granite-4.0-h-micro\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":53,\"completion_tokens\":2,\"total_tokens\":55,\"prompt_tokens_details\":{\"cached_tokens\":0},\"neurons\":0.10202464461326599}}]}",
+          "response_head_complete": true
+        }
+      }
+    }
+  },
+  "graphql_analytics": {
+    "http_status": 200,
+    "body": {
+      "data": null,
+      "errors": [
+        {
+          "message": "cannot order by datetime: it is neither aggregated, nor a dimension",
+          "path": null,
+          "extensions": {
+            "code": "syntax",
+            "timestamp": "2026-12-01T23:30:33.856310099Z",
+            "ray_id": "a635e15ede28e975-SEA"
+          }
+        }
+      ]
+    }
+  }
+}

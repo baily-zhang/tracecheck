@@ -1,0 +1,552 @@
+{
+  "run_id": "tcrev-20261201232913",
+  "a_input_value": {
+    "rv-gem-oinf-flash-think": {
+      "len": 8849,
+      "valid_json": true,
+      "has_full_system_prompt": true,
+      "system_repeats": 300
+    },
+    "rv-oai-oinf-nousg": {
+      "len": 8818,
+      "valid_json": true,
+      "has_full_system_prompt": true,
+      "system_repeats": 300
+    },
+    "rv-anth-oinf-cw1h": {
+      "len": 8955,
+      "valid_json": true,
+      "has_full_system_prompt": true,
+      "system_repeats": 300
+    }
+  },
+  "b_bearer_status": 401,
+  "b_bearer_body_head": "Unauthorized",
+  "b_x_api_key_status": 200,
+  "c_complex_status": 400,
+  "c_complex_errors": [
+    "Query is too complex: 1708. Maximum allowed complexity: 1000"
+  ],
+  "d_tierLimits": [
+    {
+      "gateType": "prodPredictions",
+      "currentValue": 0,
+      "limitValue": 10000000,
+      "queryableLimitValue": 25000,
+      "belowLimit": true
+    },
+    {
+      "gateType": "preProdPredictions",
+      "currentValue": 0,
+      "limitValue": 10000000,
+      "queryableLimitValue": 25000,
+      "belowLimit": true
+    },
+    {
+      "gateType": "activeModels",
+      "currentValue": 0,
+      "limitValue": 1,
+      "queryableLimitValue": 1,
+      "belowLimit": true
+    },
+    {
+      "gateType": "features",
+      "currentValue": -1,
+      "limitValue": 500,
+      "queryableLimitValue": 500,
+      "belowLimit": true
+    },
+    {
+      "gateType": "workspaces",
+      "currentValue": 1,
+      "limitValue": 1,
+      "queryableLimitValue": 1,
+      "belowLimit": false
+    },
+    {
+      "gateType": "organizations",
+      "currentValue": 1,
+      "limitValue": 1,
+      "queryableLimitValue": 1,
+      "belowLimit": false
+    }
+  ],
+  "e_cost_configs": {
+    "default_count": 1188,
+    "custom_count": 0,
+    "providers_top": [
+      [
+        "fireworks",
+        320
+      ],
+      [
+        "vertex_ai",
+        132
+      ],
+      [
+        "openai",
+        129
+      ],
+      [
+        "azure",
+        116
+      ],
+      [
+        "together",
+        101
+      ],
+      [
+        "together_ai",
+        95
+      ],
+      [
+        "xai",
+        67
+      ],
+      [
+        "mistralai",
+        49
+      ],
+      [
+        "bedrock",
+        44
+      ],
+      [
+        "gemini",
+        44
+      ],
+      [
+        "anthropic",
+        31
+      ],
+      [
+        "perplexity",
+        20
+      ]
+    ],
+    "token_names": {
+      "completion_details.output": 1310,
+      "prompt_details.cache_read": 708,
+      "prompt_details.cache_write": 150,
+      "prompt_details.input": 1304,
+      "completion_details.reasoning": 43
+    },
+    "ttl_like_token_names": [],
+    "selected_per_1M": {
+      "claude-sonnet-4-5": [
+        {
+          "provider": "vertex_ai",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              15.0
+            ],
+            [
+              "completion_details.output",
+              200000,
+              22.5
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.3
+            ],
+            [
+              "prompt_details.cache_read",
+              200000,
+              0.6
+            ],
+            [
+              "prompt_details.cache_write",
+              0,
+              3.75
+            ],
+            [
+              "prompt_details.cache_write",
+              200000,
+              7.5
+            ],
+            [
+              "prompt_details.input",
+              0,
+              3.0
+            ],
+            [
+              "prompt_details.input",
+              200000,
+              6.0
+            ]
+          ]
+        },
+        {
+          "provider": "anthropic",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              15.0
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.3
+            ],
+            [
+              "prompt_details.cache_write",
+              0,
+              3.75
+            ],
+            [
+              "prompt_details.input",
+              0,
+              3.0
+            ]
+          ]
+        }
+      ],
+      "gpt-5": [
+        {
+          "provider": "azure",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              10.0
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.125
+            ],
+            [
+              "prompt_details.input",
+              0,
+              1.25
+            ]
+          ]
+        },
+        {
+          "provider": "openai",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              10.0
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.125
+            ],
+            [
+              "prompt_details.input",
+              0,
+              1.25
+            ]
+          ]
+        }
+      ],
+      "gemini-2.5-pro": [
+        {
+          "provider": "gemini",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              10.0
+            ],
+            [
+              "completion_details.output",
+              200000,
+              15.0
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.125
+            ],
+            [
+              "prompt_details.cache_read",
+              200000,
+              0.25
+            ],
+            [
+              "prompt_details.input",
+              0,
+              1.25
+            ],
+            [
+              "prompt_details.input",
+              200000,
+              2.5
+            ]
+          ]
+        },
+        {
+          "provider": "vertex_ai",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              10.0
+            ],
+            [
+              "completion_details.output",
+              200000,
+              15.0
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.125
+            ],
+            [
+              "prompt_details.cache_read",
+              200000,
+              0.25
+            ],
+            [
+              "prompt_details.cache_write",
+              200000,
+              0.25
+            ],
+            [
+              "prompt_details.input",
+              0,
+              1.25
+            ],
+            [
+              "prompt_details.input",
+              200000,
+              2.5
+            ]
+          ]
+        }
+      ],
+      "gemini-2.5-flash": [
+        {
+          "provider": "gemini",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              2.5
+            ],
+            [
+              "completion_details.reasoning",
+              0,
+              2.5
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.03
+            ],
+            [
+              "prompt_details.input",
+              0,
+              0.3
+            ]
+          ]
+        },
+        {
+          "provider": "vertex_ai",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              2.5
+            ],
+            [
+              "completion_details.reasoning",
+              0,
+              2.5
+            ],
+            [
+              "prompt_details.cache_read",
+              0,
+              0.03
+            ],
+            [
+              "prompt_details.input",
+              0,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "sonar-deep-research": [
+        {
+          "provider": "perplexity",
+          "tokens": [
+            [
+              "completion_details.output",
+              0,
+              8.0
+            ],
+            [
+              "completion_details.reasoning",
+              0,
+              3.0
+            ],
+            [
+              "prompt_details.input",
+              0,
+              2.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "f_flight": {
+    "ok": true,
+    "row_count": 8,
+    "n_columns": 87,
+    "columns": [
+      "attributes.anthropic.message.stop_reason",
+      "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "attributes.embedding.model_name",
+      "attributes.exception.escaped",
+      "attributes.exception.message",
+      "attributes.exception.stacktrace",
+      "attributes.exception.type",
+      "attributes.gen_ai.headers",
+      "attributes.gen_ai.input.messages",
+      "attributes.gen_ai.is_streaming",
+      "attributes.gen_ai.openai.api_base",
+      "attributes.gen_ai.operation.name",
+      "attributes.gen_ai.output.messages",
+      "attributes.gen_ai.provider.name",
+      "attributes.gen_ai.request.max_tokens",
+      "attributes.gen_ai.request.model",
+      "attributes.gen_ai.response.finish_reasons",
+      "attributes.gen_ai.response.id",
+      "attributes.gen_ai.response.model",
+      "attributes.gen_ai.system_instructions",
+      "attributes.gen_ai.usage.cache_creation.input_tokens",
+      "attributes.gen_ai.usage.cache_read.input_tokens",
+      "attributes.gen_ai.usage.cache_write.input_tokens",
+      "attributes.gen_ai.usage.input_tokens",
+      "attributes.gen_ai.usage.output_tokens",
+      "attributes.gen_ai.usage.reasoning_tokens",
+      "attributes.gen_ai.usage.total_tokens",
+      "attributes.http.request.method",
+      "attributes.http.response.status_code",
+      "attributes.http.route",
+      "attributes.input.mime_type",
+      "attributes.input.value",
+      "attributes.llm.cost.completion",
+      "attributes.llm.cost.completion_details.output",
+      "attributes.llm.cost.completion_details.reasoning",
+      "attributes.llm.cost.prompt",
+      "attributes.llm.cost.prompt_details.cache_write",
+      "attributes.llm.cost.prompt_details.input",
+      "attributes.llm.cost.total",
+      "attributes.llm.finish_reason",
+      "attributes.llm.input_messages",
+      "attributes.llm.invocation_parameters",
+      "attributes.llm.model_name",
+      "attributes.llm.output_messages",
+      "attributes.llm.prompt_template.template",
+      "attributes.llm.prompt_template.variables",
+      "attributes.llm.prompt_template.version",
+      "attributes.llm.provider",
+      "attributes.llm.request.model_name",
+      "attributes.llm.response.model_name",
+      "attributes.llm.system",
+      "attributes.llm.token_count.completion",
+      "attributes.llm.token_count.completion_details.output",
+      "attributes.llm.token_count.completion_details.reasoning",
+      "attributes.llm.token_count.prompt",
+      "attributes.llm.token_count.prompt_details.cache_write",
+      "attributes.llm.token_count.prompt_details.input",
+      "attributes.llm.token_count.total",
+      "attributes.openinference.span.kind",
+      "attributes.output.mime_type",
+      "attributes.output.value",
+      "attributes.reranker.model_name",
+      "attributes.reranker.query",
+      "attributes.server.address",
+      "attributes.server.port",
+      "attributes.tool.description",
+      "attributes.tool.name",
+      "attributes.url.full",
+      "attributes.url.path",
+      "attributes.url.scheme",
+      "context.span_id",
+      "context.trace_id",
+      "end_time",
+      "event.attributes",
+      "event.names",
+      "event.timestamps",
+      "events",
+      "index",
+      "input",
+      "latency_ms",
+      "name",
+      "output",
+      "start_time",
+      "status_code",
+      "status_message",
+      "time"
+    ],
+    "rows": {
+      "rv-anth-oinf-cw1h": {
+        "attributes.llm.cost.total": 0.008901,
+        "attributes.llm.token_count.completion": 111,
+        "attributes.llm.token_count.completion_details.output": 111,
+        "attributes.llm.token_count.prompt": 1937,
+        "attributes.llm.token_count.prompt_details.cache_write": 1900.0,
+        "attributes.llm.token_count.prompt_details.input": 37,
+        "attributes.llm.token_count.total": 2048
+      },
+      "rv-anth-ollm-cr": {
+        "attributes.llm.cost.total": 0.007707,
+        "attributes.llm.token_count.completion": 123,
+        "attributes.llm.token_count.completion_details.output": 123,
+        "attributes.llm.token_count.prompt": 1954,
+        "attributes.llm.token_count.prompt_details.input": 1954,
+        "attributes.llm.token_count.total": 2077
+      },
+      "rv-anth-ollm-cw1h": {
+        "attributes.llm.cost.total": 0.007476,
+        "attributes.llm.token_count.completion": 111,
+        "attributes.llm.token_count.completion_details.output": 111,
+        "attributes.llm.token_count.prompt": 1937,
+        "attributes.llm.token_count.prompt_details.input": 1937,
+        "attributes.llm.token_count.total": 2048
+      },
+      "rv-oai-ollm-cached": {
+        "attributes.llm.cost.total": 0.0055075,
+        "attributes.llm.token_count.completion": 300,
+        "attributes.llm.token_count.completion_details.output": 300,
+        "attributes.llm.token_count.prompt": 2006,
+        "attributes.llm.token_count.prompt_details.input": 2006,
+        "attributes.llm.token_count.total": 2306
+      },
+      "rv-oai-oinf-nousg": {
+        "attributes.llm.cost.total": 0.00274,
+        "attributes.llm.token_count.completion": 2,
+        "attributes.llm.token_count.completion_details.output": 2,
+        "attributes.llm.token_count.prompt": 2176,
+        "attributes.llm.token_count.prompt_details.input": 2176,
+        "attributes.llm.token_count.total": 2178
+      },
+      "rv-gem-oinf-flash-think": {
+        "attributes.llm.cost.total": 0.002286,
+        "attributes.llm.token_count.completion": 900,
+        "attributes.llm.token_count.completion_details.output": 260,
+        "attributes.llm.token_count.completion_details.reasoning": 640.0,
+        "attributes.llm.token_count.prompt": 120,
+        "attributes.llm.token_count.prompt_details.input": 120,
+        "attributes.llm.token_count.total": 1020
+      }
+    },
+    "estimation_like_columns": [
+      "attributes.openinference.span.kind"
+    ]
+  }
+}

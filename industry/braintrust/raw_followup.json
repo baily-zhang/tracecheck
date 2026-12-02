@@ -1,0 +1,385 @@
+{
+  "run_id": "1201180620",
+  "results": [
+    {
+      "mode": "stream_cw1h",
+      "root_span_id": "9b62786d5ab43c34127c2e3f7afc15b4",
+      "otel_tids": [],
+      "error": null,
+      "bt_spans": [
+        {
+          "id": "22fdf3db-4509-4706-abb6-7c5450b8b55b",
+          "span_id": "268cffc3ac4024d5",
+          "root_span_id": "9b62786d5ab43c34127c2e3f7afc15b4",
+          "span_parents": [
+            "63f2e2799080c549"
+          ],
+          "is_root": false,
+          "span_attributes": {
+            "exec_counter": 2,
+            "name": "anthropic.messages.stream",
+            "type": "llm"
+          },
+          "metadata": {
+            "max_tokens": 200,
+            "model": "claude-sonnet-4-5",
+            "provider": "anthropic",
+            "stream": true
+          },
+          "metrics": {
+            "completion_tokens": 111,
+            "duration": 0.015114068984985352,
+            "end": 1796166381.981538,
+            "estimated_cost": 0.013176,
+            "prompt_cache_creation_1h_tokens": 1900,
+            "prompt_cache_creation_5m_tokens": 0,
+            "prompt_cached_tokens": 0,
+            "prompt_tokens": 1937,
+            "start": 1796166381.966424,
+            "time_to_first_token": 0.014601945877075195,
+            "tokens": 2048
+          },
+          "est_cost": 0.013176,
+          "est_breakdown": {
+            "completionTokens": 111,
+            "completionTokensCost": 0.001665,
+            "promptCacheCreation1hTokens": 1900,
+            "promptCacheCreation1hTokensCost": 0.0114,
+            "promptCacheCreation5mTokens": 0,
+            "promptCacheCreation5mTokensCost": 0.0,
+            "promptCacheCreationTokens": 0,
+            "promptCacheCreationTokensCost": 0.0114,
+            "promptCachedTokens": 0,
+            "promptCachedTokensCost": 0.0,
+            "promptUncachedTokens": 37,
+            "promptUncachedTokensCost": 0.000111,
+            "totalCost": 0.013176
+          }
+        },
+        {
+          "id": "50ff3ad6-adf8-4158-a7e8-9984b3d443f5",
+          "span_id": "63f2e2799080c549",
+          "root_span_id": "9b62786d5ab43c34127c2e3f7afc15b4",
+          "span_parents": null,
+          "is_root": true,
+          "span_attributes": {
+            "exec_counter": 1,
+            "name": "bt-fu-1201180620-stream_cw1h",
+            "type": "task"
+          },
+          "metadata": {
+            "tc_mode": "stream_cw1h"
+          },
+          "metrics": {
+            "duration": 0.01600193977355957,
+            "end": 1796166381.981566,
+            "start": 1796166381.965564
+          },
+          "est_cost": null,
+          "est_breakdown": null
+        }
+      ]
+    },
+    {
+      "mode": "stream_cwmix",
+      "root_span_id": "22cc735bb35735aca6981987e30d1a6c",
+      "otel_tids": [],
+      "error": null,
+      "bt_spans": [
+        {
+          "id": "cf26ad44-1d07-40a3-8a68-10bc6b4ef62f",
+          "span_id": "de87924e09af8cb3",
+          "root_span_id": "22cc735bb35735aca6981987e30d1a6c",
+          "span_parents": [
+            "abdfff881f5621a7"
+          ],
+          "is_root": false,
+          "span_attributes": {
+            "exec_counter": 2,
+            "name": "anthropic.messages.stream",
+            "type": "llm"
+          },
+          "metadata": {
+            "max_tokens": 200,
+            "model": "claude-sonnet-4-5",
+            "provider": "anthropic",
+            "stream": true
+          },
+          "metrics": {
+            "completion_tokens": 111,
+            "duration": 0.013355016708374023,
+            "end": 1796166384.773354,
+            "estimated_cost": 0.012275999999999999,
+            "prompt_cache_creation_1h_tokens": 1500,
+            "prompt_cache_creation_5m_tokens": 400,
+            "prompt_cached_tokens": 0,
+            "prompt_tokens": 1937,
+            "start": 1796166384.759999,
+            "time_to_first_token": 0.012801170349121094,
+            "tokens": 2048
+          },
+          "est_cost": 0.012275999999999999,
+          "est_breakdown": {
+            "completionTokens": 111,
+            "completionTokensCost": 0.001665,
+            "promptCacheCreation1hTokens": 1500,
+            "promptCacheCreation1hTokensCost": 0.009,
+            "promptCacheCreation5mTokens": 400,
+            "promptCacheCreation5mTokensCost": 0.0015,
+            "promptCacheCreationTokens": 0,
+            "promptCacheCreationTokensCost": 0.010499999999999999,
+            "promptCachedTokens": 0,
+            "promptCachedTokensCost": 0.0,
+            "promptUncachedTokens": 37,
+            "promptUncachedTokensCost": 0.000111,
+            "totalCost": 0.012275999999999999
+          }
+        },
+        {
+          "id": "b8c4f01a-e3b0-45c4-a0c2-c54b5c2fc397",
+          "span_id": "abdfff881f5621a7",
+          "root_span_id": "22cc735bb35735aca6981987e30d1a6c",
+          "span_parents": null,
+          "is_root": true,
+          "span_attributes": {
+            "exec_counter": 1,
+            "name": "bt-fu-1201180620-stream_cwmix",
+            "type": "task"
+          },
+          "metadata": {
+            "tc_mode": "stream_cwmix"
+          },
+          "metrics": {
+            "duration": 0.014160871505737305,
+            "end": 1796166384.773382,
+            "start": 1796166384.759221
+          },
+          "est_cost": null,
+          "est_breakdown": null
+        }
+      ]
+    },
+    {
+      "mode": "stream_thinking",
+      "root_span_id": "455b0011fb95902447143aeadf63108f",
+      "otel_tids": [],
+      "error": null,
+      "bt_spans": [
+        {
+          "id": "4e4cd9c1-c728-4990-b034-43f0ed9e3709",
+          "span_id": "1cd5c76efce959fa",
+          "root_span_id": "455b0011fb95902447143aeadf63108f",
+          "span_parents": [
+            "0691cf7ecfa9c81c"
+          ],
+          "is_root": false,
+          "span_attributes": {
+            "exec_counter": 2,
+            "name": "anthropic.messages.stream",
+            "type": "llm"
+          },
+          "metadata": {
+            "max_tokens": 2000,
+            "model": "claude-sonnet-4-5",
+            "provider": "anthropic",
+            "stream": true,
+            "thinking": {
+              "budget_tokens": 1024,
+              "type": "enabled"
+            }
+          },
+          "metrics": {
+            "completion_reasoning_tokens": 650,
+            "completion_tokens": 800,
+            "duration": 0.013310909271240234,
+            "end": 1796166387.231192,
+            "estimated_cost": 0.012087,
+            "prompt_cache_creation_tokens": 0,
+            "prompt_cached_tokens": 0,
+            "prompt_tokens": 29,
+            "start": 1796166387.2178812,
+            "time_to_first_token": 0.012521982192993164,
+            "tokens": 829
+          },
+          "est_cost": 0.012087,
+          "est_breakdown": {
+            "completionTokens": 800,
+            "completionTokensCost": 0.012,
+            "promptCacheCreation1hTokens": 0,
+            "promptCacheCreation1hTokensCost": 0.0,
+            "promptCacheCreation5mTokens": 0,
+            "promptCacheCreation5mTokensCost": 0.0,
+            "promptCacheCreationTokens": 0,
+            "promptCacheCreationTokensCost": 0.0,
+            "promptCachedTokens": 0,
+            "promptCachedTokensCost": 0.0,
+            "promptUncachedTokens": 29,
+            "promptUncachedTokensCost": 8.7e-05,
+            "totalCost": 0.012087
+          }
+        },
+        {
+          "id": "f9ff7b7c-ee24-460f-829a-0ecc52a1524d",
+          "span_id": "0691cf7ecfa9c81c",
+          "root_span_id": "455b0011fb95902447143aeadf63108f",
+          "span_parents": null,
+          "is_root": true,
+          "span_attributes": {
+            "exec_counter": 1,
+            "name": "bt-fu-1201180620-stream_thinking",
+            "type": "task"
+          },
+          "metadata": {
+            "tc_mode": "stream_thinking"
+          },
+          "metrics": {
+            "duration": 0.014020204544067383,
+            "end": 1796166387.2312162,
+            "start": 1796166387.217196
+          },
+          "est_cost": null,
+          "est_breakdown": null
+        }
+      ]
+    },
+    {
+      "mode": "mixed_otel_wrap",
+      "root_span_id": "e39994042b18dbc39698ee6cd59072b5",
+      "otel_tids": [
+        "0067b89b4b1b2b209d2ac5cd995e9256"
+      ],
+      "error": null,
+      "bt_spans": [
+        {
+          "id": "dc08cfec-6148-4cf7-97f3-5593ba45ec68",
+          "span_id": "09e8c44ef869528d",
+          "root_span_id": "e39994042b18dbc39698ee6cd59072b5",
+          "span_parents": [
+            "c9be12bc8ab78a2c"
+          ],
+          "is_root": false,
+          "span_attributes": {
+            "exec_counter": 2,
+            "name": "anthropic.messages.create",
+            "type": "llm"
+          },
+          "metadata": {
+            "max_tokens": 200,
+            "model": "claude-sonnet-4-5",
+            "provider": "anthropic"
+          },
+          "metrics": {
+            "completion_tokens": 123,
+            "duration": 0.48358821868896484,
+            "end": 1796166390.4816692,
+            "estimated_cost": 0.00258675,
+            "prompt_cache_creation_tokens": 13,
+            "prompt_cached_tokens": 1900,
+            "prompt_tokens": 1954,
+            "start": 1796166389.998081,
+            "time_to_first_token": 0.48266124725341797,
+            "tokens": 2077
+          },
+          "est_cost": 0.00258675,
+          "est_breakdown": {
+            "completionTokens": 123,
+            "completionTokensCost": 0.001845,
+            "promptCacheCreation1hTokens": null,
+            "promptCacheCreation1hTokensCost": 0.0,
+            "promptCacheCreation5mTokens": null,
+            "promptCacheCreation5mTokensCost": 0.0,
+            "promptCacheCreationTokens": 13,
+            "promptCacheCreationTokensCost": 4.875e-05,
+            "promptCachedTokens": 1900,
+            "promptCachedTokensCost": 0.00057,
+            "promptUncachedTokens": 41,
+            "promptUncachedTokensCost": 0.000123,
+            "totalCost": 0.00258675
+          }
+        },
+        {
+          "id": "36e274a2-7aaf-4ecc-baae-c6d2b0760722",
+          "span_id": "c9be12bc8ab78a2c",
+          "root_span_id": "e39994042b18dbc39698ee6cd59072b5",
+          "span_parents": null,
+          "is_root": true,
+          "span_attributes": {
+            "exec_counter": 1,
+            "name": "bt-fu-1201180620-mixed_otel_wrap",
+            "type": "task"
+          },
+          "metadata": {
+            "tc_mode": "mixed_otel_wrap"
+          },
+          "metrics": {
+            "duration": 0.4845418930053711,
+            "end": 1796166390.481691,
+            "start": 1796166389.997149
+          },
+          "est_cost": null,
+          "est_breakdown": null
+        },
+        {
+          "id": "7a6348ca6a278dcc",
+          "span_id": "7a6348ca6a278dcc",
+          "root_span_id": "0067b89b4b1b2b209d2ac5cd995e9256",
+          "span_parents": null,
+          "is_root": true,
+          "span_attributes": {
+            "name": "anthropic.messages.create",
+            "type": "llm"
+          },
+          "metadata": {
+            "anthropic.message.stop_reason": "end_turn",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.response.id": "msg_mock_4",
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.output_tokens": 123,
+            "http.request.method": "POST",
+            "http.response.status_code": 200,
+            "http.route": "/v1/messages",
+            "max_tokens": 200,
+            "model": "claude-sonnet-4-5",
+            "server.address": "127.0.0.1",
+            "server.port": 46051,
+            "url.full": "http://127.0.0.1:46051/v1/messages",
+            "url.path": "/v1/messages",
+            "url.scheme": "http"
+          },
+          "metrics": {
+            "completion_tokens": 123,
+            "duration": 0.010357856750488281,
+            "end": 1796166390.0089679,
+            "estimated_cost": 0.0025770000000000003,
+            "prompt_cached_tokens": 1900,
+            "prompt_tokens": 1954,
+            "start": 1796166389.99861,
+            "tokens": 2077
+          },
+          "est_cost": 0.0025770000000000003,
+          "est_breakdown": {
+            "completionTokens": 123,
+            "completionTokensCost": 0.001845,
+            "promptCacheCreation1hTokens": 0,
+            "promptCacheCreation1hTokensCost": 0.0,
+            "promptCacheCreation5mTokens": 0,
+            "promptCacheCreation5mTokensCost": 0.0,
+            "promptCacheCreationTokens": 0,
+            "promptCacheCreationTokensCost": 0.0,
+            "promptCachedTokens": 1900,
+            "promptCachedTokensCost": 0.00057,
+            "promptUncachedTokens": 54,
+            "promptUncachedTokensCost": 0.000162,
+            "totalCost": 0.0025770000000000003
+          }
+        }
+      ]
+    }
+  ]
+}

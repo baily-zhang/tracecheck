@@ -1,0 +1,342 @@
+{
+  "rid": "1201181735",
+  "delay_s": 17.2,
+  "probes": [
+    {
+      "probe": "dd-oai-nousg-explicit-false",
+      "ml_app": "tc-probe-1201181735-dd-oai-nousg-explicit-false",
+      "error": null,
+      "sent_at": 1796167057.413964,
+      "read_status": 200,
+      "stored_spans": [
+        {
+          "id": "11609150798726689556",
+          "name": "OpenAI.createChatCompletion",
+          "span_kind": "llm",
+          "status": "ok",
+          "ml_app": "tc-probe-1201181735-dd-oai-nousg-explicit-false",
+          "model_name": "gpt-5",
+          "model_provider": "unknown",
+          "trace_id": "6b0f559100000000f6598aecb6dcb51b",
+          "span_id": "11609150798726689556",
+          "parent_id": "undefined",
+          "duration_ns": 17990000,
+          "metrics": {
+            "estimated_input_cost": 2462500,
+            "estimated_non_cached_input_cost": 2462500,
+            "estimated_output_cost": 20000,
+            "estimated_total_cost": 2482500,
+            "input_tokens": 1970,
+            "input_tokens_for_role_system": 1969,
+            "input_tokens_for_role_user": 1,
+            "non_cached_input_tokens": 1970,
+            "num_evaluations_errored": 0,
+            "num_evaluations_failed": 0,
+            "num_evaluations_passed": 0,
+            "num_evaluations_without_assessment": 0,
+            "output_size": 10,
+            "output_tokens": 2,
+            "output_tokens_for_role_assistant": 2,
+            "prompt_cache_hit_rate": 0,
+            "total_tokens": 1972
+          },
+          "metadata": {
+            "_dd": {
+              "cache_reported": true
+            },
+            "finish_reason": "stop",
+            "output_type": "unstructured",
+            "stream": true,
+            "stream_options": {
+              "include_usage": false
+            }
+          },
+          "tags": [
+            "service:tc-probe-1201181735-dd-oai-nousg-explicit-false",
+            "integration:openai",
+            "cost_estimate_status:success",
+            "error:0",
+            "ml_app:tc-probe-1201181735-dd-oai-nousg-explicit-false",
+            "source:integration",
+            "env:tracecheck",
+            "version:",
+            "context_tier:untiered",
+            "agent_service:tc-probe-1201181735-dd-oai-nousg-explicit-false",
+            "matched_model_name:gpt-5",
+            "ddtrace.version:4.17.2",
+            "model_match:exact",
+            "matched_model_provider:openai",
+            "language:python"
+          ],
+          "input_summary": {
+            "has_value": true,
+            "value_len": 2,
+            "num_messages": 2,
+            "roles": [
+              "system",
+              "user"
+            ]
+          },
+          "output_summary": {
+            "has_value": true,
+            "value_preview": "mock reply",
+            "num_messages": 1
+          }
+        }
+      ]
+    },
+    {
+      "probe": "dd-anth-stream-cw1h",
+      "ml_app": "tc-probe-1201181735-dd-anth-stream-cw1h",
+      "error": null,
+      "sent_at": 1796167059.31123,
+      "read_status": 200,
+      "stored_spans": [
+        {
+          "id": "9531456369339341227",
+          "name": "anthropic.request",
+          "span_kind": "llm",
+          "status": "ok",
+          "ml_app": "tc-probe-1201181735-dd-anth-stream-cw1h",
+          "model_name": "claude-sonnet-4-5",
+          "model_provider": "unknown",
+          "trace_id": "6b0f5593000000000527a319a9e5954d",
+          "span_id": "9531456369339341227",
+          "parent_id": "undefined",
+          "duration_ns": 8473000,
+          "metrics": {
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 1900,
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1900,
+            "estimated_cache_write_input_cost": 7125000,
+            "estimated_cache_write_input_cost_5m": 7125000,
+            "estimated_input_cost": 7236000,
+            "estimated_non_cached_input_cost": 111000,
+            "estimated_output_cost": 1665000,
+            "estimated_total_cost": 8901000,
+            "input_tokens": 1937,
+            "input_tokens_for_role_system": 1936,
+            "input_tokens_for_role_user": 1,
+            "non_cached_input_tokens": 37,
+            "num_evaluations_errored": 0,
+            "num_evaluations_failed": 0,
+            "num_evaluations_passed": 0,
+            "num_evaluations_without_assessment": 0,
+            "output_size": 10,
+            "output_tokens": 111,
+            "output_tokens_for_role_assistant": 111,
+            "prompt_cache_hit_rate": 0,
+            "total_tokens": 2048
+          },
+          "metadata": {
+            "_dd": {
+              "cache_reported": true
+            },
+            "finish_reason": "end_turn",
+            "max_tokens": 200,
+            "output_type": "unstructured"
+          },
+          "tags": [
+            "cost_estimate_status:success",
+            "error:0",
+            "source:integration",
+            "env:tracecheck",
+            "version:",
+            "matched_model_name:claude-sonnet-4-5",
+            "matched_model_provider:anthropic",
+            "ddtrace.version:4.17.2",
+            "service:tc-probe-1201181735-dd-anth-stream-cw1h",
+            "model_match:exact",
+            "agent_service:tc-probe-1201181735-dd-anth-stream-cw1h",
+            "integration:anthropic",
+            "context_tier:short",
+            "ml_app:tc-probe-1201181735-dd-anth-stream-cw1h",
+            "language:python"
+          ],
+          "input_summary": {
+            "has_value": true,
+            "value_len": 2,
+            "num_messages": 2,
+            "roles": [
+              "system",
+              "user"
+            ]
+          },
+          "output_summary": {
+            "has_value": true,
+            "value_preview": "mock reply",
+            "num_messages": 1
+          }
+        }
+      ]
+    },
+    {
+      "probe": "dd-anth-stream-cwmix",
+      "ml_app": "tc-probe-1201181735-dd-anth-stream-cwmix",
+      "error": null,
+      "sent_at": 1796167061.06514,
+      "read_status": 200,
+      "stored_spans": [
+        {
+          "id": "7618402034248768554",
+          "name": "anthropic.request",
+          "span_kind": "llm",
+          "status": "ok",
+          "ml_app": "tc-probe-1201181735-dd-anth-stream-cwmix",
+          "model_name": "claude-sonnet-4-5",
+          "model_provider": "unknown",
+          "trace_id": "6b0f55940000000046b127416b541339",
+          "span_id": "7618402034248768554",
+          "parent_id": "undefined",
+          "duration_ns": 7177000,
+          "metrics": {
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 1900,
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 1900,
+            "estimated_cache_write_input_cost": 7125000,
+            "estimated_cache_write_input_cost_5m": 7125000,
+            "estimated_input_cost": 7236000,
+            "estimated_non_cached_input_cost": 111000,
+            "estimated_output_cost": 1665000,
+            "estimated_total_cost": 8901000,
+            "input_tokens": 1937,
+            "input_tokens_for_role_system": 1936,
+            "input_tokens_for_role_user": 1,
+            "non_cached_input_tokens": 37,
+            "num_evaluations_errored": 0,
+            "num_evaluations_failed": 0,
+            "num_evaluations_passed": 0,
+            "num_evaluations_without_assessment": 0,
+            "output_size": 10,
+            "output_tokens": 111,
+            "output_tokens_for_role_assistant": 111,
+            "prompt_cache_hit_rate": 0,
+            "total_tokens": 2048
+          },
+          "metadata": {
+            "_dd": {
+              "cache_reported": true
+            },
+            "finish_reason": "end_turn",
+            "max_tokens": 200,
+            "output_type": "unstructured"
+          },
+          "tags": [
+            "ml_app:tc-probe-1201181735-dd-anth-stream-cwmix",
+            "service:tc-probe-1201181735-dd-anth-stream-cwmix",
+            "cost_estimate_status:success",
+            "error:0",
+            "source:integration",
+            "env:tracecheck",
+            "version:",
+            "matched_model_name:claude-sonnet-4-5",
+            "agent_service:tc-probe-1201181735-dd-anth-stream-cwmix",
+            "matched_model_provider:anthropic",
+            "ddtrace.version:4.17.2",
+            "model_match:exact",
+            "integration:anthropic",
+            "context_tier:short",
+            "language:python"
+          ],
+          "input_summary": {
+            "has_value": true,
+            "value_len": 2,
+            "num_messages": 2,
+            "roles": [
+              "system",
+              "user"
+            ]
+          },
+          "output_summary": {
+            "has_value": true,
+            "value_preview": "mock reply",
+            "num_messages": 1
+          }
+        }
+      ]
+    },
+    {
+      "probe": "dd-gem-stream-think",
+      "ml_app": "tc-probe-1201181735-dd-gem-stream-think",
+      "error": null,
+      "sent_at": 1796167062.223101,
+      "read_status": 200,
+      "stored_spans": [
+        {
+          "id": "6394997419429445341",
+          "name": "google_genai.request",
+          "span_kind": "llm",
+          "status": "ok",
+          "ml_app": "tc-probe-1201181735-dd-gem-stream-think",
+          "model_name": "gemini-2.5-pro",
+          "model_provider": "google",
+          "trace_id": "6b0f559600000000c7fac25f1de4e0c0",
+          "span_id": "6394997419429445341",
+          "parent_id": "undefined",
+          "duration_ns": 11759000,
+          "metrics": {
+            "estimated_input_cost": 90000,
+            "estimated_non_cached_input_cost": 90000,
+            "estimated_output_cost": 3375000,
+            "estimated_reasoning_output_cost": 2400000,
+            "estimated_total_cost": 3465000,
+            "input_tokens": 120,
+            "input_tokens_for_role_system": 120,
+            "input_tokens_for_role_user": 0,
+            "non_cached_input_tokens": 120,
+            "num_evaluations_errored": 0,
+            "num_evaluations_failed": 0,
+            "num_evaluations_passed": 0,
+            "num_evaluations_without_assessment": 0,
+            "output_size": 10,
+            "output_tokens": 900,
+            "output_tokens_for_role_assistant": 260,
+            "output_tokens_for_role_reasoning": 640,
+            "prompt_cache_hit_rate": 0,
+            "reasoning_output_tokens": 640,
+            "total_tokens": 1020
+          },
+          "metadata": {
+            "_dd": {
+              "cache_reported": true
+            },
+            "output_type": "unstructured"
+          },
+          "tags": [
+            "cost_estimate_status:success",
+            "error:0",
+            "source:integration",
+            "service:tc-probe-1201181735-dd-gem-stream-think",
+            "env:tracecheck",
+            "agent_service:tc-probe-1201181735-dd-gem-stream-think",
+            "matched_model_name:gemini-2.5-pro",
+            "version:",
+            "context_tier:untiered",
+            "ml_app:tc-probe-1201181735-dd-gem-stream-think",
+            "matched_model_provider:google",
+            "ddtrace.version:4.17.2",
+            "model_match:exact",
+            "integration:google_genai",
+            "language:python"
+          ],
+          "input_summary": {
+            "has_value": true,
+            "value_len": 2,
+            "num_messages": 2,
+            "roles": [
+              "system",
+              "user"
+            ]
+          },
+          "output_summary": {
+            "has_value": true,
+            "value_preview": "mock reply",
+            "num_messages": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "run": "rv-oi-o-183949",
+ "stack": "openinference",
+ "case": "openai/chat_cached",
+ "sent_spans": [
+  {
+   "name": "ChatCompletion",
+   "scope": "openinference.instrumentation.openai",
+   "trace_id": "6ed9dc9b62f1b5139c249880423a58c1",
+   "token_attrs": {
+    "llm.token_count.total": 2306,
+    "llm.token_count.prompt": 2006,
+    "llm.token_count.completion": 300,
+    "llm.token_count.prompt_details.cache_read": 1920,
+    "llm.token_count.prompt_details.audio": 0,
+    "llm.token_count.completion_details.reasoning": 0,
+    "llm.token_count.completion_details.audio": 0
+   }
+  }
+ ],
+ "stored": 1,
+ "calls": [
+  {
+   "op": "chatcompletion",
+   "trace_id": "6ed9dc9b62f1b5139c249880423a58c1",
+   "parent_id": null,
+   "attributes_tc": {},
+   "usage": {
+    "gpt-5": {
+     "prompt_tokens": 2006,
+     "input_tokens": null,
+     "completion_tokens": 300,
+     "output_tokens": null,
+     "requests": null,
+     "total_tokens": 2306,
+     "cache_creation_input_tokens": null,
+     "cache_read_input_tokens": null
+    }
+   },
+   "costs": {
+    "gpt-5": {
+     "prompt_tokens": 2006,
+     "completion_tokens": 300,
+     "requests": 0,
+     "total_tokens": 2306,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "prompt_tokens_total_cost": 0.002507499936655222,
+     "completion_tokens_total_cost": 0.0029999999242136255,
+     "prompt_token_cost": 1.25e-06,
+     "completion_token_cost": 1e-05,
+     "prompt_token_cost_unit": "USD",
+     "completion_token_cost_unit": "USD",
+     "effective_date": "2026-11-02 22:54:54.000",
+     "provider_id": "openai",
+     "pricing_level": "default",
+     "pricing_level_id": "default",
+     "created_at": "2026-11-02 22:54:54.000",
+     "created_by": "system",
+     "cache_read_input_token_cost": 1.25e-07,
+     "cache_creation_input_token_cost": 1.25e-06,
+     "cache_read_input_tokens_total_cost": 0,
+     "cache_creation_input_tokens_total_cost": 0
+    }
+   },
+   "output_type": "dict",
+   "output_len": 1,
+   "storage_size_bytes": 29152,
+   "exception": null
+  }
+ ]
+}

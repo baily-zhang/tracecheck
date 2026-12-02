@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-12-01T23:33:01.350617+00:00",
+  "responses_generation_recheck": {
+    "http_status": 200,
+    "body": {
+      "data": {
+        "created_at": "2026-12-01T23:30:35.564Z",
+        "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "app_id": null,
+        "external_user": null,
+        "streamed": true,
+        "cancelled": false,
+        "latency": 548,
+        "moderation_latency": null,
+        "generation_time": 881,
+        "tokens_prompt": 28,
+        "tokens_completion": 71,
+        "native_tokens_prompt": 52,
+        "native_tokens_completion": 120,
+        "native_tokens_completion_images": null,
+        "native_tokens_reasoning": 89,
+        "native_tokens_cached": 0,
+        "num_media_prompt": null,
+        "num_input_audio_prompt": null,
+        "num_media_completion": 0,
+        "num_search_results": null,
+        "num_fetches": null,
+        "web_search_engine": null,
+        "origin": "",
+        "is_byok": false,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "service_tier": null,
+        "usage": 0,
+        "router": null,
+        "user_agent": "tracecheck-openrouter-eval/1.0",
+        "http_referer": null,
+        "request_id": "req-1796167835-CozpHxcZAGJfwHuE0dMl",
+        "session_id": null,
+        "preset_id": null,
+        "api_type": "completions",
+        "id": "gen-1796167835-jVssQfl5wRH12oumHfCK",
+        "upstream_id": "as-rjp7w55qhn",
+        "provider_responses": [
+          {
+            "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+            "id": "as-rjp7w55qhn",
+            "is_byok": false,
+            "latency": 548,
+            "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+            "provider_name": "Baidu",
+            "status": 200
+          }
+        ],
+        "total_cost": 0,
+        "cache_discount": null,
+        "upstream_inference_cost": 0,
+        "provider_name": "Baidu",
+        "response_cache_source_id": null,
+        "data_region": "global",
+        "workspace_id": "<REDACTED>"
+      }
+    }
+  },
+  "final_key": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 25,
+        "limit": 50,
+        "remaining": 25
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "final_credits": {
+    "data": {
+      "total_credits": 0,
+      "total_usage": 0.035
+    }
+  }
+}

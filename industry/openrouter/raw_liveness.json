@@ -1,0 +1,574 @@
+{
+  "timestamp_utc": "2026-12-01T23:23:15.598136+00:00",
+  "results": [
+    {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.727,
+        "id": "gen-1796167339-Zh76lCB23qvtd9QoJMQl",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 64,
+          "total_tokens": 87,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 64,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "length",
+            "native_finish_reason": "length",
+            "content_len": 0,
+            "content_preview": "",
+            "reasoning_len": 226,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 8.785,
+        "data": {
+          "created_at": "2026-12-01T23:22:19.674Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 92,
+          "moderation_latency": null,
+          "generation_time": 625,
+          "tokens_prompt": 7,
+          "tokens_completion": 59,
+          "native_tokens_prompt": 23,
+          "native_tokens_completion": 64,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 64,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "length",
+          "native_finish_reason": "length",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167339-gRrOMHETd2HWMm5k3S8E",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167339-Zh76lCB23qvtd9QoJMQl",
+          "upstream_id": "chatcmpl-5b11b22e-0975-4d82-a99e-9174c0df63a8",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-5b11b22e-0975-4d82-a99e-9174c0df63a8",
+              "is_byok": false,
+              "latency": 29,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "model": "liquid/lfm-3-1.7b:free",
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.43,
+        "id": "gen-1796167351-F7VZPC9o7ABoO99abLLm",
+        "model": "liquid/lfm-3-1.7b:free",
+        "provider": "Liquid",
+        "usage": {
+          "prompt_tokens": 17,
+          "completion_tokens": 61,
+          "total_tokens": 78,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 59,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 5,
+            "content_preview": "Paris",
+            "reasoning_len": 245,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.117,
+        "data": {
+          "created_at": "2026-12-01T23:22:31.711Z",
+          "model": "liquid/lfm-3-1.7b-20261106:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 142,
+          "moderation_latency": null,
+          "generation_time": 295,
+          "tokens_prompt": 7,
+          "tokens_completion": 64,
+          "native_tokens_prompt": 17,
+          "native_tokens_completion": 61,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 59,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167351-z6V5U120ZzyWp37OnR22",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167351-F7VZPC9o7ABoO99abLLm",
+          "upstream_id": "553a6af3c3e94594b82ebc4ea127e13e",
+          "provider_responses": [
+            {
+              "endpoint_id": "c1b4dced-1eb7-474c-bd0e-f4ea9d2d789d",
+              "id": "553a6af3c3e94594b82ebc4ea127e13e",
+              "is_byok": false,
+              "latency": 142,
+              "model_permaslug": "liquid/lfm-3-1.7b-20261106",
+              "provider_name": "Liquid",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Liquid",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.951,
+        "id": "gen-1796167363-j1ABtilWWRmErxyUisTx",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 29,
+          "total_tokens": 61,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 27,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 5,
+            "content_preview": "Paris",
+            "reasoning_len": 108,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 8.771,
+        "data": {
+          "created_at": "2026-12-01T23:22:43.757Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 561,
+          "moderation_latency": null,
+          "generation_time": 701,
+          "tokens_prompt": 7,
+          "tokens_completion": 29,
+          "native_tokens_prompt": 32,
+          "native_tokens_completion": 29,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 27,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167363-FkRGv6POLTNwBv1g7LBk",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167363-j1ABtilWWRmErxyUisTx",
+          "upstream_id": "as-bjd8wsknr0",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-bjd8wsknr0",
+              "is_byok": false,
+              "latency": 561,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "model": "recursive/flint-v1.0:free",
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 1.309,
+        "id": "gen-1796167375-zs428oZvAG0JB0y7ulF6",
+        "model": "recursive/flint-v1.0:free",
+        "provider": "Recursive",
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 44,
+          "total_tokens": 53,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 39,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 5,
+            "content_preview": "Paris",
+            "reasoning_len": 152,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 9,
+        "elapsed_s": 15.485,
+        "data": {
+          "created_at": "2026-12-01T23:22:55.968Z",
+          "model": "recursive/flint-v1.0-20261021:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 392,
+          "moderation_latency": null,
+          "generation_time": 1062,
+          "tokens_prompt": 7,
+          "tokens_completion": 41,
+          "native_tokens_prompt": 9,
+          "native_tokens_completion": 44,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 39,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167375-2pEb6bNciihoow1Php2i",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167375-zs428oZvAG0JB0y7ulF6",
+          "upstream_id": "333f2e6fa0a949188d2e48f25be19e54",
+          "provider_responses": [
+            {
+              "endpoint_id": "f7fc4000-7bc0-4724-9f77-49f3b5a43926",
+              "id": "333f2e6fa0a949188d2e48f25be19e54",
+              "is_byok": false,
+              "latency": 374,
+              "model_permaslug": "recursive/flint-v1.0-20261021",
+              "provider_name": "Recursive",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Recursive",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "model": "google/gemma-4-31b-it:free",
+      "response": {
+        "http_status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-error-origin": "provider",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.163,
+        "error": {
+          "error": {
+            "message": "Provider returned error",
+            "code": 429,
+            "metadata": {
+              "raw": "google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+              "provider_name": "Google AI Studio",
+              "is_byok": false,
+              "provider_error_code": "429",
+              "limit_source": "upstream_provider_shared_pool",
+              "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."
+            }
+          },
+          "user_id": "<REDACTED>"
+        }
+      },
+      "generation": null
+    }
+  ],
+  "key_after": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 4,
+        "limit": 50,
+        "remaining": 46
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  }
+}

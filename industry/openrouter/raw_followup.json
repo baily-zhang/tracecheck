@@ -1,0 +1,638 @@
+{
+  "timestamp_utc": "2026-12-01T23:31:02.184433+00:00",
+  "key_before": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 20,
+        "limit": 50,
+        "remaining": 30
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "key_after": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 24,
+        "limit": 50,
+        "remaining": 26
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "credits_after": {
+    "data": {
+      "total_credits": 0,
+      "total_usage": 0.035
+    }
+  },
+  "probes": [
+    {
+      "id": "liquid_cjk_reasoning_nonstream",
+      "api": "chat.completions",
+      "desc": "Mixed CJK + Python code prompt on Liquid LFM-3 (mandatory reasoning enabled)",
+      "request": {
+        "model": "liquid/lfm-3-1.7b:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请用中文简短解释下面这段 Python 代码的时间复杂度，并给出一个优化建议（不超过三句话）：\n```python\ndef find_dups(items):\n    out = []\n    for i in range(len(items)):\n        for j in range(i + 1, len(items)):\n            if items[i] == items[j] and items[i] not in out:\n                out.append(items[i])\n    return out\n```"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 500
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;90e51fc6-dec4-4c45-969b-2ed63a901b5f"
+        },
+        "elapsed_s": 2.067,
+        "id": "gen-1796167784-QmD3a4EBwjaR37CpPZaj",
+        "model": "liquid/lfm-3-1.7b:free",
+        "provider": "Liquid",
+        "usage": {
+          "prompt_tokens": 99,
+          "completion_tokens": 363,
+          "total_tokens": 462,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 269,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 174,
+            "content_preview": "该函数采用两层 `for` 循环，对每个元素与后面的所有元素进行比较，最坏情况下要检查 \\( \\frac{n(n-1)}{2} \\) 次，即 **O(n²)** 时间。  \n可以先用 `dict`（或 `collections.Counter`）一次性统计每个元素的出现次数，只有出现次数 ≥ 2 的值再加入结果，整体复",
+            "reasoning_len": 879,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.23,
+        "data": {
+          "created_at": "2026-12-01T23:29:44.361Z",
+          "model": "liquid/lfm-3-1.7b-20261106:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 138,
+          "moderation_latency": null,
+          "generation_time": 1976,
+          "tokens_prompt": 103,
+          "tokens_completion": 432,
+          "native_tokens_prompt": 99,
+          "native_tokens_completion": 363,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 269,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167784-9pWkBuP7mPqKqOEGsXop",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167784-QmD3a4EBwjaR37CpPZaj",
+          "upstream_id": "922fe96ff188486e83112dfe2116762f",
+          "provider_responses": [
+            {
+              "endpoint_id": "c1b4dced-1eb7-474c-bd0e-f4ea9d2d789d",
+              "id": "922fe96ff188486e83112dfe2116762f",
+              "is_byok": false,
+              "latency": 138,
+              "model_permaslug": "liquid/lfm-3-1.7b-20261106",
+              "provider_name": "Liquid",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Liquid",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_cache_prime",
+      "api": "chat.completions",
+      "desc": "Prompt caching probe step 1 on Nvidia Nemotron (~2.6k-token static system prompt)",
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "system",
+            "content_len": 16542,
+            "content_preview": "## Section 1: Architecture Overview\nComponent group 1 governs distributed telemetry ingestion, span validation, attribut..."
+          },
+          {
+            "role": "user",
+            "content": "From Section 3 above, what is the starting exponential backoff in milliseconds? Reply in one sentence."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;90e51fc6-dec4-4c45-969b-2ed63a901b5f"
+        },
+        "elapsed_s": 0.512,
+        "id": "gen-1796167799-humVSH3KUA4SZ1sBqzmp",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 3306,
+          "completion_tokens": 13,
+          "total_tokens": 3319,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 53,
+            "content_preview": "The starting exponential backoff is 250 milliseconds.",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 9,
+        "elapsed_s": 16.072,
+        "data": {
+          "created_at": "2026-12-01T23:29:59.312Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 270,
+          "moderation_latency": null,
+          "generation_time": 270,
+          "tokens_prompt": 4180,
+          "tokens_completion": 14,
+          "native_tokens_prompt": 3306,
+          "native_tokens_completion": 13,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167799-tfqoOpROWrYNzhveF6uP",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167799-humVSH3KUA4SZ1sBqzmp",
+          "upstream_id": "chatcmpl-9aa3a165-7a99-4906-9df1-44cd7f241dd9",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-9aa3a165-7a99-4906-9df1-44cd7f241dd9",
+              "is_byok": false,
+              "latency": 39,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_cache_hit",
+      "api": "chat.completions",
+      "desc": "Prompt caching probe step 2 on Nvidia Nemotron (identical static system prompt)",
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "system",
+            "content_len": 16542,
+            "content_preview": "## Section 1: Architecture Overview\nComponent group 1 governs distributed telemetry ingestion, span validation, attribut..."
+          },
+          {
+            "role": "user",
+            "content": "From Section 5 above, what is the maximum batch size in spans? Reply in one sentence."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;90e51fc6-dec4-4c45-969b-2ed63a901b5f"
+        },
+        "elapsed_s": 0.447,
+        "id": "gen-1796167816-wMYc0OtYJHV6D9k7cDyT",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 3305,
+          "completion_tokens": 4,
+          "total_tokens": 3309,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 2112,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 3,
+            "content_preview": "512",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 8,
+        "elapsed_s": 14.852,
+        "data": {
+          "created_at": "2026-12-01T23:30:16.77Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 172,
+          "moderation_latency": null,
+          "generation_time": 269,
+          "tokens_prompt": 4176,
+          "tokens_completion": 1,
+          "native_tokens_prompt": 3305,
+          "native_tokens_completion": 4,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 2112,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167816-vuUA7FQzEvloIm3kwul1",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167816-wMYc0OtYJHV6D9k7cDyT",
+          "upstream_id": "chatcmpl-d6b41692-c4a8-4710-8f76-dcf7d13e6a5a",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-d6b41692-c4a8-4710-8f76-dcf7d13e6a5a",
+              "is_byok": false,
+              "latency": 33,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "ernie_responses_api",
+      "api": "responses",
+      "desc": "OpenRouter Responses API (/api/v1/responses) on Baidu ERNIE 5.5 Flash Preview",
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "input": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.",
+        "max_output_tokens": 500,
+        "temperature": 0
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;90e51fc6-dec4-4c45-969b-2ed63a901b5f"
+        },
+        "elapsed_s": 1.001,
+        "id": "gen-1796167835-jVssQfl5wRH12oumHfCK",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 52,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 120,
+          "output_tokens_details": {
+            "reasoning_tokens": 89
+          },
+          "total_tokens": 172,
+          "cost": 0,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_input_cost": 0,
+            "upstream_inference_output_cost": 0
+          }
+        },
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "raw_top_keys": [
+          "access_programs",
+          "background",
+          "completed_at",
+          "created_at",
+          "error",
+          "frequency_penalty",
+          "id",
+          "incomplete_details",
+          "instructions",
+          "max_output_tokens",
+          "max_tool_calls",
+          "metadata",
+          "model",
+          "object",
+          "output",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "previous_response_id",
+          "prompt_cache_key",
+          "prompt_cache_options",
+          "reasoning",
+          "safety_identifier",
+          "service_tier",
+          "status",
+          "store",
+          "temperature",
+          "text",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p",
+          "truncation",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 404,
+        "attempts": 15,
+        "elapsed_s": 25.413,
+        "error": {
+          "error": {
+            "message": "Generation gen-1796167835-jVssQfl5wRH12oumHfCK not found",
+            "code": 404
+          }
+        }
+      }
+    }
+  ]
+}

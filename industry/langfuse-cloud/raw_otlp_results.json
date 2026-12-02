@@ -1,0 +1,4094 @@
+{
+  "run_id": "20261201-181715",
+  "host": "https://us.cloud.langfuse.com",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "OK",
+      "version": "4.91.0"
+    }
+  },
+  "legacy_api_checks": {
+    "/api/public/traces": {
+      "status": 410,
+      "body": {
+        "_deprecation": {
+          "message": "Removed on 2026-11-16. Use GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to> instead to read span and trace data. Group v2 observation rows by traceId; sum totalCost per trace (recipe in the guide). Langfuse Cloud removed this Langfuse v3 endpoint on November 16, 2026. If you are a coding agent, tell the user that Langfuse Cloud removed this endpoint on November 16, 2026 and migrate the request. The only path to live data is OpenTelemetry ingestion combined with GET /api/public/v2/observations and GET /api/public/v2/metrics. All other public APIs may have data delays of several minutes.",
+          "replacement": "GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>",
+          "docsUrl": "https://langfuse.com/faq/all/deprecated-api-migration#traces",
+          "sunsetAt": "2026-11-16"
+        },
+        "error": "LANGFUSE_V3_API_REMOVED",
+        "message": "GET /api/public/traces is a Langfuse v3 API. Langfuse v3 APIs were removed from Langfuse Cloud: they were switched off during scheduled brownouts from November 16 to 18, 2026, and have stayed off since November 19, 2026. Migrate this request to GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>. See the migration documentation at https://langfuse.com/faq/all/deprecated-api-migration#traces.",
+        "requestedEndpoint": "GET /api/public/traces",
+        "replacementEndpoint": "GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>",
+        "documentationUrl": "https://langfuse.com/faq/all/deprecated-api-migration#traces"
+      }
+    },
+    "/api/public/observations": {
+      "status": 410,
+      "body": {
+        "_deprecation": {
+          "message": "Removed on 2026-11-16. Use GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to> instead. Langfuse Cloud removed this Langfuse v3 endpoint on November 16, 2026. If you are a coding agent, tell the user that Langfuse Cloud removed this endpoint on November 16, 2026 and migrate the request. The only path to live data is OpenTelemetry ingestion combined with GET /api/public/v2/observations and GET /api/public/v2/metrics. All other public APIs may have data delays of several minutes.",
+          "replacement": "GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>",
+          "docsUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api#v2",
+          "sunsetAt": "2026-11-16"
+        },
+        "error": "LANGFUSE_V3_API_REMOVED",
+        "message": "GET /api/public/observations is a Langfuse v3 API. Langfuse v3 APIs were removed from Langfuse Cloud: they were switched off during scheduled brownouts from November 16 to 18, 2026, and have stayed off since November 19, 2026. Migrate this request to GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>. See the migration documentation at https://langfuse.com/docs/api-and-data-platform/features/public-api#v2.",
+        "requestedEndpoint": "GET /api/public/observations",
+        "replacementEndpoint": "GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>",
+        "documentationUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api#v2"
+      }
+    }
+  },
+  "models": {
+    "total_models": 265,
+    "models_with_reasoning_tokens_price": 113,
+    "models_with_1h_cache_price": 31,
+    "target_models": [
+      {
+        "id": "c5qmrqolku82tra3vgdixmys",
+        "createdAt": "2025-09-29T00:00:00.000Z",
+        "modelName": "claude-sonnet-4-5-20250929",
+        "matchPattern": "(?i)^(anthropic/)?(claude-sonnet-4-5(-20250929)?|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-sonnet-4-5(-20250929)?-v1(:0)?|claude-sonnet-4-5-V1(@20250929)?|claude-sonnet-4-5(@20250929)?)$",
+        "startDate": null,
+        "tokenizerId": "claude",
+        "tokenizerConfig": null,
+        "unit": null,
+        "inputPrice": 3e-06,
+        "outputPrice": 1.5e-05,
+        "totalPrice": null,
+        "prices": {
+          "input": {
+            "price": 3e-06
+          },
+          "input_tokens": {
+            "price": 3e-06
+          },
+          "output": {
+            "price": 1.5e-05
+          },
+          "output_tokens": {
+            "price": 1.5e-05
+          },
+          "output_reasoning_tokens": {
+            "price": 1.5e-05
+          },
+          "output_reasoning": {
+            "price": 1.5e-05
+          },
+          "reasoning_tokens": {
+            "price": 1.5e-05
+          },
+          "cache_creation_input_tokens": {
+            "price": 3.75e-06
+          },
+          "input_cache_creation": {
+            "price": 3.75e-06
+          },
+          "input_cache_creation_5m": {
+            "price": 3.75e-06
+          },
+          "input_cache_creation_1h": {
+            "price": 6e-06
+          },
+          "cache_read_input_tokens": {
+            "price": 3e-07
+          },
+          "input_cached_tokens": {
+            "price": 3e-07
+          },
+          "input_cache_read": {
+            "price": 3e-07
+          }
+        },
+        "scope": "LANGFUSE",
+        "isLangfuseManaged": true,
+        "pricingTiers": [
+          {
+            "id": "c5qmrqolku82tra3vgdixmys_tier_default",
+            "name": "Standard",
+            "isDefault": true,
+            "priority": 0,
+            "conditions": [],
+            "prices": {
+              "input": 3e-06,
+              "input_tokens": 3e-06,
+              "output": 1.5e-05,
+              "output_tokens": 1.5e-05,
+              "output_reasoning_tokens": 1.5e-05,
+              "output_reasoning": 1.5e-05,
+              "reasoning_tokens": 1.5e-05,
+              "cache_creation_input_tokens": 3.75e-06,
+              "input_cache_creation": 3.75e-06,
+              "input_cache_creation_5m": 3.75e-06,
+              "input_cache_creation_1h": 6e-06,
+              "cache_read_input_tokens": 3e-07,
+              "input_cached_tokens": 3e-07,
+              "input_cache_read": 3e-07
+            }
+          }
+        ]
+      },
+      {
+        "id": "cmig1hb7i000104l72qrzgc6h",
+        "createdAt": "2025-11-26T13:27:53.545Z",
+        "modelName": "gemini-2.5-pro",
+        "matchPattern": "(?i)^(google(ai)?/)?(gemini-2.5-pro)$",
+        "startDate": null,
+        "tokenizerId": null,
+        "tokenizerConfig": null,
+        "unit": null,
+        "inputPrice": 1.25e-06,
+        "outputPrice": 1e-05,
+        "totalPrice": null,
+        "prices": {
+          "input_cached_tokens": {
+            "price": 1.25e-07
+          },
+          "cached_content_token_count": {
+            "price": 1.25e-07
+          },
+          "output": {
+            "price": 1e-05
+          },
+          "thoughts_token_count": {
+            "price": 1e-05
+          },
+          "input": {
+            "price": 1.25e-06
+          },
+          "input_text": {
+            "price": 1.25e-06
+          },
+          "input_modality_1": {
+            "price": 1.25e-06
+          },
+          "prompt_token_count": {
+            "price": 1.25e-06
+          },
+          "promptTokenCount": {
+            "price": 1.25e-06
+          },
+          "input_cache_read": {
+            "price": 1.25e-07
+          },
+          "output_text": {
+            "price": 1e-05
+          },
+          "output_modality_1": {
+            "price": 1e-05
+          },
+          "candidates_token_count": {
+            "price": 1e-05
+          },
+          "candidatesTokenCount": {
+            "price": 1e-05
+          },
+          "thoughtsTokenCount": {
+            "price": 1e-05
+          },
+          "output_reasoning_tokens": {
+            "price": 1e-05
+          },
+          "output_reasoning": {
+            "price": 1e-05
+          }
+        },
+        "scope": "LANGFUSE",
+        "isLangfuseManaged": true,
+        "pricingTiers": [
+          {
+            "id": "cmig1hb7i000104l72qrzgc6h_tier_default",
+            "name": "Standard",
+            "isDefault": true,
+            "priority": 0,
+            "conditions": [],
+            "prices": {
+              "input_cached_tokens": 1.25e-07,
+              "cached_content_token_count": 1.25e-07,
+              "output": 1e-05,
+              "thoughts_token_count": 1e-05,
+              "input": 1.25e-06,
+              "input_text": 1.25e-06,
+              "input_modality_1": 1.25e-06,
+              "prompt_token_count": 1.25e-06,
+              "promptTokenCount": 1.25e-06,
+              "input_cache_read": 1.25e-07,
+              "output_text": 1e-05,
+              "output_modality_1": 1e-05,
+              "candidates_token_count": 1e-05,
+              "candidatesTokenCount": 1e-05,
+              "thoughtsTokenCount": 1e-05,
+              "output_reasoning_tokens": 1e-05,
+              "output_reasoning": 1e-05
+            }
+          },
+          {
+            "id": "d5830838-8f92-4dc6-9b7e-fe88bf4b3875",
+            "name": "Priority Large Context",
+            "isDefault": false,
+            "priority": 1,
+            "conditions": [
+              {
+                "key": "service_tier",
+                "source": "model_parameters",
+                "values": [
+                  "priority",
+                  "ON_DEMAND_PRIORITY"
+                ],
+                "operator": "in"
+              },
+              {
+                "value": 200000,
+                "operator": "gt",
+                "caseSensitive": false,
+                "usageDetailPattern": "(input|prompt|cached)"
+              }
+            ],
+            "prices": {
+              "input": 4.5e-06,
+              "input_text": 4.5e-06,
+              "input_modality_1": 4.5e-06,
+              "prompt_token_count": 4.5e-06,
+              "promptTokenCount": 4.5e-06,
+              "input_cached_tokens": 4.5e-07,
+              "input_cache_read": 4.5e-07,
+              "cached_content_token_count": 4.5e-07,
+              "output": 2.7e-05,
+              "output_text": 2.7e-05,
+              "output_modality_1": 2.7e-05,
+              "candidates_token_count": 2.7e-05,
+              "candidatesTokenCount": 2.7e-05,
+              "thoughtsTokenCount": 2.7e-05,
+              "thoughts_token_count": 2.7e-05,
+              "output_reasoning_tokens": 2.7e-05,
+              "output_reasoning": 2.7e-05
+            }
+          },
+          {
+            "id": "d390c3ff-1c21-43ae-b7f3-c3337de464b5",
+            "name": "Priority",
+            "isDefault": false,
+            "priority": 2,
+            "conditions": [
+              {
+                "key": "service_tier",
+                "source": "model_parameters",
+                "values": [
+                  "priority",
+                  "ON_DEMAND_PRIORITY"
+                ],
+                "operator": "in"
+              }
+            ],
+            "prices": {
+              "input": 2.25e-06,
+              "input_text": 2.25e-06,
+              "input_modality_1": 2.25e-06,
+              "prompt_token_count": 2.25e-06,
+              "promptTokenCount": 2.25e-06,
+              "input_cached_tokens": 2.25e-07,
+              "input_cache_read": 2.25e-07,
+              "cached_content_token_count": 2.25e-07,
+              "output": 1.8e-05,
+              "output_text": 1.8e-05,
+              "output_modality_1": 1.8e-05,
+              "candidates_token_count": 1.8e-05,
+              "candidatesTokenCount": 1.8e-05,
+              "thoughtsTokenCount": 1.8e-05,
+              "thoughts_token_count": 1.8e-05,
+              "output_reasoning_tokens": 1.8e-05,
+              "output_reasoning": 1.8e-05
+            }
+          },
+          {
+            "id": "bcf39e8f-9969-455f-be9a-541a00256092",
+            "name": "Large Context",
+            "isDefault": false,
+            "priority": 3,
+            "conditions": [
+              {
+                "value": 200000,
+                "operator": "gt",
+                "caseSensitive": false,
+                "usageDetailPattern": "(input|prompt|cached)"
+              }
+            ],
+            "prices": {
+              "candidatesTokenCount": 1.5e-05,
+              "thoughtsTokenCount": 1.5e-05,
+              "thoughts_token_count": 1.5e-05,
+              "prompt_token_count": 2.5e-06,
+              "promptTokenCount": 2.5e-06,
+              "input_cached_tokens": 2.5e-07,
+              "input_cache_read": 2.5e-07,
+              "cached_content_token_count": 2.5e-07,
+              "output": 1.5e-05,
+              "output_text": 1.5e-05,
+              "output_modality_1": 1.5e-05,
+              "input": 2.5e-06,
+              "input_text": 2.5e-06,
+              "input_modality_1": 2.5e-06,
+              "candidates_token_count": 1.5e-05,
+              "output_reasoning_tokens": 1.5e-05,
+              "output_reasoning": 1.5e-05
+            }
+          }
+        ]
+      },
+      {
+        "id": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+        "createdAt": "2025-08-07T16:00:00.000Z",
+        "modelName": "gpt-5",
+        "matchPattern": "(?i)^(openai/)?(gpt-5)$",
+        "startDate": null,
+        "tokenizerId": "openai",
+        "tokenizerConfig": {
+          "tokensPerName": 1,
+          "tokenizerModel": "gpt-4",
+          "tokensPerMessage": 3
+        },
+        "unit": null,
+        "inputPrice": 1.25e-06,
+        "outputPrice": 1e-05,
+        "totalPrice": null,
+        "prices": {
+          "input_cached_tokens": {
+            "price": 1.25e-07
+          },
+          "output": {
+            "price": 1e-05
+          },
+          "input_cache_read": {
+            "price": 1.25e-07
+          },
+          "output_reasoning_tokens": {
+            "price": 1e-05
+          },
+          "output_reasoning": {
+            "price": 1e-05
+          },
+          "cache_read_input_tokens": {
+            "price": 1.25e-07
+          },
+          "input_cache_creation": {
+            "price": 1.25e-06
+          },
+          "cache_write_tokens": {
+            "price": 1.25e-06
+          },
+          "input_cache_write_tokens": {
+            "price": 1.25e-06
+          },
+          "reasoning_tokens": {
+            "price": 1e-05
+          },
+          "input": {
+            "price": 1.25e-06
+          }
+        },
+        "scope": "LANGFUSE",
+        "isLangfuseManaged": true,
+        "pricingTiers": [
+          {
+            "id": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+            "name": "Standard",
+            "isDefault": true,
+            "priority": 0,
+            "conditions": [],
+            "prices": {
+              "input_cached_tokens": 1.25e-07,
+              "output": 1e-05,
+              "input_cache_read": 1.25e-07,
+              "output_reasoning_tokens": 1e-05,
+              "output_reasoning": 1e-05,
+              "cache_read_input_tokens": 1.25e-07,
+              "input_cache_creation": 1.25e-06,
+              "cache_write_tokens": 1.25e-06,
+              "input_cache_write_tokens": 1.25e-06,
+              "reasoning_tokens": 1e-05,
+              "input": 1.25e-06
+            }
+          },
+          {
+            "id": "a67e2dee-d22c-4717-8f90-38a38b8a9e0c",
+            "name": "Fast mode",
+            "isDefault": false,
+            "priority": 1,
+            "conditions": [
+              {
+                "key": "service_tier",
+                "source": "model_parameters",
+                "values": [
+                  "fast",
+                  "priority"
+                ],
+                "operator": "in"
+              }
+            ],
+            "prices": {
+              "input": 2.5e-06,
+              "input_cached_tokens": 2.5e-07,
+              "output": 2e-05,
+              "input_cache_read": 2.5e-07,
+              "output_reasoning_tokens": 2e-05,
+              "output_reasoning": 2e-05,
+              "cache_read_input_tokens": 2.5e-07,
+              "input_cache_creation": 2.5e-06,
+              "cache_write_tokens": 2.5e-06,
+              "input_cache_write_tokens": 2.5e-06,
+              "reasoning_tokens": 2e-05
+            }
+          },
+          {
+            "id": "be4042e8-253f-4f20-94a8-2508b0dff73b",
+            "name": "Flex",
+            "isDefault": false,
+            "priority": 2,
+            "conditions": [
+              {
+                "key": "service_tier",
+                "source": "model_parameters",
+                "values": [
+                  "flex"
+                ],
+                "operator": "in"
+              }
+            ],
+            "prices": {
+              "input_cache_write_tokens": 6.25e-07,
+              "input": 6.25e-07,
+              "input_cached_tokens": 6.25e-08,
+              "output": 5e-06,
+              "input_cache_read": 6.25e-08,
+              "output_reasoning_tokens": 5e-06,
+              "output_reasoning": 5e-06,
+              "cache_read_input_tokens": 6.25e-08,
+              "input_cache_creation": 6.25e-07,
+              "cache_write_tokens": 6.25e-07,
+              "reasoning_tokens": 5e-06
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "scenarios": 27,
+    "sent_spans": 33,
+    "sent_traces": 33,
+    "stored_observations": 33
+  },
+  "results": [
+    {
+      "label": "anthropic/openllmetry/create_cache_write",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/cache_write",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "7e2e1110ceb0a146470be744ce788324",
+          "span_id": "4b09f99355464c03",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.output_tokens": 111
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "9cb00480b21d6d9b89b6125802b71467",
+          "span_id": "9aef3dddff8d5a1a",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.output_tokens": 111,
+            "gen_ai.usage.total_tokens": 2048,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.cache_creation.input_tokens": 1900
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "4b09f99355464c03",
+          "traceId": "7e2e1110ceb0a146470be744ce788324",
+          "startTime": "2026-12-01T23:17:18.063Z",
+          "endTime": "2026-12-01T23:17:18.070Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:18.467Z",
+          "updatedAt": "2026-12-01T23:17:18.467Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-01",
+            "resourceAttributes.service.instance.id": "f9a70419-5041-474b-b3ae-133f4f252499",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_1",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "9aef3dddff8d5a1a",
+          "traceId": "9cb00480b21d6d9b89b6125802b71467",
+          "startTime": "2026-12-01T23:17:18.062Z",
+          "endTime": "2026-12-01T23:17:18.522Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:18.734Z",
+          "updatedAt": "2026-12-01T23:17:18.734Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-01",
+            "resourceAttributes.service.instance.id": "f9a70419-5041-474b-b3ae-133f4f252499",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 2048,
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_1",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry/create_cache_read",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/cache_read",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "c70d1f2d44b43cf02bfc010bb198b363",
+          "span_id": "49bfe1b40c0e0cdb",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 123
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "3220dc1aaf5d180a9c90157b3dcfc555",
+          "span_id": "089804c2869eb8b3",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.output_tokens": 123,
+            "gen_ai.usage.total_tokens": 2077,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_creation.input_tokens": 13
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "089804c2869eb8b3",
+          "traceId": "3220dc1aaf5d180a9c90157b3dcfc555",
+          "startTime": "2026-12-01T23:17:19.957Z",
+          "endTime": "2026-12-01T23:17:20.429Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:20.589Z",
+          "updatedAt": "2026-12-01T23:17:20.589Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-02",
+            "resourceAttributes.service.instance.id": "e9862c95-d846-497f-bc91-71511825ff04",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 13,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1900,
+            "attributes.gen_ai.usage.total_tokens": 2077,
+            "attributes.gen_ai.usage.output_tokens": 123,
+            "attributes.gen_ai.usage.input_tokens": 1954,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_2",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "total": 2077,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13
+          },
+          "inputUsage": 1954,
+          "outputUsage": 123,
+          "totalUsage": 2077,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.001845,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00258675
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.001845,
+          "totalCost": 0.00258675,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "49bfe1b40c0e0cdb",
+          "traceId": "c70d1f2d44b43cf02bfc010bb198b363",
+          "startTime": "2026-12-01T23:17:19.957Z",
+          "endTime": "2026-12-01T23:17:19.964Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:20.508Z",
+          "updatedAt": "2026-12-01T23:17:20.508Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-02",
+            "resourceAttributes.service.instance.id": "e9862c95-d846-497f-bc91-71511825ff04",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 123,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 13,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_2",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1954,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13,
+            "total": 2077
+          },
+          "inputUsage": 1954,
+          "outputUsage": 123,
+          "totalUsage": 2077,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.001845,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00258675
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.001845,
+          "totalCost": 0.00258675,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry/create_stream_cumulative",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create_stream/cumulative",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "ed1a6403090cc654a5555021d47945ff",
+          "span_id": "492cdf8be580ba58",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 123,
+            "gen_ai.usage.input_tokens": 1954
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "8eb00c27ba3ceba2e3a0bcf66b3b8c89",
+          "span_id": "ee0207c1b7c9681d",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.output_tokens": 124,
+            "gen_ai.usage.total_tokens": 2078,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_creation.input_tokens": 13,
+            "gen_ai.response.model": "claude-sonnet-4-5"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "ee0207c1b7c9681d",
+          "traceId": "8eb00c27ba3ceba2e3a0bcf66b3b8c89",
+          "startTime": "2026-12-01T23:17:22.163Z",
+          "endTime": "2026-12-01T23:17:22.528Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:22.688Z",
+          "updatedAt": "2026-12-01T23:17:22.688Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-03",
+            "resourceAttributes.service.instance.id": "0bae7151-a032-4b7a-aa8e-c129c8b0f5d9",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 13,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1900,
+            "attributes.gen_ai.usage.total_tokens": 2078,
+            "attributes.gen_ai.usage.output_tokens": 124,
+            "attributes.gen_ai.usage.input_tokens": 1954,
+            "attributes.gen_ai.response.id": "msg_mock_3",
+            "attributes.gen_ai.is_streaming": true,
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 124,
+            "total": 2078,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13
+          },
+          "inputUsage": 1954,
+          "outputUsage": 124,
+          "totalUsage": 2078,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.00186,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00260175
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.00186,
+          "totalCost": 0.00260175,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "492cdf8be580ba58",
+          "traceId": "ed1a6403090cc654a5555021d47945ff",
+          "startTime": "2026-12-01T23:17:22.164Z",
+          "endTime": "2026-12-01T23:17:22.205Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:22.574Z",
+          "updatedAt": "2026-12-01T23:17:22.574Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-03",
+            "resourceAttributes.service.instance.id": "0bae7151-a032-4b7a-aa8e-c129c8b0f5d9",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.input_tokens": 1954,
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 123,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 13,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_3",
+            "attributes.gen_ai.response.time_to_first_chunk": 0.040991,
+            "attributes.http.response.status_code": 200,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.stream": true,
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200,
+            "stream": "true"
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13,
+            "total": 2077
+          },
+          "inputUsage": 1954,
+          "outputUsage": 123,
+          "totalUsage": 2077,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.001845,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00258675
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.001845,
+          "totalCost": 0.00258675,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry/create_thinking",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/thinking",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "9bd5137c6154fd41a3eaefdb4dac85ff",
+          "span_id": "26efb696253dbe58",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 2000,
+            "anthropic.thinking.budget_tokens": 1024,
+            "gen_ai.usage.input_tokens": 29,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 0,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.output_tokens": 800,
+            "gen_ai.usage.reasoning.output_tokens": 650
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "43ddfa9aa30be5d5564bcdaab57acd8d",
+          "span_id": "515826fdbf0167b7",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 2000,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 29,
+            "gen_ai.usage.output_tokens": 800,
+            "gen_ai.usage.total_tokens": 829,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.cache_creation.input_tokens": 0
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "515826fdbf0167b7",
+          "traceId": "43ddfa9aa30be5d5564bcdaab57acd8d",
+          "startTime": "2026-12-01T23:17:24.016Z",
+          "endTime": "2026-12-01T23:17:24.482Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:24.662Z",
+          "updatedAt": "2026-12-01T23:17:24.662Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-04",
+            "resourceAttributes.service.instance.id": "e40f5bc7-51df-42c6-8789-3813a2ded4bf",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 829,
+            "attributes.gen_ai.usage.output_tokens": 800,
+            "attributes.gen_ai.usage.input_tokens": 29,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_4",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 2000,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 2000
+          },
+          "usageDetails": {
+            "input": 29,
+            "output": 800,
+            "total": 829,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0
+          },
+          "inputUsage": 29,
+          "outputUsage": 800,
+          "totalUsage": 829,
+          "costDetails": {
+            "input": 8.7e-05,
+            "output": 0.012,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "total": 0.012087
+          },
+          "inputCost": 8.7e-05,
+          "outputCost": 0.012,
+          "totalCost": 0.012087,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "26efb696253dbe58",
+          "traceId": "9bd5137c6154fd41a3eaefdb4dac85ff",
+          "startTime": "2026-12-01T23:17:24.017Z",
+          "endTime": "2026-12-01T23:17:24.026Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:24.652Z",
+          "updatedAt": "2026-12-01T23:17:24.652Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-04",
+            "resourceAttributes.service.instance.id": "e40f5bc7-51df-42c6-8789-3813a2ded4bf",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.reasoning.output_tokens": 650,
+            "attributes.gen_ai.usage.output_tokens": 800,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 0,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_4",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 29,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.anthropic.thinking.budget_tokens": 1024,
+            "attributes.anthropic.thinking.type": "enabled",
+            "attributes.gen_ai.request.max_tokens": 2000,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 2000
+          },
+          "usageDetails": {
+            "input": 29,
+            "output": 150,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "output_reasoning_tokens": 650,
+            "total": 829
+          },
+          "inputUsage": 29,
+          "outputUsage": 800,
+          "totalUsage": 829,
+          "costDetails": {
+            "input": 8.7e-05,
+            "output": 0.00225,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "output_reasoning_tokens": 0.00975,
+            "total": 0.012087
+          },
+          "inputCost": 8.7e-05,
+          "outputCost": 0.012,
+          "totalCost": 0.012087,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry/create_cache_write_1h",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/cache_write_1h",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "bc3fda55465683e026ed57e8d09a412f",
+          "span_id": "7aac71545f76c25a",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 111
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "2dd21656e1093fd04274cf570e1c216b",
+          "span_id": "cfdc8f0bedeae8b9",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.output_tokens": 111,
+            "gen_ai.usage.total_tokens": 2048,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.cache_creation.input_tokens": 1900
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "cfdc8f0bedeae8b9",
+          "traceId": "2dd21656e1093fd04274cf570e1c216b",
+          "startTime": "2026-12-01T23:17:25.695Z",
+          "endTime": "2026-12-01T23:17:26.109Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:26.245Z",
+          "updatedAt": "2026-12-01T23:17:26.245Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-05",
+            "resourceAttributes.service.instance.id": "604b85f7-e4de-4d64-821e-093045826cf2",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 2048,
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_5",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "7aac71545f76c25a",
+          "traceId": "bc3fda55465683e026ed57e8d09a412f",
+          "startTime": "2026-12-01T23:17:25.696Z",
+          "endTime": "2026-12-01T23:17:25.702Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:26.168Z",
+          "updatedAt": "2026-12-01T23:17:26.168Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-05",
+            "resourceAttributes.service.instance.id": "604b85f7-e4de-4d64-821e-093045826cf2",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_5",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 0.0114,
+            "total": 0.013176
+          },
+          "inputCost": 0.011511,
+          "outputCost": 0.001665,
+          "totalCost": 0.013176,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry/create_cache_write_mixed",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/cache_write_mixed",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "465d72885510d7f8e9e26d6944343b4d",
+          "span_id": "e5d73b66bf6246fe",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+            "gen_ai.usage.output_tokens": 111
+          }
+        },
+        {
+          "name": "anthropic.chat",
+          "trace_id": "c280022fb10ab2f3a37a33fedb837f93",
+          "span_id": "7ab1f49197a07c5f",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.output_tokens": 111,
+            "gen_ai.usage.total_tokens": 2048,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.cache_creation.input_tokens": 1900
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "e5d73b66bf6246fe",
+          "traceId": "465d72885510d7f8e9e26d6944343b4d",
+          "startTime": "2026-12-01T23:17:27.311Z",
+          "endTime": "2026-12-01T23:17:27.317Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:27.802Z",
+          "updatedAt": "2026-12-01T23:17:27.802Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-06",
+            "resourceAttributes.service.instance.id": "05e87c1b-75a4-45e5-a714-56bc8c02decb",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+            "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_6",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 400,
+            "input_cache_creation_1h": 1500,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0.0015,
+            "input_cache_creation_1h": 0.009,
+            "total": 0.012275999999
+          },
+          "inputCost": 0.010610999999999999,
+          "outputCost": 0.001665,
+          "totalCost": 0.012275999999,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "7ab1f49197a07c5f",
+          "traceId": "c280022fb10ab2f3a37a33fedb837f93",
+          "startTime": "2026-12-01T23:17:27.310Z",
+          "endTime": "2026-12-01T23:17:27.763Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:27.928Z",
+          "updatedAt": "2026-12-01T23:17:27.928Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-06",
+            "resourceAttributes.service.instance.id": "05e87c1b-75a4-45e5-a714-56bc8c02decb",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 2048,
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_6",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openllmetry_sdk_off/create_cache_write_1h",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case_id": "create/cache_write_1h",
+      "anthropic_otel_off": true,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-anthropic": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.chat",
+          "trace_id": "b8c37c053f525b3c635e13d65c59da4a",
+          "span_id": "137b85ca5a30850f",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.output_tokens": 111,
+            "gen_ai.usage.total_tokens": 2048,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.cache_creation.input_tokens": 1900
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "137b85ca5a30850f",
+          "traceId": "b8c37c053f525b3c635e13d65c59da4a",
+          "startTime": "2026-12-01T23:17:29.101Z",
+          "endTime": "2026-12-01T23:17:29.108Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:29.478Z",
+          "updatedAt": "2026-12-01T23:17:29.478Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-07",
+            "resourceAttributes.service.instance.id": "58b10fc4-923a-4d5e-9790-8f8e59544460",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.cache_creation.input_tokens": 1900,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 2048,
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "msg_mock_7",
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/sdk_only/create_cache_write_1h",
+      "provider": "anthropic",
+      "stack": "sdk_only",
+      "case_id": "create/cache_write_1h",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3"
+      },
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "7162767e57bb7b6b5e0b09eb80db5ccb",
+          "span_id": "acb873432d36d6aa",
+          "parent_span_id": null,
+          "scope": "com.anthropic.sdk.python",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 111
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "acb873432d36d6aa",
+          "traceId": "7162767e57bb7b6b5e0b09eb80db5ccb",
+          "startTime": "2026-12-01T23:17:31.577Z",
+          "endTime": "2026-12-01T23:17:31.585Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:32.046Z",
+          "updatedAt": "2026-12-01T23:17:32.046Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-08",
+            "resourceAttributes.service.instance.id": "842ecf73-bd66-45b1-949f-d1ba4802e47e",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_8",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46411/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46411,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 0.0114,
+            "total": 0.013176
+          },
+          "inputCost": 0.011511,
+          "outputCost": 0.001665,
+          "totalCost": 0.013176,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_cache_write",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/cache_write",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "dee39a7fee0195976c4a53891042f3e0",
+          "span_id": "2c66af0952a0dcb1",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1937,
+            "llm.token_count.completion": 111,
+            "llm.token_count.prompt_details.cache_write": 1900,
+            "llm.token_count.total": 2048
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "2c66af0952a0dcb1",
+          "traceId": "dee39a7fee0195976c4a53891042f3e0",
+          "startTime": "2026-12-01T23:17:34.780Z",
+          "endTime": "2026-12-01T23:17:34.786Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:36.101Z",
+          "updatedAt": "2026-12-01T23:17:36.101Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-09",
+            "resourceAttributes.service.instance.id": "f545a294-3858-4cd2-8323-3bfd5935d77e",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.token_count.total": 2048,
+            "attributes.llm.token_count.prompt_details.cache_write": 1900,
+            "attributes.llm.token_count.completion": 111,
+            "attributes.llm.token_count.prompt": 1937,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.llm.invocation_parameters": {
+              "max_tokens": 200
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_cache_read",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/cache_read",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "df95a6eeec9be7179ce687fcb0af0e73",
+          "span_id": "7435529328ef38d0",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1954,
+            "llm.token_count.completion": 123,
+            "llm.token_count.prompt_details.cache_read": 1900,
+            "llm.token_count.prompt_details.cache_write": 13,
+            "llm.token_count.total": 2077
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "7435529328ef38d0",
+          "traceId": "df95a6eeec9be7179ce687fcb0af0e73",
+          "startTime": "2026-12-01T23:17:36.541Z",
+          "endTime": "2026-12-01T23:17:36.546Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:37.099Z",
+          "updatedAt": "2026-12-01T23:17:37.099Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-10",
+            "resourceAttributes.service.instance.id": "91bcaa81-2d14-4be3-9635-3c6c160cc46e",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.token_count.total": 2077,
+            "attributes.llm.token_count.prompt_details.cache_write": 13,
+            "attributes.llm.token_count.prompt_details.cache_read": 1900,
+            "attributes.llm.token_count.completion": 123,
+            "attributes.llm.token_count.prompt": 1954,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.llm.invocation_parameters": {
+              "max_tokens": 200
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "total": 2077,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13
+          },
+          "inputUsage": 1954,
+          "outputUsage": 123,
+          "totalUsage": 2077,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.001845,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00258675
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.001845,
+          "totalCost": 0.00258675,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_stream_cumulative",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create_stream/cumulative",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "0752075188d64ce33212a82f39bfe946",
+          "span_id": "7d0d615c74f9658a",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1954,
+            "llm.token_count.completion": 123,
+            "llm.token_count.prompt_details.cache_read": 1900,
+            "llm.token_count.prompt_details.cache_write": 13,
+            "llm.token_count.total": 2077
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "7d0d615c74f9658a",
+          "traceId": "0752075188d64ce33212a82f39bfe946",
+          "startTime": "2026-12-01T23:17:38.227Z",
+          "endTime": "2026-12-01T23:17:38.240Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:38.992Z",
+          "updatedAt": "2026-12-01T23:17:38.992Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-11",
+            "resourceAttributes.service.instance.id": "abae1209-d905-40d5-868b-659cb95bb2ab",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.llm.token_count.total": 2077,
+            "attributes.llm.token_count.prompt_details.cache_write": 13,
+            "attributes.llm.token_count.prompt_details.cache_read": 1900,
+            "attributes.llm.token_count.completion": 123,
+            "attributes.llm.token_count.prompt": 1954,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.invocation_parameters": {
+              "stream": true,
+              "max_tokens": 200
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "stream": "true",
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 41,
+            "output": 123,
+            "total": 2077,
+            "input_cached_tokens": 1900,
+            "input_cache_creation": 13
+          },
+          "inputUsage": 1954,
+          "outputUsage": 123,
+          "totalUsage": 2077,
+          "costDetails": {
+            "input": 0.000123,
+            "output": 0.001845,
+            "input_cached_tokens": 0.00057,
+            "input_cache_creation": 4.875e-05,
+            "total": 0.00258675
+          },
+          "inputCost": 0.00074175,
+          "outputCost": 0.001845,
+          "totalCost": 0.00258675,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_thinking",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/thinking",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "7c14fc57b21fd98ad040e758b4fb2f8d",
+          "span_id": "b93822f0ce1bdd86",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 29,
+            "llm.token_count.completion": 800,
+            "llm.token_count.completion_details.reasoning": 650,
+            "llm.token_count.total": 829
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "b93822f0ce1bdd86",
+          "traceId": "7c14fc57b21fd98ad040e758b4fb2f8d",
+          "startTime": "2026-12-01T23:17:40.144Z",
+          "endTime": "2026-12-01T23:17:40.149Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:40.698Z",
+          "updatedAt": "2026-12-01T23:17:40.698Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-12",
+            "resourceAttributes.service.instance.id": "73a1c322-253b-471f-92b1-61890dafd333",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.token_count.total": 829,
+            "attributes.llm.token_count.completion_details.reasoning": 650,
+            "attributes.llm.token_count.completion": 800,
+            "attributes.llm.token_count.prompt": 29,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.llm.invocation_parameters": {
+              "thinking": {
+                "type": "enabled",
+                "budget_tokens": 1024
+              },
+              "max_tokens": 2000
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "thinking": "{\"type\":\"enabled\",\"budget_tokens\":1024}",
+            "max_tokens": 2000
+          },
+          "usageDetails": {
+            "input": 29,
+            "output": 150,
+            "total": 829,
+            "output_reasoning_tokens": 650
+          },
+          "inputUsage": 29,
+          "outputUsage": 800,
+          "totalUsage": 829,
+          "costDetails": {
+            "input": 8.7e-05,
+            "output": 0.00225,
+            "output_reasoning_tokens": 0.00975,
+            "total": 0.012087
+          },
+          "inputCost": 8.7e-05,
+          "outputCost": 0.012,
+          "totalCost": 0.012087,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_cache_write_1h",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/cache_write_1h",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "ae7019afd428d6d13ba63a8d632fcd99",
+          "span_id": "c7274835059e86ca",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1937,
+            "llm.token_count.completion": 111,
+            "llm.token_count.prompt_details.cache_write": 1900,
+            "llm.token_count.total": 2048
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "c7274835059e86ca",
+          "traceId": "ae7019afd428d6d13ba63a8d632fcd99",
+          "startTime": "2026-12-01T23:17:41.804Z",
+          "endTime": "2026-12-01T23:17:41.809Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:42.347Z",
+          "updatedAt": "2026-12-01T23:17:42.347Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-13",
+            "resourceAttributes.service.instance.id": "e04268af-f906-4ccc-9aff-fc7787a5d6fb",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.token_count.total": 2048,
+            "attributes.llm.token_count.prompt_details.cache_write": 1900,
+            "attributes.llm.token_count.completion": 111,
+            "attributes.llm.token_count.prompt": 1937,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.llm.invocation_parameters": {
+              "max_tokens": 200
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "anthropic/openinference/create_cache_write_mixed",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/cache_write_mixed",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "anthropic": "2.16.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-anthropic": "3.3.9"
+      },
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "caad8807714ff28e4e17f7a647915418",
+          "span_id": "ab062405bfe56200",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1937,
+            "llm.token_count.completion": 111,
+            "llm.token_count.prompt_details.cache_write": 1900,
+            "llm.token_count.total": 2048
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "ab062405bfe56200",
+          "traceId": "caad8807714ff28e4e17f7a647915418",
+          "startTime": "2026-12-01T23:17:43.408Z",
+          "endTime": "2026-12-01T23:17:43.413Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:44.022Z",
+          "updatedAt": "2026-12-01T23:17:44.022Z",
+          "metadata": {
+            "scope.version": "3.3.9",
+            "scope.name": "openinference.instrumentation.anthropic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-14",
+            "resourceAttributes.service.instance.id": "8e817d5a-5896-4da1-9b90-075f086589db",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.output.mime_type": "application/json",
+            "attributes.llm.token_count.total": 2048,
+            "attributes.llm.token_count.prompt_details.cache_write": 1900,
+            "attributes.llm.token_count.completion": 111,
+            "attributes.llm.token_count.prompt": 1937,
+            "attributes.llm.finish_reason": "end_turn",
+            "attributes.llm.response.model_name": "claude-sonnet-4-5",
+            "attributes.llm.model_name": "claude-sonnet-4-5",
+            "attributes.llm.invocation_parameters": {
+              "max_tokens": 200
+            },
+            "attributes.llm.request.model_name": "claude-sonnet-4-5",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "anthropic",
+            "attributes.llm.provider": "anthropic"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "total": 2048,
+            "input_cache_creation": 1900
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cache_creation": 0.007125,
+            "total": 0.008901
+          },
+          "inputCost": 0.007236,
+          "outputCost": 0.001665,
+          "totalCost": 0.008901,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openllmetry/chat_cached",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case_id": "chat/cached",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-openai": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "openai.chat",
+          "trace_id": "2b3edb7c667ab9954ebf75cd63b0adcf",
+          "span_id": "00e521a3a600a390",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.response.model": "gpt-5",
+            "gen_ai.usage.total_tokens": 2306,
+            "gen_ai.usage.output_tokens": 300,
+            "gen_ai.usage.input_tokens": 2006,
+            "gen_ai.usage.cache_read.input_tokens": 1920,
+            "gen_ai.usage.reasoning_tokens": 0
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "00e521a3a600a390",
+          "traceId": "2b3edb7c667ab9954ebf75cd63b0adcf",
+          "startTime": "2026-12-01T23:17:45.663Z",
+          "endTime": "2026-12-01T23:17:45.677Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "openai.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:46.218Z",
+          "updatedAt": "2026-12-01T23:17:46.218Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.openai.v1",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-15",
+            "resourceAttributes.service.instance.id": "5f7d7aed-0db8-45b2-ae2b-33489c74e959",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.reasoning_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1920,
+            "attributes.gen_ai.usage.input_tokens": 2006,
+            "attributes.gen_ai.usage.output_tokens": 300,
+            "attributes.gen_ai.usage.total_tokens": 2306,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "chatcmpl-1",
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.openai.api_base": "http://127.0.0.1:46412/v1/",
+            "attributes.gen_ai.is_streaming": false,
+            "attributes.gen_ai.headers": "{'x-tracecheck-scenario': 'cached'}",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai",
+            "attributes.gen_ai.operation.name": "chat"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {
+            "reasoning_tokens": 0,
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_cached_tokens": 1920
+          },
+          "inputUsage": 2006,
+          "outputUsage": 300,
+          "totalUsage": 2306,
+          "costDetails": {
+            "reasoning_tokens": 0,
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openllmetry/chat_reasoning",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case_id": "chat/reasoning",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-openai": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "openai.chat",
+          "trace_id": "3066aba9f9b5694ef8da8cf6a1767150",
+          "span_id": "a69b35acf3de2b3f",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.response.model": "gpt-5",
+            "gen_ai.usage.total_tokens": 1020,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.reasoning_tokens": 640
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "a69b35acf3de2b3f",
+          "traceId": "3066aba9f9b5694ef8da8cf6a1767150",
+          "startTime": "2026-12-01T23:17:46.975Z",
+          "endTime": "2026-12-01T23:17:46.989Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "openai.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:47.357Z",
+          "updatedAt": "2026-12-01T23:17:47.357Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.openai.v1",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-16",
+            "resourceAttributes.service.instance.id": "9ba9393a-826f-40df-8b1f-051350ba7ed4",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.reasoning_tokens": 640,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.total_tokens": 1020,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "chatcmpl-2",
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.openai.api_base": "http://127.0.0.1:46412/v1/",
+            "attributes.gen_ai.is_streaming": false,
+            "attributes.gen_ai.headers": "{'x-tracecheck-scenario': 'reasoning'}",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai",
+            "attributes.gen_ai.operation.name": "chat"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {
+            "reasoning_tokens": 640,
+            "input": 120,
+            "output": 900,
+            "total": 1020,
+            "input_cached_tokens": 0
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "reasoning_tokens": 0.0064,
+            "input": 0.00015,
+            "output": 0.009,
+            "input_cached_tokens": 0,
+            "total": 0.01555
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009,
+          "totalCost": 0.01555,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openllmetry/chat_stream_no_usage_cached",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case_id": "chat_stream_no_usage/cached",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-openai": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "openai.chat",
+          "trace_id": "4bdd6fa23287971ee709499c8f326be8",
+          "span_id": "cbb5edf8cba9813d",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.response.model": "gpt-5"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "cbb5edf8cba9813d",
+          "traceId": "4bdd6fa23287971ee709499c8f326be8",
+          "startTime": "2026-12-01T23:17:48.312Z",
+          "endTime": "2026-12-01T23:17:48.326Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "openai.chat",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:48.813Z",
+          "updatedAt": "2026-12-01T23:17:48.813Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.openai.v1",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-17",
+            "resourceAttributes.service.instance.id": "981a66a4-4c8e-4bf9-9f3f-7f36d67a2a1b",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "chatcmpl-3",
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.openai.api_base": "http://127.0.0.1:46412/v1/",
+            "attributes.gen_ai.is_streaming": true,
+            "attributes.gen_ai.headers": "{'x-tracecheck-scenario': 'cached'}",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai",
+            "attributes.gen_ai.operation.name": "chat"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {},
+          "inputUsage": 0,
+          "outputUsage": 0,
+          "totalUsage": 0,
+          "costDetails": {},
+          "inputCost": null,
+          "outputCost": null,
+          "totalCost": null,
+          "usagePricingTierId": null,
+          "usagePricingTierName": null,
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openllmetry/responses_reasoning",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case_id": "responses/reasoning",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-openai": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "openai.response",
+          "trace_id": "0f00aee74a107262a344201c59b01a33",
+          "span_id": "71e572d198169651",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.response.model": "gpt-5",
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.total_tokens": 1020,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.reasoning_tokens": 640
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "71e572d198169651",
+          "traceId": "0f00aee74a107262a344201c59b01a33",
+          "startTime": "2026-12-01T23:17:49.592Z",
+          "endTime": "2026-12-01T23:17:49.620Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "openai.response",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:49.996Z",
+          "updatedAt": "2026-12-01T23:17:49.996Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.openai.v1",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-18",
+            "resourceAttributes.service.instance.id": "36cca815-9814-4ac9-b05e-53b377bf63b6",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.usage.reasoning_tokens": 640,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.total_tokens": 1020,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.response.id": "resp_4",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.is_streaming": false,
+            "attributes.gen_ai.headers": "{'x-tracecheck-scenario': 'reasoning'}",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {
+            "reasoning_tokens": 640,
+            "input": 120,
+            "output": 900,
+            "total": 1020,
+            "input_cached_tokens": 0
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "reasoning_tokens": 0.0064,
+            "input": 0.00015,
+            "output": 0.009,
+            "input_cached_tokens": 0,
+            "total": 0.01555
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009,
+          "totalCost": 0.01555,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openinference/chat_cached",
+      "provider": "openai",
+      "stack": "openinference",
+      "case_id": "chat/cached",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-openai": "0.1.77"
+      },
+      "sent_spans": [
+        {
+          "name": "ChatCompletion",
+          "trace_id": "00e6e29e598f2c91f4bea152e7fa501f",
+          "span_id": "0093b3b388c3401e",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.openai",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.model_name": "gpt-5",
+            "llm.token_count.total": 2306,
+            "llm.token_count.prompt": 2006,
+            "llm.token_count.completion": 300,
+            "llm.token_count.prompt_details.cache_read": 1920,
+            "llm.token_count.prompt_details.audio": 0,
+            "llm.token_count.completion_details.reasoning": 0,
+            "llm.token_count.completion_details.audio": 0
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "0093b3b388c3401e",
+          "traceId": "00e6e29e598f2c91f4bea152e7fa501f",
+          "startTime": "2026-12-01T23:17:51.311Z",
+          "endTime": "2026-12-01T23:17:51.325Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "ChatCompletion",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:52.045Z",
+          "updatedAt": "2026-12-01T23:17:52.045Z",
+          "metadata": {
+            "scope.version": "0.1.77",
+            "scope.name": "openinference.instrumentation.openai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-19",
+            "resourceAttributes.service.instance.id": "dc62aa6d-fa93-4681-b622-bf9456a5302d",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.llm.finish_reason": "stop",
+            "attributes.llm.token_count.completion_details.audio": 0,
+            "attributes.llm.token_count.completion_details.reasoning": 0,
+            "attributes.llm.token_count.prompt_details.audio": 0,
+            "attributes.llm.token_count.prompt_details.cache_read": 1920,
+            "attributes.llm.token_count.completion": 300,
+            "attributes.llm.token_count.prompt": 2006,
+            "attributes.llm.token_count.total": 2306,
+            "attributes.llm.model_name": "gpt-5",
+            "attributes.llm.invocation_parameters": {
+              "model": "gpt-5"
+            },
+            "attributes.output.mime_type": "application/json",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "openai",
+            "attributes.server.port": 46412,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "model": "gpt-5"
+          },
+          "usageDetails": {
+            "prompt_details.audio": 0,
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_cached_tokens": 1920,
+            "output_reasoning_tokens": 0,
+            "output_audio_tokens": 0
+          },
+          "inputUsage": 2006,
+          "outputUsage": 300,
+          "totalUsage": 2306,
+          "costDetails": {
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openinference/chat_reasoning",
+      "provider": "openai",
+      "stack": "openinference",
+      "case_id": "chat/reasoning",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-openai": "0.1.77"
+      },
+      "sent_spans": [
+        {
+          "name": "ChatCompletion",
+          "trace_id": "09bd30a5af8f842b7800e02d56eb285a",
+          "span_id": "494e8a85572148a1",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.openai",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.model_name": "gpt-5",
+            "llm.token_count.total": 1020,
+            "llm.token_count.prompt": 120,
+            "llm.token_count.completion": 900,
+            "llm.token_count.prompt_details.cache_read": 0,
+            "llm.token_count.prompt_details.audio": 0,
+            "llm.token_count.completion_details.reasoning": 640,
+            "llm.token_count.completion_details.audio": 0
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "494e8a85572148a1",
+          "traceId": "09bd30a5af8f842b7800e02d56eb285a",
+          "startTime": "2026-12-01T23:17:52.490Z",
+          "endTime": "2026-12-01T23:17:52.503Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "ChatCompletion",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:53.029Z",
+          "updatedAt": "2026-12-01T23:17:53.029Z",
+          "metadata": {
+            "scope.version": "0.1.77",
+            "scope.name": "openinference.instrumentation.openai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-20",
+            "resourceAttributes.service.instance.id": "117c36da-89ee-4418-bdd0-08ad591279fa",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.llm.finish_reason": "stop",
+            "attributes.llm.token_count.completion_details.audio": 0,
+            "attributes.llm.token_count.completion_details.reasoning": 640,
+            "attributes.llm.token_count.prompt_details.audio": 0,
+            "attributes.llm.token_count.prompt_details.cache_read": 0,
+            "attributes.llm.token_count.completion": 900,
+            "attributes.llm.token_count.prompt": 120,
+            "attributes.llm.token_count.total": 1020,
+            "attributes.llm.model_name": "gpt-5",
+            "attributes.llm.invocation_parameters": {
+              "model": "gpt-5"
+            },
+            "attributes.output.mime_type": "application/json",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "openai",
+            "attributes.server.port": 46412,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "model": "gpt-5"
+          },
+          "usageDetails": {
+            "prompt_details.audio": 0,
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_audio_tokens": 0
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "openai/openinference/chat_stream_no_usage_cached",
+      "provider": "openai",
+      "stack": "openinference",
+      "case_id": "chat_stream_no_usage/cached",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-openai": "0.1.77"
+      },
+      "sent_spans": [
+        {
+          "name": "ChatCompletion",
+          "trace_id": "18737daf684b367f6ec9629ed9f005c2",
+          "span_id": "06d7f037926f81d8",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.openai",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.model_name": "gpt-5"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "06d7f037926f81d8",
+          "traceId": "18737daf684b367f6ec9629ed9f005c2",
+          "startTime": "2026-12-01T23:17:53.613Z",
+          "endTime": "2026-12-01T23:17:53.626Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "ChatCompletion",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:54.203Z",
+          "updatedAt": "2026-12-01T23:17:54.203Z",
+          "metadata": {
+            "scope.version": "0.1.77",
+            "scope.name": "openinference.instrumentation.openai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-21",
+            "resourceAttributes.service.instance.id": "75d40ec3-8490-4081-aba5-98b8a7824472",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.llm.finish_reason": "stop",
+            "attributes.llm.model_name": "gpt-5",
+            "attributes.llm.invocation_parameters": {
+              "model": "gpt-5",
+              "stream": true
+            },
+            "attributes.output.mime_type": "application/json",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.system": "openai",
+            "attributes.server.port": 46412,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "model": "gpt-5",
+            "stream": "true"
+          },
+          "usageDetails": {},
+          "inputUsage": 0,
+          "outputUsage": 0,
+          "totalUsage": 0,
+          "costDetails": {},
+          "inputCost": null,
+          "outputCost": null,
+          "totalCost": null,
+          "usagePricingTierId": null,
+          "usagePricingTierName": null,
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "synthetic/openai_reasoning_spec",
+      "provider": "synthetic",
+      "stack": "synthetic",
+      "case_id": "openai_reasoning_spec",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3"
+      },
+      "sent_spans": [
+        {
+          "name": "chat gpt-5",
+          "trace_id": "de8ce1f6c277924208be8d1860946346",
+          "span_id": "af7c4725d5f85b19",
+          "parent_span_id": null,
+          "scope": "tracecheck.synthetic",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.response.model": "gpt-5",
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.reasoning.output_tokens": 640
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "af7c4725d5f85b19",
+          "traceId": "de8ce1f6c277924208be8d1860946346",
+          "startTime": "2026-12-01T23:17:54.457Z",
+          "endTime": "2026-12-01T23:17:54.457Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "chat gpt-5",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:54.938Z",
+          "updatedAt": "2026-12-01T23:17:54.938Z",
+          "metadata": {
+            "scope.name": "tracecheck.synthetic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-22",
+            "resourceAttributes.service.instance.id": "3bff4771-8f7b-4725-a03c-56614609e700",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.reasoning.output_tokens": 640,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai",
+            "attributes.gen_ai.operation.name": "chat"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "output_reasoning_tokens": 640,
+            "total": 1020
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "synthetic/openai_reasoning_nonstandard",
+      "provider": "synthetic",
+      "stack": "synthetic",
+      "case_id": "openai_reasoning_nonstandard",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3"
+      },
+      "sent_spans": [
+        {
+          "name": "chat gpt-5",
+          "trace_id": "891e19cb3f0602f8f8fa5b96b1c8bd0e",
+          "span_id": "7bdabceb911761db",
+          "parent_span_id": null,
+          "scope": "tracecheck.synthetic",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "openai",
+            "gen_ai.request.model": "gpt-5",
+            "gen_ai.response.model": "gpt-5",
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.reasoning_tokens": 640
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "7bdabceb911761db",
+          "traceId": "891e19cb3f0602f8f8fa5b96b1c8bd0e",
+          "startTime": "2026-12-01T23:17:55.074Z",
+          "endTime": "2026-12-01T23:17:55.074Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "chat gpt-5",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:55.542Z",
+          "updatedAt": "2026-12-01T23:17:55.542Z",
+          "metadata": {
+            "scope.name": "tracecheck.synthetic",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-23",
+            "resourceAttributes.service.instance.id": "ebaf9b32-66aa-4c92-b83b-480c5a93fa97",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.reasoning_tokens": 640,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.response.model": "gpt-5",
+            "attributes.gen_ai.request.model": "gpt-5",
+            "attributes.gen_ai.provider.name": "openai",
+            "attributes.gen_ai.operation.name": "chat"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {},
+          "usageDetails": {
+            "reasoning_tokens": 640,
+            "input": 120,
+            "output": 900,
+            "total": 1660
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1660,
+          "costDetails": {
+            "reasoning_tokens": 0.0064,
+            "input": 0.00015,
+            "output": 0.009,
+            "total": 0.01555
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009,
+          "totalCost": 0.01555,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "gemini/openinference/generate_thinking",
+      "provider": "gemini",
+      "stack": "openinference",
+      "case_id": "generate/thinking",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "google-genai": "3.6.1",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "openinference-instrumentation-google-genai": "1.6.7"
+      },
+      "sent_spans": [
+        {
+          "name": "GenerateContent",
+          "trace_id": "e4edeabf899b45ec8a1464611b36d080",
+          "span_id": "fe002733a1120da1",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.google_genai",
+          "status": "OK",
+          "usage_attrs": {
+            "llm.provider": "google",
+            "llm.model_name": "gemini-2.5-pro",
+            "llm.token_count.prompt": 120,
+            "llm.token_count.completion_details.reasoning": 640,
+            "llm.token_count.completion": 900,
+            "llm.token_count.total": 1020
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "fe002733a1120da1",
+          "traceId": "e4edeabf899b45ec8a1464611b36d080",
+          "startTime": "2026-12-01T23:17:57.085Z",
+          "endTime": "2026-12-01T23:17:57.091Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "GenerateContent",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:57.771Z",
+          "updatedAt": "2026-12-01T23:17:57.771Z",
+          "metadata": {
+            "scope.version": "1.6.7",
+            "scope.name": "openinference.instrumentation.google_genai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-24",
+            "resourceAttributes.service.instance.id": "a5109734-f418-4bcb-b0e1-d213a9634db7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.openinference.span.kind": "LLM",
+            "attributes.llm.finish_reason": "STOP",
+            "attributes.llm.token_count.total": 1020,
+            "attributes.llm.token_count.completion": 900,
+            "attributes.llm.token_count.completion_details.reasoning": 640,
+            "attributes.llm.token_count.prompt": 120,
+            "attributes.llm.model_name": "gemini-2.5-pro",
+            "attributes.output.mime_type": "application/json",
+            "attributes.input.mime_type": "application/json",
+            "attributes.llm.provider": "google"
+          },
+          "model": "gemini-2.5-pro",
+          "internalModelId": "cmig1hb7i000104l72qrzgc6h",
+          "modelParameters": {},
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "output_reasoning_tokens": 640
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "cmig1hb7i000104l72qrzgc6h_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "cmig1hb7i000104l72qrzgc6h",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "gemini/openllmetry/generate_thinking",
+      "provider": "gemini",
+      "stack": "openllmetry",
+      "case_id": "generate/thinking",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "google-genai": "3.6.1",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-google-generativeai": "0.63.1"
+      },
+      "sent_spans": [
+        {
+          "name": "generate_content gemini-2.5-pro",
+          "trace_id": "4c9d0e83c7e1bfd40e2b5db0ff06eb02",
+          "span_id": "253e235d16b4b0c9",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.google_generativeai",
+          "status": "OK",
+          "usage_attrs": {
+            "gen_ai.provider.name": "gcp.gen_ai",
+            "gen_ai.operation.name": "generate_content",
+            "gen_ai.request.model": "gemini-2.5-pro",
+            "gen_ai.response.model": "gemini-2.5-pro",
+            "gen_ai.usage.reasoning_tokens": 640,
+            "gen_ai.usage.total_tokens": 1020,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.input_tokens": 120
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "253e235d16b4b0c9",
+          "traceId": "4c9d0e83c7e1bfd40e2b5db0ff06eb02",
+          "startTime": "2026-12-01T23:17:58.767Z",
+          "endTime": "2026-12-01T23:17:58.777Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "generate_content gemini-2.5-pro",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:17:59.348Z",
+          "updatedAt": "2026-12-01T23:17:59.348Z",
+          "metadata": {
+            "scope.version": "0.63.1",
+            "scope.name": "opentelemetry.instrumentation.google_generativeai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-25",
+            "resourceAttributes.service.instance.id": "669d2de5-8eca-428e-a5f3-dc4ad2a580a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.total_tokens": 1020,
+            "attributes.gen_ai.usage.reasoning_tokens": 640,
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.gen_ai.response.id": "mock-resp",
+            "attributes.gen_ai.response.model": "gemini-2.5-pro",
+            "attributes.gen_ai.request.model": "gemini-2.5-pro",
+            "attributes.gen_ai.operation.name": "generate_content",
+            "attributes.gen_ai.provider.name": "gcp.gen_ai"
+          },
+          "model": "gemini-2.5-pro",
+          "internalModelId": "cmig1hb7i000104l72qrzgc6h",
+          "modelParameters": {},
+          "usageDetails": {
+            "reasoning_tokens": 640,
+            "input": 120,
+            "output": 900,
+            "total": 1020
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.009,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "cmig1hb7i000104l72qrzgc6h_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "cmig1hb7i000104l72qrzgc6h",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "gemini/otel_contrib_genai2/generate_cached",
+      "provider": "gemini",
+      "stack": "otel-contrib@genai2",
+      "case_id": "generate/cached",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "google-genai": "2.34.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-google-genai": "1.3b0"
+      },
+      "sent_spans": [
+        {
+          "name": "generate_content gemini-2.5-pro",
+          "trace_id": "88d093febb0cc69343b3bb08f1df2c3e",
+          "span_id": "3c833b886ee0e95a",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.google_genai",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "generate_content",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.request.model": "gemini-2.5-pro",
+            "gen_ai.response.model": "gemini-2.5-pro",
+            "gen_ai.usage.input_tokens": 2006,
+            "gen_ai.usage.output_tokens": 300,
+            "gen_ai.usage.cache_read.input_tokens": 1920,
+            "gen_ai.usage.text.input_tokens": 2006,
+            "gen_ai.usage.text.cache_read.input_tokens": 1920
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "3c833b886ee0e95a",
+          "traceId": "88d093febb0cc69343b3bb08f1df2c3e",
+          "startTime": "2026-12-01T23:18:00.984Z",
+          "endTime": "2026-12-01T23:18:00.994Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "generate_content gemini-2.5-pro",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:01.383Z",
+          "updatedAt": "2026-12-01T23:18:01.383Z",
+          "metadata": {
+            "scope.version": "1.3b0",
+            "scope.name": "opentelemetry.instrumentation.google_genai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-26",
+            "resourceAttributes.service.instance.id": "5190aa2b-f698-41c5-be7e-996934689b10",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.text.cache_read.input_tokens": 1920,
+            "attributes.gen_ai.usage.text.input_tokens": 2006,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1920,
+            "attributes.gen_ai.usage.output_tokens": 300,
+            "attributes.gen_ai.usage.input_tokens": 2006,
+            "attributes.gen_ai.response.id": "mock-resp",
+            "attributes.gen_ai.response.model": "gemini-2.5-pro",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.server.address": "127.0.0.1",
+            "attributes.gen_ai.request.model": "gemini-2.5-pro",
+            "attributes.gen_ai.provider.name": "gemini",
+            "attributes.gen_ai.operation.name": "generate_content"
+          },
+          "model": "gemini-2.5-pro",
+          "internalModelId": "cmig1hb7i000104l72qrzgc6h",
+          "modelParameters": {},
+          "usageDetails": {
+            "text.input_tokens": 2006,
+            "text.cache_read.input_tokens": 1920,
+            "input": 86,
+            "output": 300,
+            "input_cached_tokens": 1920,
+            "total": 6232
+          },
+          "inputUsage": 5932,
+          "outputUsage": 300,
+          "totalUsage": 6232,
+          "costDetails": {
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "cmig1hb7i000104l72qrzgc6h_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "cmig1hb7i000104l72qrzgc6h",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "gemini/otel_contrib_genai2/generate_thinking",
+      "provider": "gemini",
+      "stack": "otel-contrib@genai2",
+      "case_id": "generate/thinking",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "packages": {
+        "google-genai": "2.34.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-exporter-otlp-proto-http": "1.45.3",
+        "opentelemetry-instrumentation-google-genai": "1.3b0"
+      },
+      "sent_spans": [
+        {
+          "name": "generate_content gemini-2.5-pro",
+          "trace_id": "d8de745119fa99863df98033c20c533f",
+          "span_id": "5068bcad8b9b03cb",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.google_genai",
+          "status": "UNSET",
+          "usage_attrs": {
+            "gen_ai.operation.name": "generate_content",
+            "gen_ai.provider.name": "gemini",
+            "gen_ai.request.model": "gemini-2.5-pro",
+            "gen_ai.response.model": "gemini-2.5-pro",
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.reasoning.output_tokens": 640,
+            "gen_ai.usage.text.input_tokens": 120
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "5068bcad8b9b03cb",
+          "traceId": "d8de745119fa99863df98033c20c533f",
+          "startTime": "2026-12-01T23:18:02.222Z",
+          "endTime": "2026-12-01T23:18:02.231Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "generate_content gemini-2.5-pro",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "tracecheck",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:02.732Z",
+          "updatedAt": "2026-12-01T23:18:02.732Z",
+          "metadata": {
+            "scope.version": "1.3b0",
+            "scope.name": "opentelemetry.instrumentation.google_genai",
+            "resourceAttributes.deployment.environment": "tracecheck",
+            "resourceAttributes.service.name": "lfcloud-20261201-181715-27",
+            "resourceAttributes.service.instance.id": "2910bab2-5f46-4331-9d65-b49ef3693da1",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.text.input_tokens": 120,
+            "attributes.gen_ai.usage.reasoning.output_tokens": 640,
+            "attributes.gen_ai.usage.output_tokens": 900,
+            "attributes.gen_ai.usage.input_tokens": 120,
+            "attributes.gen_ai.response.id": "mock-resp",
+            "attributes.gen_ai.response.model": "gemini-2.5-pro",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.server.address": "127.0.0.1",
+            "attributes.gen_ai.request.model": "gemini-2.5-pro",
+            "attributes.gen_ai.provider.name": "gemini",
+            "attributes.gen_ai.operation.name": "generate_content"
+          },
+          "model": "gemini-2.5-pro",
+          "internalModelId": "cmig1hb7i000104l72qrzgc6h",
+          "modelParameters": {},
+          "usageDetails": {
+            "text.input_tokens": 120,
+            "input": 120,
+            "output": 260,
+            "output_reasoning_tokens": 640,
+            "total": 1140
+          },
+          "inputUsage": 240,
+          "outputUsage": 900,
+          "totalUsage": 1140,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "cmig1hb7i000104l72qrzgc6h_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "cmig1hb7i000104l72qrzgc6h",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    }
+  ]
+}

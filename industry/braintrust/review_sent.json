@@ -1,0 +1,374 @@
+{
+  "run_id": "rv182129",
+  "t_start": "2026-12-01T23:21:24Z",
+  "runs": [
+    {
+      "svc": "rv182129-sdk-cwmix",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "trace_id": "22c6a3a5e6c65c075cb7a276f3f55e72",
+          "span_id": "aee73326f67116ce",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 400,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1500,
+            "gen_ai.usage.output_tokens": 111
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "sdk-cwmix",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "sdk_only",
+      "case": "create/cache_write_mixed",
+      "flags": [],
+      "finding": "F1/F4",
+      "roots": [
+        "22c6a3a5e6c65c075cb7a276f3f55e72"
+      ]
+    },
+    {
+      "svc": "rv182129-sdk-cw",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "trace_id": "fc65452f7a60b8995bee48a08aa76d6a",
+          "span_id": "480e3c13aabc0f42",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.output_tokens": 111
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "sdk-cw",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "sdk_only",
+      "case": "create/cache_write",
+      "flags": [],
+      "finding": "F1",
+      "roots": [
+        "fc65452f7a60b8995bee48a08aa76d6a"
+      ]
+    },
+    {
+      "svc": "rv182129-oinf-cw1h",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "messages.create",
+          "scope": "openinference.instrumentation.anthropic",
+          "trace_id": "b9fdd68fbe0893ec0890b61af8cb5128",
+          "span_id": "b227bb9a7308adc0",
+          "parent": null,
+          "usage_attrs": {
+            "llm.token_count.prompt": 1937,
+            "llm.token_count.completion": 111,
+            "llm.token_count.prompt_details.cache_write": 1900,
+            "llm.token_count.total": 2048
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "oinf-cw1h",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case": "create/cache_write_1h",
+      "flags": [],
+      "finding": "F4",
+      "roots": [
+        "b9fdd68fbe0893ec0890b61af8cb5128"
+      ]
+    },
+    {
+      "svc": "rv182129-ollm-cr",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "trace_id": "c38be2e1d0c2b3d0b4cf0a737c93da49",
+          "span_id": "f2bb347050afaccf",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 123
+          },
+          "n_events": 0
+        },
+        {
+          "name": "anthropic.chat",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "trace_id": "b9a575e9da9267b4839994a8222ffd8a",
+          "span_id": "5864b866ea0f7485",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.output_tokens": 123,
+            "gen_ai.usage.total_tokens": 2077,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_creation.input_tokens": 13
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "ollm-cr",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case": "create/cache_read",
+      "flags": [],
+      "finding": "F3 dual-root",
+      "roots": [
+        "b9a575e9da9267b4839994a8222ffd8a",
+        "c38be2e1d0c2b3d0b4cf0a737c93da49"
+      ]
+    },
+    {
+      "svc": "rv182129-ollm-cr-outer",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "trace_id": "9a0c9f240d2f0c7e826a3ab877093617",
+          "span_id": "56d6d3a95086ce8c",
+          "parent": "53c7d3ef8a37fab3",
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 123
+          },
+          "n_events": 0
+        },
+        {
+          "name": "anthropic.chat",
+          "scope": "opentelemetry.instrumentation.anthropic",
+          "trace_id": "9a0c9f240d2f0c7e826a3ab877093617",
+          "span_id": "b2a0fa040999d241",
+          "parent": "53c7d3ef8a37fab3",
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.output_tokens": 123,
+            "gen_ai.usage.total_tokens": 2077,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_creation.input_tokens": 13
+          },
+          "n_events": 0
+        },
+        {
+          "name": "app.rv182129-ollm-cr-outer",
+          "scope": "review.outer",
+          "trace_id": "9a0c9f240d2f0c7e826a3ab877093617",
+          "span_id": "53c7d3ef8a37fab3",
+          "parent": null,
+          "usage_attrs": {},
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "ollm-cr-outer",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "openllmetry",
+      "case": "create/cache_read",
+      "flags": [
+        "outer"
+      ],
+      "finding": "F3 sibling",
+      "roots": [
+        "9a0c9f240d2f0c7e826a3ab877093617"
+      ]
+    },
+    {
+      "svc": "rv182129-nat-cwmix",
+      "root_span_id": "bd5dfeb998710d4e4fb345a76f793167",
+      "sent": [],
+      "error": null,
+      "slug": "nat-cwmix",
+      "kind": "native",
+      "provider": "anthropic",
+      "stack": "native",
+      "case": "create/cache_write_mixed",
+      "flags": [],
+      "finding": "F2",
+      "roots": [
+        "bd5dfeb998710d4e4fb345a76f793167"
+      ]
+    },
+    {
+      "svc": "rv182129-nat-str-cw1h",
+      "root_span_id": "fac93ef247bbe26d63af2f3b7d56d5da",
+      "sent": [],
+      "error": null,
+      "slug": "nat-str-cw1h",
+      "kind": "native",
+      "provider": "anthropic",
+      "stack": "native",
+      "case": "create_stream/cache_write_1h",
+      "flags": [],
+      "finding": "F2 stream",
+      "roots": [
+        "fac93ef247bbe26d63af2f3b7d56d5da"
+      ]
+    },
+    {
+      "svc": "rv182129-nat-plus-otlp",
+      "root_span_id": "72d908e0b95afa7f0237e716d097b401",
+      "sent": [
+        {
+          "name": "anthropic.messages.create",
+          "scope": "com.anthropic.sdk.python",
+          "trace_id": "03159fee7223ed109b28f98e51b94819",
+          "span_id": "e0529798667d50ef",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1954,
+            "gen_ai.usage.cache_write.input_tokens": 13,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 123
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "nat-plus-otlp",
+      "kind": "native",
+      "provider": "anthropic",
+      "stack": "native",
+      "case": "create/cache_read",
+      "flags": [
+        "also_otlp"
+      ],
+      "finding": "F3 mixed",
+      "roots": [
+        "03159fee7223ed109b28f98e51b94819",
+        "72d908e0b95afa7f0237e716d097b401"
+      ]
+    },
+    {
+      "svc": "rv182129-ollm-oai-reas",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "openai.chat",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "trace_id": "1f82f69cae523b1b1d258b665364f8c6",
+          "span_id": "a2ab9b560c6ddabe",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.usage.total_tokens": 1020,
+            "gen_ai.usage.output_tokens": 900,
+            "gen_ai.usage.input_tokens": 120,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "gen_ai.usage.reasoning_tokens": 640
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "ollm-oai-reas",
+      "kind": "otlp",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case": "chat/reasoning",
+      "flags": [],
+      "finding": "F6",
+      "roots": [
+        "1f82f69cae523b1b1d258b665364f8c6"
+      ]
+    },
+    {
+      "svc": "rv182129-ollm-oai-nousg",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "openai.chat",
+          "scope": "opentelemetry.instrumentation.openai.v1",
+          "trace_id": "e89bf7cd203697667771fcda6e5edf8a",
+          "span_id": "ddce2cb8f477e25b",
+          "parent": null,
+          "usage_attrs": {},
+          "n_events": 4
+        }
+      ],
+      "error": null,
+      "slug": "ollm-oai-nousg",
+      "kind": "otlp",
+      "provider": "openai",
+      "stack": "openllmetry",
+      "case": "chat_stream_no_usage/cached",
+      "flags": [],
+      "finding": "F8",
+      "roots": [
+        "e89bf7cd203697667771fcda6e5edf8a"
+      ]
+    },
+    {
+      "svc": "rv182129-olit-nootel-cr",
+      "root_span_id": null,
+      "sent": [
+        {
+          "name": "chat claude-sonnet-4-5",
+          "scope": "openlit.instrumentation.anthropic",
+          "trace_id": "4d0a00dbcdda964a710c55d50f91cd1e",
+          "span_id": "fa53dc33ad3421f4",
+          "parent": null,
+          "usage_attrs": {
+            "gen_ai.server.time_per_output_token": 0,
+            "gen_ai.server.time_to_first_token": 0.006080150604248047,
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 41,
+            "gen_ai.usage.output_tokens": 123,
+            "gen_ai.client.token.usage": 164,
+            "gen_ai.usage.cost": 0.0025867499999999996,
+            "gen_ai.usage.cache_read.input_tokens": 1900,
+            "gen_ai.usage.cache_creation.input_tokens": 13
+          },
+          "n_events": 0
+        }
+      ],
+      "error": null,
+      "slug": "olit-nootel-cr",
+      "kind": "otlp",
+      "provider": "anthropic",
+      "stack": "openlit",
+      "case": "create/cache_read",
+      "flags": [
+        "otel_off"
+      ],
+      "finding": "F7",
+      "roots": [
+        "4d0a00dbcdda964a710c55d50f91cd1e"
+      ]
+    }
+  ]
+}

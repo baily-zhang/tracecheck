@@ -1,0 +1,134 @@
+{
+  "run_id": "1201181620",
+  "probes": [
+    {
+      "service_name": "tc-d0f-1201181620-client-genai-cost-only",
+      "http_status": 200,
+      "http_body": "{\"partialSuccess\":{}}",
+      "slug": "client-genai-cost-only",
+      "readback_status": 200,
+      "dash0_cost": 1.25,
+      "genai_attrs": {
+        "dash0.gen_ai.usage.cost": 1.25,
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.request.model": "gpt-5",
+        "gen_ai.usage.cost": 99.99,
+        "gen_ai.usage.input_tokens": 1000000,
+        "gen_ai.usage.output_tokens": 0
+      }
+    },
+    {
+      "service_name": "tc-d0f-1201181620-resp-model-only",
+      "http_status": 200,
+      "http_body": "{\"partialSuccess\":{}}",
+      "slug": "resp-model-only",
+      "readback_status": 200,
+      "dash0_cost": 3.0,
+      "genai_attrs": {
+        "dash0.gen_ai.usage.cost": 3.0,
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.response.model": "claude-sonnet-4-5",
+        "gen_ai.usage.input_tokens": 1000000,
+        "gen_ai.usage.output_tokens": 0
+      }
+    },
+    {
+      "service_name": "tc-d0f-1201181620-px-opus55-cr",
+      "http_status": 200,
+      "http_body": "{\"partialSuccess\":{}}",
+      "slug": "px-opus55-cr",
+      "readback_status": 200,
+      "dash0_cost": 0.19999999999999998,
+      "genai_attrs": {
+        "dash0.gen_ai.usage.cost": 0.19999999999999998,
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-opus-5-5",
+        "gen_ai.usage.cache_read.input_tokens": 1000000,
+        "gen_ai.usage.input_tokens": 1000000,
+        "gen_ai.usage.output_tokens": 0
+      }
+    },
+    {
+      "service_name": "tc-d0f-1201181620-px-sonnet55-cr",
+      "http_status": 200,
+      "http_body": "{\"partialSuccess\":{}}",
+      "slug": "px-sonnet55-cr",
+      "readback_status": 200,
+      "dash0_cost": 0.09999999999999999,
+      "genai_attrs": {
+        "dash0.gen_ai.usage.cost": 0.09999999999999999,
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.model": "claude-sonnet-5-5",
+        "gen_ai.usage.cache_read.input_tokens": 1000000,
+        "gen_ai.usage.input_tokens": 1000000,
+        "gen_ai.usage.output_tokens": 0
+      }
+    }
+  ],
+  "prom_check": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-prec-no-op-name"
+          },
+          "value": [
+            1796167002.181,
+            "1.25"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-openlit-excl-cr"
+          },
+          "value": [
+            1796167002.181,
+            "0.00246375"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-prec-client-cost"
+          },
+          "value": [
+            1796167002.181,
+            "88.88"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-openlit-excl-cw"
+          },
+          "value": [
+            1796167002.181,
+            "0.008790000000000001"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-prec-req-vs-resp-model"
+          },
+          "value": [
+            1796167002.181,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "service_name": "tc-d0p-1201181423-prec-legacy-system"
+          },
+          "value": [
+            1796167002.181,
+            "1.25"
+          ]
+        }
+      ]
+    }
+  }
+}

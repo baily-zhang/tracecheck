@@ -1,0 +1,252 @@
+{
+  "run_id": "1201180301",
+  "probes": {
+    "stream_cr": {
+      "slug": "ls-fu-1201180301-stream-cr",
+      "scenario": "cache_read",
+      "text": "mock reply",
+      "error": null,
+      "stored_runs": [
+        {
+          "name": "ChatAnthropic",
+          "run_type": "llm",
+          "status": "success",
+          "error": null,
+          "is_root": true,
+          "has_parent": false,
+          "trace_id": "01a233d8-e83e-72b6-bc39-7100e0f115d6",
+          "run_id": "01a233d8-e83e-72b6-bc39-7100e0f115d6",
+          "parent_run_id": null,
+          "dotted_order": "20261201T230302974212Z01a233d8-e83e-72b6-bc39-7100e0f115d6",
+          "tags": [
+            "ls-fu-1201180301-stream-cr"
+          ],
+          "prompt_tokens": 1954,
+          "completion_tokens": 123,
+          "total_tokens": 2077,
+          "prompt_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "completion_token_details": {},
+          "prompt_cost": 0.00074175,
+          "completion_cost": 0.001845,
+          "total_cost": 0.00258675,
+          "prompt_cost_details": {
+            "cache_creation": 4.875e-05,
+            "cache_read": 0.00057
+          },
+          "completion_cost_details": {},
+          "extra_usage_metadata": null,
+          "outputs_usage": {
+            "input_token_details": {
+              "cache_creation": 13,
+              "cache_read": 1900
+            },
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077
+          },
+          "metadata": {
+            "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+            "LANGSMITH_PROJECT": "tracecheck",
+            "LANGSMITH_TRACING": "true",
+            "ls_invocation_params": {},
+            "ls_max_tokens": 200,
+            "ls_method": "traceable",
+            "ls_model_name": "claude-sonnet-4-5",
+            "ls_model_type": "chat",
+            "ls_provider": "anthropic",
+            "ls_run_depth": 0,
+            "revision_id": "656c2f33c-dirty",
+            "tracecheck_slug": "ls-fu-1201180301-stream-cr",
+            "usage_metadata": {
+              "input_token_details": {
+                "cache_creation": 13,
+                "cache_read": 1900
+              },
+              "input_tokens": 1954,
+              "output_tokens": 123,
+              "total_tokens": 2077
+            }
+          },
+          "inputs_keys": [
+            "extra_headers",
+            "max_tokens",
+            "messages",
+            "model"
+          ],
+          "outputs_keys": [
+            "container",
+            "content",
+            "diagnostics",
+            "id",
+            "model",
+            "output",
+            "role",
+            "stop_details",
+            "stop_reason",
+            "stop_sequence",
+            "usage_metadata"
+          ],
+          "start_time": "2026-12-01T23:03:02.974212+00:00",
+          "end_time": "2026-12-01T23:03:03.031559+00:00"
+        }
+      ]
+    },
+    "stream_cw1h": {
+      "slug": "ls-fu-1201180301-stream-cw1h",
+      "scenario": "cache_write_1h",
+      "text": "mock reply",
+      "error": null,
+      "stored_runs": [
+        {
+          "name": "ChatAnthropic",
+          "run_type": "llm",
+          "status": "success",
+          "error": null,
+          "is_root": true,
+          "has_parent": false,
+          "trace_id": "01a233d8-e879-7b15-94f2-438d48850fb7",
+          "run_id": "01a233d8-e879-7b15-94f2-438d48850fb7",
+          "parent_run_id": null,
+          "dotted_order": "20261201T230303033852Z01a233d8-e879-7b15-94f2-438d48850fb7",
+          "tags": [
+            "ls-fu-1201180301-stream-cw1h"
+          ],
+          "prompt_tokens": 1937,
+          "completion_tokens": 111,
+          "total_tokens": 2048,
+          "prompt_token_details": {
+            "ephemeral_1h_input_tokens": 1900
+          },
+          "completion_token_details": {},
+          "prompt_cost": 0.011511,
+          "completion_cost": 0.001665,
+          "total_cost": 0.013176,
+          "prompt_cost_details": {
+            "ephemeral_1h_input_tokens": 0.0114
+          },
+          "completion_cost_details": {},
+          "extra_usage_metadata": null,
+          "outputs_usage": {
+            "input_token_details": {
+              "ephemeral_1h_input_tokens": 1900
+            },
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048
+          },
+          "metadata": {
+            "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+            "LANGSMITH_PROJECT": "tracecheck",
+            "LANGSMITH_TRACING": "true",
+            "ls_invocation_params": {},
+            "ls_max_tokens": 200,
+            "ls_method": "traceable",
+            "ls_model_name": "claude-sonnet-4-5",
+            "ls_model_type": "chat",
+            "ls_provider": "anthropic",
+            "ls_run_depth": 0,
+            "revision_id": "656c2f33c-dirty",
+            "tracecheck_slug": "ls-fu-1201180301-stream-cw1h",
+            "usage_metadata": {
+              "input_token_details": {
+                "ephemeral_1h_input_tokens": 1900
+              },
+              "input_tokens": 1937,
+              "output_tokens": 111,
+              "total_tokens": 2048
+            }
+          },
+          "inputs_keys": [
+            "extra_headers",
+            "max_tokens",
+            "messages",
+            "model"
+          ],
+          "outputs_keys": [
+            "container",
+            "content",
+            "diagnostics",
+            "id",
+            "model",
+            "output",
+            "role",
+            "stop_details",
+            "stop_reason",
+            "stop_sequence",
+            "usage_metadata"
+          ],
+          "start_time": "2026-12-01T23:03:03.033852+00:00",
+          "end_time": "2026-12-01T23:03:03.034607+00:00"
+        }
+      ]
+    },
+    "oai_specreas": {
+      "slug": "ls-fu-1201180301-oai-specreas",
+      "flush_ok": true,
+      "trace_id": "e9681f50deca37c0a30e6baad3f2275b",
+      "stored_runs": [
+        {
+          "name": "openai.chat.spec_reasoning",
+          "run_type": "llm",
+          "status": "success",
+          "error": null,
+          "is_root": true,
+          "has_parent": false,
+          "trace_id": "00000000-0000-0000-5ece-4beddde6cf6f",
+          "run_id": "00000000-0000-0000-5ece-4beddde6cf6f",
+          "parent_run_id": null,
+          "dotted_order": "20261201T230303611869Z00000000-0000-0000-5ece-4beddde6cf6f",
+          "tags": [],
+          "prompt_tokens": 120,
+          "completion_tokens": 900,
+          "total_tokens": 1020,
+          "prompt_token_details": {},
+          "completion_token_details": {
+            "reasoning": 640
+          },
+          "prompt_cost": 0.00015,
+          "completion_cost": 0.009,
+          "total_cost": 0.00915,
+          "prompt_cost_details": {},
+          "completion_cost_details": {
+            "reasoning": 0.0064
+          },
+          "extra_usage_metadata": null,
+          "outputs_usage": {
+            "input_tokens": 120,
+            "output_token_details": {
+              "reasoning": 640
+            },
+            "output_tokens": 900
+          },
+          "metadata": {
+            "OTEL_SPAN_ID": "5ece4beddde6cf6f",
+            "OTEL_TRACE_ID": "e9681f50deca37c0a30e6baad3f2275b",
+            "ls_model_name": "gpt-5",
+            "ls_provider": "openai",
+            "ls_run_depth": 0,
+            "otel.resource.deployment.environment": "tracecheck",
+            "otel.resource.service.instance.id": "97dd5623-c11e-413f-ae67-e51f2702a9d8",
+            "otel.resource.service.name": "ls-fu-1201180301-oai-specreas",
+            "otel.resource.telemetry.sdk.language": "python",
+            "otel.resource.telemetry.sdk.name": "opentelemetry",
+            "otel.resource.telemetry.sdk.version": "1.45.3"
+          },
+          "inputs_keys": [],
+          "outputs_keys": [
+            "usage_metadata"
+          ],
+          "start_time": "2026-12-01T23:03:03.611869+00:00",
+          "end_time": "2026-12-01T23:03:03.611885+00:00"
+        }
+      ]
+    },
+    "grpc_probe": {
+      "status": 404,
+      "body": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"The requested path does not exist. If you are on a self-hosted installation, try upgrading to the latest backend version. You may also need to upgrade your LangSmith SDK.\"}"
+    }
+  }
+}

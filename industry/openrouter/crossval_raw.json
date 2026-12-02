@@ -1,0 +1,348 @@
+{
+  "run": "cv-211c30d0",
+  "key_before": {
+    "is_free_tier": true,
+    "limit": 0.01,
+    "limit_remaining": 0.01,
+    "usage": 0,
+    "usage_daily": 0,
+    "free_model_daily_requests": {
+      "used": 33,
+      "limit": 50,
+      "remaining": 17
+    }
+  },
+  "cases": {
+    "cv_short_nonstream": {
+      "http": 200,
+      "id": "gen-1796168721-kUOiUWsEaPmY6KZJ4tbB",
+      "resp_model": "nvidia/nemotron-3.5-lightning:free",
+      "usage": {
+        "in": 23,
+        "out": 64,
+        "cached": 0,
+        "reasoning": 64,
+        "cost": 0
+      },
+      "raw_usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 64,
+        "total_tokens": 87,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "generation": {
+        "lag_s": 11.58,
+        "polls": 11,
+        "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+        "provider_name": "Nvidia",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "tokens_prompt": 7,
+        "tokens_completion": 61,
+        "native_tokens_prompt": 23,
+        "native_tokens_completion": 64,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 64,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-short"
+      }
+    },
+    "cv_stream_noopt": {
+      "id": "gen-1796168733-CGEylyWxOtLCunlgth58",
+      "usage": {
+        "in": 41,
+        "out": 63,
+        "cached": 0,
+        "reasoning": 61,
+        "cost": 0
+      },
+      "done_seen": true,
+      "n_events": 5,
+      "chars_seen": 239,
+      "tail_events": [
+        {
+          "choices_len": 1,
+          "finish_reason": null,
+          "has_usage": false
+        },
+        {
+          "choices_len": 1,
+          "finish_reason": "stop",
+          "has_usage": false
+        },
+        {
+          "choices_len": 1,
+          "finish_reason": "stop",
+          "has_usage": true
+        }
+      ],
+      "generation": {
+        "lag_s": 11.82,
+        "polls": 11,
+        "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "provider_name": "Baidu",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "tokens_prompt": 15,
+        "tokens_completion": 61,
+        "native_tokens_prompt": 41,
+        "native_tokens_completion": 63,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 61,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-noopt"
+      }
+    },
+    "cv_stream_abort": {
+      "id": "gen-1796168746-FhX8spebgtdM8GJ0JblE",
+      "usage": {
+        "in": 43,
+        "out": 1200,
+        "cached": 0,
+        "reasoning": 1203,
+        "cost": 0
+      },
+      "done_seen": true,
+      "n_events": 25,
+      "chars_seen": 6187,
+      "tail_events": [
+        {
+          "choices_len": 1,
+          "finish_reason": null,
+          "has_usage": false
+        },
+        {
+          "choices_len": 1,
+          "finish_reason": "length",
+          "has_usage": false
+        },
+        {
+          "choices_len": 1,
+          "finish_reason": "length",
+          "has_usage": true
+        }
+      ],
+      "prompt_chars": 91,
+      "generation": {
+        "lag_s": 6.1,
+        "polls": 6,
+        "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "provider_name": "Baidu",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "tokens_prompt": 23,
+        "tokens_completion": 1553,
+        "native_tokens_prompt": 43,
+        "native_tokens_completion": 1200,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 1203,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-abort"
+      },
+      "generation_reread": {
+        "lag_s": 0.23,
+        "polls": 1,
+        "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "provider_name": "Baidu",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "tokens_prompt": 23,
+        "tokens_completion": 1553,
+        "native_tokens_prompt": 43,
+        "native_tokens_completion": 1200,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 1203,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-abort"
+      }
+    },
+    "cv_cache_prime": {
+      "http": 200,
+      "id": "gen-1796168757-8GgdFjAM4g83bRTJDpBw",
+      "resp_model": "nvidia/nemotron-3.5-lightning:free",
+      "usage": {
+        "in": 2756,
+        "out": 16,
+        "cached": 0,
+        "reasoning": 16,
+        "cost": 0
+      },
+      "raw_usage": {
+        "prompt_tokens": 2756,
+        "completion_tokens": 16,
+        "total_tokens": 2772,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "generation": {
+        "lag_s": 11.69,
+        "polls": 11,
+        "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+        "provider_name": "Nvidia",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "tokens_prompt": 4172,
+        "tokens_completion": 17,
+        "native_tokens_prompt": 2756,
+        "native_tokens_completion": 16,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 16,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-cp"
+      },
+      "system_chars": 16654
+    },
+    "cv_cache_hit": {
+      "http": 200,
+      "id": "gen-1796168770-m89iA2dk4cufKEJIcfNL",
+      "resp_model": "nvidia/nemotron-3.5-lightning:free",
+      "usage": {
+        "in": 2756,
+        "out": 16,
+        "cached": 2112,
+        "reasoning": 16,
+        "cost": 0
+      },
+      "raw_usage": {
+        "prompt_tokens": 2756,
+        "completion_tokens": 16,
+        "total_tokens": 2772,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 2112,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "generation": {
+        "lag_s": 11.75,
+        "polls": 11,
+        "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+        "provider_name": "Nvidia",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "tokens_prompt": 4172,
+        "tokens_completion": 16,
+        "native_tokens_prompt": 2756,
+        "native_tokens_completion": 16,
+        "native_tokens_cached": 2112,
+        "native_tokens_reasoning": 16,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-ch"
+      }
+    },
+    "cv_responses": {
+      "http": 200,
+      "id": "gen-1796168783-lp8W9ccrhBjPpTDs7Szt",
+      "usage": {
+        "in": 35,
+        "out": 49,
+        "cached": 0,
+        "reasoning": 32,
+        "cost": 0
+      },
+      "generation": {
+        "lag_s": 11.85,
+        "polls": 11,
+        "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "provider_name": "Baidu",
+        "api_type": "completions",
+        "streamed": true,
+        "cancelled": false,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "tokens_prompt": 10,
+        "tokens_completion": 35,
+        "native_tokens_prompt": 35,
+        "native_tokens_completion": 49,
+        "native_tokens_cached": 0,
+        "native_tokens_reasoning": 32,
+        "total_cost": 0,
+        "upstream_inference_cost": 0,
+        "external_user": "cv-211c30d0-resp"
+      }
+    }
+  },
+  "key_after": {
+    "is_free_tier": true,
+    "limit": 0.01,
+    "limit_remaining": 0.01,
+    "usage": 0,
+    "usage_daily": 0,
+    "free_model_daily_requests": {
+      "used": 39,
+      "limit": 50,
+      "remaining": 11
+    }
+  },
+  "inference_requests_sent": 6
+}

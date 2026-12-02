@@ -1,0 +1,742 @@
+{
+  "run_id": "1201180939",
+  "sent": {
+    "attrlen": {
+      "service_name": "nr-lim-1201180939-attrlen",
+      "span_name": "attrlen-probe",
+      "trace_id": "23b3f85b770cb481f8a49df035b47704",
+      "raw_bytes": 92368,
+      "wire_bytes": 92368,
+      "gzip": false,
+      "http_status": 200,
+      "resp_body": "",
+      "nr_rate_limited": "allowed"
+    },
+    "keyprobe": {
+      "service_name": "nr-lim-1201180939-keyprobe",
+      "span_name": "keyprobe",
+      "trace_id": "b23310f1537d391ba63321ee2e377448",
+      "raw_bytes": 797,
+      "wire_bytes": 797,
+      "gzip": false,
+      "http_status": 200,
+      "resp_body": "",
+      "nr_rate_limited": "allowed"
+    },
+    "keylen": {
+      "service_name": "nr-lim-1201180939-keylen",
+      "span_name": "keylen-probe",
+      "trace_id": "023a966518f86eda662d560bfb083911",
+      "raw_bytes": 1256,
+      "wire_bytes": 1256,
+      "gzip": false,
+      "http_status": 200,
+      "resp_body": "",
+      "nr_rate_limited": "allowed"
+    },
+    "attrcnt": {
+      "service_name": "nr-lim-1201180939-attrcnt",
+      "span_name": "attrcnt-probe",
+      "trace_id": "1694a3caf511fa406610bb3a62e85e6a",
+      "raw_bytes": 2003,
+      "wire_bytes": 2003,
+      "gzip": false,
+      "http_status": 200,
+      "resp_body": "",
+      "nr_rate_limited": "allowed"
+    },
+    "grpc_4317": {
+      "endpoint": "https://otlp.nr-data.net:4317",
+      "service_name": "nr-lim-1201180939-grpc4317",
+      "flush_ok": true,
+      "otel_warnings": ""
+    },
+    "grpc_443": {
+      "endpoint": "https://otlp.nr-data.net:443",
+      "service_name": "nr-lim-1201180939-grpc443",
+      "flush_ok": true,
+      "otel_warnings": ""
+    },
+    "payloads": {
+      "http_raw_500k": {
+        "service_name": "nr-lim-1201180939-http_raw_500k",
+        "span_name": "http_raw_500k",
+        "trace_id": "008af67e86d770ba61d139dd2e31a919",
+        "raw_bytes": 500201,
+        "wire_bytes": 500201,
+        "gzip": false,
+        "http_status": 200,
+        "resp_body": "",
+        "nr_rate_limited": "allowed"
+      },
+      "http_raw_950k": {
+        "service_name": "nr-lim-1201180939-http_raw_950k",
+        "span_name": "http_raw_950k",
+        "trace_id": "f66ed31c166464ac64d1fbc4613cdfbb",
+        "raw_bytes": 950201,
+        "wire_bytes": 950201,
+        "gzip": false,
+        "http_status": 200,
+        "resp_body": "",
+        "nr_rate_limited": "allowed"
+      },
+      "http_raw_1050k": {
+        "service_name": "nr-lim-1201180939-http_raw_1050k",
+        "span_name": "http_raw_1050k",
+        "trace_id": "d6d944f8ed69a68f8c41378369340423",
+        "raw_bytes": 1050203,
+        "wire_bytes": 1050203,
+        "gzip": false,
+        "http_status": 413,
+        "resp_body": ""
+      },
+      "http_gzip_1500k": {
+        "service_name": "nr-lim-1201180939-http_gzip_1500k",
+        "span_name": "http_gzip_1500k",
+        "trace_id": "04a497082412c30aa5b11e3b1ffbc3aa",
+        "raw_bytes": 1500205,
+        "wire_bytes": 1712,
+        "gzip": true,
+        "http_status": 200,
+        "resp_body": "",
+        "nr_rate_limited": "allowed"
+      },
+      "http_gzip_5000k": {
+        "service_name": "nr-lim-1201180939-http_gzip_5000k",
+        "span_name": "http_gzip_5000k",
+        "trace_id": "897ea6ebd676256ae9e67bdad61d1f7d",
+        "raw_bytes": 5000211,
+        "wire_bytes": 5126,
+        "gzip": true,
+        "http_status": 200,
+        "resp_body": "",
+        "nr_rate_limited": "allowed"
+      }
+    }
+  },
+  "attrlen_report": {
+    "ascii_4094": {
+      "chars": 4094,
+      "utf16_units": 4094,
+      "utf8_bytes": 4094,
+      "has_fffd": false,
+      "tail": "'AAAAAAAA'",
+      "last_ord": "0x41"
+    },
+    "ascii_4095": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 4095,
+      "has_fffd": false,
+      "tail": "'AAAAAAAA'",
+      "last_ord": "0x41"
+    },
+    "ascii_4096": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 4095,
+      "has_fffd": false,
+      "tail": "'AAAAAAAA'",
+      "last_ord": "0x41"
+    },
+    "ascii_5000": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 4095,
+      "has_fffd": false,
+      "tail": "'AAAAAAAA'",
+      "last_ord": "0x41"
+    },
+    "zh_1365": {
+      "chars": 1365,
+      "utf16_units": 1365,
+      "utf8_bytes": 4095,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "zh_1366": {
+      "chars": 1366,
+      "utf16_units": 1366,
+      "utf8_bytes": 4098,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "zh_4095": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 12285,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "zh_4096": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 12285,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "zh_off1": {
+      "chars": 1367,
+      "utf16_units": 1367,
+      "utf8_bytes": 4099,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "zh_off2": {
+      "chars": 1368,
+      "utf16_units": 1368,
+      "utf8_bytes": 4100,
+      "has_fffd": false,
+      "tail": "'中中中中中中中中'",
+      "last_ord": "0x4e2d"
+    },
+    "emoji_1024": {
+      "chars": 1024,
+      "utf16_units": 2048,
+      "utf8_bytes": 4096,
+      "has_fffd": false,
+      "tail": "'😀😀😀😀😀😀😀😀'",
+      "last_ord": "0x1f600"
+    },
+    "emoji_2048": {
+      "chars": 2047,
+      "utf16_units": 4094,
+      "utf8_bytes": 8188,
+      "has_fffd": false,
+      "tail": "'😀😀😀😀😀😀😀😀'",
+      "last_ord": "0x1f600"
+    },
+    "emoji_4096": {
+      "chars": 2047,
+      "utf16_units": 4094,
+      "utf8_bytes": 8188,
+      "has_fffd": false,
+      "tail": "'😀😀😀😀😀😀😀😀'",
+      "last_ord": "0x1f600"
+    },
+    "json_5000": {
+      "chars": 4095,
+      "utf16_units": 4095,
+      "utf8_bytes": 4095,
+      "has_fffd": false,
+      "tail": "'xxxxxxxx'",
+      "last_ord": "0x78",
+      "valid_json": false
+    }
+  },
+  "keyprobe_report": {
+    "present_count": 15,
+    "present": [
+      "gen_ai.input.messages",
+      "gen_ai.output.messages",
+      "gen_ai.system_instructions",
+      "gen_ai.tool.definitions",
+      "gen_ai.prompt",
+      "gen_ai.completion",
+      "gen_ai.prompt.0.content",
+      "gen_ai.completion.0.content",
+      "gen_ai.content.prompt",
+      "gen_ai.content.completion",
+      "gen_ai.custom.keep",
+      "gen_ai.usage.input_tokens",
+      "input.value",
+      "output.value",
+      "llm.input_messages.0.message.content"
+    ],
+    "dropped": []
+  },
+  "keylen_report": {
+    "k254_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+      "len": 254,
+      "val": "v254"
+    },
+    "k255_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+      "len": 255,
+      "val": "v255"
+    },
+    "k256_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+      "len": 255,
+      "val": "v256"
+    },
+    "k300_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+      "len": 255,
+      "val": "v300"
+    }
+  },
+  "attrcnt_report": {
+    "total_keys": 143,
+    "a_keys_stored": 127,
+    "a_first5": [
+      "a_000",
+      "a_001",
+      "a_002",
+      "a_003",
+      "a_004"
+    ],
+    "a_last5": [
+      "a_122",
+      "a_123",
+      "a_124",
+      "a_125",
+      "a_126"
+    ],
+    "gen_ai_input_tokens": 777,
+    "non_a_keys": [
+      "duration.ms",
+      "entity.name",
+      "entity.type",
+      "gen_ai.usage.input_tokens",
+      "id",
+      "instrumentation.provider",
+      "name",
+      "newRelic.ingestPoint",
+      "newrelic.source",
+      "otel.library.name",
+      "otel.library.version",
+      "process.id",
+      "service.name",
+      "span.kind",
+      "timestamp",
+      "trace.id"
+    ]
+  },
+  "presence": {
+    "grpc4317": {
+      "stored_spans": 1,
+      "gen_ai_input_tokens": null
+    },
+    "grpc443": {
+      "stored_spans": 1,
+      "gen_ai_input_tokens": null
+    },
+    "http_raw_500k": {
+      "stored_spans": 1,
+      "big_blob_chars": 4095,
+      "gen_ai_input_tokens": 42
+    },
+    "http_raw_950k": {
+      "stored_spans": 1,
+      "big_blob_chars": 4095,
+      "gen_ai_input_tokens": 42
+    },
+    "http_raw_1050k": {
+      "stored_spans": 0
+    },
+    "http_gzip_1500k": {
+      "stored_spans": 1,
+      "big_blob_chars": 4095,
+      "gen_ai_input_tokens": 42
+    },
+    "http_gzip_5000k": {
+      "stored_spans": 1,
+      "big_blob_chars": 4095,
+      "gen_ai_input_tokens": 42
+    }
+  },
+  "integration_errors": [
+    {
+      "attributeName": "big_blob",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "cb2930fb-0001-b394-b346-01a233defcca",
+      "timestamp": 1796166582152
+    },
+    {
+      "attributeName": "big_blob",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "7ecd9e53-0001-b394-b346-01a233defe24",
+      "timestamp": 1796166582012
+    },
+    {
+      "attributeName": "big_blob",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "48df58f8-0001-b569-b3f0-01a233defe82",
+      "timestamp": 1796166581938
+    },
+    {
+      "attributeName": "big_blob",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "461f42d2-0001-b241-f94d-01a233defc13",
+      "timestamp": 1796166581887
+    },
+    {
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the record had too many attributes.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "a6e651fd-0001-bbae-5677-01a233def78b",
+      "timestamp": 1796166580323
+    },
+    {
+      "attributeName": "k300_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute name was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "542aef66-0001-b241-f94d-01a233def6c0",
+      "timestamp": 1796166580017
+    },
+    {
+      "attributeName": "k256_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute name was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "542aef66-0001-b241-f94d-01a233def6c0",
+      "timestamp": 1796166580017
+    },
+    {
+      "attributeName": "json_5000",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579956
+    },
+    {
+      "attributeName": "zh_4096",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579956
+    },
+    {
+      "attributeName": "ascii_4096",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579956
+    },
+    {
+      "attributeName": "emoji_2048",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579956
+    },
+    {
+      "attributeName": "emoji_4096",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579956
+    },
+    {
+      "attributeName": "ascii_5000",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "585f0bfc-0001-bb18-02c8-01a233def620",
+      "timestamp": 1796166579955
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "2ea340fb-0001-b241-f94d-01a233dd4368",
+      "timestamp": 1796166468524
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.content",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "cc3e8036-0001-bb18-02c8-01a233dd3f37",
+      "timestamp": 1796166467609
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "cc3e8036-0001-bb18-02c8-01a233dd3f37",
+      "timestamp": 1796166467609
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.content",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "44e729fd-0001-b241-f94d-01a233dd3947",
+      "timestamp": 1796166466115
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "44e729fd-0001-b241-f94d-01a233dd3947",
+      "timestamp": 1796166466115
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.content",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "c68405f9-0001-bb18-02c8-01a233dd3573",
+      "timestamp": 1796166465165
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "c68405f9-0001-bb18-02c8-01a233dd3573",
+      "timestamp": 1796166465165
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "8f3ea1fe-0001-ba64-ee2b-01a233dd3014",
+      "timestamp": 1796166463771
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.content",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "8f3ea1fe-0001-ba64-ee2b-01a233dd3014",
+      "timestamp": 1796166463771
+    },
+    {
+      "attributeName": "gen_ai.input.messages",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "36e4e8b5-0001-bafe-160e-01a233dd2be5",
+      "timestamp": 1796166462707
+    },
+    {
+      "attributeName": "gen_ai.input.messages",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "4ab59ffe-0001-bafe-160e-01a233dd275a",
+      "timestamp": 1796166461493
+    },
+    {
+      "attributeName": "gen_ai.input.messages",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "f4d273f9-0001-b6c5-8408-01a233dd22bf",
+      "timestamp": 1796166460299
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "4eea8dfc-0001-b6c5-8408-01a233dd1cf5",
+      "timestamp": 1796166458922
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "4eea8dfc-0001-b6c5-8408-01a233dd1cf5",
+      "timestamp": 1796166458922
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "5a49c0f6-0001-b394-b346-01a233dd1656",
+      "timestamp": 1796166457102
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "5a49c0f6-0001-b394-b346-01a233dd1656",
+      "timestamp": 1796166457102
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "2b7337fd-0001-bafe-160e-01a233dd0f2a",
+      "timestamp": 1796166455149
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "2b7337fd-0001-bafe-160e-01a233dd0f2a",
+      "timestamp": 1796166455149
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "a590c1fb-0001-b569-b3f0-01a233dd0896",
+      "timestamp": 1796166453461
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "a590c1fb-0001-b569-b3f0-01a233dd0896",
+      "timestamp": 1796166453461
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "84d8b8ff-0001-b948-0b49-01a233dd02f8",
+      "timestamp": 1796166452359
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "84d8b8ff-0001-b948-0b49-01a233dd02f8",
+      "timestamp": 1796166452359
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "b772e5fb-0001-b792-74dd-01a233dcf6fb",
+      "timestamp": 1796166449367
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "72fd7a56-0001-b948-0b49-01a233dceff6",
+      "timestamp": 1796166447148
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "05fd38fb-0001-b792-74dd-01a233dce987",
+      "timestamp": 1796166445602
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "a954daf9-0001-b948-0b49-01a233dce41e",
+      "timestamp": 1796166444374
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "newRelicFeature": "Distributed Tracing",
+      "requestId": "c6d679fe-0001-b6c5-8408-01a233dcdef7",
+      "timestamp": 1796166443045
+    }
+  ]
+}

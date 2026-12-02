@@ -1,0 +1,4317 @@
+[
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry",
+    "case_id": "create/cache_write",
+    "mode": "otlp",
+    "sent_count": 2,
+    "stored_count": 2,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 1900,
+      "cw_1h": 0,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.008901000000000001
+    },
+    "sum_in": 3874,
+    "sum_out": 222,
+    "sum_tot": 4096,
+    "sum_cost": 0.017802,
+    "cost_ratio": 1.9999999999999996,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-8c84-f0596d07b7a2",
+        "run_id": "00000000-0000-0000-8c84-f0596d07b7a2",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225820850470Z00000000-0000-0000-8c84-f0596d07b7a2",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "8c84f0596d07b7a2",
+          "OTEL_TRACE_ID": "7165367dede697a78ca57d3dc7e1435d",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "74b75c2c-bfd9-4642-acc9-85cbca70649b",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cw",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:20.850470+00:00",
+        "end_time": "2026-12-01T22:58:20.901950+00:00"
+      },
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-9d5a-918f143d38a2",
+        "run_id": "00000000-0000-0000-9d5a-918f143d38a2",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225820849066Z00000000-0000-0000-9d5a-918f143d38a2",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "9d5a918f143d38a2",
+          "OTEL_TRACE_ID": "48800b8db068473faea18ad995f859de",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "74b75c2c-bfd9-4642-acc9-85cbca70649b",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cw",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:20.849066+00:00",
+        "end_time": "2026-12-01T22:58:21.232952+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry",
+    "case_id": "create/cache_read",
+    "mode": "otlp",
+    "sent_count": 2,
+    "stored_count": 2,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 3908,
+    "sum_out": 246,
+    "sum_tot": 4154,
+    "sum_cost": 0.0051735,
+    "cost_ratio": 2.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-e7f4-e96381566d8b",
+        "run_id": "00000000-0000-0000-e7f4-e96381566d8b",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225822851457Z00000000-0000-0000-e7f4-e96381566d8b",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {
+          "cache_creation": 13,
+          "cache_read": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00074175,
+        "completion_cost": 0.001845,
+        "total_cost": 0.00258675,
+        "prompt_cost_details": {
+          "cache_creation": 4.875e-05,
+          "cache_read": 0.00057
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "input_tokens": 1954,
+          "output_tokens": 123
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "e7f4e96381566d8b",
+          "OTEL_TRACE_ID": "5f0477766336bf9f72e2d9123e8cd7d3",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "9e457f90-9b29-4dfd-b01d-0d64230c8d9a",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cr",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:22.851457+00:00",
+        "end_time": "2026-12-01T22:58:22.906366+00:00"
+      },
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-403d-426d83fdb868",
+        "run_id": "00000000-0000-0000-403d-426d83fdb868",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225822850583Z00000000-0000-0000-403d-426d83fdb868",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {
+          "cache_creation": 13,
+          "cache_read": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00074175,
+        "completion_cost": 0.001845,
+        "total_cost": 0.00258675,
+        "prompt_cost_details": {
+          "cache_creation": 4.875e-05,
+          "cache_read": 0.00057
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "input_tokens": 1954,
+          "output_tokens": 123,
+          "total_tokens": 2077
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "403d426d83fdb868",
+          "OTEL_TRACE_ID": "4e684f6dda6f0f0f9e4a09a3064bd49a",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "9e457f90-9b29-4dfd-b01d-0d64230c8d9a",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cr",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:22.850583+00:00",
+        "end_time": "2026-12-01T22:58:23.152582+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry",
+    "case_id": "create_stream/cumulative",
+    "mode": "otlp",
+    "sent_count": 2,
+    "stored_count": 2,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 3908,
+    "sum_out": 247,
+    "sum_tot": 4155,
+    "sum_cost": 0.0051885,
+    "cost_ratio": 2.0057987822557264,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-8d20-df76af572883",
+        "run_id": "00000000-0000-0000-8d20-df76af572883",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225824730230Z00000000-0000-0000-8d20-df76af572883",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {
+          "cache_creation": 13,
+          "cache_read": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00074175,
+        "completion_cost": 0.001845,
+        "total_cost": 0.00258675,
+        "prompt_cost_details": {
+          "cache_creation": 4.875e-05,
+          "cache_read": 0.00057
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "input_tokens": 1954,
+          "output_tokens": 123
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "8d20df76af572883",
+          "OTEL_TRACE_ID": "b51c14717d7e6d947eabd8d2d17bcb2d",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "93dca7bd-a212-428b-a92c-a8f751cf2d03",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-stream",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:24.730230+00:00",
+        "end_time": "2026-12-01T22:58:24.766726+00:00"
+      },
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-7944-dbf07e9819f0",
+        "run_id": "00000000-0000-0000-7944-dbf07e9819f0",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225824729604Z00000000-0000-0000-7944-dbf07e9819f0",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 124,
+        "total_tokens": 2078,
+        "prompt_token_details": {
+          "cache_creation": 13,
+          "cache_read": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00074175,
+        "completion_cost": 0.00186,
+        "total_cost": 0.00260175,
+        "prompt_cost_details": {
+          "cache_creation": 4.875e-05,
+          "cache_read": 0.00057
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "input_tokens": 1954,
+          "output_tokens": 124,
+          "total_tokens": 2078
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "7944dbf07e9819f0",
+          "OTEL_TRACE_ID": "2870e42b487828f455efdd63d5d04ba4",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "93dca7bd-a212-428b-a92c-a8f751cf2d03",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-stream",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:24.729604+00:00",
+        "end_time": "2026-12-01T22:58:24.871415+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry",
+    "case_id": "create/thinking",
+    "mode": "otlp",
+    "sent_count": 2,
+    "stored_count": 2,
+    "truth": {
+      "in": 29,
+      "base_in": 29,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 800,
+      "reas": 650,
+      "total": 829,
+      "cost": 0.012087
+    },
+    "sum_in": 58,
+    "sum_out": 1600,
+    "sum_tot": 1658,
+    "sum_cost": 0.024174,
+    "cost_ratio": 2.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-3e9f-628d363a4458",
+        "run_id": "00000000-0000-0000-3e9f-628d363a4458",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225826104805Z00000000-0000-0000-3e9f-628d363a4458",
+        "tags": [],
+        "prompt_tokens": 29,
+        "completion_tokens": 800,
+        "total_tokens": 829,
+        "prompt_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "completion_token_details": {
+          "reasoning": 650
+        },
+        "prompt_cost": 8.7e-05,
+        "completion_cost": 0.012,
+        "total_cost": 0.012087,
+        "prompt_cost_details": {
+          "cache_creation": 0.0,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {
+          "reasoning": 0.00975
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "input_tokens": 29,
+          "output_token_details": {
+            "reasoning": 650
+          },
+          "output_tokens": 800
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "3e9f628d363a4458",
+          "OTEL_TRACE_ID": "6b959cd0bc314c828e75a8cc76ad18d6",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "8cd91113-085a-4294-a622-078fcad1f9b9",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-think",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.anthropic.thinking.type": "enabled",
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:26.104805+00:00",
+        "end_time": "2026-12-01T22:58:26.133775+00:00"
+      },
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-049d-54043557286f",
+        "run_id": "00000000-0000-0000-049d-54043557286f",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225826104149Z00000000-0000-0000-049d-54043557286f",
+        "tags": [],
+        "prompt_tokens": 29,
+        "completion_tokens": 800,
+        "total_tokens": 829,
+        "prompt_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 8.7e-05,
+        "completion_cost": 0.012,
+        "total_cost": 0.012087,
+        "prompt_cost_details": {
+          "cache_creation": 0.0,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "total_tokens": 829
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "049d54043557286f",
+          "OTEL_TRACE_ID": "8263f35e750f99efbe5abee9e6675820",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "8cd91113-085a-4294-a622-078fcad1f9b9",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-think",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:26.104149+00:00",
+        "end_time": "2026-12-01T22:58:26.395004+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry",
+    "case_id": "create/cache_write_1h",
+    "mode": "otlp",
+    "sent_count": 2,
+    "stored_count": 2,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 0,
+      "cw_1h": 1900,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.013176
+    },
+    "sum_in": 3874,
+    "sum_out": 222,
+    "sum_tot": 4096,
+    "sum_cost": 0.017802,
+    "cost_ratio": 1.3510928961748632,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-34fb-5f61697e7e37",
+        "run_id": "00000000-0000-0000-34fb-5f61697e7e37",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225827802612Z00000000-0000-0000-34fb-5f61697e7e37",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "34fb5f61697e7e37",
+          "OTEL_TRACE_ID": "d98fa8f5abf887dbfda4603058a5a230",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "679df52c-c727-4721-a9e8-eb74ae649c64",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cw1h",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+          "otel.span.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:27.802612+00:00",
+        "end_time": "2026-12-01T22:58:27.832063+00:00"
+      },
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-fb26-e904a9fef7e8",
+        "run_id": "00000000-0000-0000-fb26-e904a9fef7e8",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225827801952Z00000000-0000-0000-fb26-e904a9fef7e8",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "fb26e904a9fef7e8",
+          "OTEL_TRACE_ID": "c52b9d1a16dad5f55535f184527727f9",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "679df52c-c727-4721-a9e8-eb74ae649c64",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-cw1h",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:27.801952+00:00",
+        "end_time": "2026-12-01T22:58:27.972232+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry(no-sdk-otel)",
+    "case_id": "create/cache_write",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 1900,
+      "cw_1h": 0,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.008901000000000001
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.008901,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-9283-f25f352c4104",
+        "run_id": "00000000-0000-0000-9283-f25f352c4104",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225829178105Z00000000-0000-0000-9283-f25f352c4104",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "9283f25f352c4104",
+          "OTEL_TRACE_ID": "d6af3a9aa6b6f6c6785bc301f4e0cd48",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "40e0f652-c48a-4d75-a5c5-5998ceb43bd0",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-nootel-cw",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:29.178105+00:00",
+        "end_time": "2026-12-01T22:58:29.208579+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openllmetry(no-sdk-otel)",
+    "case_id": "create/cache_write_1h",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 0,
+      "cw_1h": 1900,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.013176
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.008901,
+    "cost_ratio": 0.6755464480874316,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-1ca8-b5d2a00d4498",
+        "run_id": "00000000-0000-0000-1ca8-b5d2a00d4498",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225830563655Z00000000-0000-0000-1ca8-b5d2a00d4498",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "1ca8b5d2a00d4498",
+          "OTEL_TRACE_ID": "5866202fee162cebd0fc81af48d13047",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "89b7dd11-aa2e-4af2-bddd-193101f6e1f6",
+          "otel.resource.service.name": "ls-1201175818-anth-ollm-nootel-cw1h",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:30.563655+00:00",
+        "end_time": "2026-12-01T22:58:30.592885+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "anthropic-native",
+    "case_id": "create/cache_write_1h",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 0,
+      "cw_1h": 1900,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.013176
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.008901,
+    "cost_ratio": 0.6755464480874316,
+    "error": null,
+    "runs": [
+      {
+        "name": "anthropic.messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-a00b-e4dd73859a54",
+        "run_id": "00000000-0000-0000-a00b-e4dd73859a54",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225832524260Z00000000-0000-0000-a00b-e4dd73859a54",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900,
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900,
+            "cache_read": 0
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "a00be4dd73859a54",
+          "OTEL_TRACE_ID": "6420652a7e44fe74073f1ccd184eb816",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "ad0affb0-b8e3-41b2-bfb1-5a5a02883066",
+          "otel.resource.service.name": "ls-1201175818-anth-native-cw1h",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.anthropic.message.stop_reason": "end_turn",
+          "otel.span.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+          "otel.span.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+          "otel.span.http.request.method": "POST",
+          "otel.span.http.response.status_code": 200,
+          "otel.span.http.route": "/v1/messages",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46011,
+          "otel.span.url.full": "http://127.0.0.1:46011/v1/messages",
+          "otel.span.url.path": "/v1/messages",
+          "otel.span.url.scheme": "http"
+        },
+        "inputs_keys": [],
+        "outputs_keys": [
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:32.524260+00:00",
+        "end_time": "2026-12-01T22:58:32.533476+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openinference",
+    "case_id": "create/cache_write",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 1900,
+      "cw_1h": 0,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.008901000000000001
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.007476,
+    "cost_ratio": 0.8399056285810582,
+    "error": null,
+    "runs": [
+      {
+        "name": "messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-937a-8df8ea934f74",
+        "run_id": "00000000-0000-0000-937a-8df8ea934f74",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225834932790Z00000000-0000-0000-937a-8df8ea934f74",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.005811,
+        "completion_cost": 0.001665,
+        "total_cost": 0.007476,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "937a8df8ea934f74",
+          "OTEL_TRACE_ID": "79e8ed784b3c2c46edee3c36d25bd0da",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "72fba432-6d98-4064-8e9a-a066f612a4f5",
+          "otel.resource.service.name": "ls-1201175818-anth-oinf-cw",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "system"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "type",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:34.932790+00:00",
+        "end_time": "2026-12-01T22:58:34.967777+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openinference",
+    "case_id": "create/cache_read",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 1954,
+    "sum_out": 123,
+    "sum_tot": 2077,
+    "sum_cost": 0.007707,
+    "cost_ratio": 2.9794143229921715,
+    "error": null,
+    "runs": [
+      {
+        "name": "messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-fa9a-d1b35ab70d03",
+        "run_id": "00000000-0000-0000-fa9a-d1b35ab70d03",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225836837274Z00000000-0000-0000-fa9a-d1b35ab70d03",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.005862,
+        "completion_cost": 0.001845,
+        "total_cost": 0.007707,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 13,
+          "cache_read_input_tokens": 1900,
+          "inference_geo": null,
+          "input_tokens": 41,
+          "output_tokens": 123,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "fa9ad1b35ab70d03",
+          "OTEL_TRACE_ID": "1ed2577b10b653d3403bb7bfd45d5f8b",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "b27f8e74-7592-4fe1-84e9-a4739885492f",
+          "otel.resource.service.name": "ls-1201175818-anth-oinf-cr",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "system"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "type",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:36.837274+00:00",
+        "end_time": "2026-12-01T22:58:36.881747+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openinference",
+    "case_id": "create_stream/cumulative",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 1954,
+    "sum_out": 123,
+    "sum_tot": 2077,
+    "sum_cost": 0.007707,
+    "cost_ratio": 2.9794143229921715,
+    "error": null,
+    "runs": [
+      {
+        "name": "messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-dd20-1040279c601d",
+        "run_id": "00000000-0000-0000-dd20-1040279c601d",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225838734360Z00000000-0000-0000-dd20-1040279c601d",
+        "tags": [],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.005862,
+        "completion_cost": 0.001845,
+        "total_cost": 0.007707,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 13,
+          "cache_read_input_tokens": 1900,
+          "inference_geo": null,
+          "input_tokens": 41,
+          "output_tokens": 123,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "dd201040279c601d",
+          "OTEL_TRACE_ID": "dd785842ede9f94315811f8370703e33",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "b831587a-29ed-400e-b841-ae592c9d1211",
+          "otel.resource.service.name": "ls-1201175818-anth-oinf-stream",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "stream",
+          "system"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "type",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:38.734360+00:00",
+        "end_time": "2026-12-01T22:58:38.781897+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openinference",
+    "case_id": "create/thinking",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 29,
+      "base_in": 29,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 800,
+      "reas": 650,
+      "total": 829,
+      "cost": 0.012087
+    },
+    "sum_in": 29,
+    "sum_out": 800,
+    "sum_tot": 829,
+    "sum_cost": 0.012087,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-a0d5-7048463ee3db",
+        "run_id": "00000000-0000-0000-a0d5-7048463ee3db",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225840262602Z00000000-0000-0000-a0d5-7048463ee3db",
+        "tags": [],
+        "prompt_tokens": 29,
+        "completion_tokens": 800,
+        "total_tokens": 829,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 8.7e-05,
+        "completion_cost": 0.012,
+        "total_cost": 0.012087,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "cache_creation": null,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "output_tokens_details": {
+            "thinking_tokens": 650
+          },
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "a0d57048463ee3db",
+          "OTEL_TRACE_ID": "53c34ee78ee072443bf122c0611e89ea",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "8fb0f8a9-859a-46c9-9bc1-2af0aa99d10b",
+          "otel.resource.service.name": "ls-1201175818-anth-oinf-think",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "system",
+          "thinking"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "type",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:40.262602+00:00",
+        "end_time": "2026-12-01T22:58:40.297585+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "openinference",
+    "case_id": "create/cache_write_1h",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 0,
+      "cw_1h": 1900,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.013176
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.007476,
+    "cost_ratio": 0.5673952641165756,
+    "error": null,
+    "runs": [
+      {
+        "name": "messages.create",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-b239-c12e61fda068",
+        "run_id": "00000000-0000-0000-b239-c12e61fda068",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225841823846Z00000000-0000-0000-b239-c12e61fda068",
+        "tags": [],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.005811,
+        "completion_cost": 0.001665,
+        "total_cost": 0.007476,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1900,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 1900,
+          "cache_read_input_tokens": 0,
+          "inference_geo": null,
+          "input_tokens": 37,
+          "output_tokens": 111,
+          "output_tokens_details": null,
+          "server_tool_use": null,
+          "service_tier": null,
+          "speed": null
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "b239c12e61fda068",
+          "OTEL_TRACE_ID": "39ebfac267b9e348132c6cfd7a688d30",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "e03ccf5c-bc80-40a8-943e-de610bb18e84",
+          "otel.resource.service.name": "ls-1201175818-anth-oinf-cw1h",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "system"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "type",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:41.823846+00:00",
+        "end_time": "2026-12-01T22:58:41.862885+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openllmetry",
+    "case_id": "chat/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "openai.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-a17b-3efc1432e7ce",
+        "run_id": "00000000-0000-0000-a17b-3efc1432e7ce",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225843286443Z00000000-0000-0000-a17b-3efc1432e7ce",
+        "tags": [],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "cache_read": 1920
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "cache_read": 0.00024
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 1920
+          },
+          "input_tokens": 2006,
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "a17b3efc1432e7ce",
+          "OTEL_TRACE_ID": "8c0b2d349958bb82f975c2f05e448f2d",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "7922b56e-313e-4f75-851a-2b9f268528e9",
+          "otel.resource.service.name": "ls-1201175818-oai-ollm-cached",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:43.286443+00:00",
+        "end_time": "2026-12-01T22:58:43.305911+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openllmetry",
+    "case_id": "chat/reasoning",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "openai.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-5874-b0d6b4411433",
+        "run_id": "00000000-0000-0000-5874-b0d6b4411433",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225844433758Z00000000-0000-0000-5874-b0d6b4411433",
+        "tags": [],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {
+          "cache_read": 0
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "input_tokens": 120,
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "5874b0d6b4411433",
+          "OTEL_TRACE_ID": "08bbc24f69fc19f2e9e90ff08e2b6dbd",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "e001421a-960d-4a5a-8c82-15532facaf10",
+          "otel.resource.service.name": "ls-1201175818-oai-ollm-reas",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:44.433758+00:00",
+        "end_time": "2026-12-01T22:58:44.446988+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openllmetry",
+    "case_id": "chat_stream_no_usage/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": null,
+      "cr": null,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": null,
+      "reas": null,
+      "total": null,
+      "cost": null
+    },
+    "sum_in": 0,
+    "sum_out": 0,
+    "sum_tot": 0,
+    "sum_cost": 0.0,
+    "cost_ratio": null,
+    "error": null,
+    "runs": [
+      {
+        "name": "openai.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-e7a6-dd0bacccf73a",
+        "run_id": "00000000-0000-0000-e7a6-dd0bacccf73a",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225845670069Z00000000-0000-0000-e7a6-dd0bacccf73a",
+        "tags": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0,
+        "completion_cost": 0.0,
+        "total_cost": 0.0,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": null,
+        "metadata": {
+          "OTEL_SPAN_ID": "e7a6dd0bacccf73a",
+          "OTEL_TRACE_ID": "dccb0d231249b08edad8249388d32b62",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "fcfd1e78-0a37-46cd-9071-1acd4eba9edf",
+          "otel.resource.service.name": "ls-1201175818-oai-ollm-nousg",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages"
+        ],
+        "start_time": "2026-12-01T22:58:45.670069+00:00",
+        "end_time": "2026-12-01T22:58:45.685665+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openllmetry",
+    "case_id": "chat_stream_usage/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "openai.chat",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-b722-ec47bf5249f4",
+        "run_id": "00000000-0000-0000-b722-ec47bf5249f4",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225846777700Z00000000-0000-0000-b722-ec47bf5249f4",
+        "tags": [],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "cache_read": 1920
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "cache_read": 0.00024
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 1920
+          },
+          "input_tokens": 2006,
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "b722ec47bf5249f4",
+          "OTEL_TRACE_ID": "00c3ce7ea610237e0671fde74bbc7fff",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "1d98b433-2386-4823-9672-46403e2aad34",
+          "otel.resource.service.name": "ls-1201175818-oai-ollm-strusg",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:46.777700+00:00",
+        "end_time": "2026-12-01T22:58:46.793237+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openinference",
+    "case_id": "chat/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0055075,
+    "cost_ratio": 1.6452576549663929,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatCompletion",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-de21-6595665d88c3",
+        "run_id": "00000000-0000-0000-de21-6595665d88c3",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225847711238Z00000000-0000-0000-de21-6595665d88c3",
+        "tags": [],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0025075,
+        "completion_cost": 0.003,
+        "total_cost": 0.0055075,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "completion_tokens": 300,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens": 2006,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1920
+          },
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "de216595665d88c3",
+          "OTEL_TRACE_ID": "4d379599fd1779d0af5db0bc140c9ab0",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "a6a6a877-ec90-45e7-b4bc-b6725de754bb",
+          "otel.resource.service.name": "ls-1201175818-oai-oinf-cached",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46012
+        },
+        "inputs_keys": [
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:47.711238+00:00",
+        "end_time": "2026-12-01T22:58:47.724288+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openinference",
+    "case_id": "chat/reasoning",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatCompletion",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-be44-7f5fb5ebcd45",
+        "run_id": "00000000-0000-0000-be44-7f5fb5ebcd45",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225848537301Z00000000-0000-0000-be44-7f5fb5ebcd45",
+        "tags": [],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "completion_tokens": 900,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 640,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens": 120,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "be447f5fb5ebcd45",
+          "OTEL_TRACE_ID": "590e117bcdceb39872b31d3141106cfa",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "c606a340-ec9f-43a4-909c-b20fce36914d",
+          "otel.resource.service.name": "ls-1201175818-oai-oinf-reas",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46012
+        },
+        "inputs_keys": [
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "usage",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:48.537301+00:00",
+        "end_time": "2026-12-01T22:58:48.554870+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "openinference",
+    "case_id": "chat_stream_no_usage/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": null,
+      "cr": null,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": null,
+      "reas": null,
+      "total": null,
+      "cost": null
+    },
+    "sum_in": 0,
+    "sum_out": 0,
+    "sum_tot": 0,
+    "sum_cost": 0.0,
+    "cost_ratio": null,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatCompletion",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-7628-811a66e0185b",
+        "run_id": "00000000-0000-0000-7628-811a66e0185b",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225849371399Z00000000-0000-0000-7628-811a66e0185b",
+        "tags": [],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0,
+        "completion_cost": 0.0,
+        "total_cost": 0.0,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": null,
+        "metadata": {
+          "OTEL_SPAN_ID": "7628811a66e0185b",
+          "OTEL_TRACE_ID": "412b4a10b1bc48d84fafab5231ca3c5b",
+          "ls_model_name": "gpt-5",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "a6c2513e-f191-4e01-9330-a571626ceea2",
+          "otel.resource.service.name": "ls-1201175818-oai-oinf-nousg",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json",
+          "otel.span.server.address": "127.0.0.1",
+          "otel.span.server.port": 46012
+        },
+        "inputs_keys": [
+          "messages",
+          "model",
+          "stream"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object"
+        ],
+        "start_time": "2026-12-01T22:58:49.371399+00:00",
+        "end_time": "2026-12-01T22:58:49.384871+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "openinference",
+    "case_id": "generate/thinking",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "GenerateContent",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-f2a9-b2747ac56791",
+        "run_id": "00000000-0000-0000-f2a9-b2747ac56791",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225850890672Z00000000-0000-0000-f2a9-b2747ac56791",
+        "tags": [],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_tokens": 120,
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "f2a9b2747ac56791",
+          "OTEL_TRACE_ID": "f5856fb7e2aee9a9c5e70bca6cc12eaf",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "a298db09-695d-41c1-ac91-46d6b17b8ccb",
+          "otel.resource.service.name": "ls-1201175818-gem-oinf-think",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "contents",
+          "generation_config",
+          "system_instruction"
+        ],
+        "outputs_keys": [
+          "automatic_function_calling_history",
+          "candidates",
+          "model_version",
+          "response_id",
+          "sdk_http_response",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:50.890672+00:00",
+        "end_time": "2026-12-01T22:58:50.897582+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "openinference",
+    "case_id": "generate/cached",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0055075,
+    "cost_ratio": 1.6452576549663929,
+    "error": null,
+    "runs": [
+      {
+        "name": "GenerateContent",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-e782-c88ca4d231eb",
+        "run_id": "00000000-0000-0000-e782-c88ca4d231eb",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225852111716Z00000000-0000-0000-e782-c88ca4d231eb",
+        "tags": [],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0025075,
+        "completion_cost": 0.003,
+        "total_cost": 0.0055075,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_tokens": 2006,
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "e782c88ca4d231eb",
+          "OTEL_TRACE_ID": "34329259a069de2911d7cd12b339bf6f",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "6e29441a-7a0f-4551-84ba-8929036018d6",
+          "otel.resource.service.name": "ls-1201175818-gem-oinf-cached",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3",
+          "otel.span.input.mime_type": "application/json",
+          "otel.span.output.mime_type": "application/json"
+        },
+        "inputs_keys": [
+          "contents",
+          "generation_config",
+          "system_instruction"
+        ],
+        "outputs_keys": [
+          "automatic_function_calling_history",
+          "candidates",
+          "model_version",
+          "response_id",
+          "sdk_http_response",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:52.111716+00:00",
+        "end_time": "2026-12-01T22:58:52.120128+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "openllmetry",
+    "case_id": "generate/thinking",
+    "mode": "otlp",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "generate_content gemini-2.5-pro",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "00000000-0000-0000-8efb-05ecee4b2d7e",
+        "run_id": "00000000-0000-0000-8efb-05ecee4b2d7e",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225852958438Z00000000-0000-0000-8efb-05ecee4b2d7e",
+        "tags": [],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_tokens": 120,
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "OTEL_SPAN_ID": "8efb05ecee4b2d7e",
+          "OTEL_TRACE_ID": "ac811a006a86e83f554eb6341af74303",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_provider": "gcp.gen_ai",
+          "ls_run_depth": 0,
+          "otel.resource.deployment.environment": "tracecheck",
+          "otel.resource.service.instance.id": "09ba12ac-0f62-492b-92d7-ed3d2dcdf1cf",
+          "otel.resource.service.name": "ls-1201175818-gem-ollm-think",
+          "otel.resource.telemetry.sdk.language": "python",
+          "otel.resource.telemetry.sdk.name": "opentelemetry",
+          "otel.resource.telemetry.sdk.version": "1.45.3"
+        },
+        "inputs_keys": [
+          "messages"
+        ],
+        "outputs_keys": [
+          "messages",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:52.958438+00:00",
+        "end_time": "2026-12-01T22:58:52.967611+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create/cache_write",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 1900,
+      "cw_1h": 0,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.008901000000000001
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.008901,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-2029-79a9-92f2-94b4cbff8c78",
+        "run_id": "01a233d5-2029-79a9-92f2-94b4cbff8c78",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225855145953Z01a233d5-2029-79a9-92f2-94b4cbff8c78",
+        "tags": [
+          "ls-1201175818-wrap-anth-cw"
+        ],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "cache_creation": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.007236,
+        "completion_cost": 0.001665,
+        "total_cost": 0.008901,
+        "prompt_cost_details": {
+          "cache_creation": 0.007125
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 1900
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-cw",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_creation": 1900
+            },
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:55.145953+00:00",
+        "end_time": "2026-12-01T22:58:55.214809+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create/cache_read",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 1954,
+    "sum_out": 123,
+    "sum_tot": 2077,
+    "sum_cost": 0.00258675,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-2773-7098-b863-bf0d9c608c12",
+        "run_id": "01a233d5-2773-7098-b863-bf0d9c608c12",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225857011644Z01a233d5-2773-7098-b863-bf0d9c608c12",
+        "tags": [
+          "ls-1201175818-wrap-anth-cr"
+        ],
+        "prompt_tokens": 1954,
+        "completion_tokens": 123,
+        "total_tokens": 2077,
+        "prompt_token_details": {
+          "cache_creation": 13,
+          "cache_read": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.00074175,
+        "completion_cost": 0.001845,
+        "total_cost": 0.00258675,
+        "prompt_cost_details": {
+          "cache_creation": 4.875e-05,
+          "cache_read": 0.00057
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_creation": 13,
+            "cache_read": 1900
+          },
+          "input_tokens": 1954,
+          "output_tokens": 123,
+          "total_tokens": 2077
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-cr",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_creation": 13,
+              "cache_read": 1900
+            },
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "total_tokens": 2077
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:58:57.011644+00:00",
+        "end_time": "2026-12-01T22:58:57.062392+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create_stream/cumulative",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 0,
+    "sum_out": 0,
+    "sum_tot": 0,
+    "sum_cost": 0.0,
+    "cost_ratio": 0.0,
+    "error": "TypeError: accumulate_event() missing 1 required keyword-only argument: 'json_bufs'",
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "pending",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-2e3f-7dc4-b744-1a1255d65d78",
+        "run_id": "01a233d5-2e3f-7dc4-b744-1a1255d65d78",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225858751328Z01a233d5-2e3f-7dc4-b744-1a1255d65d78",
+        "tags": [
+          "ls-1201175818-wrap-anth-stream-cum"
+        ],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0,
+        "completion_cost": 0.0,
+        "total_cost": 0.0,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": null,
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {
+            "stream": true
+          },
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-stream-cum"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "stream"
+        ],
+        "outputs_keys": null,
+        "start_time": "2026-12-01T22:58:58.751328+00:00",
+        "end_time": null
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create_stream/output_only",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1954,
+      "base_in": 41,
+      "cr": 1900,
+      "cw": 13,
+      "cw_5m": 13,
+      "cw_1h": 0,
+      "out": 123,
+      "reas": 0,
+      "total": 2077,
+      "cost": 0.00258675
+    },
+    "sum_in": 0,
+    "sum_out": 0,
+    "sum_tot": 0,
+    "sum_cost": 0.0,
+    "cost_ratio": 0.0,
+    "error": "TypeError: accumulate_event() missing 1 required keyword-only argument: 'json_bufs'",
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "pending",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-3844-71d5-bed9-9e4883d17383",
+        "run_id": "01a233d5-3844-71d5-bed9-9e4883d17383",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225901316476Z01a233d5-3844-71d5-bed9-9e4883d17383",
+        "tags": [
+          "ls-1201175818-wrap-anth-stream-out"
+        ],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0,
+        "completion_cost": 0.0,
+        "total_cost": 0.0,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": null,
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {
+            "stream": true
+          },
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-stream-out"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "stream"
+        ],
+        "outputs_keys": null,
+        "start_time": "2026-12-01T22:59:01.316476+00:00",
+        "end_time": null
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create/thinking",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 29,
+      "base_in": 29,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 800,
+      "reas": 650,
+      "total": 829,
+      "cost": 0.012087
+    },
+    "sum_in": 29,
+    "sum_out": 800,
+    "sum_tot": 829,
+    "sum_cost": 0.012087,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-3f47-7c5d-b9f8-d55ffda9a749",
+        "run_id": "01a233d5-3f47-7c5d-b9f8-d55ffda9a749",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225903111909Z01a233d5-3f47-7c5d-b9f8-d55ffda9a749",
+        "tags": [
+          "ls-1201175818-wrap-anth-think"
+        ],
+        "prompt_tokens": 29,
+        "completion_tokens": 800,
+        "total_tokens": 829,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 8.7e-05,
+        "completion_cost": 0.012,
+        "total_cost": 0.012087,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_tokens": 29,
+          "output_tokens": 800,
+          "total_tokens": 829
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {
+            "thinking": {
+              "budget_tokens": 1024,
+              "type": "enabled"
+            }
+          },
+          "ls_max_tokens": 2000,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-think",
+          "usage_metadata": {
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "total_tokens": 829
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model",
+          "thinking"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:03.111909+00:00",
+        "end_time": "2026-12-01T22:59:03.168372+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create/cache_write_1h",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 0,
+      "cw_1h": 1900,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.013176
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.013176,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-45a9-7bef-bbab-ef99fb25c8de",
+        "run_id": "01a233d5-45a9-7bef-bbab-ef99fb25c8de",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225904745408Z01a233d5-45a9-7bef-bbab-ef99fb25c8de",
+        "tags": [
+          "ls-1201175818-wrap-anth-cw1h"
+        ],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "ephemeral_1h_input_tokens": 1900
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.011511,
+        "completion_cost": 0.001665,
+        "total_cost": 0.013176,
+        "prompt_cost_details": {
+          "ephemeral_1h_input_tokens": 0.0114
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "ephemeral_1h_input_tokens": 1900
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-cw1h",
+          "usage_metadata": {
+            "input_token_details": {
+              "ephemeral_1h_input_tokens": 1900
+            },
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:04.745408+00:00",
+        "end_time": "2026-12-01T22:59:04.791587+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "anthropic",
+    "stack": "wrap_anthropic",
+    "case_id": "create/cache_write_mixed",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 1937,
+      "base_in": 37,
+      "cr": 0,
+      "cw": 1900,
+      "cw_5m": 400,
+      "cw_1h": 1500,
+      "out": 111,
+      "reas": 0,
+      "total": 2048,
+      "cost": 0.012276
+    },
+    "sum_in": 1937,
+    "sum_out": 111,
+    "sum_tot": 2048,
+    "sum_cost": 0.012276,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatAnthropic",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-4bb9-746f-8451-dd73660c49ce",
+        "run_id": "01a233d5-4bb9-746f-8451-dd73660c49ce",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225906297109Z01a233d5-4bb9-746f-8451-dd73660c49ce",
+        "tags": [
+          "ls-1201175818-wrap-anth-cwmix"
+        ],
+        "prompt_tokens": 1937,
+        "completion_tokens": 111,
+        "total_tokens": 2048,
+        "prompt_token_details": {
+          "ephemeral_1h_input_tokens": 1500,
+          "ephemeral_5m_input_tokens": 400
+        },
+        "completion_token_details": {},
+        "prompt_cost": 0.010611,
+        "completion_cost": 0.001665,
+        "total_cost": 0.012276,
+        "prompt_cost_details": {
+          "ephemeral_1h_input_tokens": 0.009,
+          "ephemeral_5m_input_tokens": 0.0015
+        },
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "ephemeral_1h_input_tokens": 1500,
+            "ephemeral_5m_input_tokens": 400
+          },
+          "input_tokens": 1937,
+          "output_tokens": 111,
+          "total_tokens": 2048
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_max_tokens": 200,
+          "ls_method": "traceable",
+          "ls_model_name": "claude-sonnet-4-5",
+          "ls_model_type": "chat",
+          "ls_provider": "anthropic",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-anth-cwmix",
+          "usage_metadata": {
+            "input_token_details": {
+              "ephemeral_1h_input_tokens": 1500,
+              "ephemeral_5m_input_tokens": 400
+            },
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "total_tokens": 2048
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "max_tokens",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "container",
+          "content",
+          "diagnostics",
+          "id",
+          "model",
+          "role",
+          "stop_details",
+          "stop_reason",
+          "stop_sequence",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:06.297109+00:00",
+        "end_time": "2026-12-01T22:59:06.347170+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "chat/cached",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-5147-79ad-8318-d026a82b1e02",
+        "run_id": "01a233d5-5147-79ad-8318-d026a82b1e02",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225907719371Z01a233d5-5147-79ad-8318-d026a82b1e02",
+        "tags": [
+          "ls-1201175818-wrap-oai-cached"
+        ],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "audio": 0,
+          "cache_read": 1920
+        },
+        "completion_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        },
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "audio": 0.0,
+          "cache_read": 0.00024
+        },
+        "completion_cost_details": {
+          "audio": 0.0,
+          "reasoning": 0.0
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 1920
+          },
+          "input_tokens": 2006,
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          },
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-cached",
+          "usage_metadata": {
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1920
+            },
+            "input_tokens": 2006,
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            },
+            "output_tokens": 300,
+            "total_tokens": 2306
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "metadata",
+          "model",
+          "moderation",
+          "object",
+          "service_tier",
+          "system_fingerprint",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:07.719371+00:00",
+        "end_time": "2026-12-01T22:59:07.779601+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "chat/reasoning",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-56ab-7c7b-ad47-17d11fabcec5",
+        "run_id": "01a233d5-56ab-7c7b-ad47-17d11fabcec5",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225909099567Z01a233d5-56ab-7c7b-ad47-17d11fabcec5",
+        "tags": [
+          "ls-1201175818-wrap-oai-reas"
+        ],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "completion_token_details": {
+          "audio": 0,
+          "reasoning": 640
+        },
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {
+          "audio": 0.0,
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {
+          "audio": 0.0,
+          "reasoning": 0.0064
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "input_tokens": 120,
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 640
+          },
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-reas",
+          "usage_metadata": {
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "input_tokens": 120,
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 640
+            },
+            "output_tokens": 900,
+            "total_tokens": 1020
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "metadata",
+          "model",
+          "moderation",
+          "object",
+          "service_tier",
+          "system_fingerprint",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:09.099567+00:00",
+        "end_time": "2026-12-01T22:59:09.142816+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "chat_stream_no_usage/cached",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": null,
+      "cr": null,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": null,
+      "reas": null,
+      "total": null,
+      "cost": null
+    },
+    "sum_in": 0,
+    "sum_out": 0,
+    "sum_tot": 0,
+    "sum_cost": 0.0,
+    "cost_ratio": null,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-5c64-7d45-bbed-a38519728006",
+        "run_id": "01a233d5-5c64-7d45-bbed-a38519728006",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225910564686Z01a233d5-5c64-7d45-bbed-a38519728006",
+        "tags": [
+          "ls-1201175818-wrap-oai-nousg"
+        ],
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "prompt_token_details": {},
+        "completion_token_details": {},
+        "prompt_cost": 0.0,
+        "completion_cost": 0.0,
+        "total_cost": 0.0,
+        "prompt_cost_details": {},
+        "completion_cost_details": {},
+        "extra_usage_metadata": null,
+        "outputs_usage": null,
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-nousg"
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "messages",
+          "model",
+          "stream"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "moderation",
+          "obfuscation",
+          "object",
+          "service_tier",
+          "system_fingerprint",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:10.564686+00:00",
+        "end_time": "2026-12-01T22:59:10.606514+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "chat_stream_usage/cached",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-61bf-71a7-b543-349c094ca052",
+        "run_id": "01a233d5-61bf-71a7-b543-349c094ca052",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225911935378Z01a233d5-61bf-71a7-b543-349c094ca052",
+        "tags": [
+          "ls-1201175818-wrap-oai-strusg"
+        ],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "audio": 0,
+          "cache_read": 1920
+        },
+        "completion_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        },
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "audio": 0.0,
+          "cache_read": 0.00024
+        },
+        "completion_cost_details": {
+          "audio": 0.0,
+          "reasoning": 0.0
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 1920
+          },
+          "input_tokens": 2006,
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          },
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {
+            "stream_options": {
+              "include_usage": true
+            }
+          },
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-strusg",
+          "usage_metadata": {
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1920
+            },
+            "input_tokens": 2006,
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            },
+            "output_tokens": 300,
+            "total_tokens": 2306
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "messages",
+          "model",
+          "stream",
+          "stream_options"
+        ],
+        "outputs_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "moderation",
+          "obfuscation",
+          "object",
+          "service_tier",
+          "system_fingerprint",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:11.935378+00:00",
+        "end_time": "2026-12-01T22:59:11.980655+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "responses/cached",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-671b-7547-bdcb-33762c1481b3",
+        "run_id": "01a233d5-671b-7547-bdcb-33762c1481b3",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225913307997Z01a233d5-671b-7547-bdcb-33762c1481b3",
+        "tags": [
+          "ls-1201175818-wrap-oai-respcached"
+        ],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "cache_read": 1920
+        },
+        "completion_token_details": {
+          "reasoning": 0
+        },
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "cache_read": 0.00024
+        },
+        "completion_cost_details": {
+          "reasoning": 0.0
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 1920
+          },
+          "input_tokens": 2006,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {
+            "use_responses_api": true
+          },
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-respcached",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 1920
+            },
+            "input_tokens": 2006,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 300,
+            "total_tokens": 2306
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "input",
+          "instructions",
+          "model"
+        ],
+        "outputs_keys": [
+          "created_at",
+          "id",
+          "metadata",
+          "model",
+          "object",
+          "output",
+          "parallel_tool_calls",
+          "status",
+          "temperature",
+          "text",
+          "tool_choice",
+          "tools",
+          "top_p",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:13.307997+00:00",
+        "end_time": "2026-12-01T22:59:13.362827+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "responses/reasoning",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-6c69-74b3-ac03-37afba53a021",
+        "run_id": "01a233d5-6c69-74b3-ac03-37afba53a021",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225914665992Z01a233d5-6c69-74b3-ac03-37afba53a021",
+        "tags": [
+          "ls-1201175818-wrap-oai-respreas"
+        ],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {
+          "cache_read": 0
+        },
+        "completion_token_details": {
+          "reasoning": 640
+        },
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {
+          "reasoning": 0.0064
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "input_tokens": 120,
+          "output_token_details": {
+            "reasoning": 640
+          },
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {
+            "use_responses_api": true
+          },
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-respreas",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 120,
+            "output_token_details": {
+              "reasoning": 640
+            },
+            "output_tokens": 900,
+            "total_tokens": 1020
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "input",
+          "instructions",
+          "model"
+        ],
+        "outputs_keys": [
+          "created_at",
+          "id",
+          "metadata",
+          "model",
+          "object",
+          "output",
+          "parallel_tool_calls",
+          "status",
+          "temperature",
+          "text",
+          "tool_choice",
+          "tools",
+          "top_p",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:14.665992+00:00",
+        "end_time": "2026-12-01T22:59:14.710387+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "openai",
+    "stack": "wrap_openai",
+    "case_id": "responses_stream/reasoning",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 900,
+    "sum_tot": 1020,
+    "sum_cost": 0.00915,
+    "cost_ratio": 0.9999999999999998,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatOpenAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-72b7-7aee-a889-67a7a445a2a2",
+        "run_id": "01a233d5-72b7-7aee-a889-67a7a445a2a2",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225916279241Z01a233d5-72b7-7aee-a889-67a7a445a2a2",
+        "tags": [
+          "ls-1201175818-wrap-oai-respstreamreas"
+        ],
+        "prompt_tokens": 120,
+        "completion_tokens": 900,
+        "total_tokens": 1020,
+        "prompt_token_details": {
+          "cache_read": 0
+        },
+        "completion_token_details": {
+          "reasoning": 640
+        },
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.009,
+        "total_cost": 0.00915,
+        "prompt_cost_details": {
+          "cache_read": 0.0
+        },
+        "completion_cost_details": {
+          "reasoning": 0.0064
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "input_tokens": 120,
+          "output_token_details": {
+            "reasoning": 640
+          },
+          "output_tokens": 900,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_agent_type": "root",
+          "ls_invocation_params": {
+            "use_responses_api": true
+          },
+          "ls_method": "traceable",
+          "ls_model_name": "gpt-5",
+          "ls_model_type": "chat",
+          "ls_provider": "openai",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-oai-respstreamreas",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 120,
+            "output_token_details": {
+              "reasoning": 640
+            },
+            "output_tokens": 900,
+            "total_tokens": 1020
+          }
+        },
+        "inputs_keys": [
+          "extra_headers",
+          "input",
+          "instructions",
+          "model",
+          "stream"
+        ],
+        "outputs_keys": [
+          "created_at",
+          "id",
+          "metadata",
+          "model",
+          "object",
+          "output",
+          "parallel_tool_calls",
+          "status",
+          "temperature",
+          "text",
+          "tool_choice",
+          "tools",
+          "top_p",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:16.279241+00:00",
+        "end_time": "2026-12-01T22:59:16.445910+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "wrap_gemini",
+    "case_id": "generate/cached",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 2006,
+      "base_in": 86,
+      "cr": 1920,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 300,
+      "reas": 0,
+      "total": 2306,
+      "cost": 0.0033475
+    },
+    "sum_in": 2006,
+    "sum_out": 300,
+    "sum_tot": 2306,
+    "sum_cost": 0.0033475,
+    "cost_ratio": 1.0,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-78ff-70f8-a470-ce78aa4b9795",
+        "run_id": "01a233d5-78ff-70f8-a470-ce78aa4b9795",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225917887897Z01a233d5-78ff-70f8-a470-ce78aa4b9795",
+        "tags": [
+          "ls-1201175818-wrap-gem-cached"
+        ],
+        "prompt_tokens": 2006,
+        "completion_tokens": 300,
+        "total_tokens": 2306,
+        "prompt_token_details": {
+          "cache_read": 1920,
+          "cache_read_over_200k": 0,
+          "over_200k": 0
+        },
+        "completion_token_details": {
+          "over_200k": 0
+        },
+        "prompt_cost": 0.0003475,
+        "completion_cost": 0.003,
+        "total_cost": 0.0033475,
+        "prompt_cost_details": {
+          "cache_read": 0.00024,
+          "cache_read_over_200k": 0.0,
+          "over_200k": 0.0
+        },
+        "completion_cost_details": {
+          "over_200k": 0.0
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {
+            "cache_read": 1920,
+            "cache_read_over_200k": 0,
+            "over_200k": 0
+          },
+          "input_tokens": 2006,
+          "output_token_details": {
+            "over_200k": 0
+          },
+          "output_tokens": 300,
+          "total_tokens": 2306
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_model_type": "chat",
+          "ls_provider": "google",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-gem-cached",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 1920,
+              "cache_read_over_200k": 0,
+              "over_200k": 0
+            },
+            "input_tokens": 2006,
+            "output_token_details": {
+              "over_200k": 0
+            },
+            "output_tokens": 300,
+            "total_tokens": 2306
+          }
+        },
+        "inputs_keys": [
+          "config",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "content",
+          "finish_reason",
+          "role",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:17.887897+00:00",
+        "end_time": "2026-12-01T22:59:17.938059+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "wrap_gemini",
+    "case_id": "generate/thinking",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 260,
+    "sum_tot": 1020,
+    "sum_cost": 0.00655,
+    "cost_ratio": 0.715846994535519,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-7cbe-7175-a149-075492380105",
+        "run_id": "01a233d5-7cbe-7175-a149-075492380105",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225918846956Z01a233d5-7cbe-7175-a149-075492380105",
+        "tags": [
+          "ls-1201175818-wrap-gem-think"
+        ],
+        "prompt_tokens": 120,
+        "completion_tokens": 260,
+        "total_tokens": 1020,
+        "prompt_token_details": {},
+        "completion_token_details": {
+          "over_200k": 0,
+          "reasoning": 640
+        },
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.0064,
+        "total_cost": 0.00655,
+        "prompt_cost_details": {},
+        "completion_cost_details": {
+          "over_200k": 0.0,
+          "reasoning": 0.0064
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {},
+          "input_tokens": 120,
+          "output_token_details": {
+            "over_200k": 0,
+            "reasoning": 640
+          },
+          "output_tokens": 260,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_model_type": "chat",
+          "ls_provider": "google",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-gem-think",
+          "usage_metadata": {
+            "input_token_details": {},
+            "input_tokens": 120,
+            "output_token_details": {
+              "over_200k": 0,
+              "reasoning": 640
+            },
+            "output_tokens": 260,
+            "total_tokens": 1020
+          }
+        },
+        "inputs_keys": [
+          "config",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "content",
+          "finish_reason",
+          "role",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:18.846956+00:00",
+        "end_time": "2026-12-01T22:59:18.898415+00:00"
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "stack": "wrap_gemini",
+    "case_id": "stream/thinking",
+    "mode": "sdk_wrapper",
+    "sent_count": 1,
+    "stored_count": 1,
+    "truth": {
+      "in": 120,
+      "base_in": 120,
+      "cr": 0,
+      "cw": 0,
+      "cw_5m": 0,
+      "cw_1h": 0,
+      "out": 900,
+      "reas": 640,
+      "total": 1020,
+      "cost": 0.009150000000000002
+    },
+    "sum_in": 120,
+    "sum_out": 260,
+    "sum_tot": 1020,
+    "sum_cost": 0.00655,
+    "cost_ratio": 0.715846994535519,
+    "error": null,
+    "runs": [
+      {
+        "name": "ChatGoogleGenerativeAI",
+        "run_type": "llm",
+        "status": "success",
+        "error": null,
+        "is_root": true,
+        "has_parent": false,
+        "trace_id": "01a233d5-811a-764e-a941-0beef9b71447",
+        "run_id": "01a233d5-811a-764e-a941-0beef9b71447",
+        "parent_run_id": null,
+        "dotted_order": "20261201T225919962139Z01a233d5-811a-764e-a941-0beef9b71447",
+        "tags": [
+          "ls-1201175818-wrap-gem-streamthink"
+        ],
+        "prompt_tokens": 120,
+        "completion_tokens": 260,
+        "total_tokens": 1020,
+        "prompt_token_details": {},
+        "completion_token_details": {
+          "over_200k": 0,
+          "reasoning": 640
+        },
+        "prompt_cost": 0.00015,
+        "completion_cost": 0.0064,
+        "total_cost": 0.00655,
+        "prompt_cost_details": {},
+        "completion_cost_details": {
+          "over_200k": 0.0,
+          "reasoning": 0.0064
+        },
+        "extra_usage_metadata": null,
+        "outputs_usage": {
+          "input_token_details": {},
+          "input_tokens": 120,
+          "output_token_details": {
+            "over_200k": 0,
+            "reasoning": 640
+          },
+          "output_tokens": 260,
+          "total_tokens": 1020
+        },
+        "metadata": {
+          "LANGSMITH_ENDPOINT": "https://api.smith.langchain.com",
+          "LANGSMITH_PROJECT": "tracecheck",
+          "LANGSMITH_TRACING": "true",
+          "ls_invocation_params": {},
+          "ls_method": "traceable",
+          "ls_model_name": "gemini-2.5-pro",
+          "ls_model_type": "chat",
+          "ls_provider": "google",
+          "ls_run_depth": 0,
+          "revision_id": "656c2f33c-dirty",
+          "tracecheck_slug": "ls-1201175818-wrap-gem-streamthink",
+          "usage_metadata": {
+            "input_token_details": {},
+            "input_tokens": 120,
+            "output_token_details": {
+              "over_200k": 0,
+              "reasoning": 640
+            },
+            "output_tokens": 260,
+            "total_tokens": 1020
+          }
+        },
+        "inputs_keys": [
+          "config",
+          "messages",
+          "model"
+        ],
+        "outputs_keys": [
+          "content",
+          "usage_metadata"
+        ],
+        "start_time": "2026-12-01T22:59:19.962139+00:00",
+        "end_time": "2026-12-01T22:59:20.018094+00:00"
+      }
+    ]
+  }
+]

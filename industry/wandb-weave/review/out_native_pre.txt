@@ -1,0 +1,59 @@
+google.genai in sys.modules right after weave.init: True
+client-side usage_metadata: {'candidates_token_count': 260, 'prompt_token_count': 120, 'prompt_tokens_details': [{'modality': <MediaModality.TEXT: 'TEXT'>, 'token_count': 120}], 'thoughts_token_count': 640, 'total_token_count': 1020}
+sent gemini/generate_thinking
+{
+ "run": "rv-native-pre-183926",
+ "mode": "pre",
+ "stored": 1,
+ "calls": [
+  {
+   "op": "google.genai.models.Models.generate_content",
+   "trace_id": "01a233fa-4aa0-772e-ab44-58d62d531a9b",
+   "parent_id": null,
+   "attributes_tc": {
+    "rv_run": "rv-native-pre-183926",
+    "rv_mode": "pre",
+    "rv_case": "gemini/generate_thinking"
+   },
+   "usage": {
+    "gemini-2.5-pro": {
+     "prompt_tokens": 120,
+     "completion_tokens": 260,
+     "requests": 1,
+     "total_tokens": 1020,
+     "thoughts_tokens": 640
+    }
+   },
+   "costs": {
+    "gemini-2.5-pro": {
+     "prompt_tokens": 120,
+     "completion_tokens": 260,
+     "requests": 1,
+     "total_tokens": 1020,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "prompt_tokens_total_cost": 0.00014999999621068127,
+     "completion_tokens_total_cost": 0.0025999999343184754,
+     "prompt_token_cost": 1.25e-06,
+     "completion_token_cost": 1e-05,
+     "prompt_token_cost_unit": "USD",
+     "completion_token_cost_unit": "USD",
+     "effective_date": "2026-11-02 22:54:54.000",
+     "provider_id": "vertex_ai-language-models",
+     "pricing_level": "default",
+     "pricing_level_id": "default",
+     "created_at": "2026-11-02 22:54:54.000",
+     "created_by": "system",
+     "cache_read_input_token_cost": 1.25e-07,
+     "cache_creation_input_token_cost": 1.25e-06,
+     "cache_read_input_tokens_total_cost": 0,
+     "cache_creation_input_tokens_total_cost": 0
+    }
+   },
+   "output_type": "dict",
+   "output_len": 13,
+   "storage_size_bytes": 21576,
+   "exception": null
+  }
+ ]
+}

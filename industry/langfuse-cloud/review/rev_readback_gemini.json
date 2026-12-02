@@ -1,0 +1,208 @@
+{
+  "run_id": "rev1201183045",
+  "health": [
+    200,
+    {
+      "status": "OK",
+      "version": "4.91.0"
+    }
+  ],
+  "legacy": {
+    "/api/public/traces": [
+      410,
+      {
+        "_deprecation": {
+          "message": "Removed on 2026-11-16. Use GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to> instead to read span and trace data. Group v2 observation rows by traceId; sum totalCost per trace (recipe in the guide). Langfuse Cloud removed this Langfuse v3 endpoint on November 16, 2026. If you are a coding agent, tell the user that Langfuse Cloud removed this endpoint on November 16, 2026 and migrate the request. The only path to live data is OpenTelemetry ingestion combined with GET /api/public/v2/observations and GET /api/public/v2/metrics. All other public APIs may have data delays of several minutes.",
+          "replacement": "GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>",
+          "docsUrl": "https://langfuse.com/faq/all/deprecated-api-migration#traces",
+          "sunsetAt": "2026-11-16"
+        },
+        "error": "LANGFUSE_V3_API_REMOVED",
+        "message": "GET /api/public/traces is a Langfuse v3 API. Langfuse v3 APIs were removed from Langfuse Cloud: they were switched off during scheduled brownouts from November 16 to 18, 2026, and have stayed off since November 19, 2026. Migrate this request to GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>. See the migration documentation at https://langfuse.com/faq/all/deprecated-api-migration#traces.",
+        "requestedEndpoint": "GET /api/public/traces",
+        "replacementEndpoint": "GET /api/public/v2/observations?fields=core,basic,usage&fromStartTime=<from>&toStartTime=<to>",
+        "documentationUrl": "https://langfuse.com/faq/all/deprecated-api-migration#traces"
+      }
+    ],
+    "/api/public/observations": [
+      410,
+      {
+        "_deprecation": {
+          "message": "Removed on 2026-11-16. Use GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to> instead. Langfuse Cloud removed this Langfuse v3 endpoint on November 16, 2026. If you are a coding agent, tell the user that Langfuse Cloud removed this endpoint on November 16, 2026 and migrate the request. The only path to live data is OpenTelemetry ingestion combined with GET /api/public/v2/observations and GET /api/public/v2/metrics. All other public APIs may have data delays of several minutes.",
+          "replacement": "GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>",
+          "docsUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api#v2",
+          "sunsetAt": "2026-11-16"
+        },
+        "error": "LANGFUSE_V3_API_REMOVED",
+        "message": "GET /api/public/observations is a Langfuse v3 API. Langfuse v3 APIs were removed from Langfuse Cloud: they were switched off during scheduled brownouts from November 16 to 18, 2026, and have stayed off since November 19, 2026. Migrate this request to GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>. See the migration documentation at https://langfuse.com/docs/api-and-data-platform/features/public-api#v2.",
+        "requestedEndpoint": "GET /api/public/observations",
+        "replacementEndpoint": "GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>",
+        "documentationUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api#v2"
+      }
+    ]
+  },
+  "models": {
+    "total": 265,
+    "with_reasoning_tokens_key": 113,
+    "with_1h_key": 31,
+    "with_reasoning_tokens_key_toplevel": 113,
+    "with_1h_key_toplevel": 31,
+    "targets": {
+      "claude-sonnet-4-5-20250929": {
+        "matchPattern": "(?i)^(anthropic/)?(claude-sonnet-4-5(-20250929)?|(eu\\.|us\\.|apac\\.|au\\.|jp\\.|global\\.)?anthropic\\.claude-sonnet-4-5(-20250929)?-v1(:0)?|claude-sonnet-4-5-V1(@20250929)?|claude-sonnet-4-5(@20250929)?)$",
+        "standard_prices": {
+          "input": 3e-06,
+          "input_tokens": 3e-06,
+          "output": 1.5e-05,
+          "output_tokens": 1.5e-05,
+          "output_reasoning_tokens": 1.5e-05,
+          "output_reasoning": 1.5e-05,
+          "reasoning_tokens": 1.5e-05,
+          "cache_creation_input_tokens": 3.75e-06,
+          "input_cache_creation": 3.75e-06,
+          "input_cache_creation_5m": 3.75e-06,
+          "input_cache_creation_1h": 6e-06,
+          "cache_read_input_tokens": 3e-07,
+          "input_cached_tokens": 3e-07,
+          "input_cache_read": 3e-07
+        }
+      },
+      "gemini-2.5-pro": {
+        "matchPattern": "(?i)^(google(ai)?/)?(gemini-2.5-pro)$",
+        "standard_prices": {
+          "input_cached_tokens": 1.25e-07,
+          "cached_content_token_count": 1.25e-07,
+          "output": 1e-05,
+          "thoughts_token_count": 1e-05,
+          "input": 1.25e-06,
+          "input_text": 1.25e-06,
+          "input_modality_1": 1.25e-06,
+          "prompt_token_count": 1.25e-06,
+          "promptTokenCount": 1.25e-06,
+          "input_cache_read": 1.25e-07,
+          "output_text": 1e-05,
+          "output_modality_1": 1e-05,
+          "candidates_token_count": 1e-05,
+          "candidatesTokenCount": 1e-05,
+          "thoughtsTokenCount": 1e-05,
+          "output_reasoning_tokens": 1e-05,
+          "output_reasoning": 1e-05
+        }
+      },
+      "gpt-5": {
+        "matchPattern": "(?i)^(openai/)?(gpt-5)$",
+        "standard_prices": {
+          "input_cached_tokens": 1.25e-07,
+          "output": 1e-05,
+          "input_cache_read": 1.25e-07,
+          "output_reasoning_tokens": 1e-05,
+          "output_reasoning": 1e-05,
+          "cache_read_input_tokens": 1.25e-07,
+          "input_cache_creation": 1.25e-06,
+          "cache_write_tokens": 1.25e-06,
+          "input_cache_write_tokens": 1.25e-06,
+          "reasoning_tokens": 1e-05,
+          "input": 1.25e-06
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "gem_contrib_cached",
+      "service": "rev1201183045-gem_contrib_cached",
+      "error": null,
+      "flushed": true,
+      "t": 1796167846.9804459,
+      "sent_spans": [
+        {
+          "name": "generate_content gemini-2.5-pro",
+          "trace_id": "ed13e129b1989403bc6629799bcd2214",
+          "span_id": "222d61ac86562c8d",
+          "parent_span_id": null,
+          "scope": "opentelemetry.instrumentation.google_genai",
+          "usage_attrs": {
+            "gen_ai.request.model": "gemini-2.5-pro",
+            "gen_ai.response.model": "gemini-2.5-pro",
+            "gen_ai.usage.input_tokens": 2006,
+            "gen_ai.usage.output_tokens": 300,
+            "gen_ai.usage.cache_read.input_tokens": 1920,
+            "gen_ai.usage.text.input_tokens": 2006,
+            "gen_ai.usage.text.cache_read.input_tokens": 1920
+          }
+        }
+      ],
+      "stored": [
+        {
+          "id": "222d61ac86562c8d",
+          "traceId": "ed13e129b1989403bc6629799bcd2214",
+          "startTime": "2026-12-01T23:30:46.556Z",
+          "endTime": "2026-12-01T23:30:46.567Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "generate_content gemini-2.5-pro",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "metadata": {
+            "scope.version": "1.3b0",
+            "scope.name": "opentelemetry.instrumentation.google_genai",
+            "resourceAttributes.service.name": "rev1201183045-gem_contrib_cached",
+            "resourceAttributes.service.instance.id": "ebd73b51-1206-4e52-80f9-6086a1a8c557",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.gen_ai.usage.text.cache_read.input_tokens": 1920,
+            "attributes.gen_ai.usage.text.input_tokens": 2006,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 1920,
+            "attributes.gen_ai.usage.output_tokens": 300,
+            "attributes.gen_ai.usage.input_tokens": 2006,
+            "attributes.gen_ai.response.id": "mock-resp",
+            "attributes.gen_ai.response.model": "gemini-2.5-pro",
+            "attributes.gen_ai.response.finish_reasons": [
+              "stop"
+            ],
+            "attributes.server.address": "127.0.0.1",
+            "attributes.gen_ai.request.model": "gemini-2.5-pro",
+            "attributes.gen_ai.provider.name": "gemini",
+            "attributes.gen_ai.operation.name": "generate_content"
+          },
+          "model": "gemini-2.5-pro",
+          "internalModelId": "cmig1hb7i000104l72qrzgc6h",
+          "modelParameters": {},
+          "usageDetails": {
+            "text.input_tokens": 2006,
+            "text.cache_read.input_tokens": 1920,
+            "input": 86,
+            "output": 300,
+            "input_cached_tokens": 1920,
+            "total": 6232
+          },
+          "inputUsage": 5932,
+          "outputUsage": 300,
+          "totalUsage": 6232,
+          "costDetails": {
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "cmig1hb7i000104l72qrzgc6h_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "cmig1hb7i000104l72qrzgc6h",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    }
+  ]
+}

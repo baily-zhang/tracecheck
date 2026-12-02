@@ -1,0 +1,108 @@
+{
+  "run_id": "agents-1201182349",
+  "results": [
+    {
+      "provider": "anthropic",
+      "stack": "openinference",
+      "case_id": "create/cache_read",
+      "auth": "apikey",
+      "endpoint": "agents",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "elapsed_s": 2.325,
+      "sent_spans": [
+        {
+          "name": "messages.create",
+          "trace_id": "d168b2e452c925647b9f55b767a5d8df",
+          "span_id": "75fc16502b95a221",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.anthropic",
+          "usage_attrs": {
+            "llm.provider": "anthropic",
+            "llm.system": "anthropic",
+            "llm.request.model_name": "claude-sonnet-4-5",
+            "llm.model_name": "claude-sonnet-4-5",
+            "llm.response.model_name": "claude-sonnet-4-5",
+            "llm.token_count.prompt": 1954,
+            "llm.token_count.completion": 123,
+            "llm.token_count.prompt_details.cache_read": 1900,
+            "llm.token_count.prompt_details.cache_write": 13,
+            "llm.token_count.total": 2077
+          }
+        }
+      ],
+      "stderr_tail": "",
+      "stored_calls_count": 0,
+      "stored_calls": []
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "case_id": "chat/cached",
+      "auth": "apikey",
+      "endpoint": "agents",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "elapsed_s": 0.985,
+      "sent_spans": [
+        {
+          "name": "ChatCompletion",
+          "trace_id": "fda81451173d84f8461566cedc4b0991",
+          "span_id": "e908d8046ca91b93",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.openai",
+          "usage_attrs": {
+            "llm.system": "openai",
+            "llm.model_name": "gpt-5",
+            "llm.token_count.total": 2306,
+            "llm.token_count.prompt": 2006,
+            "llm.token_count.completion": 300,
+            "llm.token_count.prompt_details.cache_read": 1920,
+            "llm.token_count.prompt_details.audio": 0,
+            "llm.token_count.completion_details.reasoning": 0,
+            "llm.token_count.completion_details.audio": 0
+          }
+        }
+      ],
+      "stderr_tail": "",
+      "stored_calls_count": 0,
+      "stored_calls": []
+    },
+    {
+      "provider": "openai",
+      "stack": "openinference",
+      "case_id": "chat/cached",
+      "auth": "basic",
+      "endpoint": "agents",
+      "anthropic_otel_off": false,
+      "error": null,
+      "flush_ok": true,
+      "elapsed_s": 1.474,
+      "sent_spans": [
+        {
+          "name": "ChatCompletion",
+          "trace_id": "c5b1903eb848f5fb28a05ac73382a7bb",
+          "span_id": "893f82625580d1da",
+          "parent_span_id": null,
+          "scope": "openinference.instrumentation.openai",
+          "usage_attrs": {
+            "llm.system": "openai",
+            "llm.model_name": "gpt-5",
+            "llm.token_count.total": 2306,
+            "llm.token_count.prompt": 2006,
+            "llm.token_count.completion": 300,
+            "llm.token_count.prompt_details.cache_read": 1920,
+            "llm.token_count.prompt_details.audio": 0,
+            "llm.token_count.completion_details.reasoning": 0,
+            "llm.token_count.completion_details.audio": 0
+          }
+        }
+      ],
+      "stderr_tail": "",
+      "stored_calls_count": 0,
+      "stored_calls": []
+    }
+  ]
+}

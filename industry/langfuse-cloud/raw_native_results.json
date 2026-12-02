@@ -1,0 +1,1024 @@
+{
+  "host": "https://us.cloud.langfuse.com",
+  "packages": {
+    "langfuse": "5.2.0",
+    "openai": "3.62.0",
+    "anthropic": "2.16.0",
+    "opentelemetry-sdk": "1.45.3"
+  },
+  "totals": {
+    "scenarios": 8,
+    "sent_spans": 11,
+    "sent_traces": 8,
+    "stored_observations": 11
+  },
+  "results": [
+    {
+      "label": "native/langfuse_openai/chat_cached",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "chat/cached",
+      "error": null,
+      "t_start": 1796167126.8009632,
+      "t_end": 1796167126.858869,
+      "trace_ids": [
+        "2cd4810f536963db4010a82d24a66931"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "2cd4810f536963db4010a82d24a66931",
+          "span_id": "78bcc350ef7cd746",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "{\"role\": \"assistant\", \"content\": \"mock reply\"}",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.usage_details": "{\"completion_tokens\": 300, \"prompt_tokens\": 2006, \"total_tokens\": 2306, \"completion_tokens_details\": {\"accepted_prediction_tokens\": 0, \"audio_tokens\": 0, \"reasoning_tokens\": 0, \"rejected_prediction_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cached_tokens\": 1920}}"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "78bcc350ef7cd746",
+          "traceId": "2cd4810f536963db4010a82d24a66931",
+          "startTime": "2026-12-01T23:18:46.802Z",
+          "endTime": "2026-12-01T23:18:46.858Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 1920,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 0,
+            "output_rejected_prediction_tokens": 0
+          },
+          "inputUsage": 2006,
+          "outputUsage": 300,
+          "totalUsage": 2306,
+          "costDetails": {
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/langfuse_openai/chat_reasoning",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "chat/reasoning",
+      "error": null,
+      "t_start": 1796167126.858939,
+      "t_end": 1796167126.8612669,
+      "trace_ids": [
+        "94532e009e7499f27e477c8f10b3df98"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "94532e009e7499f27e477c8f10b3df98",
+          "span_id": "524c16e59d897dbf",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "{\"role\": \"assistant\", \"content\": \"mock reply\"}",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.usage_details": "{\"completion_tokens\": 900, \"prompt_tokens\": 120, \"total_tokens\": 1020, \"completion_tokens_details\": {\"accepted_prediction_tokens\": 0, \"audio_tokens\": 0, \"reasoning_tokens\": 640, \"rejected_prediction_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cached_tokens\": 0}}"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "524c16e59d897dbf",
+          "traceId": "94532e009e7499f27e477c8f10b3df98",
+          "startTime": "2026-12-01T23:18:46.859Z",
+          "endTime": "2026-12-01T23:18:46.861Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 0,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_rejected_prediction_tokens": 0
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/langfuse_openai/chat_stream_usage_cached",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "chat_stream_usage/cached",
+      "error": null,
+      "t_start": 1796167126.861283,
+      "t_end": 1796167126.86546,
+      "trace_ids": [
+        "a9c5a4674dd7fe3d63ad44ce9c8c1030"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "a9c5a4674dd7fe3d63ad44ce9c8c1030",
+          "span_id": "71c238c5aac842a6",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "mock reply",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.usage_details": "{\"completion_tokens\": 300, \"prompt_tokens\": 2006, \"total_tokens\": 2306, \"completion_tokens_details\": {\"accepted_prediction_tokens\": 0, \"audio_tokens\": 0, \"reasoning_tokens\": 0, \"rejected_prediction_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cached_tokens\": 1920}}",
+            "langfuse.observation.completion_start_time": "\"2026-12-01T23:18:46.864624Z\"",
+            "langfuse.observation.metadata.finish_reason": "\"stop\""
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "71c238c5aac842a6",
+          "traceId": "a9c5a4674dd7fe3d63ad44ce9c8c1030",
+          "startTime": "2026-12-01T23:18:46.861Z",
+          "endTime": "2026-12-01T23:18:46.865Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": "2026-12-01T23:18:46.864Z",
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "finish_reason": "stop",
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {
+            "input": 86,
+            "output": 300,
+            "total": 2306,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 1920,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 0,
+            "output_rejected_prediction_tokens": 0
+          },
+          "inputUsage": 2006,
+          "outputUsage": 300,
+          "totalUsage": 2306,
+          "costDetails": {
+            "input": 0.0001075,
+            "output": 0.003,
+            "input_cached_tokens": 0.00024,
+            "output_reasoning_tokens": 0,
+            "total": 0.0033475
+          },
+          "inputCost": 0.0003475,
+          "outputCost": 0.003,
+          "totalCost": 0.0033475,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/langfuse_openai/chat_stream_no_usage_cached",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "chat_stream_no_usage/cached",
+      "error": null,
+      "t_start": 1796167126.8654752,
+      "t_end": 1796167126.872171,
+      "trace_ids": [
+        "29f4d59553028f27df6bd84474a3410f"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "29f4d59553028f27df6bd84474a3410f",
+          "span_id": "04b0634349d12f7d",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "mock reply",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.completion_start_time": "\"2026-12-01T23:18:46.871788Z\"",
+            "langfuse.observation.metadata.finish_reason": "\"stop\""
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "04b0634349d12f7d",
+          "traceId": "29f4d59553028f27df6bd84474a3410f",
+          "startTime": "2026-12-01T23:18:46.865Z",
+          "endTime": "2026-12-01T23:18:46.872Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": "2026-12-01T23:18:46.871Z",
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "finish_reason": "stop",
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {},
+          "inputUsage": 0,
+          "outputUsage": 0,
+          "totalUsage": 0,
+          "costDetails": {},
+          "inputCost": null,
+          "outputCost": null,
+          "totalCost": null,
+          "usagePricingTierId": null,
+          "usagePricingTierName": null,
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/langfuse_openai/responses_reasoning",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "responses/reasoning",
+      "error": null,
+      "t_start": 1796167126.872192,
+      "t_end": 1796167126.902081,
+      "trace_ids": [
+        "7856afc225a4eaffb4fbc8ba40dd07a7"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "7856afc225a4eaffb4fbc8ba40dd07a7",
+          "span_id": "9b871473dd0b81c0",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "{\"id\": \"msg_mock\", \"content\": [{\"annotations\": [], \"text\": \"mock reply\", \"type\": \"output_text\", \"logprobs\": null}], \"role\": \"assistant\", \"status\": \"completed\", \"type\": \"message\", \"phase\": null}",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.usage_details": "{\"input_tokens\": 120, \"input_tokens_details\": {\"cached_tokens\": 0}, \"output_tokens\": 900, \"output_tokens_details\": {\"reasoning_tokens\": 640}, \"total_tokens\": 1020}"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "9b871473dd0b81c0",
+          "traceId": "7856afc225a4eaffb4fbc8ba40dd07a7",
+          "startTime": "2026-12-01T23:18:46.872Z",
+          "endTime": "2026-12-01T23:18:46.902Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 640
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/observe_plus_langfuse_openai/chat_reasoning",
+      "provider": "openai",
+      "stack": "langfuse-sdk",
+      "case_id": "chat/reasoning",
+      "error": null,
+      "t_start": 1796167126.902136,
+      "t_end": 1796167126.907628,
+      "trace_ids": [
+        "0f9b8593b32c21b7e0e4f49b43030d41"
+      ],
+      "sent_spans": [
+        {
+          "name": "OpenAI-generation",
+          "trace_id": "0f9b8593b32c21b7e0e4f49b43030d41",
+          "span_id": "0b1e900923140609",
+          "parent_span_id": "982fe83f132f776b",
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.observation.model.parameters": "{\"temperature\": 1, \"max_tokens\": \"Infinity\", \"top_p\": 1, \"frequency_penalty\": 0, \"presence_penalty\": 0}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "{\"role\": \"assistant\", \"content\": \"mock reply\"}",
+            "langfuse.observation.model.name": "gpt-5",
+            "langfuse.observation.usage_details": "{\"completion_tokens\": 900, \"prompt_tokens\": 120, \"total_tokens\": 1020, \"completion_tokens_details\": {\"accepted_prediction_tokens\": 0, \"audio_tokens\": 0, \"reasoning_tokens\": 640, \"rejected_prediction_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cached_tokens\": 0}}"
+          }
+        },
+        {
+          "name": "tracecheck-observe-openai-reasoning",
+          "trace_id": "0f9b8593b32c21b7e0e4f49b43030d41",
+          "span_id": "982fe83f132f776b",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.input": "{\"args\": [], \"kwargs\": {}}",
+            "langfuse.observation.type": "span",
+            "langfuse.observation.output": "0f9b8593b32c21b7e0e4f49b43030d41"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "982fe83f132f776b",
+          "traceId": "0f9b8593b32c21b7e0e4f49b43030d41",
+          "startTime": "2026-12-01T23:18:46.902Z",
+          "endTime": "2026-12-01T23:18:46.907Z",
+          "parentObservationId": null,
+          "type": "SPAN",
+          "name": "tracecheck-observe-openai-reasoning",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.479Z",
+          "updatedAt": "2026-12-01T23:18:47.479Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "",
+          "internalModelId": "",
+          "modelParameters": {},
+          "usageDetails": {},
+          "inputUsage": 0,
+          "outputUsage": 0,
+          "totalUsage": 0,
+          "costDetails": {},
+          "inputCost": null,
+          "outputCost": null,
+          "totalCost": null,
+          "usagePricingTierId": null,
+          "usagePricingTierName": null,
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": null,
+          "inputPrice": null,
+          "outputPrice": null,
+          "totalPrice": null
+        },
+        {
+          "id": "0b1e900923140609",
+          "traceId": "0f9b8593b32c21b7e0e4f49b43030d41",
+          "startTime": "2026-12-01T23:18:46.902Z",
+          "endTime": "2026-12-01T23:18:46.907Z",
+          "parentObservationId": "982fe83f132f776b",
+          "type": "GENERATION",
+          "name": "OpenAI-generation",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "gpt-5",
+          "internalModelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "modelParameters": {
+            "temperature": 1,
+            "max_tokens": "Infinity",
+            "top_p": 1,
+            "frequency_penalty": 0,
+            "presence_penalty": 0
+          },
+          "usageDetails": {
+            "input": 120,
+            "output": 260,
+            "total": 1020,
+            "input_audio_tokens": 0,
+            "input_cached_tokens": 0,
+            "output_accepted_prediction_tokens": 0,
+            "output_audio_tokens": 0,
+            "output_reasoning_tokens": 640,
+            "output_rejected_prediction_tokens": 0
+          },
+          "inputUsage": 120,
+          "outputUsage": 900,
+          "totalUsage": 1020,
+          "costDetails": {
+            "input": 0.00015,
+            "output": 0.0026,
+            "input_cached_tokens": 0,
+            "output_reasoning_tokens": 0.0064,
+            "total": 0.00915
+          },
+          "inputCost": 0.00015,
+          "outputCost": 0.009000000000000001,
+          "totalCost": 0.00915,
+          "usagePricingTierId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": false,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "38c3822a-09a3-457b-b200-2c6f17f7cf2f",
+          "inputPrice": "0.00000125",
+          "outputPrice": "0.00001",
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/observe_plus_anthropic_sdk/cache_write_1h",
+      "provider": "anthropic",
+      "stack": "langfuse-sdk",
+      "case_id": "create/cache_write_1h",
+      "error": null,
+      "t_start": 1796167126.907666,
+      "t_end": 1796167126.918912,
+      "trace_ids": [
+        "b20db1083864e0aebd47c24a166c970b"
+      ],
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "b20db1083864e0aebd47c24a166c970b",
+          "span_id": "36436d3a4398829d",
+          "parent_span_id": "b2b45c0dc6649d7d",
+          "scope": "com.anthropic.sdk.python",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 111
+          }
+        },
+        {
+          "name": "tracecheck-observe-anthropic-1h",
+          "trace_id": "b20db1083864e0aebd47c24a166c970b",
+          "span_id": "b2b45c0dc6649d7d",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.input": "{\"args\": [], \"kwargs\": {}}",
+            "langfuse.observation.type": "span",
+            "langfuse.observation.output": "b20db1083864e0aebd47c24a166c970b"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "36436d3a4398829d",
+          "traceId": "b20db1083864e0aebd47c24a166c970b",
+          "startTime": "2026-12-01T23:18:46.908Z",
+          "endTime": "2026-12-01T23:18:46.918Z",
+          "parentObservationId": "b2b45c0dc6649d7d",
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.481Z",
+          "updatedAt": "2026-12-01T23:18:47.481Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_1",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46421/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46421,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 0.0114,
+            "total": 0.013176
+          },
+          "inputCost": 0.011511,
+          "outputCost": 0.001665,
+          "totalCost": 0.013176,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": false,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "b2b45c0dc6649d7d",
+          "traceId": "b20db1083864e0aebd47c24a166c970b",
+          "startTime": "2026-12-01T23:18:46.907Z",
+          "endTime": "2026-12-01T23:18:46.918Z",
+          "parentObservationId": null,
+          "type": "SPAN",
+          "name": "tracecheck-observe-anthropic-1h",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.479Z",
+          "updatedAt": "2026-12-01T23:18:47.479Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "",
+          "internalModelId": "",
+          "modelParameters": {},
+          "usageDetails": {},
+          "inputUsage": 0,
+          "outputUsage": 0,
+          "totalUsage": 0,
+          "costDetails": {},
+          "inputCost": null,
+          "outputCost": null,
+          "totalCost": null,
+          "usagePricingTierId": null,
+          "usagePricingTierName": null,
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": null,
+          "inputPrice": null,
+          "outputPrice": null,
+          "totalPrice": null
+        }
+      ]
+    },
+    {
+      "label": "native/observe_gen_plus_anthropic_sdk/cache_write_1h",
+      "provider": "anthropic",
+      "stack": "langfuse-sdk",
+      "case_id": "create/cache_write_1h",
+      "error": null,
+      "t_start": 1796167126.918956,
+      "t_end": 1796167126.9208808,
+      "trace_ids": [
+        "38d5d71fded59021f47af9daa0467552"
+      ],
+      "sent_spans": [
+        {
+          "name": "anthropic.messages.create",
+          "trace_id": "38d5d71fded59021f47af9daa0467552",
+          "span_id": "f9f88204fbb3141b",
+          "parent_span_id": "84f5354dac94a3dd",
+          "scope": "com.anthropic.sdk.python",
+          "usage_attrs": {
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-4-5",
+            "gen_ai.request.max_tokens": 200,
+            "gen_ai.usage.input_tokens": 1937,
+            "gen_ai.response.model": "claude-sonnet-4-5",
+            "gen_ai.usage.cache_write.input_tokens": 1900,
+            "gen_ai.usage.cache_read.input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "gen_ai.usage.output_tokens": 111
+          }
+        },
+        {
+          "name": "tracecheck-observe-gen-anthropic-1h",
+          "trace_id": "38d5d71fded59021f47af9daa0467552",
+          "span_id": "84f5354dac94a3dd",
+          "parent_span_id": null,
+          "scope": "langfuse-sdk",
+          "usage_attrs": {
+            "langfuse.internal.is_app_root": true,
+            "langfuse.observation.input": "{\"args\": [], \"kwargs\": {}}",
+            "langfuse.observation.model.name": "claude-sonnet-4-5",
+            "langfuse.observation.usage_details": "{\"input\": 37, \"output\": 111, \"input_cache_creation_1h\": 1900}",
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.output": "38d5d71fded59021f47af9daa0467552"
+          }
+        }
+      ],
+      "stored_observations": [
+        {
+          "id": "f9f88204fbb3141b",
+          "traceId": "38d5d71fded59021f47af9daa0467552",
+          "startTime": "2026-12-01T23:18:46.919Z",
+          "endTime": "2026-12-01T23:18:46.920Z",
+          "parentObservationId": "84f5354dac94a3dd",
+          "type": "GENERATION",
+          "name": "anthropic.messages.create",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.481Z",
+          "updatedAt": "2026-12-01T23:18:47.481Z",
+          "metadata": {
+            "scope.version": "2.16.0",
+            "scope.name": "com.anthropic.sdk.python",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python",
+            "attributes.anthropic.message.stop_reason": "end_turn",
+            "attributes.gen_ai.usage.output_tokens": 111,
+            "attributes.anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+            "attributes.anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+            "attributes.gen_ai.usage.cache_read.input_tokens": 0,
+            "attributes.gen_ai.usage.cache_write.input_tokens": 1900,
+            "attributes.gen_ai.response.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.response.id": "msg_mock_2",
+            "attributes.http.response.status_code": 200,
+            "attributes.gen_ai.usage.input_tokens": 1937,
+            "attributes.url.full": "http://127.0.0.1:46421/v1/messages",
+            "attributes.url.path": "/v1/messages",
+            "attributes.url.scheme": "http",
+            "attributes.http.route": "/v1/messages",
+            "attributes.http.request.method": "POST",
+            "attributes.gen_ai.request.max_tokens": 200,
+            "attributes.gen_ai.request.model": "claude-sonnet-4-5",
+            "attributes.gen_ai.operation.name": "chat",
+            "attributes.gen_ai.provider.name": "anthropic",
+            "attributes.server.port": 46421,
+            "attributes.server.address": "127.0.0.1"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {
+            "max_tokens": 200
+          },
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cached_tokens": 0,
+            "input_cache_creation": 0,
+            "input_cache_creation_5m": 0,
+            "input_cache_creation_1h": 0.0114,
+            "total": 0.013176
+          },
+          "inputCost": 0.011511,
+          "outputCost": 0.001665,
+          "totalCost": 0.013176,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": false,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        },
+        {
+          "id": "84f5354dac94a3dd",
+          "traceId": "38d5d71fded59021f47af9daa0467552",
+          "startTime": "2026-12-01T23:18:46.919Z",
+          "endTime": "2026-12-01T23:18:46.920Z",
+          "parentObservationId": null,
+          "type": "GENERATION",
+          "name": "tracecheck-observe-gen-anthropic-1h",
+          "level": "DEFAULT",
+          "statusMessage": "",
+          "version": "",
+          "environment": "default",
+          "completionStartTime": null,
+          "createdAt": "2026-12-01T23:18:47.480Z",
+          "updatedAt": "2026-12-01T23:18:47.480Z",
+          "metadata": {
+            "scope.version": "5.2.0",
+            "scope.name": "langfuse-sdk",
+            "resourceAttributes.service.name": "unknown_service:python",
+            "resourceAttributes.service.instance.id": "6b95206a-9362-447c-abd6-fb99e83f83a7",
+            "resourceAttributes.telemetry.sdk.version": "1.45.3",
+            "resourceAttributes.telemetry.sdk.name": "opentelemetry",
+            "resourceAttributes.telemetry.sdk.language": "python"
+          },
+          "model": "claude-sonnet-4-5",
+          "internalModelId": "c5qmrqolku82tra3vgdixmys",
+          "modelParameters": {},
+          "usageDetails": {
+            "input": 37,
+            "output": 111,
+            "input_cache_creation_1h": 1900,
+            "total": 2048
+          },
+          "inputUsage": 1937,
+          "outputUsage": 111,
+          "totalUsage": 2048,
+          "costDetails": {
+            "input": 0.000111,
+            "output": 0.001665,
+            "input_cache_creation_1h": 0.0114,
+            "total": 0.013176
+          },
+          "inputCost": 0.011511,
+          "outputCost": 0.001665,
+          "totalCost": 0.013176,
+          "usagePricingTierId": "c5qmrqolku82tra3vgdixmys_tier_default",
+          "usagePricingTierName": "Standard",
+          "sessionId": "",
+          "isRootObservation": true,
+          "bookmarked": false,
+          "public": false,
+          "modelId": "c5qmrqolku82tra3vgdixmys",
+          "inputPrice": "0.000003",
+          "outputPrice": "0.000015",
+          "totalPrice": null
+        }
+      ]
+    }
+  ]
+}

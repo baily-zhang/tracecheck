@@ -1,0 +1,70 @@
+{
+  "id": "gen-1796168845-eGhGKGpT2hrtoeT05Ols",
+  "usage": null,
+  "done_seen": false,
+  "n_events": 5,
+  "chars_seen": 657,
+  "tail_events": [
+    {
+      "choices_len": 1,
+      "finish_reason": null,
+      "has_usage": false
+    },
+    {
+      "choices_len": 1,
+      "finish_reason": null,
+      "has_usage": false
+    },
+    {
+      "choices_len": 1,
+      "finish_reason": null,
+      "has_usage": false
+    }
+  ],
+  "prompt_chars": 97,
+  "generation": {
+    "lag_s": 11.59,
+    "polls": 11,
+    "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+    "provider_name": "Baidu",
+    "api_type": "completions",
+    "streamed": true,
+    "cancelled": true,
+    "finish_reason": null,
+    "native_finish_reason": null,
+    "tokens_prompt": 25,
+    "tokens_completion": 170,
+    "native_tokens_prompt": 25,
+    "native_tokens_completion": 170,
+    "native_tokens_cached": 0,
+    "native_tokens_reasoning": 0,
+    "total_cost": 0,
+    "upstream_inference_cost": 0,
+    "external_user": "cv-4611825e-abort2"
+  },
+  "generation_reread_30s": {
+    "lag_s": 0.21,
+    "polls": 1,
+    "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+    "provider_name": "Baidu",
+    "api_type": "completions",
+    "streamed": true,
+    "cancelled": true,
+    "finish_reason": null,
+    "native_finish_reason": null,
+    "tokens_prompt": 25,
+    "tokens_completion": 170,
+    "native_tokens_prompt": 25,
+    "native_tokens_completion": 170,
+    "native_tokens_cached": 0,
+    "native_tokens_reasoning": 0,
+    "total_cost": 0,
+    "upstream_inference_cost": 0,
+    "external_user": "cv-4611825e-abort2"
+  },
+  "key_after": {
+    "used": 40,
+    "limit": 50,
+    "remaining": 10
+  }
+}

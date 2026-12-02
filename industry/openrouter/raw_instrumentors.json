@@ -1,0 +1,946 @@
+{
+  "timestamp_utc": "2026-12-01T23:29:03.283005+00:00",
+  "key_before": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 14,
+        "limit": 50,
+        "remaining": 36
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "key_after": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 20,
+        "limit": 50,
+        "remaining": 30
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "credits_after": {
+    "data": {
+      "total_credits": 0,
+      "total_usage": 0.035
+    }
+  },
+  "stacks": {
+    "openllmetry": {
+      "stack": "openllmetry",
+      "versions": {
+        "python": "3.13.2",
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-instrumentation-openai": "0.63.1",
+        "openinference-instrumentation-openai": null
+      },
+      "cases": [
+        {
+          "case": "ernie_nonstream_reasoning",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "stream": false,
+          "include_usage": false,
+          "id": "gen-1796167645-cNSE86C2dqkUv1bzz8PX",
+          "resp_model": "baidu/ernie-5.5-flash-preview:free",
+          "chunk_count": 0,
+          "usage_chunk_count": 0,
+          "response_usage": {
+            "completion_tokens": 130,
+            "prompt_tokens": 52,
+            "total_tokens": 182,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 99,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "openai.chat",
+              "scope": "opentelemetry.instrumentation.openai.v1",
+              "scope_version": "0.63.1",
+              "status": "UNSET",
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openrouter",
+                "gen_ai.request.model": "ernie-5.5-flash-preview:free",
+                "gen_ai.request.max_tokens": 500,
+                "gen_ai.request.temperature": 0,
+                "gen_ai.is_streaming": false,
+                "gen_ai.openai.api_base": "https://openrouter.ai/api/v1/",
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\", \"type\": \"text\"}]}]",
+                "gen_ai.response.model": "ernie-5.5-flash-preview:free",
+                "gen_ai.response.id": "gen-1796167645-cNSE86C2dqkUv1bzz8PX",
+                "gen_ai.response.finish_reasons": [
+                  "stop"
+                ],
+                "gen_ai.usage.total_tokens": 182,
+                "gen_ai.usage.output_tokens": 130,
+                "gen_ai.usage.input_tokens": 52,
+                "gen_ai.usage.cache_read.input_tokens": 0,
+                "gen_ai.usage.reasoning_tokens": 99,
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"content\": \"The letter 'r' appears 3 times in \\\"strawberry\\\" (st**r**aw-be**rr**y).\\n\\n**3**\", \"type\": \"text\"}], \"finish_reason\": \"stop\"}]"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 3,
+            "elapsed_s": 13.513,
+            "data": {
+              "created_at": "2026-12-01T23:27:25.206Z",
+              "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 818,
+              "moderation_latency": null,
+              "generation_time": 1179,
+              "tokens_prompt": 28,
+              "tokens_completion": 88,
+              "native_tokens_prompt": 52,
+              "native_tokens_completion": 130,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 99,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167645-yudzX2ijjw6QZ5q9dmC0",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167645-cNSE86C2dqkUv1bzz8PX",
+              "upstream_id": "as-mtqv82epj4",
+              "provider_responses": [
+                {
+                  "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+                  "id": "as-mtqv82epj4",
+                  "is_byok": false,
+                  "latency": 818,
+                  "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+                  "provider_name": "Baidu",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Baidu",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        },
+        {
+          "case": "ernie_stream_no_include_usage",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "stream": true,
+          "include_usage": false,
+          "id": "gen-1796167663-lsWZpSGU08E9PH4kTleU",
+          "resp_model": "baidu/ernie-5.5-flash-preview:free",
+          "chunk_count": 6,
+          "usage_chunk_count": 1,
+          "response_usage": {
+            "completion_tokens": 112,
+            "prompt_tokens": 52,
+            "total_tokens": 164,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 110,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "openai.chat",
+              "scope": "opentelemetry.instrumentation.openai.v1",
+              "scope_version": "0.63.1",
+              "status": "OK",
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openrouter",
+                "gen_ai.request.model": "ernie-5.5-flash-preview:free",
+                "gen_ai.request.max_tokens": 500,
+                "gen_ai.request.temperature": 0,
+                "gen_ai.is_streaming": true,
+                "gen_ai.openai.api_base": "https://openrouter.ai/api/v1/",
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\", \"type\": \"text\"}]}]",
+                "gen_ai.response.model": "ernie-5.5-flash-preview:free",
+                "gen_ai.response.id": "gen-1796167663-lsWZpSGU08E9PH4kTleU",
+                "gen_ai.response.finish_reasons": [
+                  "stop"
+                ],
+                "gen_ai.usage.total_tokens": 164,
+                "gen_ai.usage.output_tokens": 112,
+                "gen_ai.usage.input_tokens": 52,
+                "gen_ai.usage.cache_read.input_tokens": 0,
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"content\": \"3\", \"type\": \"text\"}], \"finish_reason\": \"stop\"}]"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 3,
+            "elapsed_s": 6.817,
+            "data": {
+              "created_at": "2026-12-01T23:27:43.572Z",
+              "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 504,
+              "moderation_latency": null,
+              "generation_time": 797,
+              "tokens_prompt": 28,
+              "tokens_completion": 73,
+              "native_tokens_prompt": 52,
+              "native_tokens_completion": 112,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 110,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167663-CSjO7tS59yJSqH12K6IC",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167663-lsWZpSGU08E9PH4kTleU",
+              "upstream_id": "as-nu059a6wtr",
+              "provider_responses": [
+                {
+                  "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+                  "id": "as-nu059a6wtr",
+                  "is_byok": false,
+                  "latency": 504,
+                  "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+                  "provider_name": "Baidu",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Baidu",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        },
+        {
+          "case": "nemotron_stream_include_usage",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "stream": true,
+          "include_usage": true,
+          "id": "gen-1796167675-dkDKTYpP0tO7UDf95z7O",
+          "resp_model": "nvidia/nemotron-3.5-lightning:free",
+          "chunk_count": 123,
+          "usage_chunk_count": 1,
+          "response_usage": {
+            "completion_tokens": 333,
+            "prompt_tokens": 44,
+            "total_tokens": 377,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 311,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "openai.chat",
+              "scope": "opentelemetry.instrumentation.openai.v1",
+              "scope_version": "0.63.1",
+              "status": "OK",
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openrouter",
+                "gen_ai.request.model": "nemotron-3.5-lightning:free",
+                "gen_ai.request.max_tokens": 500,
+                "gen_ai.request.temperature": 0,
+                "gen_ai.is_streaming": true,
+                "gen_ai.openai.api_base": "https://openrouter.ai/api/v1/",
+                "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\", \"type\": \"text\"}]}]",
+                "gen_ai.response.model": "nemotron-3.5-lightning:free",
+                "gen_ai.response.id": "gen-1796167675-dkDKTYpP0tO7UDf95z7O",
+                "gen_ai.response.finish_reasons": [
+                  "stop"
+                ],
+                "gen_ai.usage.total_tokens": 377,
+                "gen_ai.usage.output_tokens": 333,
+                "gen_ai.usage.input_tokens": 44,
+                "gen_ai.usage.cache_read.input_tokens": 0,
+                "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"content\": \"The letter 'r' appears 3 times in the word 'strawberry'. \\n\\n3\", \"type\": \"text\"}], \"finish_reason\": \"stop\"}]"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 3,
+            "elapsed_s": 8.753,
+            "data": {
+              "created_at": "2026-12-01T23:27:55.033Z",
+              "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 115,
+              "moderation_latency": null,
+              "generation_time": 1821,
+              "tokens_prompt": 28,
+              "tokens_completion": 240,
+              "native_tokens_prompt": 44,
+              "native_tokens_completion": 333,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 311,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167675-qVRyHVNhTmDrUXQ5y1Oz",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167675-dkDKTYpP0tO7UDf95z7O",
+              "upstream_id": "chatcmpl-b437ca46-1bf7-4fb0-909b-bd52f198f06c",
+              "provider_responses": [
+                {
+                  "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+                  "id": "chatcmpl-b437ca46-1bf7-4fb0-909b-bd52f198f06c",
+                  "is_byok": false,
+                  "latency": 47,
+                  "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+                  "provider_name": "Nvidia",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Nvidia",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        }
+      ]
+    },
+    "openinference": {
+      "stack": "openinference",
+      "versions": {
+        "python": "3.13.2",
+        "openai": "3.62.0",
+        "opentelemetry-sdk": "1.45.3",
+        "opentelemetry-instrumentation-openai": null,
+        "openinference-instrumentation-openai": "0.1.77"
+      },
+      "cases": [
+        {
+          "case": "ernie_nonstream_reasoning",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "stream": false,
+          "include_usage": false,
+          "id": "gen-1796167691-dvdzGLOeH9kRJsnn6knL",
+          "resp_model": "baidu/ernie-5.5-flash-preview:free",
+          "chunk_count": 0,
+          "usage_chunk_count": 0,
+          "response_usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 52,
+            "total_tokens": 159,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 105,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "ChatCompletion",
+              "scope": "openinference.instrumentation.openai",
+              "scope_version": "0.1.77",
+              "status": "OK",
+              "attributes": {
+                "server.address": "openrouter.ai",
+                "server.port": 443,
+                "llm.system": "openai",
+                "input.value": "{\"model\": \"baidu/ernie-5.5-flash-preview:free\", \"messages\": [{\"role\": \"user\", \"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\"}], \"max_tokens\": 500, \"temperature\": 0}",
+                "input.mime_type": "application/json",
+                "output.value": "{\"id\":\"gen-1796167691-dvdzGLOeH9kRJsnn6knL\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null,\"message\":{\"content\":\"3\",\"refusal\":null,\"role\":\"assistant\",\"reasoning\":\"The word is \\\"strawberry\\\". Let me count the letter 'r'.\\n\\ns-t-r-a-w-b-e-r-r-y\\n\\nPosition 1: s\\nPosition 2: t\\nPosition 3: r ← 1\\nPosition 4: a\\nPosition 5: w\\nPosition 6: b\\nPosition 7: e\\nPosition 8: r ← 2\\nPosition 9: r ← 3\\nPosition 10: y\\n\\nSo there are 3 r's.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The word is \\\"strawberry\\\". Let me count the letter 'r'.\\n\\ns-t-r-a-w-b-e-r-r-y\\n\\nPosition 1: s\\nPosition 2: t\\nPosition 3: r ← 1\\nPosition 4: a\\nPosition 5: w\\nPosition 6: b\\nPosition 7: e\\nPosition 8: r ← 2\\nPosition 9: r ← 3\\nPosition 10: y\\n\\nSo there are 3 r's.\",\"format\":\"unknown\",\"index\":0}]},\"native_finish_reason\":\"stop\"}],\"created\":1796167691,\"model\":\"baidu/ernie-5.5-flash-preview:free\",\"object\":\"chat.completion\",\"service_tier\":null,\"system_fingerprint\":null,\"usage\":{\"completion_tokens\":107,\"prompt_tokens\":52,\"total_tokens\":159,\"completion_tokens_details\":{\"audio_tokens\":0,\"reasoning_tokens\":105,\"image_tokens\":0},\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0,\"video_tokens\":0},\"cost\":0,\"is_byok\":false,\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0}},\"provider\":\"Baidu\"}",
+                "output.mime_type": "application/json",
+                "llm.invocation_parameters": "{\"model\": \"baidu/ernie-5.5-flash-preview:free\", \"max_tokens\": 500, \"temperature\": 0}",
+                "llm.input_messages.0.message.role": "user",
+                "llm.input_messages.0.message.content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.",
+                "llm.model_name": "baidu/ernie-5.5-flash-preview:free",
+                "llm.token_count.total": 159,
+                "llm.token_count.prompt": 52,
+                "llm.token_count.completion": 107,
+                "llm.token_count.prompt_details.cache_read": 0,
+                "llm.token_count.prompt_details.cache_write": 0,
+                "llm.token_count.prompt_details.audio": 0,
+                "llm.token_count.completion_details.reasoning": 105,
+                "llm.token_count.completion_details.audio": 0,
+                "llm.output_messages.0.message.role": "assistant",
+                "llm.output_messages.0.message.content": "3",
+                "llm.finish_reason": "stop",
+                "openinference.span.kind": "LLM"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 5,
+            "elapsed_s": 9.275,
+            "data": {
+              "created_at": "2026-12-01T23:28:11.061Z",
+              "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 481,
+              "moderation_latency": null,
+              "generation_time": 836,
+              "tokens_prompt": 28,
+              "tokens_completion": 70,
+              "native_tokens_prompt": 52,
+              "native_tokens_completion": 107,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 105,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167691-GIIs2v3DMSRkYhWtgnnq",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167691-dvdzGLOeH9kRJsnn6knL",
+              "upstream_id": "as-fukjfqy66x",
+              "provider_responses": [
+                {
+                  "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+                  "id": "as-fukjfqy66x",
+                  "is_byok": false,
+                  "latency": 481,
+                  "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+                  "provider_name": "Baidu",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Baidu",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        },
+        {
+          "case": "ernie_stream_no_include_usage",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "stream": true,
+          "include_usage": false,
+          "id": "gen-1796167705-fZPUoWZNcXNEihRYNqUf",
+          "resp_model": "baidu/ernie-5.5-flash-preview:free",
+          "chunk_count": 5,
+          "usage_chunk_count": 1,
+          "response_usage": {
+            "completion_tokens": 105,
+            "prompt_tokens": 52,
+            "total_tokens": 157,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 103,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "ChatCompletion",
+              "scope": "openinference.instrumentation.openai",
+              "scope_version": "0.1.77",
+              "status": "OK",
+              "attributes": {
+                "server.address": "openrouter.ai",
+                "server.port": 443,
+                "llm.system": "openai",
+                "input.value": "{\"model\": \"baidu/ernie-5.5-flash-preview:free\", \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\"}], \"max_tokens\": 500, \"temperature\": 0}",
+                "input.mime_type": "application/json",
+                "output.value": "{\"choices\": [{\"message\": {\"content\": \"3\", \"reasoning\": \"Let me count the letter 'r' in \\\"strawberry\\\".\\n\\ns-t-r-a-w-b-e-r-r-y\\n\\nPosition 1: s\\nPosition 2: t\\nPosition 3: r ← 1\\nPosition 4: a\\nPosition 5: w\\nPosition 6: b\\nPosition 7: e\\nPosition 8: r ← 2\\nPosition 9: r ← 3\\nPosition 10: y\\n\\nSo there are 3 r's.\", \"role\": \"assistant\", \"reasoning_details\": [{\"type\": \"reasoning.text\", \"text\": \"Let\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" me count the letter 'r' in \\\"strawberry\\\".\\n\\ns-t-r-a-w-b-e-r-r-y\\n\\nPosition 1: s\\nPosition 2: t\\nPosition 3: r ← 1\\nPosition 4: a\\nPosition 5: w\\nPosition 6: b\\nPosition 7: e\\nPosition 8: r ← 2\\nPosition 9: r ← 3\\nPosition 10: y\\n\\nSo there are 3 r's.\", \"format\": \"unknown\", \"index\": 0}]}, \"index\": 0, \"finish_reason\": \"stop\", \"native_finish_reason\": \"stop\"}], \"id\": \"gen-1796167705-fZPUoWZNcXNEihRYNqUf\", \"created\": 1796167705, \"model\": \"baidu/ernie-5.5-flash-preview:free\", \"object\": \"chat.completion.chunk\", \"provider\": \"Baidu\", \"usage\": {\"completion_tokens\": 105, \"prompt_tokens\": 52, \"total_tokens\": 157, \"completion_tokens_details\": {\"audio_tokens\": 0, \"reasoning_tokens\": 103, \"image_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cache_write_tokens\": 0, \"cached_tokens\": 0, \"video_tokens\": 0}, \"cost\": 0, \"is_byok\": false, \"cost_details\": {\"upstream_inference_cost\": 0, \"upstream_inference_prompt_cost\": 0, \"upstream_inference_completions_cost\": 0}}}",
+                "output.mime_type": "application/json",
+                "llm.invocation_parameters": "{\"model\": \"baidu/ernie-5.5-flash-preview:free\", \"stream\": true, \"max_tokens\": 500, \"temperature\": 0}",
+                "llm.input_messages.0.message.role": "user",
+                "llm.input_messages.0.message.content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.",
+                "llm.model_name": "baidu/ernie-5.5-flash-preview:free",
+                "llm.token_count.total": 157,
+                "llm.token_count.prompt": 52,
+                "llm.token_count.completion": 105,
+                "llm.token_count.prompt_details.cache_read": 0,
+                "llm.token_count.prompt_details.cache_write": 0,
+                "llm.token_count.prompt_details.audio": 0,
+                "llm.token_count.completion_details.reasoning": 103,
+                "llm.token_count.completion_details.audio": 0,
+                "llm.output_messages.0.message.role": "assistant",
+                "llm.output_messages.0.message.content": "3",
+                "llm.finish_reason": "stop",
+                "openinference.span.kind": "LLM"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 5,
+            "elapsed_s": 9.159,
+            "data": {
+              "created_at": "2026-12-01T23:28:24.951Z",
+              "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 407,
+              "moderation_latency": null,
+              "generation_time": 645,
+              "tokens_prompt": 28,
+              "tokens_completion": 68,
+              "native_tokens_prompt": 52,
+              "native_tokens_completion": 105,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 103,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167705-CbnygfRd2smVhyNdpLnh",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167705-fZPUoWZNcXNEihRYNqUf",
+              "upstream_id": "as-as6widjcid",
+              "provider_responses": [
+                {
+                  "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+                  "id": "as-as6widjcid",
+                  "is_byok": false,
+                  "latency": 407,
+                  "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+                  "provider_name": "Baidu",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Baidu",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        },
+        {
+          "case": "nemotron_stream_include_usage",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "stream": true,
+          "include_usage": true,
+          "id": "gen-1796167718-85KAPlQiwIywwEAIbCNj",
+          "resp_model": "nvidia/nemotron-3.5-lightning:free",
+          "chunk_count": 199,
+          "usage_chunk_count": 1,
+          "response_usage": {
+            "completion_tokens": 500,
+            "prompt_tokens": 44,
+            "total_tokens": 544,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 500,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "error": null,
+          "spans": [
+            {
+              "name": "ChatCompletion",
+              "scope": "openinference.instrumentation.openai",
+              "scope_version": "0.1.77",
+              "status": "OK",
+              "attributes": {
+                "server.address": "openrouter.ai",
+                "server.port": 443,
+                "llm.system": "openai",
+                "input.value": "{\"model\": \"nvidia/nemotron-3.5-lightning:free\", \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.\"}], \"max_tokens\": 500, \"stream_options\": {\"include_usage\": true}, \"temperature\": 0}",
+                "input.mime_type": "application/json",
+                "output.value": "{\"choices\": [{\"message\": {\"reasoning\": \"Here's a thinking process:\\n\\n1.  **Analyze User Input:**\\n   - User asks: \\\"How many times does the letter 'r' appear in the word 'strawberry'?\\\"\\n   - Instruction: \\\"Think briefly, then state the final integer.\\\"\\n\\n2.  **Identify the Core Task:**\\n   - Count the occurrences of the letter 'r' in the word \\\"strawberry\\\".\\n\\n3.  **Execute the Task:**\\n   - Write out the word: s t r a w b e r r y\\n   - Let's index or just visually count the 'r's:\\n     - s (1)\\n     - t (2)\\n     - r (3) -> first 'r'\\n     - a (4)\\n     - w (5)\\n     - b (6)\\n     - e (7)\\n     - r (8) -> second 'r'\\n     - r (9) -> third 'r'\\n     - y (10)\\n   - Total 'r's: 3\\n\\n4.  **Format Output:**\\n   - \\\"Think briefly, then state the final integer.\\\"\\n   - I need to output just the integer, or maybe a brief thought process followed by the integer. The prompt says \\\"Think briefly, then state the final integer.\\\" I'll provide a very short thought process and then the integer.\\n\\n   - Final answer: 3\\n\\n   Let me double-check: \\\"strawberry\\\" -> s-t-r-a-w-b-e-r-r-y. Yes, r appears at positions 3, 8, 9. That's 3 times.\\n\\n   Output format: I'll just state the integer as requested, maybe with a brief sentence, but the prompt says \\\"Think briefly, then state the final integer.\\\" I'll output something like: \\\"There are 3 r's.\\\" or just \\\"3\\\". To be safe, I'll output the integer as the final part, possibly with a brief thought. The instruction: \\\"Think briefly, then state the final integer.\\\" I'll do: \\\"The letter 'r' appears 3 times in 'strawberry'.\\\" and put 3 at the end, or just \\\"3\\\". I think they want just the integer at the end. I'll output: \\\"3\\\" but maybe with a tiny thought. I'll just output the integer 3 as requested. Actually, the prompt might be testing if I follow the format: \\\"Think briefly, then\", \"role\": \"assistant\", \"reasoning_details\": [{\"type\": \"reasoning.text\", \"text\": \"Here\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'s a thinking\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" process:\\n\\n1\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \".  **\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"Analyze User\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Input:**\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - User\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" asks: \\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"How many times\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" does the letter\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 'r'\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" appear in the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" word 'st\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"rawberry'\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"?\\\"\\n   -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Instruction\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \": \\\"Think\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" briefly, then\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" state the final\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" integer.\\\"\\n\\n2\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \".  **\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"Identify the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Core\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Task:**\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - Count the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" occurrences of the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" letter 'r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"' in the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" word \\\"st\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"rawberry\\\".\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n\\n3.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"  **Execute the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Task:**\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - Write\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" out\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the word:\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" s t r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" a w b\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" e r r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" y\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - Let's\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" index\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" or\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" just\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" visually\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" count\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 'r's\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \":\\n     -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" s (1\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \")\\n     -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" t (2\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \")\\n     -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" r (3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \") -> first\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 'r'\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - a\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" (4)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - w\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" (5)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - b\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" (6)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - e\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" (7)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" (8)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" -> second '\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"r'\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n     - r (\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"9) ->\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" third 'r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'\\n     -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" y (1\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"0)\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - Total '\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"r's:\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n\\n4.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"  **Format Output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \":**\\n   -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" \\\"Think briefly\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \",\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" then state the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" final integer.\\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n   - I\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" need to output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" just the integer\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \", or maybe\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" a brief thought\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" process followed by\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the integer.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" The prompt says\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" \\\"Think briefly\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \", then state\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the final integer\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \".\\\" I'll\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" provide\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" a very\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" short thought process\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" and then the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" integer.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n\\n   -\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Final answer\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \": 3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n\\n   Let\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" me\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" double-check:\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" \\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"strawberry\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\\" -> s\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"-t-r-a\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"-w-b-e\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"-r-r-y\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \". Yes,\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" appears at positions\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 3,\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 8,\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 9.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" That's\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 3 times.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\n\\n   Output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" format\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \": I\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'ll just state\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the integer as\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" requested, maybe\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" with a brief\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" sentence\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \",\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" but the prompt\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" says \\\"Think\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" briefly, then\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" state the final\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" integer.\\\" I\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'ll output something\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" like: \\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"There\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" are 3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" r\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'s.\\\" or\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" just \\\"3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\\". To\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" be safe,\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" I'll output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the integer as\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" final part\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \", possibly\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" with a brief\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" thought.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" The\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" instruction: \\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"Think briefly,\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" then state the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" final integer.\\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" I'll do\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \": \\\"The\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" letter\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 'r'\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" appears 3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" times in '\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"strawberry\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"'.\\\" and\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" put\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 3 at the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" end, or\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" just \\\"3\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"\\\". I think\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" they\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" want just\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the integer at\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the end.\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" I'll output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \": \\\"\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \"3\\\" but\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" maybe\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" with\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" a tiny\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" thought\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \".\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" I'll just\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" output\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" integer\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" 3 as\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" requested\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \".\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" Actually, the\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" prompt might\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" be\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" testing\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" if I follow\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" the format\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \":\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \" \\\"Think briefly\", \"format\": \"unknown\", \"index\": 0}, {\"type\": \"reasoning.text\", \"text\": \", then\", \"format\": \"unknown\", \"index\": 0}]}, \"index\": 0, \"finish_reason\": \"length\", \"native_finish_reason\": \"length\"}], \"id\": \"gen-1796167718-85KAPlQiwIywwEAIbCNj\", \"created\": 1796167718, \"model\": \"nvidia/nemotron-3.5-lightning:free\", \"object\": \"chat.completion.chunk\", \"provider\": \"Nvidia\", \"usage\": {\"completion_tokens\": 500, \"prompt_tokens\": 44, \"total_tokens\": 544, \"completion_tokens_details\": {\"audio_tokens\": 0, \"reasoning_tokens\": 500, \"image_tokens\": 0}, \"prompt_tokens_details\": {\"audio_tokens\": 0, \"cache_write_tokens\": 0, \"cached_tokens\": 0, \"video_tokens\": 0}, \"cost\": 0, \"is_byok\": false, \"cost_details\": {\"upstream_inference_cost\": 0, \"upstream_inference_prompt_cost\": 0, \"upstream_inference_completions_cost\": 0}}}",
+                "output.mime_type": "application/json",
+                "llm.invocation_parameters": "{\"model\": \"nvidia/nemotron-3.5-lightning:free\", \"stream\": true, \"max_tokens\": 500, \"stream_options\": {\"include_usage\": true}, \"temperature\": 0}",
+                "llm.input_messages.0.message.role": "user",
+                "llm.input_messages.0.message.content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer.",
+                "llm.model_name": "nvidia/nemotron-3.5-lightning:free",
+                "llm.token_count.total": 544,
+                "llm.token_count.prompt": 44,
+                "llm.token_count.completion": 500,
+                "llm.token_count.prompt_details.cache_read": 0,
+                "llm.token_count.prompt_details.cache_write": 0,
+                "llm.token_count.prompt_details.audio": 0,
+                "llm.token_count.completion_details.reasoning": 500,
+                "llm.token_count.completion_details.audio": 0,
+                "llm.output_messages.0.message.role": "assistant",
+                "llm.finish_reason": "length",
+                "openinference.span.kind": "LLM"
+              }
+            }
+          ],
+          "generation": {
+            "status": 200,
+            "attempts": 12,
+            "elapsed_s": 21.571,
+            "data": {
+              "created_at": "2026-12-01T23:28:38.547Z",
+              "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+              "app_id": null,
+              "external_user": null,
+              "streamed": true,
+              "cancelled": false,
+              "latency": 89,
+              "moderation_latency": null,
+              "generation_time": 2737,
+              "tokens_prompt": 28,
+              "tokens_completion": 444,
+              "native_tokens_prompt": 44,
+              "native_tokens_completion": 500,
+              "native_tokens_completion_images": null,
+              "native_tokens_reasoning": 500,
+              "native_tokens_cached": 0,
+              "num_media_prompt": null,
+              "num_input_audio_prompt": null,
+              "num_media_completion": 0,
+              "num_search_results": null,
+              "num_fetches": null,
+              "web_search_engine": null,
+              "origin": "",
+              "is_byok": false,
+              "finish_reason": "length",
+              "native_finish_reason": "length",
+              "service_tier": null,
+              "usage": 0,
+              "router": null,
+              "user_agent": "OpenAI/Python 3.62.0",
+              "http_referer": null,
+              "request_id": "req-1796167718-lRH54Om11Jg24b679jE3",
+              "session_id": null,
+              "preset_id": null,
+              "api_type": "completions",
+              "id": "gen-1796167718-85KAPlQiwIywwEAIbCNj",
+              "upstream_id": "chatcmpl-9172c46f-2443-4ea1-8e21-134ea1bc3eb4",
+              "provider_responses": [
+                {
+                  "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+                  "id": "chatcmpl-9172c46f-2443-4ea1-8e21-134ea1bc3eb4",
+                  "is_byok": false,
+                  "latency": 16,
+                  "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+                  "provider_name": "Nvidia",
+                  "status": 200
+                }
+              ],
+              "total_cost": 0,
+              "cache_discount": null,
+              "upstream_inference_cost": 0,
+              "provider_name": "Nvidia",
+              "response_cache_source_id": null,
+              "data_region": "global",
+              "workspace_id": "<REDACTED>"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

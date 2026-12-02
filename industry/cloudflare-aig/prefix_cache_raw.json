@@ -1,0 +1,215 @@
+{
+  "run_id": "p20261201233224",
+  "cases": [
+    {
+      "id": "prefix_cache_cold",
+      "description": "Upstream prefix cache cold request (Gemma 4 26B A4B, cf-aig-skip-cache=true)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 1386.3,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+        "cf-aig-log-id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+        "cf-aig-request-id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "51f349f134154f35937b5ab6fd37b52a",
+        "cf-ray": "a635e413d81853f0-YUL"
+      },
+      "log_id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 4359,
+        "completion_tokens": 32,
+        "total_tokens": 4391,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 40.499996185302734
+      },
+      "parsed": {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "usage": {
+          "prompt_tokens": 4359,
+          "completion_tokens": 32,
+          "total_tokens": 4391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 40.499996185302734
+        },
+        "content_preview": "",
+        "reasoning_preview": "The user is asking for the `code` associated with `Item-010` from the provided reference catalog.\n\n    *   Item",
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+        "created_at": "2026-12-01T23:32:24.298Z",
+        "updated_at": "2026-12-01 23:32:25",
+        "event_id": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+        "provider": "workers-ai",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 1277,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": false,
+        "tokens_in": 4359,
+        "tokens_out": 32,
+        "metadata": {
+          "case": "prefix_cache_cold",
+          "run": "p20261201233224",
+          "cf.session_id": "tracecheck-prefix-p20261201233224"
+        },
+        "step": 0,
+        "timings": {
+          "total": 1276.570968999993,
+          "latency": 1176.2289420003071
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YUL"
+        },
+        "cost": 0.00044549995803833006,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 4359,
+          "output_tokens": 32,
+          "total_tokens": 4391,
+          "input_cached_tokens": 0,
+          "neurons": 40.499996185302734
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    },
+    {
+      "id": "prefix_cache_warm",
+      "description": "Upstream prefix cache warm request (same system prefix, different question)",
+      "endpoint_mode": "gateway",
+      "path": "compat/chat/completions",
+      "request_model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
+      "stream": false,
+      "stream_options": null,
+      "cache_ttl_header": null,
+      "http_status": 200,
+      "elapsed_ms": 1106.3,
+      "cf_headers": {
+        "content-type": "application/json",
+        "cf-aig-cache-status": "MISS",
+        "cf-aig-event-id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+        "cf-aig-log-id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+        "cf-aig-request-id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+        "cf-aig-step": "0",
+        "cf-aig-trace-id": "13188630e9c74aa28f3d9fb6a14d031f",
+        "cf-ray": "a635e4291f73080c-YYZ"
+      },
+      "log_id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+      "cache_status_header": "MISS",
+      "response_usage": {
+        "prompt_tokens": 4360,
+        "completion_tokens": 32,
+        "total_tokens": 4392,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "neurons": 40.509090423583984
+      },
+      "parsed": {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "usage": {
+          "prompt_tokens": 4360,
+          "completion_tokens": 32,
+          "total_tokens": 4392,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "neurons": 40.509090423583984
+        },
+        "content_preview": null,
+        "reasoning_preview": "The user is asking for the `code` of `Item-020` from the provided reference catalog.\n\n    *   Item-",
+        "errors": null,
+        "success": null
+      },
+      "gateway_log": {
+        "id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+        "created_at": "2026-12-01T23:32:27.699Z",
+        "updated_at": "2026-12-01 23:32:28",
+        "event_id": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+        "provider": "workers-ai",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "model_type": "text-generation",
+        "path": "chat/completions",
+        "duration": 856,
+        "request_type": "provider",
+        "request_content_type": "application/json",
+        "status_code": 200,
+        "response_content_type": "application/json",
+        "success": true,
+        "cached": false,
+        "tokens_in": 4360,
+        "tokens_out": 32,
+        "metadata": {
+          "case": "prefix_cache_warm",
+          "run": "p20261201233224",
+          "cf.session_id": "tracecheck-prefix-p20261201233224"
+        },
+        "step": 0,
+        "timings": {
+          "total": 855.5865709999343,
+          "latency": 818.3378080000402
+        },
+        "location": {
+          "region": "Ontario",
+          "colo": "YYZ"
+        },
+        "cost": 0.0004455999946594238,
+        "custom_cost": false,
+        "feedback": null,
+        "score": null,
+        "request": "",
+        "response": "",
+        "prompts": null,
+        "guardrails": null,
+        "authentication": true,
+        "wholesale": false,
+        "byok": null,
+        "user_agent": "curl/8.7.1",
+        "rejection_reason": null,
+        "collect_log_payload": true,
+        "usage_metadata": {
+          "input_tokens": 4360,
+          "output_tokens": 32,
+          "total_tokens": 4392,
+          "input_cached_tokens": 0,
+          "neurons": 40.509090423583984
+        },
+        "dlp_action": null,
+        "dlp_profiles": null
+      }
+    }
+  ]
+}

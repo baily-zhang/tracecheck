@@ -1,0 +1,2235 @@
+{
+  "run_id": "native-1201181729",
+  "versions": {
+    "weave": "0.54.1",
+    "anthropic": "2.16.0",
+    "openai": "3.62.0",
+    "google-genai": "3.6.1",
+    "opentelemetry-sdk": "1.45.3"
+  },
+  "sent_log": [
+    {
+      "provider": "anthropic",
+      "case_id": "create/cache_write",
+      "elapsed_s": 2.082,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "create/cache_read",
+      "elapsed_s": 0.004,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "create_stream/cumulative",
+      "elapsed_s": 0.011,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "stream_helper/cumulative",
+      "elapsed_s": 0.01,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "create/thinking",
+      "elapsed_s": 0.003,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "create/cache_write_1h",
+      "elapsed_s": 0.008,
+      "error": null
+    },
+    {
+      "provider": "anthropic",
+      "case_id": "create/cache_write_mixed",
+      "elapsed_s": 0.003,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "chat/cached",
+      "elapsed_s": 0.407,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "chat/reasoning",
+      "elapsed_s": 0.005,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "chat_stream_no_usage/cached",
+      "elapsed_s": 0.004,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "chat_stream_usage/cached",
+      "elapsed_s": 0.002,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "responses/cached",
+      "elapsed_s": 0.021,
+      "error": null
+    },
+    {
+      "provider": "openai",
+      "case_id": "responses/reasoning",
+      "elapsed_s": 0.002,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "case_id": "generate/thinking",
+      "elapsed_s": 0.379,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "case_id": "generate/cached",
+      "elapsed_s": 0.008,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "case_id": "stream/thinking",
+      "elapsed_s": 0.009,
+      "error": null
+    }
+  ],
+  "http_calls_status": 200,
+  "matched_calls_count": 13,
+  "matched_calls": [
+    {
+      "id": "01a233e6-3408-7ba6-9b08-481a9b4230f8",
+      "trace_id": "01a233e6-3408-7e17-898f-8512bb8a1778",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.responses.create:SWuWOq710NEN9XkCXNnoXwHDfYJyqJbjmdP3umUH2bw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "responses/reasoning"
+      },
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "requests": 1,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 640
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "openai.responses.create",
+          "latency_ms": 1,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 120,
+              "completion_tokens": 900,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.008999999772640876,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10397,
+      "output_keys": [
+        "id",
+        "created_at",
+        "metadata",
+        "model",
+        "object",
+        "output",
+        "parallel_tool_calls",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p",
+        "status",
+        "text",
+        "usage",
+        "request_id"
+      ],
+      "output_usage": {
+        "input_tokens": 120,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 900,
+        "output_tokens_details": {
+          "reasoning_tokens": 640
+        },
+        "total_tokens": 1020
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-33f3-705f-94fa-56100016d6f2",
+      "trace_id": "01a233e6-33f3-725e-91aa-04feb2fe8d70",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.responses.create:SWuWOq710NEN9XkCXNnoXwHDfYJyqJbjmdP3umUH2bw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "responses/cached"
+      },
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "input_tokens_details": {
+              "cached_tokens": 1920
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "openai.responses.create",
+          "latency_ms": 20,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10398,
+      "output_keys": [
+        "id",
+        "created_at",
+        "metadata",
+        "model",
+        "object",
+        "output",
+        "parallel_tool_calls",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p",
+        "status",
+        "text",
+        "usage",
+        "request_id"
+      ],
+      "output_usage": {
+        "input_tokens": 2006,
+        "input_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "output_tokens": 300,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2306
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-33f1-7b8c-9c37-1fb2f13aa5ce",
+      "trace_id": "01a233e6-33f1-7546-a829-30bb342812ba",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "display_name": "openai.chat.completions.create",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "chat_stream_usage/cached"
+      },
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 2006,
+            "completion_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 1920
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 1,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10586,
+      "output_keys": [
+        "id",
+        "choices",
+        "created",
+        "model",
+        "object",
+        "usage",
+        "time_to_first_token"
+      ],
+      "output_usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 2006,
+        "total_tokens": 2306,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1920
+        }
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-33ed-774f-8382-778467bbf749",
+      "trace_id": "01a233e6-33ed-78df-8450-8bb39c077c47",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "display_name": "openai.chat.completions.create",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "chat_stream_no_usage/cached"
+      },
+      "summary": {
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 3,
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 9907,
+      "output_keys": [
+        "id",
+        "choices",
+        "created",
+        "model",
+        "object",
+        "time_to_first_token"
+      ],
+      "output_usage": null,
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-33e8-7703-bc63-b7c94c8645d4",
+      "trace_id": "01a233e6-33e8-799d-a3ea-661798c21090",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "display_name": "openai.chat.completions.create",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "chat/reasoning"
+      },
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 120,
+            "completion_tokens": 900,
+            "requests": 1,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 640,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 3,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 120,
+              "completion_tokens": 900,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.008999999772640876,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10439,
+      "output_keys": [
+        "id",
+        "choices",
+        "created",
+        "model",
+        "object",
+        "usage",
+        "request_id"
+      ],
+      "output_usage": {
+        "completion_tokens": 900,
+        "prompt_tokens": 120,
+        "total_tokens": 1020,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 640,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-33e0-71f2-968b-fe51aee279f9",
+      "trace_id": "01a233e6-33df-7bc9-b11c-6a8523b5eb1a",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "display_name": "openai.chat.completions.create",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "openai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "openai",
+            "package_version": "3.62.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "openai",
+        "tc_case": "chat/cached"
+      },
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 2006,
+            "completion_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 1920
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 5,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10440,
+      "output_keys": [
+        "id",
+        "choices",
+        "created",
+        "model",
+        "object",
+        "usage",
+        "request_id"
+      ],
+      "output_usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 2006,
+        "total_tokens": 2306,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1920
+        }
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-324e-7934-94c6-eee01c669ee0",
+      "trace_id": "01a233e6-324e-77be-9543-c1c432732fac",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create/cache_write_mixed"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1500,
+              "ephemeral_5m_input_tokens": 400
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11742,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": {
+          "_type": "CacheCreation",
+          "ephemeral_1h_input_tokens": 1500,
+          "ephemeral_5m_input_tokens": 400,
+          "_class_name": "CacheCreation",
+          "_bases": [
+            "BaseModel",
+            "BaseModel"
+          ]
+        },
+        "cache_creation_input_tokens": 1900,
+        "cache_read_input_tokens": 0,
+        "inference_geo": null,
+        "input_tokens": 37,
+        "output_tokens": 111,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-3246-77cc-a3f2-56b3800176d0",
+      "trace_id": "01a233e6-3246-7c13-b280-d1103be945d3",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create/cache_write_1h"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1900,
+              "ephemeral_5m_input_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 4,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11732,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": {
+          "_type": "CacheCreation",
+          "ephemeral_1h_input_tokens": 1900,
+          "ephemeral_5m_input_tokens": 0,
+          "_class_name": "CacheCreation",
+          "_bases": [
+            "BaseModel",
+            "BaseModel"
+          ]
+        },
+        "cache_creation_input_tokens": 1900,
+        "cache_read_input_tokens": 0,
+        "inference_geo": null,
+        "input_tokens": 37,
+        "output_tokens": 111,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-3243-7dbe-9054-27010944c481",
+      "trace_id": "01a233e6-3243-7cef-8406-3e5c55875c8f",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create/thinking"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "requests": 1,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens_details": {
+              "thinking_tokens": 650
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 29,
+              "completion_tokens": 800,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 8.700000307726441e-05,
+              "completion_tokens_total_cost": 0.011999999696854502,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11826,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": null,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": null,
+        "input_tokens": 29,
+        "output_tokens": 800,
+        "output_tokens_details": {
+          "_type": "OutputTokensDetails",
+          "thinking_tokens": 650,
+          "_class_name": "OutputTokensDetails",
+          "_bases": [
+            "BaseModel",
+            "BaseModel"
+          ]
+        },
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-3239-70af-b874-b94e6325459d",
+      "trace_id": "01a233e6-3239-7363-8473-2156ac1b7824",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.stream:HDoCPzTS6Kx4jc0k54XcngWYtxSXdaegDBnWLdubxow",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "stream_helper/cumulative"
+      },
+      "summary": {
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.stream",
+          "latency_ms": 7
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 10577,
+      "output_keys": "str",
+      "output_usage": null,
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-322f-74a3-8fae-21238767733c",
+      "trace_id": "01a233e6-322f-7d3e-b2cf-8b8fb81febd3",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create_stream/cumulative"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "requests": 1,
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 8,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1954,
+              "completion_tokens": 123,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "prompt_tokens_total_cost": 0.0001230000043506152,
+              "completion_tokens_total_cost": 0.0018449999533913797,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0.0005700000201613875,
+              "cache_creation_input_tokens_total_cost": 4.8749998768471414e-05
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11480,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": null,
+        "cache_creation_input_tokens": 13,
+        "cache_read_input_tokens": 1900,
+        "inference_geo": null,
+        "input_tokens": 41,
+        "output_tokens": 123,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-322b-7a75-9e2b-6e7cc6aee3c1",
+      "trace_id": "01a233e6-322b-74a3-aac6-02c4c7bee074",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create/cache_read"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "requests": 1,
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1954,
+              "completion_tokens": 123,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "prompt_tokens_total_cost": 0.0001230000043506152,
+              "completion_tokens_total_cost": 0.0018449999533913797,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0.0005700000201613875,
+              "cache_creation_input_tokens_total_cost": 4.8749998768471414e-05
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11467,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": null,
+        "cache_creation_input_tokens": 13,
+        "cache_read_input_tokens": 1900,
+        "inference_geo": null,
+        "input_tokens": 41,
+        "output_tokens": 123,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e6-305c-7046-b719-7cb49fe55aa5",
+      "trace_id": "01a233e6-305b-7479-80d7-232631d84c11",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "display_name": null,
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "anthropic",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "anthropic",
+            "package_version": "2.16.0"
+          }
+        },
+        "tc_run": "native-1201181729",
+        "tc_path": "native",
+        "tc_provider": "anthropic",
+        "tc_case": "create/cache_write"
+      },
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 460,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "exception": null,
+      "storage_size_bytes": 11467,
+      "output_keys": [
+        "_type",
+        "id",
+        "container",
+        "content",
+        "diagnostics",
+        "model",
+        "role",
+        "stop_details",
+        "stop_reason",
+        "stop_sequence",
+        "type",
+        "usage",
+        "_class_name",
+        "_bases"
+      ],
+      "output_usage": {
+        "_type": "Usage",
+        "cache_creation": null,
+        "cache_creation_input_tokens": 1900,
+        "cache_read_input_tokens": 0,
+        "inference_geo": null,
+        "input_tokens": 37,
+        "output_tokens": 111,
+        "output_tokens_details": null,
+        "server_tool_use": null,
+        "service_tier": null,
+        "speed": null,
+        "_class_name": "Usage",
+        "_bases": [
+          "BaseModel",
+          "BaseModel"
+        ]
+      },
+      "output_usage_metadata": null
+    }
+  ],
+  "sdk_calls_count": 13,
+  "sdk_calls": [
+    {
+      "id": "01a233e6-305c-7046-b719-7cb49fe55aa5",
+      "trace_id": "01a233e6-305b-7479-80d7-232631d84c11",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create/cache_write",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 460,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11467
+    },
+    {
+      "id": "01a233e6-322b-7a75-9e2b-6e7cc6aee3c1",
+      "trace_id": "01a233e6-322b-74a3-aac6-02c4c7bee074",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create/cache_read",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "requests": 1,
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1954,
+              "completion_tokens": 123,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "prompt_tokens_total_cost": 0.0001230000043506152,
+              "completion_tokens_total_cost": 0.0018449999533913797,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0.0005700000201613875,
+              "cache_creation_input_tokens_total_cost": 4.8749998768471414e-05
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11467
+    },
+    {
+      "id": "01a233e6-322f-74a3-8fae-21238767733c",
+      "trace_id": "01a233e6-322f-7d3e-b2cf-8b8fb81febd3",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create_stream/cumulative",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1954,
+            "output_tokens": 123,
+            "requests": 1,
+            "cache_creation_input_tokens": 13,
+            "cache_read_input_tokens": 1900
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 8,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1954,
+              "completion_tokens": 123,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 13,
+              "cache_read_input_tokens": 1900,
+              "prompt_tokens_total_cost": 0.0001230000043506152,
+              "completion_tokens_total_cost": 0.0018449999533913797,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0.0005700000201613875,
+              "cache_creation_input_tokens_total_cost": 4.8749998768471414e-05
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11480
+    },
+    {
+      "id": "01a233e6-3239-70af-b874-b94e6325459d",
+      "trace_id": "01a233e6-3239-7363-8473-2156ac1b7824",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.stream:HDoCPzTS6Kx4jc0k54XcngWYtxSXdaegDBnWLdubxow",
+      "tc_provider": "anthropic",
+      "tc_case": "stream_helper/cumulative",
+      "summary": {
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.stream",
+          "latency_ms": 7
+        }
+      },
+      "storage_size_bytes": 10577
+    },
+    {
+      "id": "01a233e6-3243-7dbe-9054-27010944c481",
+      "trace_id": "01a233e6-3243-7cef-8406-3e5c55875c8f",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create/thinking",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 29,
+            "output_tokens": 800,
+            "requests": 1,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens_details": {
+              "thinking_tokens": 650
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 29,
+              "completion_tokens": 800,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 8.700000307726441e-05,
+              "completion_tokens_total_cost": 0.011999999696854502,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11826
+    },
+    {
+      "id": "01a233e6-3246-77cc-a3f2-56b3800176d0",
+      "trace_id": "01a233e6-3246-7c13-b280-d1103be945d3",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create/cache_write_1h",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1900,
+              "ephemeral_5m_input_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 4,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11732
+    },
+    {
+      "id": "01a233e6-324e-7934-94c6-eee01c669ee0",
+      "trace_id": "01a233e6-324e-77be-9543-c1c432732fac",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/anthropic.Messages.create:bpmaS8PYOF6RsDt0CLXFx8psF09XQ5YXyd3iqZO4UCw",
+      "tc_provider": "anthropic",
+      "tc_case": "create/cache_write_mixed",
+      "summary": {
+        "usage": {
+          "claude-sonnet-4-5": {
+            "input_tokens": 1937,
+            "output_tokens": 111,
+            "requests": 1,
+            "cache_creation_input_tokens": 1900,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 1500,
+              "ephemeral_5m_input_tokens": 400
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "anthropic.Messages.create",
+          "latency_ms": 1,
+          "costs": {
+            "claude-sonnet-4-5": {
+              "prompt_tokens": 1937,
+              "completion_tokens": 111,
+              "requests": 1,
+              "total_tokens": 0,
+              "cache_creation_input_tokens": 1900,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00011100000392616494,
+              "completion_tokens_total_cost": 0.0016649999579385621,
+              "prompt_token_cost": 3e-06,
+              "completion_token_cost": 1.5e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-04-01 13:02:37.000",
+              "provider_id": "anthropic",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-04-01 13:02:37.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 3e-07,
+              "cache_creation_input_token_cost": 3.75e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0.0071249998200073605
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 11742
+    },
+    {
+      "id": "01a233e6-33e0-71f2-968b-fe51aee279f9",
+      "trace_id": "01a233e6-33df-7bc9-b11c-6a8523b5eb1a",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "tc_provider": "openai",
+      "tc_case": "chat/cached",
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 2006,
+            "completion_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 1920
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 5,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "storage_size_bytes": 10440
+    },
+    {
+      "id": "01a233e6-33e8-7703-bc63-b7c94c8645d4",
+      "trace_id": "01a233e6-33e8-799d-a3ea-661798c21090",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "tc_provider": "openai",
+      "tc_case": "chat/reasoning",
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 120,
+            "completion_tokens": 900,
+            "requests": 1,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 640,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 3,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 120,
+              "completion_tokens": 900,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.008999999772640876,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "storage_size_bytes": 10439
+    },
+    {
+      "id": "01a233e6-33ed-774f-8382-778467bbf749",
+      "trace_id": "01a233e6-33ed-78df-8450-8bb39c077c47",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "tc_provider": "openai",
+      "tc_case": "chat_stream_no_usage/cached",
+      "summary": {
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 3,
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "storage_size_bytes": 9907
+    },
+    {
+      "id": "01a233e6-33f1-7b8c-9c37-1fb2f13aa5ce",
+      "trace_id": "01a233e6-33f1-7546-a829-30bb342812ba",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.chat.completions.create:BHB72SRlfEgCXcQYQuXwSez4Kd4YhGeQtcXk4K04WYw",
+      "tc_provider": "openai",
+      "tc_case": "chat_stream_usage/cached",
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "prompt_tokens": 2006,
+            "completion_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cached_tokens": 1920
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "latency_ms": 1,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          },
+          "display_name": "openai.chat.completions.create"
+        }
+      },
+      "storage_size_bytes": 10586
+    },
+    {
+      "id": "01a233e6-33f3-705f-94fa-56100016d6f2",
+      "trace_id": "01a233e6-33f3-725e-91aa-04feb2fe8d70",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.responses.create:SWuWOq710NEN9XkCXNnoXwHDfYJyqJbjmdP3umUH2bw",
+      "tc_provider": "openai",
+      "tc_case": "responses/cached",
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "input_tokens": 2006,
+            "output_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920,
+            "input_tokens_details": {
+              "cached_tokens": 1920
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "openai.responses.create",
+          "latency_ms": 20,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 10398
+    },
+    {
+      "id": "01a233e6-3408-7ba6-9b08-481a9b4230f8",
+      "trace_id": "01a233e6-3408-7e17-898f-8512bb8a1778",
+      "parent_id": null,
+      "op_name": "weave:///<ENTITY>/tracecheck/op/openai.responses.create:SWuWOq710NEN9XkCXNnoXwHDfYJyqJbjmdP3umUH2bw",
+      "tc_provider": "openai",
+      "tc_case": "responses/reasoning",
+      "summary": {
+        "usage": {
+          "gpt-5": {
+            "input_tokens": 120,
+            "output_tokens": 900,
+            "requests": 1,
+            "total_tokens": 1020,
+            "cache_read_input_tokens": 0,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens_details": {
+              "reasoning_tokens": 640
+            }
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "openai.responses.create",
+          "latency_ms": 1,
+          "costs": {
+            "gpt-5": {
+              "prompt_tokens": 120,
+              "completion_tokens": 900,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.008999999772640876,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "openai",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 10397
+    }
+  ],
+  "cost_table_status": 200,
+  "cost_table": {
+    "results": []
+  }
+}

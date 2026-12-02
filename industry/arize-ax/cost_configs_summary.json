@@ -1,0 +1,291 @@
+{
+  "custom_cost_config_count": 0,
+  "default_cost_config_count": 1188,
+  "token_names_across_defaults": {
+    "completion_details.output": 1310,
+    "prompt_details.cache_read": 708,
+    "prompt_details.cache_write": 150,
+    "prompt_details.input": 1304,
+    "completion_details.reasoning": 43
+  },
+  "top_providers": [
+    [
+      "fireworks",
+      320
+    ],
+    [
+      "vertex_ai",
+      132
+    ],
+    [
+      "openai",
+      129
+    ],
+    [
+      "azure",
+      116
+    ],
+    [
+      "together",
+      101
+    ],
+    [
+      "together_ai",
+      95
+    ],
+    [
+      "xai",
+      67
+    ],
+    [
+      "mistralai",
+      49
+    ],
+    [
+      "bedrock",
+      44
+    ],
+    [
+      "gemini",
+      44
+    ],
+    [
+      "anthropic",
+      31
+    ],
+    [
+      "perplexity",
+      20
+    ],
+    [
+      "deepseek",
+      16
+    ],
+    [
+      "groq",
+      16
+    ],
+    [
+      "cohere",
+      8
+    ]
+  ],
+  "selected_models": [
+    {
+      "modelName": "claude-sonnet-4-5",
+      "modelRegex": null,
+      "llmProvider": "anthropic",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 1.5e-05,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 3e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_write",
+          "tokenCostDollars": 3.75e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 3e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "claude-opus-5-5",
+      "modelRegex": null,
+      "llmProvider": "anthropic",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 2e-05,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 2e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_write",
+          "tokenCostDollars": 5e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 4e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "claude-sonnet-5-5",
+      "modelRegex": null,
+      "llmProvider": "anthropic",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 1e-05,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 1e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_write",
+          "tokenCostDollars": 2.5e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 2e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "claude-haiku-4-5",
+      "modelRegex": null,
+      "llmProvider": "anthropic",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 5e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 1e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_write",
+          "tokenCostDollars": 1.25e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 1e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "gpt-5",
+      "modelRegex": null,
+      "llmProvider": "openai",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 1e-05,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 1.25e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 1.25e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "gemini-2.5-pro",
+      "modelRegex": null,
+      "llmProvider": "gemini",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 1e-05,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 1.5e-05,
+          "pricingStartsAtTokenCount": 200000
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 1.25e-07,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 2.5e-07,
+          "pricingStartsAtTokenCount": 200000
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 1.25e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 2.5e-06,
+          "pricingStartsAtTokenCount": 200000
+        }
+      ]
+    },
+    {
+      "modelName": "gemini-2.5-flash",
+      "modelRegex": null,
+      "llmProvider": "gemini",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 2.5e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "completion_details.reasoning",
+          "tokenCostDollars": 2.5e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.cache_read",
+          "tokenCostDollars": 3e-08,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 3e-07,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    },
+    {
+      "modelName": "sonar-deep-research",
+      "modelRegex": null,
+      "llmProvider": "perplexity",
+      "tokenConfigs": [
+        {
+          "tokenName": "completion_details.output",
+          "tokenCostDollars": 8e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "completion_details.reasoning",
+          "tokenCostDollars": 3e-06,
+          "pricingStartsAtTokenCount": 0
+        },
+        {
+          "tokenName": "prompt_details.input",
+          "tokenCostDollars": 2e-06,
+          "pricingStartsAtTokenCount": 0
+        }
+      ]
+    }
+  ]
+}

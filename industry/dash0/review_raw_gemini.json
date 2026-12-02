@@ -1,0 +1,72 @@
+{
+  "svc": "tc-d0rv-g183225-gem-ollm-think",
+  "sent": {
+    "error": null,
+    "flush_ok": true,
+    "spans": [
+      {
+        "span_id": "ba26a9d4c9c3fda8",
+        "trace_id": "5d7c9fec3293a04d2660e3bd9c87eb96",
+        "scope": "opentelemetry.instrumentation.google_generativeai",
+        "keys": [
+          "gen_ai.input.messages",
+          "gen_ai.operation.name",
+          "gen_ai.output.messages",
+          "gen_ai.provider.name",
+          "gen_ai.request.model",
+          "gen_ai.response.finish_reasons",
+          "gen_ai.response.id",
+          "gen_ai.response.model",
+          "gen_ai.system_instructions",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "gen_ai.usage.reasoning_tokens",
+          "gen_ai.usage.total_tokens"
+        ],
+        "tok": {
+          "gen_ai.provider.name": "gcp.gen_ai",
+          "gen_ai.operation.name": "generate_content",
+          "gen_ai.request.model": "gemini-2.5-pro",
+          "gen_ai.response.model": "gemini-2.5-pro",
+          "gen_ai.usage.reasoning_tokens": 640,
+          "gen_ai.usage.total_tokens": 1020,
+          "gen_ai.usage.output_tokens": 900,
+          "gen_ai.usage.input_tokens": 120
+        }
+      }
+    ]
+  },
+  "stored": [
+    {
+      "scope": "opentelemetry.instrumentation.google_generativeai",
+      "dropped": 0,
+      "attrs": {
+        "dash0.gen_ai.usage.cost": 0.00915,
+        "dash0.operation.name": "Unknown operation",
+        "dash0.operation.ruleId": "unknown",
+        "dash0.operation.type": "unknown",
+        "gen_ai.operation.name": "generate_content",
+        "gen_ai.provider.name": "gcp.gen_ai",
+        "gen_ai.request.model": "gemini-2.5-pro",
+        "gen_ai.response.model": "gemini-2.5-pro",
+        "gen_ai.system_instructions": {
+          "utf8_bytes": 8733,
+          "marker": false,
+          "has_fffd": false
+        },
+        "gen_ai.usage.input_tokens": 120,
+        "gen_ai.usage.output_tokens": 900,
+        "gen_ai.usage.reasoning_tokens": 640,
+        "gen_ai.usage.total_tokens": 1020,
+        "dash0.span.name": "generate_content gemini-2.5-pro"
+      }
+    }
+  ],
+  "prom": {
+    "dash0_spans_total": 1.0,
+    "dash0_gen_ai_chats_total": 0.0,
+    "dash0_gen_ai_tokens_input_total": 120.0,
+    "dash0_gen_ai_tokens_output_total": 900.0,
+    "dash0_gen_ai_usage_cost_total": 0.00915
+  }
+}

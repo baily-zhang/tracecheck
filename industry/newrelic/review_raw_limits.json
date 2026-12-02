@@ -1,0 +1,212 @@
+{
+  "run_id": "rv1201182933",
+  "sent": {
+    "attrlen": {
+      "raw_bytes": 54450,
+      "wire_bytes": 54450,
+      "http_status": 200,
+      "resp_body": ""
+    },
+    "attrcnt": {
+      "raw_bytes": 2001,
+      "wire_bytes": 2001,
+      "http_status": 200,
+      "resp_body": ""
+    },
+    "raw_1020k": {
+      "raw_bytes": 1020197,
+      "wire_bytes": 1020197,
+      "http_status": 413,
+      "resp_body": ""
+    },
+    "raw_1050k": {
+      "raw_bytes": 1050197,
+      "wire_bytes": 1050197,
+      "http_status": 413,
+      "resp_body": ""
+    },
+    "gzip_5000k": {
+      "raw_bytes": 5000205,
+      "wire_bytes": 5123,
+      "http_status": 200,
+      "resp_body": ""
+    }
+  },
+  "attrlen": {
+    "ascii_4095": {
+      "sent_chars": 4095,
+      "got_chars": 4095,
+      "got_utf16": 4095,
+      "got_utf8_bytes": 4095,
+      "fffd": false,
+      "intact": true
+    },
+    "ascii_4096": {
+      "sent_chars": 4096,
+      "got_chars": 4095,
+      "got_utf16": 4095,
+      "got_utf8_bytes": 4095,
+      "fffd": false,
+      "intact": false
+    },
+    "zh_4095": {
+      "sent_chars": 4095,
+      "got_chars": 4095,
+      "got_utf16": 4095,
+      "got_utf8_bytes": 12285,
+      "fffd": false,
+      "intact": true
+    },
+    "zh_4096": {
+      "sent_chars": 4096,
+      "got_chars": 4095,
+      "got_utf16": 4095,
+      "got_utf8_bytes": 12285,
+      "fffd": false,
+      "intact": false
+    },
+    "emoji_2047": {
+      "sent_chars": 2047,
+      "got_chars": 2047,
+      "got_utf16": 4094,
+      "got_utf8_bytes": 8188,
+      "fffd": false,
+      "intact": true
+    },
+    "emoji_2048": {
+      "sent_chars": 2048,
+      "got_chars": 2047,
+      "got_utf16": 4094,
+      "got_utf8_bytes": 8188,
+      "fffd": false,
+      "intact": false
+    },
+    "json_5000": {
+      "sent_chars": 5028,
+      "got_chars": 4095,
+      "got_utf16": 4095,
+      "got_utf8_bytes": 4095,
+      "fffd": false,
+      "intact": false,
+      "valid_json": false
+    }
+  },
+  "attrcnt": {
+    "stored": true,
+    "a_keys": 127,
+    "first": [
+      "a_000"
+    ],
+    "last": [
+      "a_126"
+    ],
+    "gen_ai.usage.input_tokens": 777
+  },
+  "payload_presence": {
+    "raw_1020k": {
+      "stored": false,
+      "big_blob_chars": null,
+      "token": null
+    },
+    "raw_1050k": {
+      "stored": false,
+      "big_blob_chars": null,
+      "token": null
+    },
+    "gzip_5000k": {
+      "stored": true,
+      "big_blob_chars": 4095,
+      "token": 42
+    }
+  },
+  "integration_errors": [
+    {
+      "attributeName": "gen_ai.input.messages",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167779971
+    },
+    {
+      "attributeName": "llm.input_messages.0.message.contents.0.message_content.text",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167778754
+    },
+    {
+      "attributeName": "input.value",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167778754
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167776270
+    },
+    {
+      "attributeName": "gen_ai.system_instructions",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167775033
+    },
+    {
+      "attributeName": "big_blob",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167774643
+    },
+    {
+      "attributeName": null,
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the record had too many attributes.",
+      "name": "IngestException",
+      "timestamp": 1796167773859
+    },
+    {
+      "attributeName": "emoji_2048",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167773361
+    },
+    {
+      "attributeName": "json_5000",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167773361
+    },
+    {
+      "attributeName": "ascii_4096",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167773361
+    },
+    {
+      "attributeName": "zh_4096",
+      "category": "Bad Request",
+      "level": "warn",
+      "message": "One or more OTLP data point(s) was modified because the length of an attribute value was over the limit.",
+      "name": "IngestException",
+      "timestamp": 1796167773361
+    }
+  ]
+}

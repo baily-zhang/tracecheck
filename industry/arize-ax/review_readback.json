@@ -1,0 +1,612 @@
+{
+  "run_id": "tcrev-20261201232913",
+  "start_iso": "2026-12-01T23:28:43Z",
+  "end_iso": "2026-12-01T23:31:35Z",
+  "window_span_count": 8,
+  "foreign_spans_in_window": 0,
+  "spans": [
+    {
+      "label": "rv-gem-oinf-flash-think",
+      "name": "GenerateContent",
+      "span_id": "b4605f623121ea65",
+      "trace_id": "edce92df95c1f81b46f6d5c99deecb91",
+      "parent_id": null,
+      "kept_attrs": {
+        "llm.cost.completion": 0.00225,
+        "llm.cost.completion_details": {
+          "output": 0.00065,
+          "reasoning": 0.0016
+        },
+        "llm.cost.prompt": 3.6e-05,
+        "llm.cost.prompt_details": {
+          "input": 3.6e-05
+        },
+        "llm.cost.total": 0.002286,
+        "llm.model_name": "gemini-2.5-flash",
+        "llm.provider": "google",
+        "llm.token_count.completion": "900",
+        "llm.token_count.completion_details": {
+          "output": "260",
+          "reasoning": "640"
+        },
+        "llm.token_count.prompt": "120",
+        "llm.token_count.prompt_details": {
+          "input": "120"
+        },
+        "llm.token_count.total": "1020"
+      },
+      "input_value_len": 8849,
+      "all_attr_keys": [
+        "end_time",
+        "input.mime_type",
+        "input.value",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.provider",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "start_time"
+      ]
+    },
+    {
+      "label": "rv-oai-oinf-nousg",
+      "name": "ChatCompletion",
+      "span_id": "3e51343b4c2cd219",
+      "trace_id": "6d5f76e5f7025e6c8d125d92100395ca",
+      "parent_id": null,
+      "kept_attrs": {
+        "llm.cost.completion": 2e-05,
+        "llm.cost.completion_details": {
+          "output": 2e-05
+        },
+        "llm.cost.prompt": 0.00272,
+        "llm.cost.prompt_details": {
+          "input": 0.00272
+        },
+        "llm.cost.total": 0.00274,
+        "llm.model_name": "gpt-5",
+        "llm.token_count.completion": "2",
+        "llm.token_count.completion_details": {
+          "output": "2"
+        },
+        "llm.token_count.prompt": "2176",
+        "llm.token_count.prompt_details": {
+          "input": "2176"
+        },
+        "llm.token_count.total": "2178"
+      },
+      "input_value_len": 8818,
+      "all_attr_keys": [
+        "end_time",
+        "input.mime_type",
+        "input.value",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "server.address",
+        "server.port",
+        "start_time"
+      ]
+    },
+    {
+      "label": "rv-oai-ollm-cached",
+      "name": "openai.chat",
+      "span_id": "7629ff3618518ceb",
+      "trace_id": "7938409581c0562bf8dfa6a8eedfe3e1",
+      "parent_id": null,
+      "kept_attrs": {
+        "gen_ai.provider.name": "openai",
+        "gen_ai.request.model": "gpt-5",
+        "gen_ai.response.model": "gpt-5",
+        "gen_ai.usage.cache_read.input_tokens": 1920,
+        "gen_ai.usage.input_tokens": 2006,
+        "gen_ai.usage.output_tokens": 300,
+        "gen_ai.usage.reasoning_tokens": 0,
+        "gen_ai.usage.total_tokens": 2306,
+        "llm.cost.completion": 0.003,
+        "llm.cost.completion_details": {
+          "output": 0.003
+        },
+        "llm.cost.prompt": 0.0025075,
+        "llm.cost.prompt_details": {
+          "input": 0.0025075
+        },
+        "llm.cost.total": 0.0055075,
+        "llm.model_name": "gpt-5",
+        "llm.provider": "openai",
+        "llm.token_count.completion": "300",
+        "llm.token_count.completion_details": {
+          "output": "300"
+        },
+        "llm.token_count.prompt": "2006",
+        "llm.token_count.prompt_details": {
+          "input": "2006"
+        },
+        "llm.token_count.total": "2306"
+      },
+      "input_value_len": null,
+      "all_attr_keys": [
+        "end_time",
+        "gen_ai.headers",
+        "gen_ai.input.messages",
+        "gen_ai.is_streaming",
+        "gen_ai.openai.api_base",
+        "gen_ai.operation.name",
+        "gen_ai.output.messages",
+        "gen_ai.provider.name",
+        "gen_ai.request.model",
+        "gen_ai.response.finish_reasons",
+        "gen_ai.response.id",
+        "gen_ai.response.model",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "gen_ai.usage.reasoning_tokens",
+        "gen_ai.usage.total_tokens",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.provider",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "start_time"
+      ]
+    },
+    {
+      "label": "rv-anth-ollm-cw1h",
+      "name": "anthropic.messages.create",
+      "span_id": "1eebcf289dc67f95",
+      "trace_id": "a32d3f5b928f8a82b2c8ff93f147c12d",
+      "parent_id": null,
+      "kept_attrs": {
+        "anthropic.usage.cache_creation.ephemeral_1h_input_tokens": 1900,
+        "anthropic.usage.cache_creation.ephemeral_5m_input_tokens": 0,
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.request.model": "claude-sonnet-4-5",
+        "gen_ai.response.model": "claude-sonnet-4-5",
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.cache_write.input_tokens": 1900,
+        "gen_ai.usage.input_tokens": 1937,
+        "gen_ai.usage.output_tokens": 111,
+        "llm.cost.completion": 0.001665,
+        "llm.cost.completion_details": {
+          "output": 0.001665
+        },
+        "llm.cost.prompt": 0.005811,
+        "llm.cost.prompt_details": {
+          "input": 0.005811
+        },
+        "llm.cost.total": 0.007476,
+        "llm.model_name": "claude-sonnet-4-5",
+        "llm.provider": "anthropic",
+        "llm.token_count.completion": "111",
+        "llm.token_count.completion_details": {
+          "output": "111"
+        },
+        "llm.token_count.prompt": "1937",
+        "llm.token_count.prompt_details": {
+          "input": "1937"
+        },
+        "llm.token_count.total": "2048"
+      },
+      "input_value_len": null,
+      "all_attr_keys": [
+        "anthropic.message.stop_reason",
+        "anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+        "anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+        "end_time",
+        "gen_ai.operation.name",
+        "gen_ai.provider.name",
+        "gen_ai.request.max_tokens",
+        "gen_ai.request.model",
+        "gen_ai.response.id",
+        "gen_ai.response.model",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.cache_write.input_tokens",
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "http.request.method",
+        "http.response.status_code",
+        "http.route",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.provider",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "server.address",
+        "server.port",
+        "start_time",
+        "url.full",
+        "url.path",
+        "url.scheme"
+      ]
+    },
+    {
+      "label": "rv-anth-ollm-cw1h",
+      "name": "anthropic.chat",
+      "span_id": "24af3ee765129e2b",
+      "trace_id": "8cb35f62e751c97eb2006ef3102e336c",
+      "parent_id": null,
+      "kept_attrs": {
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.request.model": "claude-sonnet-4-5",
+        "gen_ai.response.model": "claude-sonnet-4-5",
+        "gen_ai.usage.cache_creation.input_tokens": 1900,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.input_tokens": 1937,
+        "gen_ai.usage.output_tokens": 111,
+        "gen_ai.usage.total_tokens": 2048,
+        "llm.cost.completion": 0.001665,
+        "llm.cost.completion_details": {
+          "output": 0.001665
+        },
+        "llm.cost.prompt": 0.005811,
+        "llm.cost.prompt_details": {
+          "input": 0.005811
+        },
+        "llm.cost.total": 0.007476,
+        "llm.model_name": "claude-sonnet-4-5",
+        "llm.provider": "anthropic",
+        "llm.token_count.completion": "111",
+        "llm.token_count.completion_details": {
+          "output": "111"
+        },
+        "llm.token_count.prompt": "1937",
+        "llm.token_count.prompt_details": {
+          "input": "1937"
+        },
+        "llm.token_count.total": "2048"
+      },
+      "input_value_len": null,
+      "all_attr_keys": [
+        "end_time",
+        "gen_ai.input.messages",
+        "gen_ai.operation.name",
+        "gen_ai.output.messages",
+        "gen_ai.provider.name",
+        "gen_ai.request.max_tokens",
+        "gen_ai.request.model",
+        "gen_ai.response.finish_reasons",
+        "gen_ai.response.id",
+        "gen_ai.response.model",
+        "gen_ai.system_instructions",
+        "gen_ai.usage.cache_creation.input_tokens",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "gen_ai.usage.total_tokens",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.provider",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "start_time"
+      ]
+    },
+    {
+      "label": "rv-anth-ollm-cr",
+      "name": "anthropic.messages.create",
+      "span_id": "1fadbf89a832ae7d",
+      "trace_id": "2b4f3caf8a20ed32219b5459bb37acb8",
+      "parent_id": null,
+      "kept_attrs": {
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.request.model": "claude-sonnet-4-5",
+        "gen_ai.response.model": "claude-sonnet-4-5",
+        "gen_ai.usage.cache_read.input_tokens": 1900,
+        "gen_ai.usage.cache_write.input_tokens": 13,
+        "gen_ai.usage.input_tokens": 1954,
+        "gen_ai.usage.output_tokens": 123,
+        "llm.cost.completion": 0.001845,
+        "llm.cost.completion_details": {
+          "output": 0.001845
+        },
+        "llm.cost.prompt": 0.005862,
+        "llm.cost.prompt_details": {
+          "input": 0.005862
+        },
+        "llm.cost.total": 0.007707,
+        "llm.model_name": "claude-sonnet-4-5",
+        "llm.provider": "anthropic",
+        "llm.token_count.completion": "123",
+        "llm.token_count.completion_details": {
+          "output": "123"
+        },
+        "llm.token_count.prompt": "1954",
+        "llm.token_count.prompt_details": {
+          "input": "1954"
+        },
+        "llm.token_count.total": "2077"
+      },
+      "input_value_len": null,
+      "all_attr_keys": [
+        "anthropic.message.stop_reason",
+        "end_time",
+        "gen_ai.operation.name",
+        "gen_ai.provider.name",
+        "gen_ai.request.max_tokens",
+        "gen_ai.request.model",
+        "gen_ai.response.id",
+        "gen_ai.response.model",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.cache_write.input_tokens",
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "http.request.method",
+        "http.response.status_code",
+        "http.route",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.provider",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "server.address",
+        "server.port",
+        "start_time",
+        "url.full",
+        "url.path",
+        "url.scheme"
+      ]
+    },
+    {
+      "label": "rv-anth-ollm-cr",
+      "name": "anthropic.chat",
+      "span_id": "f72bd028d52fe633",
+      "trace_id": "e849b1f5894a0d1c609ab93fe8bcd929",
+      "parent_id": null,
+      "kept_attrs": {
+        "gen_ai.provider.name": "anthropic",
+        "gen_ai.request.max_tokens": 200,
+        "gen_ai.request.model": "claude-sonnet-4-5",
+        "gen_ai.response.model": "claude-sonnet-4-5",
+        "gen_ai.usage.cache_creation.input_tokens": 13,
+        "gen_ai.usage.cache_read.input_tokens": 1900,
+        "gen_ai.usage.input_tokens": 1954,
+        "gen_ai.usage.output_tokens": 123,
+        "gen_ai.usage.total_tokens": 2077,
+        "llm.cost.completion": 0.001845,
+        "llm.cost.completion_details": {
+          "output": 0.001845
+        },
+        "llm.cost.prompt": 0.005862,
+        "llm.cost.prompt_details": {
+          "input": 0.005862
+        },
+        "llm.cost.total": 0.007707,
+        "llm.model_name": "claude-sonnet-4-5",
+        "llm.provider": "anthropic",
+        "llm.token_count.completion": "123",
+        "llm.token_count.completion_details": {
+          "output": "123"
+        },
+        "llm.token_count.prompt": "1954",
+        "llm.token_count.prompt_details": {
+          "input": "1954"
+        },
+        "llm.token_count.total": "2077"
+      },
+      "input_value_len": null,
+      "all_attr_keys": [
+        "end_time",
+        "gen_ai.input.messages",
+        "gen_ai.operation.name",
+        "gen_ai.output.messages",
+        "gen_ai.provider.name",
+        "gen_ai.request.max_tokens",
+        "gen_ai.request.model",
+        "gen_ai.response.finish_reasons",
+        "gen_ai.response.id",
+        "gen_ai.response.model",
+        "gen_ai.system_instructions",
+        "gen_ai.usage.cache_creation.input_tokens",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "gen_ai.usage.total_tokens",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.provider",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "start_time"
+      ]
+    },
+    {
+      "label": "rv-anth-oinf-cw1h",
+      "name": "messages.create",
+      "span_id": "b01e4aee08669094",
+      "trace_id": "518d264c9f6242b5fea5fc66906a112a",
+      "parent_id": null,
+      "kept_attrs": {
+        "llm.cost.completion": 0.001665,
+        "llm.cost.completion_details": {
+          "output": 0.001665
+        },
+        "llm.cost.prompt": 0.007236,
+        "llm.cost.prompt_details": {
+          "cache_write": 0.007125,
+          "input": 0.000111
+        },
+        "llm.cost.total": 0.008901,
+        "llm.model_name": "claude-sonnet-4-5",
+        "llm.provider": "anthropic",
+        "llm.request.model_name": "claude-sonnet-4-5",
+        "llm.response.model_name": "claude-sonnet-4-5",
+        "llm.token_count.completion": "111",
+        "llm.token_count.completion_details": {
+          "output": "111"
+        },
+        "llm.token_count.prompt": "1937",
+        "llm.token_count.prompt_details": {
+          "cache_write": "1900",
+          "input": "37"
+        },
+        "llm.token_count.total": "2048"
+      },
+      "input_value_len": 8955,
+      "all_attr_keys": [
+        "end_time",
+        "input.mime_type",
+        "input.value",
+        "latency_ms",
+        "llm.cost.completion",
+        "llm.cost.completion_details",
+        "llm.cost.prompt",
+        "llm.cost.prompt_details",
+        "llm.cost.total",
+        "llm.finish_reason",
+        "llm.input_messages",
+        "llm.invocation_parameters",
+        "llm.model_name",
+        "llm.output_messages",
+        "llm.provider",
+        "llm.request.model_name",
+        "llm.response.model_name",
+        "llm.system",
+        "llm.token_count.completion",
+        "llm.token_count.completion_details",
+        "llm.token_count.prompt",
+        "llm.token_count.prompt_details",
+        "llm.token_count.total",
+        "openinference.span.kind",
+        "output.mime_type",
+        "output.value",
+        "start_time"
+      ]
+    }
+  ],
+  "graphql_costByModel_status": 200,
+  "graphql_costByModel": [
+    {
+      "llmModelName": "claude-sonnet-4-5",
+      "cost": 0.039267,
+      "llmCost": 0.039267,
+      "llmCallCount": 5,
+      "promptTokens": 9719,
+      "completionTokens": 579
+    },
+    {
+      "llmModelName": "gpt-5",
+      "cost": 0.0082475,
+      "llmCost": 0.0082475,
+      "llmCallCount": 2,
+      "promptTokens": 4182,
+      "completionTokens": 302
+    },
+    {
+      "llmModelName": "gemini-2.5-flash",
+      "cost": 0.002286,
+      "llmCost": 0.002286,
+      "llmCallCount": 1,
+      "promptTokens": 120,
+      "completionTokens": 900
+    }
+  ],
+  "graphql_errors": null
+}

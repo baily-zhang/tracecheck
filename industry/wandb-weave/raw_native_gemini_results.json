@@ -1,0 +1,257 @@
+{
+  "run_id": "native-gem-1201182013",
+  "sent_log": [
+    {
+      "case_id": "generate/thinking",
+      "error": null
+    },
+    {
+      "case_id": "generate/cached",
+      "error": null
+    },
+    {
+      "case_id": "stream/thinking",
+      "error": null
+    }
+  ],
+  "matched_calls_count": 3,
+  "matched_calls": [
+    {
+      "id": "01a233e8-a94e-7d01-a47a-20740e1c002b",
+      "trace_id": "01a233e8-a943-7146-96e1-30cc7a08d925",
+      "op_name": "weave:///<ENTITY>/tracecheck/op/google.genai.models.Models.generate_content_stream:1AQ562AhYxFrVSdvHC2KNCLVXCgfYCzblkY5XWcuOlU",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "generator"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "google_genai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "google-genai",
+            "package_version": "3.6.1"
+          }
+        },
+        "tc_run": "native-gem-1201182013",
+        "tc_path": "native-preimport",
+        "tc_provider": "gemini",
+        "tc_case": "stream/thinking"
+      },
+      "summary": {
+        "usage": {
+          "gemini-2.5-pro": {
+            "prompt_tokens": 120,
+            "completion_tokens": 260,
+            "requests": 1,
+            "total_tokens": 1020,
+            "thoughts_tokens": 640
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "google.genai.models.Models.generate_content_stream",
+          "latency_ms": 18,
+          "costs": {
+            "gemini-2.5-pro": {
+              "prompt_tokens": 120,
+              "completion_tokens": 260,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.0025999999343184754,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "vertex_ai-language-models",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 21583,
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e8-a91d-7161-8c5b-093a6745837a",
+      "trace_id": "01a233e8-a91b-7b8a-9b69-c3f50de8fa67",
+      "op_name": "weave:///<ENTITY>/tracecheck/op/google.genai.models.Models.generate_content:giONMONiaVYnXNDosAcnYYgm7P3WSJohvEF1Pe59v4s",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "google_genai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "google-genai",
+            "package_version": "3.6.1"
+          }
+        },
+        "tc_run": "native-gem-1201182013",
+        "tc_path": "native-preimport",
+        "tc_provider": "gemini",
+        "tc_case": "generate/cached"
+      },
+      "summary": {
+        "usage": {
+          "gemini-2.5-pro": {
+            "prompt_tokens": 2006,
+            "completion_tokens": 300,
+            "requests": 1,
+            "total_tokens": 2306,
+            "cache_read_input_tokens": 1920
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "google.genai.models.Models.generate_content",
+          "latency_ms": 15,
+          "costs": {
+            "gemini-2.5-pro": {
+              "prompt_tokens": 2006,
+              "completion_tokens": 300,
+              "requests": 1,
+              "total_tokens": 2306,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 1920,
+              "prompt_tokens_total_cost": 0.00010749999728432158,
+              "completion_tokens_total_cost": 0.0029999999242136255,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "vertex_ai-language-models",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0.00023999999939405825,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 21763,
+      "output_usage_metadata": null
+    },
+    {
+      "id": "01a233e8-a8c0-7d8e-a2b3-2ee382444f81",
+      "trace_id": "01a233e8-a8bf-7e65-bed5-98eecf2fc513",
+      "op_name": "weave:///<ENTITY>/tracecheck/op/google.genai.models.Models.generate_content:giONMONiaVYnXNDosAcnYYgm7P3WSJohvEF1Pe59v4s",
+      "attributes": {
+        "weave": {
+          "kind": "llm",
+          "python": {
+            "type": "function"
+          },
+          "client_version": "0.54.1",
+          "source": "python-sdk",
+          "sys_version": "3.13.2 (main, Mar 17 2025, 21:26:38) [Clang 20.1.0 ]",
+          "os_name": "Darwin",
+          "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+          "os_release": "27.2.0"
+        },
+        "integration": {
+          "name": "google_genai",
+          "version": "0.54.1",
+          "meta": {
+            "package_name": "google-genai",
+            "package_version": "3.6.1"
+          }
+        },
+        "tc_run": "native-gem-1201182013",
+        "tc_path": "native-preimport",
+        "tc_provider": "gemini",
+        "tc_case": "generate/thinking"
+      },
+      "summary": {
+        "usage": {
+          "gemini-2.5-pro": {
+            "prompt_tokens": 120,
+            "completion_tokens": 260,
+            "requests": 1,
+            "total_tokens": 1020,
+            "thoughts_tokens": 640
+          }
+        },
+        "status_counts": {
+          "success": 1,
+          "error": 0
+        },
+        "weave": {
+          "status": "success",
+          "trace_name": "google.genai.models.Models.generate_content",
+          "latency_ms": 62,
+          "costs": {
+            "gemini-2.5-pro": {
+              "prompt_tokens": 120,
+              "completion_tokens": 260,
+              "requests": 1,
+              "total_tokens": 1020,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "prompt_tokens_total_cost": 0.00014999999621068127,
+              "completion_tokens_total_cost": 0.0025999999343184754,
+              "prompt_token_cost": 1.25e-06,
+              "completion_token_cost": 1e-05,
+              "prompt_token_cost_unit": "USD",
+              "completion_token_cost_unit": "USD",
+              "effective_date": "2026-11-02 22:54:54.000",
+              "provider_id": "vertex_ai-language-models",
+              "pricing_level": "default",
+              "pricing_level_id": "default",
+              "created_at": "2026-11-02 22:54:54.000",
+              "created_by": "system",
+              "cache_read_input_token_cost": 1.25e-07,
+              "cache_creation_input_token_cost": 1.25e-06,
+              "cache_read_input_tokens_total_cost": 0,
+              "cache_creation_input_tokens_total_cost": 0
+            }
+          }
+        }
+      },
+      "storage_size_bytes": 21608,
+      "output_usage_metadata": null
+    }
+  ]
+}

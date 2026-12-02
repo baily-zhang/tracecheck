@@ -1,0 +1,2029 @@
+{
+  "timestamp_utc": "2026-12-01T23:26:45.909540+00:00",
+  "free_models_count": 10,
+  "free_models_catalog": [
+    {
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "context_length": 1000000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "tool_choice",
+        "tools"
+      ]
+    },
+    {
+      "id": "baidu/ernie-5.5-flash-preview:free",
+      "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+      "context_length": 1024000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "liquid/lfm-3-1.7b:free",
+      "name": "LiquidAI: LFM3-1.7B (free)",
+      "context_length": 262144,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logprobs",
+        "max_completion_tokens",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ]
+    },
+    {
+      "id": "recursive/flint-v1.0:free",
+      "name": "Recursive: Flint (free)",
+      "context_length": 262144,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "logprobs",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "stop",
+        "temperature",
+        "tools",
+        "top_logprobs",
+        "top_p"
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "context_length": 1000000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "context_length": 1000000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "name": "NVIDIA: Nemotron 3 Ultra (free)",
+      "context_length": 1000000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+      "context_length": 256000,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Other",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "name": "Google: Gemma 4 26B A4B  (free)",
+      "context_length": 262144,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Gemma",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "name": "Google: Gemma 4 31B (free)",
+      "context_length": 262144,
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "tokenizer": "Gemma",
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    }
+  ],
+  "key_before": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 4,
+        "limit": 50,
+        "remaining": 46
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "key_after": {
+    "data": {
+      "label": "<REDACTED>",
+      "is_management_key": false,
+      "is_provisioning_key": false,
+      "limit": 0.01,
+      "limit_reset": null,
+      "limit_remaining": 0.01,
+      "include_byok_in_limit": false,
+      "budgets": [
+        {
+          "scope": "key_limit",
+          "guardrail_id": null,
+          "budget_id": null,
+          "limit_usd": 0.01,
+          "spend_usd": 0,
+          "remaining_usd": 0.01,
+          "reset_interval": null,
+          "resets_at": null,
+          "include_byok": false
+        }
+      ],
+      "effective_budget": {
+        "scope": "key_limit",
+        "guardrail_id": null,
+        "budget_id": null,
+        "limit_usd": 0.01,
+        "spend_usd": 0,
+        "remaining_usd": 0.01,
+        "reset_interval": null,
+        "resets_at": null,
+        "include_byok": false
+      },
+      "usage": 0,
+      "usage_daily": 0,
+      "usage_weekly": 0,
+      "usage_monthly": 0,
+      "byok_usage": 0,
+      "byok_usage_daily": 0,
+      "byok_usage_weekly": 0,
+      "byok_usage_monthly": 0,
+      "is_free_tier": true,
+      "expires_at": "2026-12-08T23:16:00.002Z",
+      "creator_user_id": "<REDACTED>",
+      "organization_id": "<REDACTED>",
+      "workspace_id": "<REDACTED>",
+      "allowed_data_regions": [
+        "global"
+      ],
+      "free_model_daily_requests": {
+        "used": 14,
+        "limit": 50,
+        "remaining": 36
+      },
+      "rate_limit": {
+        "requests": -1,
+        "interval": "10s",
+        "note": "This field is deprecated and safe to ignore."
+      }
+    }
+  },
+  "credits_before": {
+    "data": {
+      "total_credits": 0,
+      "total_usage": 0.035
+    }
+  },
+  "credits_after": {
+    "data": {
+      "total_credits": 0,
+      "total_usage": 0.035
+    }
+  },
+  "activity_check": {
+    "http_status": 403,
+    "body": {
+      "error": {
+        "message": "Only management keys can fetch activity for an account",
+        "code": 403
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "nemotron_nonstream_default",
+      "desc": "Non-streaming without usage:{include:true} (verify auto usage & cost fields)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply in one short sentence: what is the capital of France?"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.425,
+        "id": "gen-1796167461-B9cvUlD8lhGuDwPnm6bK",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 8,
+          "total_tokens": 37,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 31,
+            "content_preview": "Paris is the capital of France.",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.194,
+        "data": {
+          "created_at": "2026-12-01T23:24:21.258Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 100,
+          "moderation_latency": null,
+          "generation_time": 218,
+          "tokens_prompt": 15,
+          "tokens_completion": 8,
+          "native_tokens_prompt": 29,
+          "native_tokens_completion": 8,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167461-uqkJaQefBWucgnXrrPWH",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167461-B9cvUlD8lhGuDwPnm6bK",
+          "upstream_id": "chatcmpl-2684d812-7b51-4027-9757-6b3e1c0ebd4f",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-2684d812-7b51-4027-9757-6b3e1c0ebd4f",
+              "is_byok": false,
+              "latency": 32,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_nonstream_usage_include",
+      "desc": "Non-streaming WITH deprecated usage:{include:true} (diff vs default)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply in one short sentence: what is the capital of France?"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        },
+        "usage": {
+          "include": true
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.412,
+        "id": "gen-1796167474-bH9meBJ2cjkufnSJwrmx",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 8,
+          "total_tokens": 37,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 31,
+            "content_preview": "Paris is the capital of France.",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.237,
+        "data": {
+          "created_at": "2026-12-01T23:24:34.386Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 94,
+          "moderation_latency": null,
+          "generation_time": 138,
+          "tokens_prompt": 15,
+          "tokens_completion": 8,
+          "native_tokens_prompt": 29,
+          "native_tokens_completion": 8,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167474-F7NbRi2LaXzGmu9U2V4w",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167474-bH9meBJ2cjkufnSJwrmx",
+          "upstream_id": "chatcmpl-06231720-538c-4537-80e9-d5a6a9747322",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-06231720-538c-4537-80e9-d5a6a9747322",
+              "is_byok": false,
+              "latency": 28,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_stream_default",
+      "desc": "Streaming WITHOUT stream_options.include_usage (check auto usage chunk)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply in one short sentence: what is the capital of France?"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        },
+        "stream": true
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.368,
+        "id": "gen-1796167487-fiIrVL81PX9ZEbua4Hm0",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "stream_stats": {
+          "total_sse_events": 5,
+          "comment_lines": 0,
+          "content_chunks": 3,
+          "reasoning_chunks": 0,
+          "content_len": 31,
+          "content_preview": "Paris is the capital of France.",
+          "reasoning_len": 0,
+          "finish_reasons": [
+            {
+              "event_idx": 4,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            },
+            {
+              "event_idx": 5,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            }
+          ],
+          "usage_events_count": 1,
+          "done_seen": true,
+          "aborted_early": false
+        },
+        "usage_events": [
+          {
+            "event_idx": 5,
+            "choices_len": 1,
+            "usage": {
+              "prompt_tokens": 29,
+              "completion_tokens": 8,
+              "total_tokens": 37,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 8,
+          "total_tokens": 37,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 4,
+        "elapsed_s": 8.13,
+        "data": {
+          "created_at": "2026-12-01T23:24:47.541Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 91,
+          "moderation_latency": null,
+          "generation_time": 130,
+          "tokens_prompt": 15,
+          "tokens_completion": 8,
+          "native_tokens_prompt": 29,
+          "native_tokens_completion": 8,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167487-1CS4bZpzuL163A5HQIkO",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167487-fiIrVL81PX9ZEbua4Hm0",
+          "upstream_id": "chatcmpl-ea0c389f-fd09-4dae-a902-03a612acacf1",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-ea0c389f-fd09-4dae-a902-03a612acacf1",
+              "is_byok": false,
+              "latency": 18,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_stream_include_usage",
+      "desc": "Streaming WITH stream_options:{include_usage:true} and usage:{include:true}",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply in one short sentence: what is the capital of France?"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "usage": {
+          "include": true
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.254,
+        "id": "gen-1796167499-TYfB2YgfCbtVtCyNgUlL",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "stream_stats": {
+          "total_sse_events": 5,
+          "comment_lines": 0,
+          "content_chunks": 3,
+          "reasoning_chunks": 0,
+          "content_len": 31,
+          "content_preview": "Paris is the capital of France.",
+          "reasoning_len": 0,
+          "finish_reasons": [
+            {
+              "event_idx": 4,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            },
+            {
+              "event_idx": 5,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            }
+          ],
+          "usage_events_count": 1,
+          "done_seen": true,
+          "aborted_early": false
+        },
+        "usage_events": [
+          {
+            "event_idx": 5,
+            "choices_len": 1,
+            "usage": {
+              "prompt_tokens": 29,
+              "completion_tokens": 8,
+              "total_tokens": 37,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 8,
+          "total_tokens": 37,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.335,
+        "data": {
+          "created_at": "2026-12-01T23:24:59.538Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 94,
+          "moderation_latency": null,
+          "generation_time": 133,
+          "tokens_prompt": 15,
+          "tokens_completion": 8,
+          "native_tokens_prompt": 29,
+          "native_tokens_completion": 8,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167499-5dFc4AIHut1PHhYWKB5I",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167499-TYfB2YgfCbtVtCyNgUlL",
+          "upstream_id": "chatcmpl-faba42a8-52c3-4205-84a2-5bd70243df1e",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-faba42a8-52c3-4205-84a2-5bd70243df1e",
+              "is_byok": false,
+              "latency": 30,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_reasoning_nonstream",
+      "desc": "Reasoning model (Nvidia Nemotron 3.5 Lightning) non-streaming",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 600,
+        "reasoning": {
+          "effort": "medium"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 2.836,
+        "id": "gen-1796167512-9iehFyudBFGDZVYgFioc",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "usage": {
+          "prompt_tokens": 44,
+          "completion_tokens": 429,
+          "total_tokens": 473,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 397,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 75,
+            "content_preview": "The letter 'r' appears 3 times in \"strawberry\" (positions 3, 8, and 9). \n\n3",
+            "reasoning_len": 1169,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.459,
+        "data": {
+          "created_at": "2026-12-01T23:25:12.633Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 99,
+          "moderation_latency": null,
+          "generation_time": 2724,
+          "tokens_prompt": 28,
+          "tokens_completion": 324,
+          "native_tokens_prompt": 44,
+          "native_tokens_completion": 429,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 397,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167512-bhLOaAQoAlzHM2tp4jZC",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167512-9iehFyudBFGDZVYgFioc",
+          "upstream_id": "chatcmpl-3326085f-e36f-4b0c-a063-881fd81800be",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-3326085f-e36f-4b0c-a063-881fd81800be",
+              "is_byok": false,
+              "latency": 28,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "nemotron_reasoning_stream",
+      "desc": "Reasoning model (Nvidia Nemotron 3.5 Lightning) streaming with include_usage",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 600,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 2.172,
+        "id": "gen-1796167528-K3oFqYORlSy8EgOIluOE",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "stream_stats": {
+          "total_sse_events": 131,
+          "comment_lines": 0,
+          "content_chunks": 14,
+          "reasoning_chunks": 115,
+          "content_len": 89,
+          "content_preview": "The word \"strawberry\" contains the letter 'r' three times: s-**t r**awbe-**r**-**r**y.\n\n3",
+          "reasoning_len": 991,
+          "finish_reasons": [
+            {
+              "event_idx": 130,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            },
+            {
+              "event_idx": 131,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            }
+          ],
+          "usage_events_count": 1,
+          "done_seen": true,
+          "aborted_early": false
+        },
+        "usage_events": [
+          {
+            "event_idx": 131,
+            "choices_len": 1,
+            "usage": {
+              "prompt_tokens": 44,
+              "completion_tokens": 352,
+              "total_tokens": 396,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 318,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 44,
+          "completion_tokens": 352,
+          "total_tokens": 396,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 318,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.362,
+        "data": {
+          "created_at": "2026-12-01T23:25:28.439Z",
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 109,
+          "moderation_latency": null,
+          "generation_time": 2006,
+          "tokens_prompt": 28,
+          "tokens_completion": 279,
+          "native_tokens_prompt": 44,
+          "native_tokens_completion": 352,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 318,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167528-zpYdxf6ifTZsYPadbc8v",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167528-K3oFqYORlSy8EgOIluOE",
+          "upstream_id": "chatcmpl-606561ab-4d8f-4442-bdbd-44b5da63b470",
+          "provider_responses": [
+            {
+              "endpoint_id": "022e8198-179c-47a3-a359-9147cb1b8909",
+              "id": "chatcmpl-606561ab-4d8f-4442-bdbd-44b5da63b470",
+              "is_byok": false,
+              "latency": 27,
+              "model_permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+              "provider_name": "Nvidia",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Nvidia",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "ernie_reasoning_nonstream",
+      "desc": "Reasoning model (Baidu ERNIE 5.5 Flash Preview) non-streaming",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 600,
+        "reasoning": {
+          "effort": "medium"
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 1.062,
+        "id": "gen-1796167543-nlUOQGwK78MhRP5jJDcH",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 128,
+          "total_tokens": 180,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 100,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 69,
+            "content_preview": "The letter 'r' appears 3 times in \"strawberry\" (st**r**aw-be**rr**y).",
+            "reasoning_len": 232,
+            "has_reasoning_details": true
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.287,
+        "data": {
+          "created_at": "2026-12-01T23:25:43.488Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 442,
+          "moderation_latency": null,
+          "generation_time": 836,
+          "tokens_prompt": 28,
+          "tokens_completion": 83,
+          "native_tokens_prompt": 52,
+          "native_tokens_completion": 128,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 100,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167543-5U6CSXNUbmecrOvZNUQO",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167543-nlUOQGwK78MhRP5jJDcH",
+          "upstream_id": "as-qig7qv7q5h",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-qig7qv7q5h",
+              "is_byok": false,
+              "latency": 442,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "ernie_reasoning_stream_no_opt",
+      "desc": "Reasoning model (Baidu ERNIE 5.5 Flash Preview) streaming WITHOUT stream_options",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "How many times does the letter 'r' appear in the word 'strawberry'? Think briefly, then state the final integer."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 600,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "stream": true
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.843,
+        "id": "gen-1796167557-URlMr86Jj0szkyEtSEIK",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "stream_stats": {
+          "total_sse_events": 5,
+          "comment_lines": 0,
+          "content_chunks": 1,
+          "reasoning_chunks": 2,
+          "content_len": 76,
+          "content_preview": "The letter 'r' appears 3 times in \"strawberry\" (st**r**aw-be**rr**y).\n\n**3**",
+          "reasoning_len": 240,
+          "finish_reasons": [
+            {
+              "event_idx": 4,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            },
+            {
+              "event_idx": 5,
+              "finish_reason": "stop",
+              "native_finish_reason": "stop"
+            }
+          ],
+          "usage_events_count": 1,
+          "done_seen": true,
+          "aborted_early": false
+        },
+        "usage_events": [
+          {
+            "event_idx": 5,
+            "choices_len": 1,
+            "usage": {
+              "prompt_tokens": 52,
+              "completion_tokens": 134,
+              "total_tokens": 186,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 103,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 134,
+          "total_tokens": 186,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 103,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 6,
+        "elapsed_s": 11.386,
+        "data": {
+          "created_at": "2026-12-01T23:25:57.315Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 414,
+          "moderation_latency": null,
+          "generation_time": 735,
+          "tokens_prompt": 28,
+          "tokens_completion": 87,
+          "native_tokens_prompt": 52,
+          "native_tokens_completion": 134,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 103,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167557-huSCvnk1w9aThdErETAr",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167557-URlMr86Jj0szkyEtSEIK",
+          "upstream_id": "as-9h5ue293hv",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-9h5ue293hv",
+              "is_byok": false,
+              "latency": 414,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "liquid_cjk_nonstream",
+      "desc": "Mixed CJK + Python code prompt on Liquid LFM-3 (native vs normalized tokenizer probe)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "liquid/lfm-3-1.7b:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请用中文简短解释下面这段 Python 代码的时间复杂度，并给出一个优化建议（不超过三句话）：\n```python\ndef find_dups(items):\n    out = []\n    for i in range(len(items)):\n        for j in range(i + 1, len(items)):\n            if items[i] == items[j] and items[i] not in out:\n                out.append(items[i])\n    return out\n```"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 400,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-error-origin": "client",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.101,
+        "error": {
+          "error": {
+            "message": "Reasoning is mandatory for this endpoint and cannot be disabled.",
+            "code": 400,
+            "metadata": {
+              "provider_name": null
+            }
+          }
+        }
+      },
+      "generation": null
+    },
+    {
+      "id": "ernie_cache_prime",
+      "desc": "Prompt caching probe step 1 (prime ~2.6k-token static system prompt on Baidu ERNIE)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "messages": [
+          {
+            "role": "system",
+            "content_len": 16542,
+            "content_preview": "## Section 1: Architecture Overview\nComponent group 1 governs distributed telemetry ingestion, span validation, attribut..."
+          },
+          {
+            "role": "user",
+            "content": "From Section 3 above, what is the starting exponential backoff in milliseconds? Reply in one sentence."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.723,
+        "id": "gen-1796167576-QPogKfOtfh70xbGK0YEW",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "usage": {
+          "prompt_tokens": 3077,
+          "completion_tokens": 15,
+          "total_tokens": 3092,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 66,
+            "content_preview": "The starting exponential backoff in Section 3 is 250 milliseconds.",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 2,
+        "elapsed_s": 7.224,
+        "data": {
+          "created_at": "2026-12-01T23:26:16.682Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 551,
+          "moderation_latency": null,
+          "generation_time": 601,
+          "tokens_prompt": 4180,
+          "tokens_completion": 17,
+          "native_tokens_prompt": 3077,
+          "native_tokens_completion": 15,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167576-h5yEdP9M99OCJoUOE5UW",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167576-QPogKfOtfh70xbGK0YEW",
+          "upstream_id": "as-sijtdw7ert",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-sijtdw7ert",
+              "is_byok": false,
+              "latency": 551,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "ernie_cache_hit",
+      "desc": "Prompt caching probe step 2 (repeat identical ~2.6k-token system prompt immediately on Baidu ERNIE)",
+      "abort_after_content_chunks": null,
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "messages": [
+          {
+            "role": "system",
+            "content_len": 16542,
+            "content_preview": "## Section 1: Architecture Overview\nComponent group 1 governs distributed telemetry ingestion, span validation, attribut..."
+          },
+          {
+            "role": "user",
+            "content": "From Section 5 above, what is the maximum batch size in spans? Reply in one sentence."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 120,
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 0.86,
+        "id": "gen-1796167585-fWPyUg7mpkRTGthzIJnE",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "usage": {
+          "prompt_tokens": 3076,
+          "completion_tokens": 14,
+          "total_tokens": 3090,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices_summary": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content_len": 51,
+            "content_preview": "The maximum batch size from Section 5 is 512 spans.",
+            "reasoning_len": 0,
+            "has_reasoning_details": false
+          }
+        ],
+        "raw_top_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "provider",
+          "service_tier",
+          "system_fingerprint",
+          "usage"
+        ]
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 1,
+        "elapsed_s": 4.254,
+        "data": {
+          "created_at": "2026-12-01T23:26:25.64Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": false,
+          "latency": 581,
+          "moderation_latency": null,
+          "generation_time": 618,
+          "tokens_prompt": 4176,
+          "tokens_completion": 13,
+          "native_tokens_prompt": 3076,
+          "native_tokens_completion": 14,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": "stop",
+          "native_finish_reason": "stop",
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167585-CtgmUSUAewPVHp1srkG7",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167585-fWPyUg7mpkRTGthzIJnE",
+          "upstream_id": "as-ec9mw5gt9d",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-ec9mw5gt9d",
+              "is_byok": false,
+              "latency": 581,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 200
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    },
+    {
+      "id": "ernie_stream_abort",
+      "desc": "Early stream abort after 5 content chunks on Baidu ERNIE (check server-side generation record)",
+      "abort_after_content_chunks": 5,
+      "request": {
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a numbered list of 40 distinct European cities with one-sentence historical facts for each."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 800,
+        "reasoning": {
+          "enabled": false
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-openrouter-release": "api;b0134e95-db5a-4bda-bfd2-bd24cdd9e73f"
+        },
+        "elapsed_s": 1.677,
+        "id": "gen-1796167594-SzNnZR4jYXPRJlX3BU9Y",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "provider": "Baidu",
+        "stream_stats": {
+          "total_sse_events": 5,
+          "comment_lines": 1,
+          "content_chunks": 5,
+          "reasoning_chunks": 0,
+          "content_len": 966,
+          "content_preview": "1. **Athens, Greece** — Widely considered the cradle of Western civilization and the birthplace of democracy around the 5th century BC.\n2. **Rome, Italy** — Onc",
+          "reasoning_len": 0,
+          "finish_reasons": [],
+          "usage_events_count": 0,
+          "done_seen": false,
+          "aborted_early": true
+        },
+        "usage_events": [],
+        "usage": null
+      },
+      "generation": {
+        "status": 200,
+        "attempts": 5,
+        "elapsed_s": 9.714,
+        "data": {
+          "created_at": "2026-12-01T23:26:34.326Z",
+          "model": "baidu/ernie-5.5-flash-preview-20261110:free",
+          "app_id": null,
+          "external_user": null,
+          "streamed": true,
+          "cancelled": true,
+          "latency": 520,
+          "moderation_latency": null,
+          "generation_time": 1522,
+          "tokens_prompt": 25,
+          "tokens_completion": 249,
+          "native_tokens_prompt": 25,
+          "native_tokens_completion": 249,
+          "native_tokens_completion_images": null,
+          "native_tokens_reasoning": 0,
+          "native_tokens_cached": 0,
+          "num_media_prompt": null,
+          "num_input_audio_prompt": null,
+          "num_media_completion": 0,
+          "num_search_results": null,
+          "num_fetches": null,
+          "web_search_engine": null,
+          "origin": "",
+          "is_byok": false,
+          "finish_reason": null,
+          "native_finish_reason": null,
+          "service_tier": null,
+          "usage": 0,
+          "router": null,
+          "user_agent": "tracecheck-openrouter-eval/1.0",
+          "http_referer": null,
+          "request_id": "req-1796167594-47Z1e91t99TxM2AmDMtT",
+          "session_id": null,
+          "preset_id": null,
+          "api_type": "completions",
+          "id": "gen-1796167594-SzNnZR4jYXPRJlX3BU9Y",
+          "upstream_id": "as-a5v04m5rjh",
+          "provider_responses": [
+            {
+              "endpoint_id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
+              "id": "as-a5v04m5rjh",
+              "is_byok": false,
+              "latency": 520,
+              "model_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
+              "provider_name": "Baidu",
+              "status": 499
+            }
+          ],
+          "total_cost": 0,
+          "cache_discount": null,
+          "upstream_inference_cost": 0,
+          "provider_name": "Baidu",
+          "response_cache_source_id": null,
+          "data_region": "global",
+          "workspace_id": "<REDACTED>"
+        }
+      }
+    }
+  ]
+}

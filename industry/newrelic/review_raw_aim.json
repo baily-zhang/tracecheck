@@ -1,0 +1,121 @@
+{
+  "run_id": "rv1201182932",
+  "app_name": "nrrv-aim-rv1201182932",
+  "log": [
+    {
+      "slug": "rv-anth-cw",
+      "error": null
+    },
+    {
+      "slug": "rv-oai-nousg",
+      "error": null
+    },
+    {
+      "slug": "rv-gem-think",
+      "error": null
+    }
+  ],
+  "summaries": [
+    {
+      "ingest_source": "Python",
+      "llm.case_id": "rv-gem-think",
+      "request.model": "gemini-2.5-pro",
+      "response.number_of_messages": 2,
+      "response.usage.completion_tokens": 260,
+      "response.usage.prompt_tokens": 120,
+      "response.usage.total_tokens": 380,
+      "vendor": "gemini"
+    },
+    {
+      "ingest_source": "Python",
+      "llm.case_id": "rv-oai-nousg",
+      "request.model": "gpt-5",
+      "response.number_of_messages": 3,
+      "time_to_first_token": 1,
+      "vendor": "openai"
+    },
+    {
+      "ingest_source": "Python",
+      "llm.case_id": "rv-anth-cw",
+      "request.max_tokens": 200,
+      "request.model": "claude-sonnet-4-5",
+      "response.number_of_messages": 2,
+      "response.usage.completion_tokens": 111,
+      "response.usage.prompt_tokens": 37,
+      "response.usage.total_tokens": 148,
+      "vendor": "anthropic"
+    }
+  ],
+  "messages": [
+    {
+      "llm.case_id": "rv-anth-cw",
+      "role": "assistant",
+      "token_count": 0,
+      "is_response": true,
+      "content_chars": 10,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-anth-cw",
+      "role": "user",
+      "token_count": 0,
+      "is_response": null,
+      "content_chars": 2,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-gem-think",
+      "role": "model",
+      "token_count": 0,
+      "is_response": true,
+      "content_chars": 10,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-gem-think",
+      "role": "user",
+      "token_count": 0,
+      "is_response": null,
+      "content_chars": 2,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-oai-nousg",
+      "role": "assistant",
+      "token_count": 2,
+      "is_response": true,
+      "content_chars": 10,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-oai-nousg",
+      "role": "system",
+      "token_count": 1801,
+      "is_response": null,
+      "content_chars": 4096,
+      "keys": [
+        "token_count"
+      ]
+    },
+    {
+      "llm.case_id": "rv-oai-nousg",
+      "role": "user",
+      "token_count": 1,
+      "is_response": null,
+      "content_chars": 2,
+      "keys": [
+        "token_count"
+      ]
+    }
+  ]
+}

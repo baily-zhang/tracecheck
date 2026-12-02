@@ -1,0 +1,628 @@
+{
+  "captured_utc": "2026-12-01T23:56:38.954244+00:00",
+  "http_status": 200,
+  "query": "query (\n  $accountTag: string!,\n  $hourStart: Time!,\n  $hourEnd: Time!,\n  $dayStart: Time!,\n  $dayEnd: Time!,\n  $missingIds: [string!]!\n) {\n  viewer {\n    accounts(filter: { accountTag: $accountTag }) {\n      tracecheckRows: aiGatewayRequestsAdaptiveGroups(\n        limit: 100\n        filter: { datetimeHour_geq: $hourStart, datetimeHour_leq: $hourEnd, gateway: \"tracecheck\" }\n        orderBy: [datetime_ASC]\n      ) {\n        count\n        sum {\n          cost\n          tokensIn\n          tokensOut\n          cachedRequests\n          erroredRequests\n        }\n        dimensions {\n          datetime\n          requestId\n          sampleInterval\n          model\n          statusCode\n          cached\n        }\n      }\n      missingByRequestId: aiGatewayRequestsAdaptiveGroups(\n        limit: 100\n        filter: { datetimeHour_geq: $dayStart, datetimeHour_leq: $dayEnd, requestId_in: $missingIds }\n      ) {\n        count\n        dimensions {\n          datetime\n          gateway\n          requestId\n          sampleInterval\n          model\n          statusCode\n        }\n      }\n    }\n  }\n  sumType: __type(name: \"AccountAiGatewayRequestsAdaptiveGroupsSum\") {\n    fields {\n      name\n    }\n  }\n  dimsType: __type(name: \"AccountAiGatewayRequestsAdaptiveGroupsDimensions\") {\n    fields {\n      name\n    }\n  }\n}",
+  "variables": {
+    "accountTag": "<REDACTED_ACCOUNT_ID>",
+    "hourStart": "2026-12-01T23:00:00Z",
+    "hourEnd": "2026-12-02T00:00:00Z",
+    "dayStart": "2026-12-01T00:00:00Z",
+    "dayEnd": "2026-12-02T00:00:00Z",
+    "missingIds": [
+      "01a233ee-f4b0-7347-b932-131b6ab73fa5",
+      "01a233ee-f882-72e6-9f30-d3b7bdbd42d5"
+    ]
+  },
+  "summary": {
+    "tracecheck_row_count": 22,
+    "distinct_sample_intervals": [
+      1
+    ],
+    "missing_request_ids_queried": [
+      "01a233ee-f4b0-7347-b932-131b6ab73fa5",
+      "01a233ee-f882-72e6-9f30-d3b7bdbd42d5"
+    ],
+    "missing_by_request_id_count": 0,
+    "sum_field_count": 19,
+    "dimensions_field_count": 41,
+    "reasoning_or_thinking_fields_found": []
+  },
+  "response": {
+    "data": {
+      "dimsType": {
+        "fields": [
+          {
+            "name": "cacheReadTokens"
+          },
+          {
+            "name": "cacheWriteTokens"
+          },
+          {
+            "name": "cached"
+          },
+          {
+            "name": "contextTokens"
+          },
+          {
+            "name": "cost"
+          },
+          {
+            "name": "date"
+          },
+          {
+            "name": "datetime"
+          },
+          {
+            "name": "datetimeFifteenMinutes"
+          },
+          {
+            "name": "datetimeFiveMinutes"
+          },
+          {
+            "name": "datetimeHour"
+          },
+          {
+            "name": "datetimeMinute"
+          },
+          {
+            "name": "durationMs"
+          },
+          {
+            "name": "error"
+          },
+          {
+            "name": "freshInputTokens"
+          },
+          {
+            "name": "gateway"
+          },
+          {
+            "name": "logClassificationEnabled"
+          },
+          {
+            "name": "mcpServerCount"
+          },
+          {
+            "name": "mcpToolCount"
+          },
+          {
+            "name": "metadataCommonName"
+          },
+          {
+            "name": "metadataKey"
+          },
+          {
+            "name": "metadataKeys"
+          },
+          {
+            "name": "metadataRaw"
+          },
+          {
+            "name": "metadataSessionId"
+          },
+          {
+            "name": "metadataUserId"
+          },
+          {
+            "name": "metadataValue"
+          },
+          {
+            "name": "metadataValues"
+          },
+          {
+            "name": "model"
+          },
+          {
+            "name": "prompts"
+          },
+          {
+            "name": "promptsIds"
+          },
+          {
+            "name": "promptsVersions"
+          },
+          {
+            "name": "provider"
+          },
+          {
+            "name": "rateLimited"
+          },
+          {
+            "name": "requestId"
+          },
+          {
+            "name": "sampleInterval"
+          },
+          {
+            "name": "standaloneRequestId"
+          },
+          {
+            "name": "statusCode"
+          },
+          {
+            "name": "tokensIn"
+          },
+          {
+            "name": "tokensOut"
+          },
+          {
+            "name": "usageMetadataRaw"
+          },
+          {
+            "name": "userAgent"
+          },
+          {
+            "name": "wholesale"
+          }
+        ]
+      },
+      "sumType": {
+        "fields": [
+          {
+            "name": "cacheReadTokens"
+          },
+          {
+            "name": "cacheWriteTokens"
+          },
+          {
+            "name": "cachedRequests"
+          },
+          {
+            "name": "cachedTokensIn"
+          },
+          {
+            "name": "cachedTokensOut"
+          },
+          {
+            "name": "contextTokens"
+          },
+          {
+            "name": "cost"
+          },
+          {
+            "name": "erroredRequests"
+          },
+          {
+            "name": "freshInputTokens"
+          },
+          {
+            "name": "freshPlusWriteTokens"
+          },
+          {
+            "name": "requestsWithCacheRead"
+          },
+          {
+            "name": "requestsWithCacheWrite"
+          },
+          {
+            "name": "requestsWithMcpCount"
+          },
+          {
+            "name": "requestsWithSessionId"
+          },
+          {
+            "name": "tokensIn"
+          },
+          {
+            "name": "tokensOut"
+          },
+          {
+            "name": "totalTokens"
+          },
+          {
+            "name": "uncachedTokensIn"
+          },
+          {
+            "name": "uncachedTokensOut"
+          }
+        ]
+      },
+      "viewer": {
+        "accounts": [
+          {
+            "missingByRequestId": [],
+            "tracecheckRows": [
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:25:39Z",
+                  "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+                  "requestId": "01a233ed-996f-71c0-882f-8b00d27adbd4",
+                  "sampleInterval": 1,
+                  "statusCode": 401
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:27:30Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233ef-4a68-7256-b413-a695d3e03679",
+                  "sampleInterval": 1,
+                  "statusCode": 401
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:28:08Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233ef-ddce-77af-89aa-4bb62be03f30",
+                  "sampleInterval": 1,
+                  "statusCode": 401
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:28:17Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233ef-e30f-7022-884e-5eec53a68eb8",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.660080701112747e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 32,
+                  "tokensOut": 10
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:28:17Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233ef-dec0-7374-88f4-5d60c3972a84",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.660080701112747e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 32,
+                  "tokensOut": 10
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:29:49Z",
+                  "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+                  "requestId": "01a233f1-6a49-777d-a42c-22eb743b3130",
+                  "sampleInterval": 1,
+                  "statusCode": 403
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:29:50Z",
+                  "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+                  "requestId": "01a233f1-6d48-7142-81c9-7a581c299bc1",
+                  "sampleInterval": 1,
+                  "statusCode": 403
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:29:50Z",
+                  "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+                  "requestId": "01a233f1-6f36-74ef-bea7-edd55073a95c",
+                  "sampleInterval": 1,
+                  "statusCode": 403
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:29:50Z",
+                  "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+                  "requestId": "01a233f1-6c07-73cc-b9d3-5ac012dfb189",
+                  "sampleInterval": 1,
+                  "statusCode": 403
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:29:50Z",
+                  "model": "@cf/meta/llama-3.2-11b-vision-instruct",
+                  "requestId": "01a233f1-6e46-760f-9330-69801c147352",
+                  "sampleInterval": 1,
+                  "statusCode": 403
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0,
+                  "erroredRequests": 1,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 1,
+                  "datetime": "2026-12-01T23:30:10Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-bafb-7092-a632-8ba98f3dc2d9",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 1,
+                  "cost": 0,
+                  "erroredRequests": 0,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/openai/gpt-oss-20b",
+                  "requestId": "01a233f1-7c89-7057-9dee-06a584f21ec9",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 2.5799974200000002e-05,
+                  "erroredRequests": 0,
+                  "tokensIn": 84,
+                  "tokensOut": 30
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-755f-74a4-ad08-4ad65a867c79",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.6500885784626006e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 38,
+                  "tokensOut": 9
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-7885-7577-ac93-8f7145bbdd7a",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.5383469462394715e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 38,
+                  "tokensOut": 8
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/openai/gpt-oss-20b",
+                  "requestId": "01a233f1-7eb3-70b6-a133-51a0c84601c4",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 2.2499977499999996e-05,
+                  "erroredRequests": 0,
+                  "tokensIn": 84,
+                  "tokensOut": 19
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 1,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-c98c-71bd-a9ba-13e1eb33636f",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 1,
+                  "cost": 0,
+                  "erroredRequests": 0,
+                  "tokensIn": 0,
+                  "tokensOut": 0
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:13Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-700b-7309-9d0a-574368e2e017",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 2.114013399928808e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 39,
+                  "tokensOut": 13
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:14Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-bb55-77f5-a092-c4215e20872e",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.1222710907459258e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 53,
+                  "tokensOut": 2
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:14Z",
+                  "model": "@cf/google/gemma-4-26b-a4b-it",
+                  "requestId": "01a233f1-809e-72b0-91fd-64ed72e8e237",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 6.330000257492066e-05,
+                  "erroredRequests": 0,
+                  "tokensIn": 33,
+                  "tokensOut": 200
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:30:14Z",
+                  "model": "@cf/ibm-granite/granite-4.0-h-micro",
+                  "requestId": "01a233f1-abe7-71ef-9114-7be29c571cb9",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 1.1561875939369201e-06,
+                  "erroredRequests": 0,
+                  "tokensIn": 55,
+                  "tokensOut": 2
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:32:37Z",
+                  "model": "@cf/google/gemma-4-26b-a4b-it",
+                  "requestId": "01a233f3-c869-7496-824b-e5fb5f54ddbe",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0.00044549995803833006,
+                  "erroredRequests": 0,
+                  "tokensIn": 4359,
+                  "tokensOut": 32
+                }
+              },
+              {
+                "count": 1,
+                "dimensions": {
+                  "cached": 0,
+                  "datetime": "2026-12-01T23:32:37Z",
+                  "model": "@cf/google/gemma-4-26b-a4b-it",
+                  "requestId": "01a233f3-d5b2-7459-8d18-0bd485e820ac",
+                  "sampleInterval": 1,
+                  "statusCode": 200
+                },
+                "sum": {
+                  "cachedRequests": 0,
+                  "cost": 0.0004455999946594238,
+                  "erroredRequests": 0,
+                  "tokensIn": 4360,
+                  "tokensOut": 32
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  }
+}

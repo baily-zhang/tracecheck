@@ -1,70 +1,72 @@
-# OpenRouter RESULT.md 独立交叉验证（REVIEW）
+English | [中文](REVIEW.zh-CN.md)
 
-- 日期：2026-12-01
-- 方法：real provider, response usage as truth（遵循 `industry/PROTOCOL.md` 与 `industry/CLOUD_PROTOCOL.md`）
-- 复核者自己的客户端：`crossval_rerun.py`（不依赖 `or_common.py`）→ `crossval_raw.json`；`crossval_abort.py` → `crossval_abort_raw.json`
-- 只使用 `:free` 且 `/api/v1/models` 定价全为 0 的模型（脚本内有断言）：`nvidia/nemotron-3.5-lightning:free`、`baidu/ernie-5.5-flash-preview:free`
-- 本次推理请求共 **7 次**（上限 10）：`free_model_daily_requests.used` 从 `33` → `39`（第一个脚本 6 次）→ `40`（重跑中断流 1 次），计数与请求数一一对应。开始时为 33 而非 RESULT 结束时的 25；多出的 8 次推断来自本次之前的另一轮复核（目录中的 `review_rerun.py` 设计为 6 次 + `review_instr_*.json` 2 次，25 + 6 + 2 = 33，inferred），不是本次产生。
-- 花费：`usage = 0`、`usage_daily = 0`、`limit_remaining = 0.01`（前后不变）。未改账户、未加额度。
-- 另外用 RESULT 自带的 raw_*.json 独立重算了全部比值与统计量。
+# OpenRouter RESULT.md Independent Cross-Validation (REVIEW)
 
-## 逐条结论
+- Date: 2026-12-01
+- Method: real provider, response usage as truth (per `industry/PROTOCOL.md` and `industry/CLOUD_PROTOCOL.md`)
+- Reviewer's own clients: `crossval_rerun.py` (independent of `or_common.py`) → `crossval_raw.json`; `crossval_abort.py` → `crossval_abort_raw.json`
+- Used only `:free` models with all-zero pricing in `/api/v1/models` (asserted in script): `nvidia/nemotron-3.5-lightning:free`, `baidu/ernie-5.5-flash-preview:free`
+- Total inference calls in this review: **7** (cap 10): `free_model_daily_requests.used` moved from `33` → `39` (6 calls in first script) → `40` (1 rerun of aborted stream), matching call count 1:1. Starting count was 33 rather than 25 at the end of RESULT; the extra 8 calls are inferred to come from an earlier review pass (`review_rerun.py` in the directory runs 6 calls + 2 in `review_instr_*.json`, 25 + 6 + 2 = 33, inferred), not from this pass.
+- Spend: `usage = 0`, `usage_daily = 0`, `limit_remaining = 0.01` (unchanged before/after). No account changes, no credits added.
+- Independently recomputed all ratios and statistics from RESULT's own `raw_*.json`.
 
-### Finding 1：response `usage` 与 `/generation` `native_tokens_*` 100% 一致 —— **CONFIRMED**（附一处需要收窄的概括）
-- 重跑：6 次完成的调用（nemotron 短 prompt 非流式、ernie 流式无 `stream_options`、ernie 长到 max_tokens 的流式、nemotron 缓存一对、ernie Responses API）全部 4 个字段与 `/generation` 完全一致，`cost = total_cost = upstream_inference_cost = 0`。例：`cv_short_nonstream` usage `23/64/0/64` = native `23/64/0/64`；`cv_cache_hit` `2756/16/2112/16` = native `2756/16/2112/16`；`cv_responses` `35/49/0/32` = native `35/49/0/32`。
-- raw 重算：23 次 Chat Completions + 1 次 Responses（取 `raw_recheck.json` 中的记录 `52/120/89`）全部一致，24/24 成立。
-- **WRONG（计数）**：RESULT 写“14 个 reasoning 调用”，按 raw 数据 reasoning_tokens > 0 的调用是 **16 个**（15 次 chat + 1 次 Responses）。
-- **需修正 2（概括过宽）**：RESULT 把“`reasoning_tokens <= completion_tokens`（OpenAI 子集语义）”写成普遍结论。重跑中 `cv_stream_abort`（第一次尝试，模型在 `max_tokens=1200` 处被截断，`finish_reason=length`）返回 `completion_tokens = 1200`、`reasoning_tokens = 1203`，`/generation` 也同样记录 `native_tokens_completion = 1200`、`native_tokens_reasoning = 1203`（measured）。即 Baidu 在截断时 reasoning 可以超过 completion，子集关系不总成立。RESULT 自己的 16 个样本里没有反例，所以它对自己数据的陈述没错，但应改为“本次样本中成立；截断时观察到 reasoning > completion 的反例”。
+## Item-by-Item Verdicts
 
-### Finding 2：`tokens_prompt/tokens_completion`（归一化）与 native 双向大幅偏离 —— **CONFIRMED**
-- 重跑：同一 27 字符 prompt `"Reply with one word: Paris."` 在 nemotron 上再次得到 `tokens_prompt = 7` vs `native_tokens_prompt = 23`（0.304×，与 RESULT 完全一致）。长 prompt（16,654 字符系统提示）`tokens_prompt = 4172` vs native `2756`（1.514×，偏离比 RESULT 的 1.264× 还大）。ernie 流式 `15 vs 41`（0.366×）。
-- raw 重算全部比值正确：7/32=0.219、7/23=0.304、7/17=0.412、7/9=0.778、4180/3077=1.358、4180/3306=1.264、324/429=0.755、279/352=0.793、83/128=0.648、87/134=0.649、432/363=1.190、1/4=0.250。
-- **WRONG（小数学错误）**：RESULT 称 `pchars / tokens_prompt = 3.88–4.00`“覆盖从 27 到 16,644 字符的每一个 prompt”，但 27/7 = **3.857**，低于所写下界；且 `analyze.py` 只计算了长 prompt 一个点，这个区间无法用其脚本复现。建议改为“约 3.86–4.0”并标注出处。
+### Finding 1: response `usage` matches `/generation` `native_tokens_*` 100% — **CONFIRMED** (with one overbroad generalization to narrow)
+- Rerun: All 6 completed calls (nemotron short non-streaming, ernie streaming without `stream_options`, ernie long streaming hitting max_tokens, nemotron cache pair, ernie Responses API) matched `/generation` across all 4 fields, with `cost = total_cost = upstream_inference_cost = 0`. Examples: `cv_short_nonstream` usage `23/64/0/64` = native `23/64/0/64`; `cv_cache_hit` `2756/16/2112/16` = native `2756/16/2112/16`; `cv_responses` `35/49/0/32` = native `35/49/0/32`.
+- Raw recomputation: 23 Chat Completions + 1 Responses call (`52/120/89` from `raw_recheck.json`) all match; 24/24 hold.
+- **WRONG (count)**: RESULT states "14 reasoning calls". In the raw data, calls with `reasoning_tokens > 0` number **16** (15 chat + 1 Responses).
+- **Fix 2 (overbroad generalization)**: RESULT states "`reasoning_tokens <= completion_tokens` (OpenAI subset semantics)" as a general rule. In my rerun, `cv_stream_abort` (first attempt, truncated at `max_tokens=1200` with `finish_reason=length`) returned `completion_tokens = 1200` and `reasoning_tokens = 1203`, and `/generation` recorded `native_tokens_completion = 1200`, `native_tokens_reasoning = 1203` (measured). Baidu can therefore exceed `completion_tokens` with `reasoning_tokens` on truncation, so the subset relation does not always hold. RESULT's own 16 samples had no counterexample, so its statement about its own data holds, but it should be narrowed to "held in these samples; a counterexample with reasoning > completion was observed on truncation".
 
-### Finding 3：不传 `usage`/`stream_options` 也会自动返回完整 usage；终止 chunk `choices` 长度为 1 —— **CONFIRMED**
-- 重跑 `cv_stream_noopt`（ernie，stream，无 `stream_options`）：收到终止 usage 事件，`41/63/0/61`，与 `/generation` 一致；最后两个事件均为 `choices_len = 1`、`finish_reason = "stop"`，usage 在最后一个事件上，和 RESULT 描述一致。
-- `usage: {include: true}` 为 no-op 的部分本次未重跑，raw 数据（两次 `29/8/0/0`）支持。
+### Finding 2: `tokens_prompt/tokens_completion` (normalized) diverge sharply from native in both directions — **CONFIRMED**
+- Rerun: The same 27-char prompt `"Reply with one word: Paris."` on nemotron again gave `tokens_prompt = 7` vs. `native_tokens_prompt = 23` (0.304×, identical to RESULT). A long prompt (16,654-char system prompt) gave `tokens_prompt = 4172` vs. native `2756` (1.514×, an even larger divergence than RESULT's 1.264×). Ernie streaming gave `15 vs 41` (0.366×).
+- Raw recomputation confirmed every ratio: 7/32=0.219, 7/23=0.304, 7/17=0.412, 7/9=0.778, 4180/3077=1.358, 4180/3306=1.264, 324/429=0.755, 279/352=0.793, 83/128=0.648, 87/134=0.649, 432/363=1.190, 1/4=0.250.
+- **WRONG (minor math error)**: RESULT claims `pchars / tokens_prompt = 3.88–4.00` "across every prompt from 27 to 16,644 characters", but 27/7 = **3.857**, below the stated lower bound. Furthermore, `analyze.py` only computes one long-prompt point, so this range cannot be reproduced by its script. Suggest changing to "~3.86–4.0" and citing the source.
 
-### Finding 4：客户端中断流时客户端拿不到 usage，`/generation` 的 `native_tokens_*` 被填成归一化估算 —— **CONFIRMED**
-- 第一次尝试没有成功中断（ernie 默认开启 reasoning，正文 chunk 数始终未到 5，流跑完了），因此按 RESULT 的原始载荷（关闭 reasoning、40 个城市列表、`max_tokens=800`）用 `crossval_abort.py` 重做 1 次。
-- 结果：5 个事件后关闭，`usage = null`、`done_seen = false`；`/generation`：`cancelled = true`、`finish_reason = null`、`tokens_prompt = native_tokens_prompt = 25`、`tokens_completion = native_tokens_completion = 170`，30 s 后再读不变，没有任何“估算”标记字段（measured）。prompt 25 与 RESULT 完全相同（同一 97 字符 prompt，97/3.88 ≈ 25），两次中断（RESULT 的 25/249 与本次 25/170）均为 native 与归一化两列完全相等，且 657 字符 / 170 ≈ 3.86 正是归一化的字符启发式比例，而正常完成的短 prompt ernie 调用 native 总是大于归一化（本次 41 vs 15、43 vs 23、35 vs 10），所以“native 列写入的是归一化估算”的推断成立（inferred，与 RESULT 标注一致）。
-- **WRONG（支撑论据表述）**：RESULT 写“每一个完成的 Baidu ERNIE 调用 native_tokens_prompt 都比 tokens_prompt 多 24–25 个模板 token”。这对其自身长 prompt 行不成立（`ernie_cache_prime` native 3077 < 归一化 4180），本次短 prompt 的差值也有 20（43 vs 23）。结论本身不受影响，但这句应限定为“短 prompt”并去掉固定差值。
-- 付费模型下会按估算计费属于推断，本次无法验证（免费模型 cost 恒为 0）。
+### Finding 3: Full usage is returned automatically without `usage`/`stream_options`; terminal chunk has `choices` length 1 — **CONFIRMED**
+- Rerun `cv_stream_noopt` (ernie, streaming, no `stream_options`): received terminal usage event `41/63/0/61`, matching `/generation`. Both final events had `choices_len = 1` and `finish_reason = "stop"`, with usage on the last event—matching RESULT.
+- `usage: {include: true}` as a no-op was not rerun; supported by raw data (two runs of `29/8/0/0`).
 
-### Finding 5：`/generation` 异步索引延迟 + `streamed:true`、`api_type:"completions"`、带日期的 permaslug —— **部分 CONFIRMED；Responses API“>25 s”NOT REPRODUCED**
-- 索引延迟：重跑 7 条记录从响应结束到首次 200 为 6.1–11.9 s（1 s 间隔轮询），与 RESULT 的 4.25–21.57 s 范围一致。raw 重算 24 条 Chat 记录：min 4.254、median 9.256、max 21.571，与 RESULT 一致（注意该“lag”包含 `or_common` 的 2.5 s 初始等待和轮询粒度，是上界近似值）。
-- `streamed: true`：重跑 4 次非流式（`cv_short_nonstream`、`cv_cache_prime`、`cv_cache_hit` 三次 chat + 1 次 Responses）全部 `streamed: true`；raw 中 16/16 非流式也全部为 true —— CONFIRMED。
-- `api_type: "completions"`：重跑的 `POST /api/v1/responses` 同样记录为 `"completions"` —— CONFIRMED。
-- 模型名：响应返回 `nvidia/nemotron-3.5-lightning:free`，`/generation` 记为 `nvidia/nemotron-3.5-lightning-20260807:free`；ernie 记为 `...-20261110:free` —— CONFIRMED。
-- **NOT REPRODUCED**：RESULT 称 Responses API 记录“>25 s 内一直 404、约 60 s 才 200”。重跑中 `cv_responses` 在 **11.85 s** 就已可查，与 Chat 记录无差别。RESULT 的结论只有 1 个样本，不能写成 Responses API 的固有特性。
+### Finding 4: On client stream abort, client receives no usage and `/generation` fills `native_tokens_*` with normalized estimates — **CONFIRMED**
+- First attempt did not abort (ernie enables reasoning by default, so content chunks never reached 5 before completion). Reran once with `crossval_abort.py` using RESULT's original payload (reasoning off, 40-city list, `max_tokens=800`).
+- Result: closed after 5 events; `usage = null`, `done_seen = false`. `/generation`: `cancelled = true`, `finish_reason = null`, `tokens_prompt = native_tokens_prompt = 25`, `tokens_completion = native_tokens_completion = 170`; unchanged on re-read 30 s later, with no "estimated" flag field (measured). Prompt 25 matches RESULT exactly (same 97-char prompt, 97/3.88 ≈ 25). Both aborts (RESULT's 25/249 and this run's 25/170) have identical native and normalized columns, and 657 chars / 170 ≈ 3.86 matches the normalized char-heuristic ratio, whereas completed short-prompt ernie calls always have native > normalized (41 vs. 15, 43 vs. 23, 35 vs. 10 here). The inference that native columns are filled with normalized estimates therefore holds (inferred, matching RESULT's label).
+- **WRONG (supporting claim wording)**: RESULT states "every completed Baidu ERNIE call has native_tokens_prompt 24–25 template tokens higher than tokens_prompt". This fails on its own long-prompt row (`ernie_cache_prime` native 3077 < normalized 4180), and a short prompt in this rerun differed by 20 (43 vs. 23). The conclusion stands, but this sentence should be scoped to "short prompts" without a fixed delta.
+- Billing paid models on these estimates is inferred and could not be tested here (free models always have cost 0).
 
-### Finding 6：Nvidia `:free` 在 `supports_implicit_caching:false` 下仍命中隐式缓存 —— **CONFIRMED**
-- 重跑：新的 16,654 字符系统提示（带随机前缀，排除旧缓存），间隔 1 s：prime `cached = 0`，hit `cached_tokens = 2112`（/2756 = 76.6%），`/generation` `native_tokens_cached = 2112` 一致。命中数又恰好是 2112，与 RESULT 相同，暗示按固定块大小缓存（inferred）。
-- RESULT 的 2112/3305 = 63.9% 计算正确。Baidu 侧“无缓存”未重跑，raw 数据支持。
+### Finding 5: `/generation` async indexing lag + `streamed:true`, `api_type:"completions"`, dated permaslug — **PARTIALLY CONFIRMED; Responses API ">25 s" NOT REPRODUCED**
+- Indexing lag: 7 rerun records took 6.1–11.9 s from response end to first 200 (1 s polling interval), consistent with RESULT's 4.25–21.57 s range. Raw recomputation of 24 Chat records gives min 4.254, median 9.256, max 21.571, matching RESULT (note that this lag includes `or_common`'s 2.5 s initial sleep plus polling granularity, so it is an upper-bound approximation).
+- `streamed: true`: All 4 non-streaming reruns (`cv_short_nonstream`, `cv_cache_prime`, `cv_cache_hit` + 1 Responses call) recorded `streamed: true`; 16/16 non-streaming rows in raw are also true — CONFIRMED.
+- `api_type: "completions"`: Rerun `POST /api/v1/responses` also recorded `"completions"` — CONFIRMED.
+- Model name: Response returned `nvidia/nemotron-3.5-lightning:free`, while `/generation` stored `nvidia/nemotron-3.5-lightning-20260807:free`; ernie stored `...-20261110:free` — CONFIRMED.
+- **NOT REPRODUCED**: RESULT states Responses API records "stay 404 for >25 s and turn 200 around ~60 s". In my rerun, `cv_responses` was queryable in **11.85 s**, indistinguishable from Chat records. RESULT had only 1 sample and should not present this as an inherent property of the Responses API.
 
-### Finding 7：`/api/v1/activity` 对普通 key 返回 403；`free_model_daily_requests` 异步更新 —— **CONFIRMED（基于 raw 数据与计数一致性）**
-- raw：`activity_check` 为 HTTP 403 `"Only management keys can fetch activity for an account"`；计数序列 4 → 14（11 次 200 后只增 10）→ 20 → 24 → 25，与 RESULT 一致。
-- 重跑：7 次 200 请求使 `used` 从 33 增至 40，计数准确；本次未观察到滞后（第一个脚本结束前有 20 s 等待）。activity 403 本次未重新请求。
+### Finding 6: Nvidia `:free` still hits implicit cache despite `supports_implicit_caching:false` — **CONFIRMED**
+- Rerun: Fresh 16,654-char system prompt (with random prefix to avoid stale cache), 1 s apart: prime `cached = 0`, hit `cached_tokens = 2112` (/2756 = 76.6%), matching `/generation` `native_tokens_cached = 2112`. The hit count was again exactly 2112, identical to RESULT, suggesting fixed-block caching (inferred).
+- RESULT's 2112/3305 = 63.9% math is exact. Baidu "no cache" was not rerun; supported by raw data.
 
-### Finding 8：OpenLLMetry 去掉 `author/` 前缀、流式丢 reasoning；OpenInference token 正确但 `llm.system="openai"`；都不记 cost —— **CONFIRMED（核对 raw，未重跑）**
-- 为节省免费额度，本次未重跑插桩器。在 `raw_instrumentors.json` 中逐项 grep 核对：OpenLLMetry 非流式 span 有 `gen_ai.usage.reasoning_tokens = 99`，两次流式 span 无 reasoning 属性（真值 110、311）；`gen_ai.request.model = "ernie-5.5-flash-preview:free"`；OpenInference 三次 reasoning 105/103/500 与真值一致，`llm.system = "openai"`；两者 span 中均无 cost 字段。表格数值与 raw 完全一致。
-- 旁证：目录中先前一轮复核留下的 `review_instr_*.json`（流式、ernie）显示同样模式（OpenLLMetry 无 reasoning 属性、模型名无前缀；OpenInference reasoning 15/15、`llm.system="openai"`）。
+### Finding 7: `/api/v1/activity` returns 403 for standard keys; `free_model_daily_requests` updates asynchronously — **CONFIRMED (based on raw data and count consistency)**
+- Raw: `activity_check` returned HTTP 403 `"Only management keys can fetch activity for an account"`. Count sequence 4 → 14 (+10 after 11 HTTP 200 calls) → 20 → 24 → 25 matches RESULT.
+- Rerun: 7 HTTP 200 requests raised `used` from 33 to 40 accurately; no lag was observed (the first script waited 20 s before exiting). Activity 403 was not re-requested.
 
-### Finding 9：Google AI Studio 上游 429；Liquid 强制 reasoning 400 —— **CONFIRMED（部分证据缺失）**
-- raw：`raw_liveness.json` 中 `google/gemma-4-31b-it:free` 为 HTTP 429；`raw_probes.json` 中 `liquid_cjk_nonstream` 为 HTTP 400，报错文字一致。
-- **证据缺口**：RESULT 已说明 `gemma-4-26b` 的 3 次 429 来自“aborted initial run”，但该运行没有保留任何 raw（`gemma-4-26b` 只出现在模型目录里），引用的 26b 报错 JSON 却标为 (measured)。应补 raw，或把这部分改标为未存档的观察。
+### Finding 8: OpenLLMetry strips `author/` prefix and drops streaming reasoning; OpenInference tokens are right but `llm.system="openai"`; neither logs cost — **CONFIRMED (raw check, not rerun)**
+- To conserve free quota, instrumentors were not rerun. Checked line by line in `raw_instrumentors.json`: OpenLLMetry non-streaming span has `gen_ai.usage.reasoning_tokens = 99`, both streaming spans have no reasoning attribute (truth 110, 311), `gen_ai.request.model = "ernie-5.5-flash-preview:free"`; OpenInference recorded reasoning 105/103/500 matching truth with `llm.system = "openai"`; neither emitted cost fields. Table numbers match raw exactly.
+- Corroboration: `review_instr_*.json` left by the earlier review pass (streaming, ernie) shows the same pattern (OpenLLMetry missing reasoning and prefix; OpenInference reasoning 15/15, `llm.system="openai"`).
 
-## 额度与数学的其它核对
-- “0 → 25 / 50”、25 次 200 的分解（4 + 11 + 6 + 4）、1 次 400 与 4 次 429 不计入：与 raw 计数序列一致（429 的数量见上条缺口）。
-- 花费 $0：raw 中 `key`/`credits` 前后不变，与本次观察一致。
+### Finding 9: Upstream 429 from Google AI Studio; HTTP 400 on Liquid forced reasoning — **CONFIRMED (partial evidence gap)**
+- Raw: `google/gemma-4-31b-it:free` in `raw_liveness.json` returned HTTP 429; `liquid_cjk_nonstream` in `raw_probes.json` returned HTTP 400 with matching error text.
+- **Evidence gap**: RESULT notes that the three 429s for `gemma-4-26b` came from an "aborted initial run", but no raw data from that run was saved (`gemma-4-26b` appears only in the model catalog), yet the quoted 26b error JSON is labeled (measured). Add raw evidence or relabel that part as an unarchived observation.
 
-## 本次未覆盖
-- 插桩器未重跑（只核对 raw）；`usage:{include:true}`、Baidu 缓存未命中、activity 403 未重新请求。
-- 各结论在单次或少量样本上成立，无法排除上游提供商的随机差异。
+## Other Quota and Math Checks
+- "0 → 25 / 50", breakdown of 25 HTTP 200 calls (4 + 11 + 6 + 4), and 1 HTTP 400 + 4 HTTP 429 uncounted: consistent with the raw count sequence (see gap above for 429 count).
+- $0 spend: `key`/`credits` unchanged before and after in raw, matching this review.
+
+## Not Covered in This Pass
+- Instrumentors were not rerun (checked raw only); `usage:{include:true}`, Baidu cache miss, and activity 403 were not re-requested.
+- Each conclusion rests on single or few samples and cannot rule out random upstream provider variance.
 
 VERDICT: FIX
-1. Finding 1（WRONG 子项）：把“reasoning ⊆ completion 子集语义”收窄为“本次样本成立”，并补充截断（`finish_reason=length`）时 Baidu 返回 `reasoning_tokens 1203 > completion_tokens 1200` 的反例；“14 个 reasoning 调用”改为 16。
-2. Finding 5：Responses API “>25 s 404”只是一次观察，复核重跑 11.85 s 即可查；改写为单样本观察，不作为 Responses API 的固有延迟。
-3. Finding 2（WRONG 子项）：`chars/token = 3.88–4.00` 区间与 27/7 = 3.857 矛盾，且 `analyze.py` 不能复现该区间；修正数值或补上计算脚本。
-4. Finding 4（WRONG 子项）：删除“每个完成的 ERNIE 调用 native 比归一化多 24–25 token”的说法（长 prompt 行 3077 < 4180 即反例），改为仅限短 prompt、不写固定差值。
-5. Finding 9 / 额度部分：`gemma-4-26b` 的 3 次 429 及引用的报错标为 (measured) 却没有 raw 记录，补证据或改标。
+1. Finding 1 (WRONG sub-item): Narrow "reasoning ⊆ completion subset semantics" to "held in these samples", and add the counterexample where Baidu returned `reasoning_tokens 1203 > completion_tokens 1200` on truncation (`finish_reason=length`); change "14 reasoning calls" to 16.
+2. Finding 5: Responses API ">25 s 404" was a single observation and returned 200 in 11.85 s on rerun; rewrite as a single-sample observation rather than an inherent Responses API delay.
+3. Finding 2 (WRONG sub-item): `chars/token = 3.88–4.00` contradicts 27/7 = 3.857 and cannot be reproduced by `analyze.py`; fix the range or add the calculation script.
+4. Finding 4 (WRONG sub-item): Remove "every completed ERNIE call has native 24–25 tokens above normalized" (refuted by long-prompt row 3077 < 4180); scope to short prompts without a fixed delta.
+5. Finding 9 / quota section: The three `gemma-4-26b` 429s and quoted error are labeled (measured) without raw records; supply evidence or relabel.

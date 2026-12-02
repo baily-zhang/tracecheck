@@ -2,7 +2,9 @@
 
 **Does your LLM observability report the right tokens and cost?** tracecheck runs real SDK calls against mock provider APIs that return token counts we choose, captures the spans each instrumentation library produces, and checks them against that ground truth, then follows the spans into real backends (Phoenix, Langfuse, an OTel Collector) to see what they bill.
 
-No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend tests also need Docker. The rest of this README (method, commands, every finding with numbers) is in Chinese; this section is an English index.
+No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend tests also need Docker.
+
+English | [中文](README.zh-CN.md)
 
 **Covered:** Anthropic, OpenAI (Chat Completions + Responses), Gemini (google-genai) × OpenLLMetry, OpenInference, OpenLIT, the OTel contrib instrumentations and the Anthropic SDK's built-in tracing; LangChain / LangGraph; streaming, prompt caching (incl. 1-hour TTL), reasoning tokens, concurrency, early stream exit, large payloads, old versions.
 
@@ -59,759 +61,755 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 
 ---
 
-## 中文说明
+Checks whether LLM instrumentation SDKs report the right token and cost fields.
 
-检查 LLM 插桩 SDK 上报的 token 和成本字段对不对。
+## Method
 
-## 原理
+1. `mock_anthropic.py`: mock Anthropic API returning `usage` numbers we choose as ground truth.
+2. `run_case.py`: runs SDK calls under a given instrumentation and collects spans with an in-memory exporter.
+3. `check.py`: computes expected values according to the spec each instrumentation claims to follow (OTel GenAI or OpenInference) and compares field by field.
 
-1. `mock_anthropic.py`：假的 Anthropic API，返回我们自己定的 `usage` 数字，作为真值。
-2. `run_case.py`：在某一家插桩下发起调用，用内存 exporter 收集 span。
-3. `check.py`：按该插桩声称遵循的规范（OTel GenAI 或 OpenInference）算出期望值，逐项比对。
+Each instrumentation runs in its own temporary `uv` environment. Auto-instrumentation globally monkey-patches SDKs, so running them in the same process causes interference.
 
-每家插桩各跑在自己的 uv 临时环境里，因为自动插桩会全局 monkey-patch SDK，放在一起会互相干扰。
-
-## 运行
+## Running
 
 ```bash
-python3 check.py          # 输出比对表
-python3 check.py --raw    # 同时打印原始 span 属性
-python3 check_context.py  # 并发、线程池、流中途停止/断开
-python3 check_payload.py  # 大载荷：span 有多大
-python3 backend_payload.py phoenix|phoenix-grpc|langfuse  # 大 span 能不能送达后端
-python3 matrix.py [anthropic|openllmetry|openinference]  # 旧版本矩阵
-python3 check_openai.py [--raw]  # OpenAI provider（Chat Completions + Responses）
-python3 backend_openai.py        # OpenAI 调用在 Phoenix / Langfuse 的计价（需两个后端都在运行）
-python3 check_gemini.py [--raw]  # Gemini provider（google-genai）
-python3 backend_openai.py gemini # Gemini 调用在 Phoenix / Langfuse 的计价
-python3 strict_cost.py           # 只认 OTel GenAI 规范字段的成本计算器，喂各家插桩的 span
-<venv>/bin/python check_manual_span.py  # 自动插桩 + 手写 GenAI span 叠加（需要装了 openlit 的环境和两个后端）
-python3 collector/run_experiment.py      # OTel Collector 默认接收上限（需要 docker）
-cd ts_sdk && node test_tracing.mts       # Anthropic TypeScript SDK 自带 tracing（先在 tracecheck 目录用 8799 端口起 mock_anthropic）
+python3 check.py          # print comparison table
+python3 check.py --raw    # also print raw span attributes
+python3 check_context.py  # concurrency, thread pools, early stream stop/disconnect
+python3 check_payload.py  # large payloads: span sizes
+python3 backend_payload.py phoenix|phoenix-grpc|langfuse  # whether large spans reach backends
+python3 matrix.py [anthropic|openllmetry|openinference]  # old version matrix
+python3 check_openai.py [--raw]  # OpenAI provider (Chat Completions + Responses)
+python3 backend_openai.py        # OpenAI billing in Phoenix / Langfuse (both backends must be running)
+python3 check_gemini.py [--raw]  # Gemini provider (google-genai)
+python3 backend_openai.py gemini # Gemini billing in Phoenix / Langfuse
+python3 strict_cost.py           # strict OTel GenAI spec-only cost calculator fed spans from each instrumentor
+<venv>/bin/python check_manual_span.py  # auto-instrumentation + hand-written GenAI span overlap (needs env with openlit and both backends)
+python3 collector/run_experiment.py      # OTel Collector default receive limits (requires docker)
+cd ts_sdk && node test_tracing.mts       # Anthropic TypeScript SDK built-in tracing (start mock_anthropic on port 8799 in tracecheck dir first)
 ```
 
-OpenLIT 把 `anthropic<1.0.0`、`openai<3.0.0` 写进了安装依赖，`uv run --with openlit` 会把 SDK 降级。要在最新 SDK 上测，先用 `uv pip install --override`（覆盖文件写 `anthropic==2.14.0`、`openai==3.60.0`）建一个虚拟环境，再用 `TRACECHECK_PYTHON=<venv>/bin/python` 让 `check.run()` 在这个环境里跑。`TRACECHECK_STACKS=openlit` 可以只跑指定的 stack。
+OpenLIT pins `anthropic<1.0.0` and `openai<3.0.0` in its package dependencies, so `uv run --with openlit` downgrades both SDKs. To test on current SDKs, create a venv with `uv pip install --override` (override file containing `anthropic==2.14.0` and `openai==3.60.0`), then pass `TRACECHECK_PYTHON=<venv>/bin/python` so `check.run()` runs in that environment. Set `TRACECHECK_STACKS=openlit` to run only a specific stack.
 
-需要先装好 `uv`。不调用真实 API，不花钱。
+Requires `uv`. No real API calls, no cost.
 
-## 发现（2026-11-29，anthropic 2.14.0）
+## Findings (2026-11-29, anthropic 2.14.0)
 
-| # | 现象 | 影响 | 已知？ |
+| # | Symptom | Impact | Known? |
 |---|---|---|---|
-| 1 | Anthropic SDK 从 1.14.0 起自带 OTel tracing（scope `com.anthropic.sdk.python`），默认开启。OpenLLMetry（`opentelemetry-instrumentation-anthropic` 0.63.1）不知道这件事，每次调用会产生两个都带 token 的根 span | 后端如果按 trace 汇总 token 或成本，会**算成 2 倍** | [openllmetry#4700](https://github.com/traceloop/openllmetry/issues/4700)，修复 PR [#4703](https://github.com/traceloop/openllmetry/pull/4703) 未合并。临时规避：设置 `ANTHROPIC_OPEN_TELEMETRY=false` |
-| 2 | 流式调用时，OpenLLMetry 把 `message_start` 里的占位值 `output_tokens`（1）和 `message_delta` 里的累计值直接相加，得到 124，正确值是 123 | 每次流式调用多算几个输出 token | 修复 PR [openllmetry#4377](https://github.com/traceloop/openllmetry/pull/4377) 2026-07 提交，未合并 |
-| 3 | OpenLLMetry 自己的 span 用的是 `gen_ai.usage.cache_creation.input_tokens`，规范字段名是 `gen_ai.usage.cache_write.input_tokens` | 按规范解析的后端会漏掉缓存写入 token（单价是普通输入的 1.25 倍） | 没搜到相关 issue |
+| 1 | Since 1.14.0, the Anthropic SDK has built-in OTel tracing (scope `com.anthropic.sdk.python`), enabled by default. OpenLLMetry (`opentelemetry-instrumentation-anthropic` 0.63.1) does not know this, so every call produces two root spans that both carry tokens | Backends that aggregate tokens or cost per trace **bill 2×** | [openllmetry#4700](https://github.com/traceloop/openllmetry/issues/4700); fix PR [#4703](https://github.com/traceloop/openllmetry/pull/4703) unmerged. Workaround: set `ANTHROPIC_OPEN_TELEMETRY=false` |
+| 2 | On streaming calls, OpenLLMetry adds the placeholder `output_tokens` (1) in `message_start` to the cumulative value in `message_delta`, getting 124 instead of 123 | Every streamed call overcounts output tokens by a few tokens | Fix PR [openllmetry#4377](https://github.com/traceloop/openllmetry/pull/4377) opened 2026-07, unmerged |
+| 3 | OpenLLMetry's own span uses `gen_ai.usage.cache_creation.input_tokens`; the spec attribute name is `gen_ai.usage.cache_write.input_tokens` | Spec-compliant parsers miss cache write tokens (priced at 1.25× regular input) | No issue found |
+| 4 | With extended thinking enabled, OpenLLMetry's span records no reasoning tokens (spec field: `gen_ai.usage.reasoning.output_tokens`); streaming also hits #2 (801 vs 800) | Impossible to see how much output cost went to thinking | [openllmetry#4458](https://github.com/traceloop/openllmetry/issues/4458); fix PR [#4461](https://github.com/traceloop/openllmetry/pull/4461) unmerged |
 
-| 4 | 开启 extended thinking 时，OpenLLMetry 的 span 不记 reasoning token（规范字段为 `gen_ai.usage.reasoning.output_tokens`）；流式调用下第 2 条问题同样出现（801 vs 800） | 无法看出输出成本里有多少花在了思考上 | [openllmetry#4458](https://github.com/traceloop/openllmetry/issues/4458)，修复 PR [#4461](https://github.com/traceloop/openllmetry/pull/4461) 未合并 |
+OpenInference (`openinference-instrumentation-anthropic` 3.3.9) passed all 9 scenarios, including reasoning tokens. It takes over creation of the SDK's native span (patching `_start_api_call_span`), so it produces no duplicate span.
 
-OpenInference（`openinference-instrumentation-anthropic` 3.3.9）9 个场景全部正确，包括 reasoning token。它接管了 SDK 原生 span 的创建（patch `_start_api_call_span`），所以不会产生重复 span。
+## Framework layer: LangChain (langchain-anthropic 1.7.13, langchain-core 1.8.5)
 
-## 框架层：LangChain（langchain-anthropic 1.7.13，langchain-core 1.8.5）
+`python3 check.py --driver langchain` runs 5 scenarios with `ChatAnthropic` `invoke` and `stream`. Each instrumentation is tested in two setups: LangChain instrumentation only, and LangChain + Anthropic instrumentation together. Real applications usually wrap LLM calls in an outer span (an HTTP request or an agent run); `TRACECHECK_OUTER_SPAN=1` simulates this.
 
-`python3 check.py --driver langchain` 用 `ChatAnthropic` 的 `invoke` 和 `stream` 跑 5 个场景，每家插桩测两种装法：只装 LangChain 插桩；LangChain 插桩加 Anthropic 插桩一起装。真实应用里 LLM 调用外面通常还包着一层 span（一次 HTTP 请求、一次 agent 运行），`TRACECHECK_OUTER_SPAN=1` 用来模拟这种情况。
+**Finding #6: Under LangChain, all four setups double-count, including OpenInference**
+- Every call produces 2 spans carrying usage: one at the LangChain layer and one at the underlying SDK layer (either the SDK's native span or the Anthropic instrumentor's span).
+- These two spans are **not parent and child**: the LangChain instrumentor does not set its own span as the current context, so the underlying span does not attach under it. Without an outer span, they split into two unrelated traces; with an outer span, they become siblings in the same trace. Either way, backends sum both sets of usage.
+- Numbers seen by users (with an outer span; trace count is correct at 5 in all cases):
 
-**发现 #6：LangChain 场景下，四种装法全部重复计数，包括 OpenInference**
-- 每次调用都有 2 个带用量的 span：LangChain 层一个，底层 SDK 层一个（SDK 自带的原生 span，或者 Anthropic 插桩的 span）。
-- 这两个 span **不是父子关系**：LangChain 插桩没有把自己的 span 设为当前上下文，所以底层 span 不会挂在它下面。没有外部 span 时，它们分成两条互不相关的 trace；有外部 span 时，它们成了同一条 trace 里的兄弟节点。无论哪种情况，后端都会把两份用量加在一起。
-- 用户看到的数字（有外部 span，trace 数都正确，为 5）：
-
-| 装法 | Phoenix 成本 | Langfuse 成本 | Langfuse generation |
+| Setup | Phoenix cost | Langfuse cost | Langfuse generations |
 |---|---|---|---|
-| 真值 | $0.038249 | $0.038249 | 5 |
-| OpenLLMetry：只装 LangChain | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
-| OpenLLMetry：LangChain + Anthropic | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
-| OpenInference：只装 LangChain | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
-| OpenInference：LangChain + Anthropic | ❌ 1.616× | ❌ 1.616×（2 条无成本） | ❌ 10 |
+| Ground truth | $0.038249 | $0.038249 | 5 |
+| OpenLLMetry: LangChain only | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
+| OpenLLMetry: LangChain + Anthropic | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
+| OpenInference: LangChain only | ❌ 2.000× | ❌ 2.000× | ❌ 10 |
+| OpenInference: LangChain + Anthropic | ❌ 1.616× | ❌ 1.616× (2 unbilled) | ❌ 10 |
 
-- 因为 trace 数是对的，这种重复在 trace 列表里看不出来，只会体现在 token 和成本的汇总上。
-- 设置 `ANTHROPIC_OPEN_TELEMETRY=false` 能修好前三种装法；"OpenInference：LangChain + Anthropic"仍然是 2 份，两份都来自 OpenInference 自己的两个插桩。
-- 简单搜索没找到相关 issue。SDK 原生 span 与 OpenInference Anthropic 插桩的重复已在 [openinference#4119](https://github.com/Arize-ai/openinference/issues/4119) 修复，那是另一个问题。
+- Because the trace count is right, this duplication does not show up in the trace list. It only appears in token and cost totals.
+- Setting `ANTHROPIC_OPEN_TELEMETRY=false` fixes the first three setups. "OpenInference: LangChain + Anthropic" still emits 2 copies, both from OpenInference's own two instrumentors.
+- A quick search found no related issue. Duplication between the SDK native span and the OpenInference Anthropic instrumentor was fixed in [openinference#4119](https://github.com/Arize-ai/openinference/issues/4119), which is a different issue.
 
-**发现 #7：通过 LangChain 流式调用时，OpenInference 的 Anthropic span 没有用量**
-- 直接用 SDK 流式调用时，它是对的；经过 `ChatAnthropic.stream()` 调用时，span 上一个 token 属性都没有，Langfuse 里表现为一条无成本的 generation。原因还没查。
+**Finding #7: When streaming through LangChain, OpenInference's Anthropic span has no usage**
+- Direct SDK streaming works. Streaming through `ChatAnthropic.stream()` produces a span with zero token attributes, appearing in Langfuse as an unbilled generation. Root cause not yet investigated.
 
-**测试本身的修正（不算发现）：LangChain 只从 `message_delta` 读流式用量**
-- langchain-anthropic 故意忽略 `message_start` 里的 usage，注释写的是"完整信息会在 message_delta 中报告"。新版 API 在 `message_delta` 里会重复给出累计的输入和缓存 token，所以 LangChain 场景用 `cumulative` 格式。用老格式 `output_only` 时，LangChain 自己就会把输入记成 0。如果有 Anthropic 兼容的代理或网关还在发老格式，就会遇到这个问题。
-- **已用真实 API 确认**（2026-11-30，anthropic SDK 2.14.0，claude-haiku-4-5，`verify_real_api.py`）：`message_delta.usage` 包含 `input_tokens`、`cache_creation_input_tokens`、`cache_read_input_tokens`（累计值），和假服务器的 `cumulative` 格式一致。`message_start.usage.output_tokens` 是占位值（这次是 2，不一定是 1），最终值在 `message_delta`（这次是 8）。所以发现 #2 在真实环境下会多算"占位值"那么多。
-- 真实 `message_start` 还带有假服务器目前没有的字段：`cache_creation.ephemeral_5m_input_tokens` 和 `ephemeral_1h_input_tokens`（两种缓存时长，单价不同）、`service_tier`、`speed`、`inference_geo`。
+**Test harness correction (not a finding): LangChain only reads streaming usage from `message_delta`**
+- `langchain-anthropic` intentionally ignores usage in `message_start`, noting in comments that complete usage is reported in `message_delta`. Newer Anthropic API versions repeat cumulative input and cache tokens in `message_delta`, so LangChain scenarios use the `cumulative` format. With the older `output_only` format, LangChain itself records input as 0. Anthropic-compatible proxies or gateways still sending the old format will hit this.
+- **Confirmed against the real API** (2026-11-30, anthropic SDK 2.14.0, claude-haiku-4-5, `verify_real_api.py`): `message_delta.usage` contains `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens` (cumulative values), matching the mock server's `cumulative` format. `message_start.usage.output_tokens` is a placeholder (2 in that run, not always 1), and the final value arrives in `message_delta` (8 in that run). In production, Finding #2 therefore overcounts by whatever the placeholder value is.
+- Real `message_start` also includes fields the mock server did not initially have: `cache_creation.ephemeral_5m_input_tokens` and `ephemeral_1h_input_tokens` (two cache TTLs with different prices), `service_tier`, `speed`, and `inference_geo`.
 
-## 框架层：LangGraph（langgraph 1.2.24，langchain 1.5.2）
+## Framework layer: LangGraph (langgraph 1.2.24, langchain 1.5.2)
 
-`python3 check.py --driver langgraph` 跑 4 个场景：
-- 一个手写的单节点 `StateGraph`；
-- 一个带工具的 agent（`langchain.agents.create_agent`，运行在 LangGraph 上），分别用 `invoke`、`stream`、`ainvoke` 调用。
+`python3 check.py --driver langgraph` runs 4 scenarios:
+- A hand-written single-node `StateGraph`;
+- A tool-using agent (`langchain.agents.create_agent`, running on LangGraph), called via `invoke`, `stream`, and `ainvoke`.
 
-agent 每次运行调用两次模型：第一次请求工具，第二次给出回答。假服务器根据请求里是否已经有 `tool_result` 来决定返回哪一步，两步的用量数字各不相同。多次调用的场景按整次运行汇总：带用量的 span 数应等于模型调用次数，所有 span 的 token 之和应等于真值。
+Each agent run makes two model calls: first to request a tool, second to return the answer. The mock server checks whether the request already contains `tool_result` to decide which step to return, with distinct usage numbers for each step. Multi-call scenarios are aggregated per run: the number of spans carrying usage must equal the number of model calls, and the sum of tokens across spans must equal ground truth.
 
-**结果：发现 #6 在 LangGraph 下同样成立**
-- 每次模型调用都产生 2 个带用量的 span，agent 一次运行（2 次调用）有 4 个，token 之和是 2 倍。
-- span 树把机制看得很清楚（OpenLLMetry）：图节点 `execute_task model` 下面，SDK 原生 span 和 LangChain 的 `ChatAnthropic.chat` 是**兄弟节点**。图节点会把自己设为当前上下文，所以 SDK span 能挂上去；但 LangChain 的 LLM span 不会，所以它没能成为 SDK span 的父节点。
-- **没有出现 3 倍**：图、节点、工具、agent 这些上层 span 都不带用量。
-- 用户看到的数字（有外部 span）：
+**Result: Finding #6 also holds under LangGraph**
+- Every model call produces 2 spans with usage. One agent run (2 calls) produces 4, doubling total tokens.
+- The span tree makes the mechanism clear (OpenLLMetry): under graph node `execute_task model`, the SDK native span and LangChain's `ChatAnthropic.chat` are **siblings**. The graph node sets itself as the current context, so the SDK span attaches to it; LangChain's LLM span does not, so it never becomes the SDK span's parent.
+- **No 3× counting**: upper-level spans (graph, node, tool, agent) carry no usage.
+- Numbers seen by users (with an outer span):
 
-| 装法 | Phoenix 成本 | Langfuse 成本 | Langfuse generation |
+| Setup | Phoenix cost | Langfuse cost | Langfuse generations |
 |---|---|---|---|
-| 真值 | $0.033288 | $0.033288 | 7 |
-| OpenLLMetry：只装 LangChain | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
-| OpenLLMetry：LangChain + Anthropic | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
-| OpenInference：只装 LangChain | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
-| OpenInference：LangChain + Anthropic | ❌ 1.693× | ❌ 1.693×（2 条无成本） | ❌ 14 |
+| Ground truth | $0.033288 | $0.033288 | 7 |
+| OpenLLMetry: LangChain only | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
+| OpenLLMetry: LangChain + Anthropic | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
+| OpenInference: LangChain only | ❌ 2.000× | ❌ 2.000× | ❌ 14 |
+| OpenInference: LangChain + Anthropic | ❌ 1.693× | ❌ 1.693× (2 unbilled) | ❌ 14 |
 
-- **"负负得正"的假通过**：OpenInference LangChain + Anthropic 的 agent 流式场景在 span 层显示 ✅。原因是它的 Anthropic span 跑到了图外面，自成一条 trace，而且用量为空（发现 #7），恰好抵消了重复。数字对了，但这是两个 bug 叠在一起，任何一个被修掉，结果就会变错。
-- `ANTHROPIC_OPEN_TELEMETRY=false` 的效果和 LangChain 场景相同：前三种装法恢复正确，"OpenInference：LangChain + Anthropic"仍然是 2 倍。
+- **False pass from two canceling bugs**: OpenInference LangChain + Anthropic shows ✅ at the span level on the agent streaming scenario. Its Anthropic span escapes outside the graph into a separate trace and has empty usage (Finding #7), canceling out the duplication. The total happens to match, but fixing either bug alone breaks the result.
+- `ANTHROPIC_OPEN_TELEMETRY=false` has the same effect as in LangChain: the first three setups become accurate, while "OpenInference: LangChain + Anthropic" remains 2×.
 
-**小问题：OpenInference 的 LangChain span 在非流式调用时缺少 `llm.token_count.total`**（流式时有）。Phoenix 和 Langfuse 会自己计算合计，所以不影响看板，只算一个规范偏差。
+**Minor issue: OpenInference's LangChain span omits `llm.token_count.total` on non-streaming calls** (present on streaming). Phoenix and Langfuse compute the total themselves, so dashboards are unaffected; this is only a spec deviation.
 
-## 1 小时缓存写入的计价
+## 1-hour cache write billing
 
-Anthropic 对缓存写入按时长分档计价：5 分钟是基础输入价的 1.25 倍，1 小时是 2 倍。以 Claude Sonnet 4.5 为例，分别是 $3.75/M 和 $6/M。API 在 `usage.cache_creation_input_tokens` 里给总数，在 `usage.cache_creation.ephemeral_5m_input_tokens` / `ephemeral_1h_input_tokens` 里给分档明细（只在 `message_start` 中出现）。
+Anthropic tiers cache write pricing by TTL: 5-minute writes cost 1.25× base input; 1-hour writes cost 2×. For Claude Sonnet 4.5, that is $3.75/M vs $6/M. The API reports the total in `usage.cache_creation_input_tokens` and the breakdown in `usage.cache_creation.ephemeral_5m_input_tokens` / `ephemeral_1h_input_tokens` (appearing only in `message_start`).
 
-`TRACECHECK_ONLY=1h,mixed python3 check.py` 跑 3 个场景：全部为 1 小时缓存写入、5 分钟与 1 小时混合写入（400 + 1500）、1 小时缓存写入的流式调用。
+`TRACECHECK_ONLY=1h,mixed python3 check.py` runs 3 scenarios: all 1-hour cache writes, mixed 5-minute + 1-hour writes (400 + 1500), and streaming 1-hour cache writes.
 
-**发现 #8：1 小时缓存写入被按 5 分钟的价格计算，成本少算**
-- **规范本身有缺口**：OTel GenAI 和 OpenInference 都只有一个笼统的 `cache_write`，没有区分时长的字段。只收到标准字段的后端，从原理上就无法算对价格。
-- **插桩层**：只有 Anthropic SDK 自带的 span 记录了分档明细，用的是私有字段 `anthropic.usage.cache_creation.ephemeral_{5m,1h}_input_tokens`。OpenLLMetry 自己的 span 和 OpenInference 只记录总数，时长信息丢失。
-- **后端层**：
+**Finding #8: 1-hour cache writes are billed at the 5-minute rate, undercounting cost**
+- **Spec gap**: Both OTel GenAI and OpenInference only have a single generic `cache_write` attribute, with no TTL breakdown. Backends receiving only standard attributes cannot compute the right price in principle.
+- **Instrumentation layer**: Only the Anthropic SDK's native span records the breakdown, using private attributes `anthropic.usage.cache_creation.ephemeral_{5m,1h}_input_tokens`. OpenLLMetry's own span and OpenInference only record the total, losing TTL information.
+- **Backend layer**:
 
-| 插桩 | 真值 | Phoenix | Langfuse |
+| Instrumentation | Ground truth | Phoenix | Langfuse |
 |---|---|---|---|
-| OpenInference | $0.038628 | ❌ $0.026703（0.691×，全部按 5 分钟计价） | ❌ $0.026703（0.691×） |
-| OpenLLMetry（含 SDK 原生 span） | $0.038628 | ❌ $0.053421（1.383×） | ❌ $0.065346（1.692×） |
+| OpenInference | $0.038628 | ❌ $0.026703 (0.691×, all billed at 5m rate) | ❌ $0.026703 (0.691×) |
+| OpenLLMetry (incl. SDK native span) | $0.038628 | ❌ $0.053421 (1.383×) | ❌ $0.065346 (1.692×) |
 
-  - **Phoenix 不读** SDK 的私有字段：两个 span 都按 5 分钟计价，再叠加重复计数，结果是 1.383×，一个多算一个少算混在一起。
-  - **Langfuse 读**：它有 `input_cache_creation_5m` / `input_cache_creation_1h` 两个用量字段，SDK 原生 span 被正确计价（1900 个 1 小时缓存 token 算成 $0.0114），OpenLLMetry 自己的 span 仍按 5 分钟计价。1.692× = 一份正确价格 + 一份 5 分钟价格。
-- **两个问题互相牵制**：SDK 原生 span 是重复计数（发现 #1）的来源，同时又是唯一带着时长信息的数据源。用 `ANTHROPIC_OPEN_TELEMETRY=false` 解决重复计数之后，1 小时缓存就只能按 5 分钟计价了。
-- **影响多大**：对 1 小时缓存写入这部分，成本少算 37.5%（$3.75 vs $6）。长时间运行的 agent、批处理任务倾向于使用 1 小时缓存，受影响最大。
-- 已知：[openinference#4462](https://github.com/Arize-ai/openinference/issues/4462)（2026-11-24，未修复）；规范层面只有泛泛讨论计费字段的 [semconv-genai#503](https://github.com/open-telemetry/semantic-conventions-genai/issues/503)，还没有具体提案。Phoenix 不读 SDK 私有字段这一点没搜到相关 issue。
+  - **Phoenix does not read** the SDK's private attributes: both spans are priced at the 5-minute rate, combined with double counting for 1.383× (overcounting and undercounting mixed together).
+  - **Langfuse does read them**: it has `input_cache_creation_5m` and `input_cache_creation_1h` usage fields. The SDK native span is billed accurately (1900 1-hour cache tokens = $0.0114), while OpenLLMetry's own span is still billed at the 5-minute rate. 1.692× = one accurate bill + one 5-minute bill.
+- **Two issues in tension**: The SDK native span causes double counting (Finding #1), yet it is the only source carrying TTL data. Disabling it with `ANTHROPIC_OPEN_TELEMETRY=false` fixes double counting, but forces 1-hour cache writes onto the 5-minute rate.
+- **Impact**: For the 1-hour cache write portion, cost is undercounted by 37.5% ($3.75 vs $6). Long-running agents and batch workloads tend to use 1-hour caching and are hit hardest.
+- Known: [openinference#4462](https://github.com/Arize-ai/openinference/issues/4462) (2026-11-24, unfixed). At the spec level, only a general billing-fields discussion exists ([semconv-genai#503](https://github.com/open-telemetry/semantic-conventions-genai/issues/503)), with no concrete proposal yet. No issue found for Phoenix ignoring the SDK's private attributes.
 
-## 上下文传播与流的生命周期
+## Context propagation and stream lifecycle
 
-`python3 check_context.py` 跑三组场景，每次调用都包在一个应用自己的 span（`app.request.N`）里。并发任务各用不同的场景（缓存写入 / 缓存读取 / thinking），所以一旦 usage 挂错了父 span，或者在并发流之间串了，都能看出来。对比三种配置：只有 SDK 自带 tracing、OpenLLMetry、OpenInference。
+`python3 check_context.py` runs three groups of scenarios, wrapping each call in an application span (`app.request.N`). Concurrent tasks use distinct scenarios (cache write / cache read / thinking), so misparented spans or cross-talk between concurrent streams show up immediately. Three setups are compared: SDK built-in tracing only, OpenLLMetry, and OpenInference.
 
-假服务器的流式响应改成了 HTTP/1.1 分块传输，和真实 API 一致。之前用的 HTTP/1.0 下，断开连接就等于响应正常结束，SDK 不会报错，测出来的是假象；改了之后中途断开会抛 `RemoteProtocolError`，与 [anthropic-sdk-python#1470](https://github.com/anthropics/anthropic-sdk-python/issues/1470) 里真实环境的报错相同。
+The mock server's streaming responses use HTTP/1.1 chunked transfer encoding, matching the real API. Under the earlier HTTP/1.0 server, dropping the connection looked like a normal response end and the SDK raised no error, giving a false result. With chunked transfer, mid-stream disconnects raise `RemoteProtocolError`, matching the real-world error in [anthropic-sdk-python#1470](https://github.com/anthropics/anthropic-sdk-python/issues/1470).
 
-| 场景 | SDK 自带 | OpenLLMetry | OpenInference |
+| Scenario | SDK built-in | OpenLLMetry | OpenInference |
 |---|---|---|---|
-| asyncio 并发 3 个调用（非流式 / 流式 / `stream()` 助手） | ✅ | ✅ 父子关系正确；流式仍有 #2 的 +1 | ✅ |
-| 线程池，不传上下文 | ❌ 孤儿 span | ❌ 孤儿 span | ❌ 孤儿 span |
-| 线程池，`contextvars.copy_context()` | ✅ | ✅ | ✅ |
-| 读到一半主动停止（`break`、`with` 块、`stream()` 助手；同步和异步共 5 种） | ✅ | ❌ **span 消失** | ✅ |
-| 流中途断网（同步） | ✅ ERROR | ❌ **span 消失** | ✅ ERROR |
-| 流中途断网（异步） | ✅ ERROR | ⚠️ ERROR，但输入 token 记为 0 | ✅ ERROR |
+| asyncio 3 concurrent calls (non-streaming / streaming / `stream()` helper) | ✅ | ✅ parenting correct; streaming still has #2's +1 | ✅ |
+| Thread pool, without context propagation | ❌ orphan spans | ❌ orphan spans | ❌ orphan spans |
+| Thread pool, `contextvars.copy_context()` | ✅ | ✅ | ✅ |
+| Early consumer exit (`break`, `with` block, `stream()` helper; 5 sync/async variants) | ✅ | ❌ **span disappears** | ✅ |
+| Mid-stream disconnect (sync) | ✅ ERROR | ❌ **span disappears** | ✅ ERROR |
+| Mid-stream disconnect (async) | ✅ ERROR | ⚠️ ERROR, but input tokens recorded as 0 | ✅ ERROR |
 
-**asyncio 并发没有问题。** 三家插桩都把 span 挂在正确的父 span 下，并发流之间也没有串数。
+**asyncio concurrency works.** All three instrumentations attach spans under the right parent span, with no cross-talk between concurrent streams.
 
-**线程池里的孤儿 span 不是插桩的 bug。** OTel 的上下文存在 `contextvars` 里，`ThreadPoolExecutor` 默认不会把它带进工作线程，所以线程里的调用各自成了一个新 trace，和发起它的请求断开。修法是用 `contextvars.copy_context().run` 提交任务，或者装 `opentelemetry-instrumentation-threading`。这是应用侧常踩的坑：看板上会多出一堆找不到来源的 LLM 调用，按请求或用户汇总成本时这些钱会算不进去。
+**Orphan spans in thread pools are not an instrumentor bug.** OTel stores context in `contextvars`, which `ThreadPoolExecutor` does not copy into worker threads by default. Calls inside worker threads therefore start new traces disconnected from the calling request. Fix this by submitting work with `contextvars.copy_context().run`, or by installing `opentelemetry-instrumentation-threading`. This is a common application pitfall: dashboards fill with unattributed LLM calls, and per-request or per-user cost rollups miss them.
 
-**发现 #9：流没读完，OpenLLMetry 就把整次调用丢了**
-- OpenLLMetry 的流包装器只在迭代器抛出 `StopIteration`（流正常读完）时才结束 span。`close()`、`with` 块退出、垃圾回收、读取中途出错都不会结束它（见 `opentelemetry/instrumentation/anthropic/streaming.py`）。没结束的 span 永远不会被导出。
-- 真实应用里这很常见：用户点了"停止生成"、客户端断开、拿到需要的内容后提前退出、网络中断。这些调用的输入 token 已经被计费（本例 1954 个），但在 OpenLLMetry 的数据里**完全不存在**。
-- 又一次两难：此时只有 SDK 自带的 span 记录了这次调用。如果按 #1 的建议设置 `ANTHROPIC_OPEN_TELEMETRY=false` 去掉重复，这些调用就彻底看不见了。
-- 异步流中途断网时，OpenLLMetry 的 span 会结束并标记 ERROR，但输入 token 记成 0，`message_start` 里已经拿到的 1954 也丢了。
-- 已知：主动停止是 [openllmetry#4536](https://github.com/traceloop/openllmetry/issues/4536)（2026-10-01），同步流中途失败是 [openllmetry#4643](https://github.com/traceloop/openllmetry/issues/4643)，修复 PR #4539、#4705 都没合并。同一类问题在 OpenAI、Google GenAI、Bedrock 的插桩里也有人报过（#4532、#4555、#4556）。
+**Finding #9: If a stream is not read to completion, OpenLLMetry drops the entire call**
+- OpenLLMetry's stream wrapper only ends its span when the iterator raises `StopIteration` (normal stream completion). `close()`, exiting a `with` block, garbage collection, and mid-stream read errors never end it (see `opentelemetry/instrumentation/anthropic/streaming.py`). An unended span is never exported.
+- This is common in real apps: users click "Stop generating", clients disconnect, code exits early after getting what it needs, or networks drop. Input tokens for those calls are already billed (1954 in this test), yet in OpenLLMetry's data the call **does not exist**.
+- Another dilemma: here only the SDK native span records the call. Disabling it via `ANTHROPIC_OPEN_TELEMETRY=false` per #1 makes these calls disappear completely.
+- On async mid-stream disconnects, OpenLLMetry ends the span and marks it ERROR, but records input tokens as 0, losing the 1954 already received in `message_start`.
+- Known: early stop is [openllmetry#4536](https://github.com/traceloop/openllmetry/issues/4536) (2026-10-01); sync mid-stream failure is [openllmetry#4643](https://github.com/traceloop/openllmetry/issues/4643). Fix PRs #4539 and #4705 are unmerged. Similar issues are filed for OpenAI, Google GenAI, and Bedrock instrumentations (#4532, #4555, #4556).
 
-**小问题：主动停止时 span 的状态不一致。** 用户主动停止不算错误，SDK 自带 span 和 OpenInference 的同步流都是 UNSET，但 OpenInference 的异步流如果不用 `async with`、直接 `break`，会标记 ERROR（推测是把流对象回收时的 `GeneratorExit` 当成了异常），会抬高错误率看板。
+**Minor issue: inconsistent span status on early exit.** Consumer-initiated early stop is not an error. Both the SDK native span and OpenInference sync streams leave status `UNSET`, but OpenInference async streams mark `ERROR` if the caller breaks out without `async with` (inferred: treating `GeneratorExit` during stream finalization as an exception), inflating error-rate dashboards.
 
-## 大载荷
+## Large payloads
 
-每个场景连续发 3 次调用：小、**大**、小。大的分别是 100 KB、2 MB、8 MB 文本，以及一张 3 MB 的 base64 图片。先看插桩层 span 有多大（`check_payload.py`），再看后端收没收到（`backend_payload.py`）。对照组是 OTel 两种 span 处理器：SimpleSpanProcessor（每个 span 结束时立即同步导出）和 BatchSpanProcessor（攒一批再导出，Traceloop.init、Langfuse SDK 等默认用这个）。
+Each scenario sends 3 calls in sequence: small, **large**, small. Large payloads are 100 KB, 2 MB, and 8 MB of text, plus a 3 MB base64 image. First we measure span size at the instrumentation layer (`check_payload.py`), then check whether backends receive them (`backend_payload.py`). Controls compare both OTel span processors: `SimpleSpanProcessor` (synchronous export on span end) and `BatchSpanProcessor` (batches before export; default in `Traceloop.init`, Langfuse SDK, etc.).
 
-**插桩层：完整内容原样写进 span，没有任何截断**
+**Instrumentation layer: full content written verbatim to spans with no truncation**
 
-| 插桩 | 8 MB 文本 → span 大小 | 3 MB 图片 → span 大小 | 内容写在哪 |
+| Instrumentation | 8 MB text → span size | 3 MB image → span size | Where content is stored |
 |---|---|---|---|
-| SDK 自带 | 0.2 KB | 0.2 KB | 不记录内容 |
-| OpenLLMetry | 8.0 MB | 3.0 MB（base64 原样） | `gen_ai.input.messages` |
-| OpenInference | **16.0 MB** | 3.0 MB（base64 原样） | `input.value` 和 `llm.input_messages.*` **各存一份** |
+| SDK built-in | 0.2 KB | 0.2 KB | Does not record content |
+| OpenLLMetry | 8.0 MB | 3.0 MB (raw base64) | `gen_ai.input.messages` |
+| OpenInference | **16.0 MB** | 3.0 MB (raw base64) | Stored **twice**: `input.value` and `llm.input_messages.*` |
 
-- OpenInference 有 `base64_image_max_length`（默认 32000）用来隐藏图片，`llm.input_messages` 里的图片确实被去掉了，但 `input.value`（整个请求参数的 JSON）里 3 MB base64 原封不动。同类的绕过在 google-genai（[openinference#3958](https://github.com/Arize-ai/openinference/issues/3958)）和 litellm（[#4206](https://github.com/Arize-ai/openinference/issues/4206)）的插桩里报过，anthropic 的没搜到。
-- 即使是小调用，OpenInference 每个 span 也有 18 KB，因为系统提示词同样存了两份。
+- OpenInference has `base64_image_max_length` (default 32000) to redact images. The image is stripped from `llm.input_messages`, but the 3 MB base64 remains intact inside `input.value` (the full JSON request payload). Similar bypasses were reported in google-genai ([openinference#3958](https://github.com/Arize-ai/openinference/issues/3958)) and litellm ([#4206](https://github.com/Arize-ai/openinference/issues/4206)); none found for anthropic.
+- Even on small calls, each OpenInference span is 18 KB because the system prompt is also stored twice.
 
-**后端层：走 HTTP 都收到了，走 gRPC 超过 4 MiB 就丢**
+**Backend layer: HTTP receives everything; gRPC drops spans over 4 MiB**
 
-| 传输方式 | 结果 |
+| Transport | Result |
 |---|---|
-| OTLP/HTTP → Phoenix | ✅ 全部收到，16 MB 的 span 也完整保存 |
-| OTLP/HTTP → Langfuse | ✅ 全部收到，8 MB 的 input 完整保存 |
-| OTLP/gRPC → Phoenix，Simple 处理器 | ❌ 大 span 被拒（`larger than max (16019653 vs. 4194304)`），前后两个小调用正常 |
-| OTLP/gRPC → Phoenix，**Batch 处理器** | ❌ **3 次调用全部丢失**：大 span 和小 span 在同一批，整批被拒 |
+| OTLP/HTTP → Phoenix | ✅ All received; 16 MB span saved intact |
+| OTLP/HTTP → Langfuse | ✅ All received; 8 MB input saved intact |
+| OTLP/gRPC → Phoenix, Simple processor | ❌ Large span rejected (`larger than max (16019653 vs. 4194304)`); both small calls succeed |
+| OTLP/gRPC → Phoenix, **Batch processor** | ❌ **All 3 calls lost**: large and small spans share one batch, whole batch rejected |
 
-**发现 #10：一个大请求能把同一批里其他调用的 token 和成本一起带走**
-- gRPC 的默认接收上限是 4 MiB。Phoenix 是这个值，OTel Collector 的 OTLP gRPC 接收端默认也是（`max_recv_msg_size_mib: 4`），而生产环境大多是"应用 → Collector → 后端"这样部署的。
-- 4 MiB 并不大：100 万 token 上下文约 4 MB 文本；Anthropic 单张图片上限 5 MB、单个请求可带多张图片或 PDF。OpenInference 把内容存两份，2 MB 的 prompt 就已经贴着上限了（本例 4.02 MB，刚好没超）。
-- 丢失是**静默**的：只在应用日志里打一条导出失败的警告，应用照常运行，后端看板上就是少了几次调用、少了一截成本，没有任何提示。
-- 用 Batch 处理器时，被连累的是**同一批里所有无关的调用**，不只是那个大请求。
-- 用 Simple 处理器时，导出失败还会先重试一次再放弃。导出发生在调用方线程里，这次 LLM 调用因此**多等了约 7 秒**（8.0 秒 vs 1.2 秒）。大小超限重试也没用，OTLP 规范只允许服务端明确表示可恢复时才重试 `RESOURCE_EXHAUSTED`。
-- 修法已验证：设置 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000`，OTel SDK 会把每个属性截到 10 万字符，8 MB 和图片场景全部送达，token 数一个不少。也可以关掉内容记录（OpenLLMetry `TRACELOOP_TRACE_CONTENT=false`，OpenInference `OPENINFERENCE_HIDE_INPUTS=true`），代价是调试时看不到 prompt。
-  - **2026-11-30 更正：这个修法只对"单个超大 span"有效。** 它只限制每个属性的长度，不限制 span 的总大小，更不限制一批的总大小。一批中等大小的 prompt 累积超限时，它挡不住（实测 0/40），见 #22。
-- 已知：插桩层没搜到 issue；OTel Python 有一个相邻的 [opentelemetry-python#4533](https://github.com/open-telemetry/opentelemetry-python/issues/4533)（HTTP 413 时的重试行为）。
+**Finding #10: One large request can wipe out tokens and cost for unrelated calls in the same batch**
+- gRPC's default receive limit is 4 MiB. Phoenix uses this default, and so does the OTel Collector's OTLP gRPC receiver (`max_recv_msg_size_mib: 4`). Production deployments typically run "app → Collector → backend".
+- 4 MiB is small: a 1M-token context is ~4 MB of text; Anthropic allows 5 MB per image and multiple images or PDFs per request. Because OpenInference stores content twice, a 2 MB prompt already sits at the limit (4.02 MB in this test, barely under).
+- Loss is **silent**: only an export warning is logged on the app side. The app keeps running; dashboards simply miss calls and cost with no alert.
+- With a Batch processor, **all unrelated calls in the same batch** are lost, not just the oversized request.
+- With a Simple processor, the failed export retries once before giving up. Because export runs on the caller thread, the LLM call **stalls for ~7 extra seconds** (8.0s vs 1.2s). Retrying an oversize error cannot succeed; the OTLP spec only permits retrying `RESOURCE_EXHAUSTED` when the server signals it is retryable.
+- Verified workaround: setting `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000` truncates each attribute to 100k characters in the OTel SDK. Both the 8 MB text and image cases are delivered with exact token counts. Disabling content capture (`TRACELOOP_TRACE_CONTENT=false` for OpenLLMetry, `OPENINFERENCE_HIDE_INPUTS=true` for OpenInference) also works, at the cost of not seeing prompts during debugging.
+  - **2026-11-30 correction: this workaround only helps for a single oversized span.** It caps each attribute, not total span size or total batch size. When a batch of mid-sized prompts accumulates past the limit, it fails (measured 0/40); see #22.
+- Known: no issue found at the instrumentation layer; OTel Python has an adjacent issue [opentelemetry-python#4533](https://github.com/open-telemetry/opentelemetry-python/issues/4533) (retry behavior on HTTP 413).
 
-**存储放大（推算，未实测）**：两家后端都把每次调用的完整上下文存一份。agent 每轮都会把整段历史重新发一遍，prompt caching 让 API 这边便宜了 90%，但 trace 存储不去重。一个 50 轮、平均上下文 400 KB 的会话，光输入内容就要存约 20 MB，用 OpenInference 时翻倍。按摄入量计费的可观测性产品（Datadog、Langfuse Cloud 等）账单会随之上涨。
+**Storage amplification (inferred, not measured)**: Both backends store the full context of every call. Agents resend the entire conversation history on every turn. Prompt caching cuts API cost by 90%, but trace storage does not deduplicate. A 50-turn session with 400 KB average context stores ~20 MB of input alone, doubled under OpenInference. Ingestion-billed observability products (Datadog, Langfuse Cloud, etc.) see bills grow accordingly.
 
-## 旧版本矩阵
+## Old version matrix
 
-`matrix.py` 在旧版本上重跑 12 个 SDK 场景。字段名在各版本语义规范间改过名，改名不算计数错误，所以这里比的是**数字**：输入总数对不对、输出对不对、有没有 reasoning、每次调用有没有 SDK 自带的重复 span。每个插桩版本跑两种组合：配**同期**的 anthropic SDK（该插桩发布当天之前的最新版），和配**最新**的 anthropic SDK（只升级了 SDK、插桩没动的用户）。
+`matrix.py` replays 12 SDK scenarios across older releases. Attribute names changed across semconv versions, and renames are not counting errors, so this compares **numbers**: whether input total is right, output is right, reasoning is recorded, and whether each call emits a duplicate SDK native span. Each instrumentor version is tested twice: with its **contemporaneous** `anthropic` SDK (latest release on or before the instrumentor's release date), and with the **latest** `anthropic` SDK (users who upgraded only the SDK).
 
-**关键时间线**
+**Key timeline**
 
-| 日期 | 事件 | 后果 |
+| Date | Event | Consequence |
 |---|---|---|
-| 2026-05-31 | OpenLLMetry 0.61.0 开始记录流式调用的 usage | 之前所有流式调用**完全没有 token 数**；从这一版开始就带着 #2 的 +1，不是后来退化的 |
-| 2026-08-20 | anthropic 1.0.0 删掉旧的 `resources.completions` | OpenInference 1.x 及更早版本在 `instrument()` 时直接抛 `ModuleNotFoundError`，应用启动失败。OpenInference 1.1.2 声明的依赖是 `anthropic >= 0.84.0`，没有上限，pip 拦不住 |
-| 2026-10-14 | anthropic 1.14.0 自带 OTel tracing，默认开启 | **所有**插桩的旧版本都开始重复计数（#1）。用户只升级了 SDK，什么都没改，成本看板就翻倍 |
-| 2026-10-23 | OpenInference 3.1.0 加上 reasoning token | |
-| 2026-10-29 | OpenInference 3.2.0 接管 SDK 自带 span | 重复计数修复，SDK 发布后 15 天 |
-| 2026-11-30 | OpenLLMetry 0.63.1（最新） | 重复计数仍未修复，SDK 发布后已经 47 天 |
+| 2026-05-31 | OpenLLMetry 0.61.0 begins recording streaming usage | Prior versions recorded **no tokens at all** on streaming calls; #2's +1 was present from this release, not a later regression |
+| 2026-08-20 | anthropic 1.0.0 removes legacy `resources.completions` | OpenInference 1.x and earlier raise `ModuleNotFoundError` during `instrument()`, crashing app startup. OpenInference 1.1.2 declares `anthropic >= 0.84.0` with no upper bound, so pip does not block it |
+| 2026-10-14 | anthropic 1.14.0 adds built-in OTel tracing, on by default | **All** older instrumentor versions begin double-counting (#1). Users who only upgraded the SDK see cost dashboards double |
+| 2026-10-23 | OpenInference 3.1.0 adds reasoning tokens | |
+| 2026-10-29 | OpenInference 3.2.0 takes over SDK native spans | Double-counting fixed, 15 days after SDK release |
+| 2026-11-30 | OpenLLMetry 0.63.1 (latest) | Double-counting still unfixed, 47 days after SDK release |
 
-**OpenLLMetry 各版本**（anthropic 同期 / 最新）
+**OpenLLMetry versions** (contemporaneous / latest anthropic)
 
-| 版本 | 重复 span | 输入对 | 输出对 | reasoning |
+| Version | Duplicate span | Input ok | Output ok | Reasoning |
 |---|---|---|---|---|
-| 0.50.1 | 无 / 5 个非流式场景有 | 5/12（流式无 usage） | 5/12 | 无 |
-| 0.55.0、0.60.0 | 无 / 全部 | 5/12（流式无 usage） | 5/12 | 无 |
-| 0.61.0 – 0.62.4 | 无 / 全部 | 12/12 | 5/12（流式 +1） | 无 |
-| 0.63.1 | 全部 / 全部 | 12/12 | 5/12（流式 +1） | 无 |
+| 0.50.1 | No / 5 non-streaming cases | 5/12 (no streaming usage) | 5/12 | No |
+| 0.55.0, 0.60.0 | No / All | 5/12 (no streaming usage) | 5/12 | No |
+| 0.61.0 – 0.62.4 | No / All | 12/12 | 5/12 (streaming +1) | No |
+| 0.63.1 | All / All | 12/12 | 5/12 (streaming +1) | No |
 
-缓存写入的字段名：0.50.1 用 `gen_ai.usage.cache_creation_input_tokens`，0.55.0 起改成 `gen_ai.usage.cache_creation.input_tokens`，两个都不是规范名（#3）。
+Cache write attribute name: 0.50.1 used `gen_ai.usage.cache_creation_input_tokens`; 0.55.0 switched to `gen_ai.usage.cache_creation.input_tokens`. Neither is the spec name (#3).
 
-**OpenInference 各版本**（anthropic 同期 / 最新）
+**OpenInference versions** (contemporaneous / latest anthropic)
 
-| 版本 | 重复 span | 输入、输出对 | reasoning |
+| Version | Duplicate span | Input & output ok | Reasoning |
 |---|---|---|---|
-| 1.0.6、1.1.2 | 无 / **启动崩溃** | 12/12 / — | 无 |
-| 2.1.7、3.0.3 | 无 / 全部 | 12/12 | 无 |
-| 3.1.0 | 全部 / 全部 | 12/12 | 3/3 |
-| 3.2.0 – 3.3.9 | 无 / 无 | 12/12 | 3/3 |
+| 1.0.6, 1.1.2 | No / **Startup crash** | 12/12 / — | No |
+| 2.1.7, 3.0.3 | No / All | 12/12 | No |
+| 3.1.0 | All / All | 12/12 | 3/3 |
+| 3.2.0 – 3.3.9 | No / No | 12/12 | 3/3 |
 
-**发现 #11：升级的明明是另一个包，看板上的数字却变了**
-- 观测数据的正确性取决于"插桩版本 × SDK 版本"这个组合，而这两个包是各自独立升级的。三种情况全部实测复现：
-  1. **数字悄悄翻倍**：anthropic ≥ 1.14.0 配 OpenLLMetry 任意版本，或配 OpenInference < 3.2.0。
-  2. **应用启动崩溃**：anthropic ≥ 1.0.0 配 OpenInference < 2.0。
-  3. **什么都不记录**：OpenInference 3.3.9 要求 `anthropic >= 1.8.0`，装在更老的 SDK 上只打一行警告就放弃插桩，0 个 span，应用照常运行。这个限制写在插桩的 `instrumentation_dependencies()` 里，不在包的安装依赖里，pip 会照装不误。
-- 正确与否完全看版本组合，而每个组合又可能悄悄出错。可观测性团队没办法靠"装上就行"，需要像本项目这样的回归测试，在升级任何一个包之前先跑一遍。
-- OpenInference 跟进 SDK 变化的速度（3.2.0，15 天）明显快于 OpenLLMetry（47 天还没跟上）。
+**Finding #11: Upgrading a different package silently changes dashboard numbers**
+- Observability correctness depends on the `(instrumentor version × SDK version)` pair, yet the two packages upgrade independently. All three failure modes were measured:
+  1. **Silent 2× inflation**: `anthropic >= 1.14.0` with any OpenLLMetry version, or with OpenInference `< 3.2.0`.
+  2. **Startup crash**: `anthropic >= 1.0.0` with OpenInference `< 2.0`.
+  3. **Silent no-op**: OpenInference 3.3.9 requires `anthropic >= 1.8.0`. On older SDKs it logs one warning and skips instrumentation, emitting 0 spans while the app runs normally. This constraint lives in `instrumentation_dependencies()`, not package install metadata, so pip installs it without complaint.
+- Correctness depends entirely on version combinations, and broken combinations fail silently. Teams cannot "install and forget"; they need a regression suite like tracecheck before upgrading either package.
+- OpenInference tracked SDK changes much faster (3.2.0 in 15 days) than OpenLLMetry (still unfixed after 47 days).
 
-**局限**：同期组合只钉住了 anthropic 和插桩本身，`opentelemetry-sdk`、`wrapt` 用的是最新版。所以 OpenLLMetry 0.45.6（`No module named 'opentelemetry._events'`）和 OpenInference 0.1.20（`wrap_function_wrapper()` 参数不兼容）都没跑起来。这本身也说明：老插桩配新的 OTel SDK 或 wrapt，同样会在启动时崩溃。
+**Limitation**: Contemporaneous runs only pinned `anthropic` and the instrumentor; `opentelemetry-sdk` and `wrapt` stayed at latest. As a result, OpenLLMetry 0.45.6 (`No module named 'opentelemetry._events'`) and OpenInference 0.1.20 (`wrap_function_wrapper()` argument mismatch) failed to start. That itself shows older instrumentors paired with newer OTel SDK or `wrapt` also crash on startup.
 
-## OpenAI provider（openai 3.60.0）
+## OpenAI provider (openai 3.60.0)
 
-`mock_openai.py` 是一个假的 OpenAI API，实现了 Chat Completions 和 Responses 两套接口，有两个场景：长系统提示词命中缓存（prompt 2006，其中缓存 1920，输出 300），以及推理模型（prompt 120，输出 900，其中 reasoning 640）。`check_openai.py` 跑 11 个场景：非流式、带 `include_usage` 的流式、不带 `include_usage` 的流式、Responses 非流式和流式、异步。
+`mock_openai.py` is a mock OpenAI API implementing both Chat Completions and Responses APIs, with two scenarios: a cached long system prompt (2006 prompt tokens, 1920 cached, 300 output), and a reasoning model (120 prompt tokens, 900 output including 640 reasoning). `check_openai.py` runs 11 scenarios: non-streaming, streaming with `include_usage`, streaming without `include_usage`, Responses non-streaming and streaming, and async.
 
-**OpenAI 的缓存语义和 Anthropic 正好相反**：`prompt_tokens`（Responses API 里叫 `input_tokens`）**已经包含**缓存 token，`cached_tokens` 是它的子集。所以正确的 span 应该是 input = `prompt_tokens`，不能像 Anthropic 那样再把缓存加回去。
+**OpenAI's cache semantics are the opposite of Anthropic's**: `prompt_tokens` (`input_tokens` in Responses API) **already includes** cached tokens; `cached_tokens` is a subset. The span must report `input = prompt_tokens`, not add cached tokens on top as with Anthropic.
 
-对比 4 种配置：不装插桩、OpenLLMetry（`opentelemetry-instrumentation-openai` 0.63.1）、OpenInference（`openinference-instrumentation-openai` 0.1.77），以及 OTel 官方 contrib 的 `opentelemetry-instrumentation-openai-v2` 2.4b0。
+Four setups compared: no instrumentation, OpenLLMetry (`opentelemetry-instrumentation-openai` 0.63.1), OpenInference (`openinference-instrumentation-openai` 0.1.77), and OTel contrib `opentelemetry-instrumentation-openai-v2` 2.4b0.
 
-| 场景 | OpenLLMetry | OpenInference | OTel 官方 openai-v2 |
+| Scenario | OpenLLMetry | OpenInference | OTel contrib openai-v2 |
 |---|---|---|---|
-| Chat 非流式 / 流式 / 异步：输入、输出、缓存 | ✅ | ✅ | ⚠️ 输入输出对，**不记缓存** |
-| Chat 非流式：reasoning | ⚠️ 记成非规范名 `gen_ai.usage.reasoning_tokens` | ✅ | ❌ 不记 |
-| Chat 流式：reasoning | ❌ 不记 | ✅ | ❌ 不记 |
-| Responses API 非流式 / 流式 | ✅（reasoning 同样是非规范名） | ✅ | ❌ **完全没有 span** |
-| 不带 `include_usage` 的流式 | 无 usage | 无 usage | 无 usage |
+| Chat non-streaming / streaming / async: input, output, cache | ✅ | ✅ | ⚠️ Input/output ok, **no cache** |
+| Chat non-streaming: reasoning | ⚠️ Non-standard name `gen_ai.usage.reasoning_tokens` | ✅ | ❌ Not recorded |
+| Chat streaming: reasoning | ❌ Not recorded | ✅ | ❌ Not recorded |
+| Responses API non-streaming / streaming | ✅ (reasoning also non-standard name) | ✅ | ❌ **0 spans** |
+| Streaming without `include_usage` | No usage | No usage | No usage |
 
-**好消息**：
-- 三家都没有把缓存重复加进 input，OpenAI 的"已包含"语义都处理对了。
-- OpenAI SDK 不自带 tracing（不装插桩时 0 个 span），所以没有 Anthropic 那样的重复计数（#1）。
-- OpenInference 11 个场景全部正确。
+**Good news**:
+- None of the three double-adds cached tokens into input; all handle OpenAI's inclusive semantics correctly.
+- The OpenAI SDK has no built-in tracing (0 spans without an instrumentor), so there is no Anthropic-style double counting (#1).
+- OpenInference passed all 11 scenarios.
 
-**发现 #12：OTel 官方的 OpenAI 插桩，装上最新的 SDK 就直接崩溃**
-- openai 3.0.0（2026-08-12）把 HTTP 库从 `httpx` 换成了 `httpx2`，而 openai-v2 还在 `utils.py` 里 `from httpx import URL`。环境里如果没有别的包顺带装上 httpx，`import` 时就抛 `ModuleNotFoundError: No module named 'httpx'`。
-- 补装 httpx 之后还有第二个崩溃：它依赖 `opentelemetry-util-genai>=0.4b0.dev`，没有版本上限。util-genai 1.2b0 起删掉了 `opentelemetry.util.genai.instruments` 模块（1.1b0 还能用），导入时又报 `ModuleNotFoundError`。要把 util-genai 钉在同期的 0.4b0 才能跑起来。
-- 跑起来之后：不记缓存 token，不记 reasoning token，Responses API 一个 span 都没有。main 分支已经有 `patch_responses.py`，但 PyPI 上最新版还是 2026-05-01 发布的 2.4b0，已经 7 个月没有发版。
-- 这和 #11 是同一类问题：版本组合决定了插桩能不能用。这次连"官方参考实现"都没躲过，用户按 OTel 文档装上之后，要么应用起不来，要么数据缺一大块。
-- 已知（2026-11-30 补充查重后更正）：这个包已经弃用，开发迁到了 [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai)，新包名是 `opentelemetry-instrumentation-genai-openai`。util-genai 的导入崩溃是 [genai#997](https://github.com/open-telemetry/opentelemetry-python-genai/issues/997)，维护者已有修复 PR [contrib#5260](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5260)；httpx 的导入崩溃在 [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953) 的评论里已经有人报过。不记缓存和 reasoning 这两项没有再单独查。
+**Finding #12: OTel's official OpenAI instrumentation crashes on import with the current SDK**
+- `openai 3.0.0` (2026-08-12) switched its HTTP client from `httpx` to `httpx2`, while `openai-v2` still runs `from httpx import URL` in `utils.py`. If nothing else pulls in `httpx`, import raises `ModuleNotFoundError: No module named 'httpx'`.
+- After installing `httpx`, a second crash occurs: it depends on `opentelemetry-util-genai>=0.4b0.dev` with no upper bound. `util-genai 1.2b0` removed `opentelemetry.util.genai.instruments` (1.1b0 still works), causing another `ModuleNotFoundError`. `util-genai` must be pinned to the contemporaneous 0.4b0 to run.
+- Once running: it records no cache tokens, no reasoning tokens, and 0 spans for the Responses API. `main` already has `patch_responses.py`, but the latest PyPI release is still 2.4b0 from 2026-05-01 (7 months without a release).
+- Same class of failure as #11: version pairing determines whether instrumentation works at all. Even the official reference implementation is affected—following OTel docs either crashes startup or drops large parts of the data.
+- Known (updated 2026-11-30 after dedup check): this package is deprecated; development moved to [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai) under the new name `opentelemetry-instrumentation-genai-openai`. The `util-genai` import crash is [genai#997](https://github.com/open-telemetry/opentelemetry-python-genai/issues/997), with maintainer fix PR [contrib#5260](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5260); the `httpx` import crash was reported in comments on [contrib#4953](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4953). Missing cache and reasoning were not checked separately.
 
-**发现 #13：OpenAI 的流式调用默认没有 usage，三家插桩都只是悄悄记成空**
-- Chat Completions 的流式响应只有在请求里设置 `stream_options={"include_usage": true}` 时才带 usage，这不是默认行为。不设置的话，三家插桩都产生一个没有任何 token 数的 span，后端会按 $0 计费，没有任何警告。
-- 三家都没有替用户补上 `include_usage`，也都不再估算 token 数。OpenLLMetry 以前可以用 tiktoken 估算（[openllmetry#2898](https://github.com/traceloop/openllmetry/issues/2898)），0.63.1 里已经没有这段代码了。
-- 这不算插桩 bug，API 本身就没有返回 usage。但用户的直观感受是"装了可观测性工具，成本却是 0"。工具至少应该在 span 上标记"usage 缺失"，把它和"真的是 0"区分开。
+**Finding #13: OpenAI streams have no usage by default; all three instrumentors silently record nothing**
+- Chat Completions streams only include usage when `stream_options={"include_usage": true}` is set; this is not the default. Without it, all three instrumentors emit a span with no token counts, and backends bill $0 with no warning.
+- None of the three injects `include_usage` or estimates tokens. OpenLLMetry previously had tiktoken estimation ([openllmetry#2898](https://github.com/traceloop/openllmetry/issues/2898)), which is gone in 0.63.1.
+- This is not an instrumentor bug—the API returns no usage. Still, to users it looks like "observability is installed and cost is $0". Tools should at least flag "usage missing" on the span to distinguish it from a true zero.
 
-**OpenLLMetry 的 reasoning 问题**：OpenAI 非流式时记了，但字段名是 `gen_ai.usage.reasoning_tokens`，规范名是 `gen_ai.usage.reasoning.output_tokens`，按规范解析的后端读不到。流式时则完全不记，即 [openllmetry#4660](https://github.com/traceloop/openllmetry/issues/4660)（2026-10-25，未修复）。对比一下：Anthropic 侧它根本不记 reasoning（#4）。
+**OpenLLMetry's reasoning issues**: For non-streaming OpenAI calls, it records reasoning under the non-standard name `gen_ai.usage.reasoning_tokens` instead of the spec name `gen_ai.usage.reasoning.output_tokens`, so spec-compliant backends miss it. For streaming calls it records nothing at all: [openllmetry#4660](https://github.com/traceloop/openllmetry/issues/4660) (2026-10-25, unfixed). By comparison, on Anthropic it records no reasoning at all (#4).
 
-### OpenAI 在后端的计价
+### OpenAI billing in backends
 
-`backend_openai.py` 把同一次调用同时发给 Phoenix 和 Langfuse（一个进程里挂两个 OTLP exporter），然后比较两边算出的成本。真值用 OpenAI 的 gpt-5 官方价格，和 Langfuse 内置价格表一致：输入 $1.25/M，缓存输入 $0.125/M，输出 $10/M（含 reasoning）。
+`backend_openai.py` sends each call to both Phoenix and Langfuse simultaneously (two OTLP exporters in one process) and compares the billed cost on both sides. Ground truth uses official OpenAI `gpt-5` pricing, matching Langfuse's built-in table: input $1.25/M, cached input $0.125/M, output $10/M (including reasoning).
 
-OpenAI 的两个"子集"语义是计价陷阱：`prompt_tokens` 包含缓存 token，`completion_tokens` 包含 reasoning token。后端如果把"输入"和"缓存读取"各算一遍，或者把"输出"和"reasoning"各算一遍，又没有先减掉子集，这部分 token 就会被重复收费。
+OpenAI's two subset semantics are billing traps: `prompt_tokens` includes cached tokens, and `completion_tokens` includes reasoning tokens. If a backend bills input and cache read separately—or output and reasoning separately—without subtracting the subset first, those tokens get billed twice.
 
-| 插桩 | 场景 | Phoenix | Langfuse |
+| Instrumentation | Scenario | Phoenix | Langfuse |
 |---|---|---|---|
-| OpenLLMetry | 缓存（Chat / Responses，同步 / 异步 / 流式） | ✅ | ✅ |
-| OpenLLMetry | reasoning：Chat 非流式、Responses 非流式和流式 | ✅ | ❌ **1.699×** |
-| OpenLLMetry | reasoning：Chat 流式 | ✅ | ✅（碰巧对，见下） |
-| OpenInference | 全部 8 组 | ✅ | ✅ |
-| OTel 官方 openai-v2 | 缓存 | ❌ 1.645× | ❌ 1.645× |
-| OTel 官方 openai-v2 | reasoning | ✅ | ✅ |
+| OpenLLMetry | Cache (Chat / Responses, sync / async / streaming) | ✅ | ✅ |
+| OpenLLMetry | Reasoning: Chat non-streaming, Responses non-streaming & streaming | ✅ | ❌ **1.699×** |
+| OpenLLMetry | Reasoning: Chat streaming | ✅ | ✅ (right by accident; see below) |
+| OpenInference | All 8 cases | ✅ | ✅ |
+| OTel contrib openai-v2 | Cache | ❌ 1.645× | ❌ 1.645× |
+| OTel contrib openai-v2 | Reasoning | ✅ | ✅ |
 
-**两个后端都正确处理了缓存的"包含"语义**：拆成 86 个原价输入 + 1920 个缓存输入。Langfuse 对 OTel 字段名和 OpenInference 字段名都是先减掉子集再计价。
+**Both backends handle inclusive cache semantics correctly**: splitting into 86 full-price input tokens + 1920 cached input tokens. Langfuse subtracts the subset before billing for both OTel and OpenInference attribute names.
 
-**发现 #14：Langfuse + OpenLLMetry 把 OpenAI 的 reasoning token 收了两次钱**
-- 多收的 $0.0064 正好是 640 个 reasoning token × $10/M。Langfuse 存下来的用量是 `output: 900` 加上 `reasoning_tokens: 640`，`total` 也被抬高成 1660（实际 1020）。
-- 手工构造 span 做对照，结果确认问题出在字段名上：
-  - 规范名 `gen_ai.usage.reasoning.output_tokens`：Langfuse 拆成 `output 260` + `output_reasoning_tokens 640`，成本正确。
-  - OpenLLMetry 用的 `gen_ai.usage.reasoning_tokens`：Langfuse 不认识这个字段，当作额外的用量类型原样存下，**不从 output 里扣**。而它内置价格表里正好有 `reasoning_tokens` 这个价格键（上游默认价格表 199 个模型里有 81 个；本地数据库显示 207 个，多出来的 8 个是早期迁移遗留），于是又按输出价格收了一遍。
-  - Phoenix 不认识这个非规范字段，直接忽略，全部按输出计价，所以结果反而是对的。
-- 三方各自都说得通，组合起来就多收钱：OpenLLMetry 用了非规范字段名（和 #3 的缓存字段名是同一类问题）；Langfuse 对不认识的 `gen_ai.usage.*` 字段一律透传；价格表又给了这个透传字段一个价格。
-- 不同 provider 的语义还相互冲突：OpenAI 的 reasoning 是 output 的**子集**，Gemini 的 thinking token 是 output **之外**另算的。[langfuse#16508](https://github.com/langfuse/langfuse/issues/16508)（2026-08-24）要求的正是"给 reasoning 计价"，这对 Gemini 是对的；但同一个价格键用在 OpenAI 的数据上就变成了重复收费。只看字段名，后端无法知道它是不是子集。
-- Chat 流式碰巧算对，是因为 OpenLLMetry 在流式时根本不记 reasoning（[openllmetry#4660](https://github.com/traceloop/openllmetry/issues/4660)）。**等 #4660 修好，流式调用也会开始被多收钱。**又是一次"两个错误互相抵消"。
-- 推理模型的输出里 reasoning 往往占大头（本例 640/900），所以多收的比例很高：本例 1.699×。
-- 已知（2026-11-30 补充查重后更正）：还没有 issue 报告这个重复收费现象，但开放中的 PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) 会把 `reasoning_tokens` 当作 output 的子集处理，能修好它。[#16508](https://github.com/langfuse/langfuse/issues/16508) 讲的是相反方向（reasoning 没被计价），曾被自动关闭，现已重新打开；配套的 PR #16509 只做计价回退、不做扣减，单独合并的话会扩大这个问题。
+**Finding #14: Langfuse + OpenLLMetry double-bills OpenAI reasoning tokens**
+- The extra $0.0064 is exactly 640 reasoning tokens × $10/M. Langfuse stores `output: 900` plus `reasoning_tokens: 640`, inflating `total` to 1660 (ground truth: 1020).
+- Hand-crafted control spans confirm the cause is the attribute name:
+  - Spec name `gen_ai.usage.reasoning.output_tokens`: Langfuse splits into `output 260` + `output_reasoning_tokens 640`; cost is accurate.
+  - OpenLLMetry's `gen_ai.usage.reasoning_tokens`: Langfuse does not recognize this name, stores it verbatim as an extra usage type, and **does not subtract it from output**. Its built-in pricing table happens to contain a `reasoning_tokens` price key (81 of 199 models in the upstream default table; the local database shows 207 models, with 8 left over from earlier migrations), so it charges output rate a second time.
+  - Phoenix ignores the unknown non-standard attribute and bills everything as output, so its cost happens to be right.
+- Each side looks reasonable on its own, yet the combination overbills: OpenLLMetry emits a non-standard name (same class as #3); Langfuse passes through unrecognized `gen_ai.usage.*` fields verbatim; the pricing table assigns that pass-through key a price.
+- Provider semantics also conflict: OpenAI reasoning is a **subset** of output, whereas Gemini thinking tokens are billed **in addition to** output. [langfuse#16508](https://github.com/langfuse/langfuse/issues/16508) (2026-08-24) specifically asked to "price reasoning", which is right for Gemini, but applying the same price key to OpenAI data causes double billing. From the attribute name alone, a backend cannot tell whether it is a subset.
+- Chat streaming happens to bill accurately only because OpenLLMetry drops reasoning on streams ([openllmetry#4660](https://github.com/traceloop/openllmetry/issues/4660)). **Once #4660 is fixed, streaming calls will start getting double-billed too.** Another pair of canceling bugs.
+- Reasoning often dominates output on reasoning models (640/900 here), so the overcharge is large: 1.699× in this test.
+- Known (updated 2026-11-30 after dedup check): no issue has reported this double-billing yet, though open PR [langfuse#16664](https://github.com/langfuse/langfuse/pull/16664) treats `reasoning_tokens` as an output subset and fixes it. [#16508](https://github.com/langfuse/langfuse/issues/16508) reported the opposite direction (unpriced reasoning), was auto-closed, and was reopened; its companion PR #16509 adds price fallback without subtraction, which would widen this bug if merged alone.
 
-**OTel 官方插桩的缓存问题落到账单上**：它不记缓存 token（#12），两个后端只能把 2006 个输入 token 全部按原价算，命中缓存的调用被多收 64.5%。缓存命中率越高，多收得越多。
+**Bill impact of OTel contrib's missing cache tokens**: Because it omits cache tokens (#12), both backends bill all 2006 input tokens at full rate, overcharging cached calls by 64.5%. Higher cache hit rates mean larger overcharges.
 
-## Gemini provider（google-genai 3.6.1）
+## Gemini provider (google-genai 3.6.1)
 
-`mock_gemini.py` 是一个假的 Gemini API，实现了 `generateContent` 和 `streamGenerateContent`。场景和 OpenAI 那一节对齐：缓存（prompt 2006，其中缓存 1920，输出 300），以及 thinking（prompt 120，可见输出 260 + thinking 640，共计费 900 个输出 token）。gemini-2.5-pro 在 20 万 token 以内那一档的价格和 gpt-5 相同，所以两节的真值可以直接对比。
+`mock_gemini.py` is a mock Gemini API implementing `generateContent` and `streamGenerateContent`. Scenarios match the OpenAI section: caching (2006 prompt tokens, 1920 cached, 300 output) and thinking (120 prompt tokens, 260 visible output + 640 thinking = 900 billed output tokens). `gemini-2.5-pro` under 200k tokens has the same rates as `gpt-5`, so ground truth is directly comparable across both sections.
 
-**Gemini 的语义又是另一种**：`promptTokenCount` 包含缓存（和 OpenAI 一样）；但 thinking token（`thoughtsTokenCount`）**不包含**在 `candidatesTokenCount` 里，是另算的（和 OpenAI 相反）。OTel 规范的 `gen_ai.usage.output_tokens` 指的是整个响应，reasoning 是它的子集，所以正确的 span 应该是 output = candidates + thoughts = 900。流式响应的每个 chunk 都带 usage，而且是累计值，把各 chunk 相加就会多算。
+**Gemini has a third set of semantics**: `promptTokenCount` includes cached tokens (like OpenAI), but thinking tokens (`thoughtsTokenCount`) are **not** included in `candidatesTokenCount`—they are counted separately (opposite of OpenAI). In the OTel spec, `gen_ai.usage.output_tokens` covers the whole response with reasoning as a subset, so the span must report `output = candidates + thoughts = 900`. Every streaming chunk carries cumulative usage, so summing chunks overcounts.
 
-**插桩层**（6 个场景：非流式 / 流式 × 缓存 / thinking，以及异步）
+**Instrumentation layer** (6 scenarios: non-streaming / streaming × cache / thinking, plus async)
 
-| 插桩 | 结果 |
+| Instrumentation | Result |
 |---|---|
-| 不装插桩 | google-genai 不自带 tracing，0 个 span |
-| OpenLLMetry（`opentelemetry-instrumentation-google-generativeai` 0.63.1） | ✅ output 正确加成 900，流式取最后一个 chunk；reasoning 又用了非规范名 `gen_ai.usage.reasoning_tokens` |
-| OpenInference（`openinference-instrumentation-google-genai` 1.6.7） | ✅ 全部正确 |
-| OTel 官方 contrib（`opentelemetry-instrumentation-google-genai` 1.3b0），google-genai 3.6.1 | ❌ **0 个 span** |
-| 同上，google-genai 2.34.0 | ✅ 全部正确，另外多报了按模态拆分的子计数（`gen_ai.usage.text.input_tokens` 等） |
+| No instrumentation | `google-genai` has no built-in tracing; 0 spans |
+| OpenLLMetry (`opentelemetry-instrumentation-google-generativeai` 0.63.1) | ✅ `output` summed accurately to 900; takes final chunk on streams; uses non-standard `gen_ai.usage.reasoning_tokens` again |
+| OpenInference (`openinference-instrumentation-google-genai` 1.6.7) | ✅ All accurate |
+| OTel contrib (`opentelemetry-instrumentation-google-genai` 1.3b0), google-genai 3.6.1 | ❌ **0 spans** |
+| Same, google-genai 2.34.0 | ✅ All accurate; also emits per-modality sub-counts (`gen_ai.usage.text.input_tokens`, etc.) |
 
-三家都正确处理了"thinking 在 candidates 之外"的语义，流式也都没有把 chunk 相加。
+All three handle "thoughts outside candidates" accurately and do not sum streaming chunks.
 
-**发现 #15：OTel 官方的 Gemini 插桩，在最新 SDK 上什么都不记录**
-- 它声明只支持 `google-genai>=1.32.0,<3`，而 google-genai 3.0.0 在 2026-11-06 发布。装在 3.x 上只打一行警告（`... falls outside of that range, so nothing can be instrumented`），然后放弃插桩，0 个 span，应用照常运行。
-- 和 #11 里 OpenInference 的版本下限是同一种失效方式，只是这次卡在上限：SDK 一升级大版本，官方插桩就整个失效。加上 #12 的 OpenAI 插桩，OTel 官方的两个主流 LLM 插桩在最新 SDK 上一个导入就崩，一个什么都不记录。
-- 已知（2026-11-30 补充查重后更正）：这个包现在在 [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai) 仓库，main 上已经由 [genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068)（2026-11-14 合并）支持 google-genai 3.x，只是还没发新版本。
+**Finding #15: OTel's official Gemini instrumentation records nothing on the current SDK**
+- It declares support only for `google-genai>=1.32.0,<3`, while `google-genai 3.0.0` shipped on 2026-11-06. On 3.x it logs one warning (`... falls outside of that range, so nothing can be instrumented`), skips instrumentation, emits 0 spans, and lets the app keep running.
+- Same failure mode as OpenInference's lower bound in #11, hit from the upper bound: a major SDK upgrade silently disables official instrumentation. Combined with #12 for OpenAI, OTel's two main LLM instrumentations either crash on import or record nothing on current SDKs.
+- Known (updated 2026-11-30 after dedup check): this package now lives in [opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai); `main` already supports `google-genai` 3.x via [genai#1068](https://github.com/open-telemetry/opentelemetry-python-genai/pull/1068) (merged 2026-11-14), not yet released.
 
-**后端计价**（`backend_openai.py gemini`，4 组场景 × 3 家插桩 × Phoenix / Langfuse）：**全部正确**，包括 OpenLLMetry。
+**Backend billing** (`backend_openai.py gemini`, 4 scenarios × 3 instrumentors × Phoenix / Langfuse): **all accurate**, including OpenLLMetry.
 
-**#14 的补充：重复收费取决于具体是哪个模型**
-- OpenLLMetry 在 Gemini 上用的也是 `gen_ai.usage.reasoning_tokens`，Langfuse 同样把它存成额外的 `reasoning_tokens` 用量，**但这次没有多收钱**。原因是 Langfuse 内置价格表里，gemini-2.5-pro 没有 `reasoning_tokens` 这个价格键，这部分用量没被计价。
-- 有这个价格键的模型：gpt-5 系列、o 系列，以及多个 Claude 模型（上游默认价格表 199 个模型里共 81 个）。没有的：所有 Gemini 模型。
-- 所以同一个插桩、同一个字段，换一个模型就从"正确"变成"多收 70%"。用户切换模型之后看到成本突变，很难想到原因是一张价格表里有没有某个键。
+**Supplement to #14: double-billing depends on the specific model**
+- OpenLLMetry also emits `gen_ai.usage.reasoning_tokens` on Gemini, and Langfuse likewise stores it as an extra `reasoning_tokens` usage entry—**yet this time it does not overcharge**. In Langfuse's built-in pricing table, `gemini-2.5-pro` has no `reasoning_tokens` price key, so that usage is unpriced.
+- Models with that key: `gpt-5` family, `o`-series, and several Claude models (81 of 199 models in the upstream default table). Models without it: all Gemini models.
+- The same instrumentor and same attribute switch from "accurate" to "+70% overbilled" simply by changing the model. A user seeing a sudden cost jump after switching models would rarely suspect a missing key in a pricing table.
 
-**发现 #16：Langfuse 把规范里的模态子计数当成额外 token，token 总数虚高 2.7 倍**
-- OTel 规范（development 阶段）新增了按模态拆分的子计数，例如 `gen_ai.usage.text.input_tokens`、`gen_ai.usage.text.cache_read.input_tokens`。规范写明它们是 `input_tokens` 的拆分，不是额外的 token。
-- OTel 官方 Gemini 插桩会报这些字段。Langfuse 不认识，于是当作额外的用量类型存下，**还加进了 total**：缓存场景 total = 6232，实际是 2306（2.7×）；thinking 场景是 1140，实际是 1020。
-- 成本没受影响，因为这些键没有价格。但按 token 数做的看板、配额和告警都会虚高。
-- 这和 #14 是同一个根因：Langfuse 对不认识的 `gen_ai.usage.*` 字段一律原样透传，当成独立的、可相加的用量。规范在持续加字段（模态、reasoning、缓存写入……），这种透传策略每多一个字段就多一个出错点。
-- 已知（2026-11-30 补充查重后更正）：[langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) 已报告同一问题（源码级复现），修复 PR [#18679](https://github.com/langfuse/langfuse/pull/18679) 未合并。
+**Finding #16: Langfuse treats spec per-modality sub-counts as extra tokens, inflating total tokens 2.7×**
+- The OTel spec (development status) added per-modality sub-counts such as `gen_ai.usage.text.input_tokens` and `gen_ai.usage.text.cache_read.input_tokens`. The spec states they are a breakdown of `input_tokens`, not additional tokens.
+- OTel's official Gemini instrumentation emits these fields. Langfuse does not recognize them, stores them as extra usage types, and **adds them into `total`**: cache scenario `total = 6232` vs ground truth `2306` (2.7×); thinking scenario `1140` vs `1020`.
+- Cost is unaffected because those keys have no price. Token dashboards, quotas, and alerts are all inflated.
+- Same root cause as #14: Langfuse passes through every unrecognized `gen_ai.usage.*` field as an independent, additive usage count. As the spec keeps adding fields (modalities, reasoning, cache writes, ...), every new field becomes a new failure point.
+- Known (updated 2026-11-30 after dedup check): [langfuse#18588](https://github.com/langfuse/langfuse/issues/18588) reported the same issue (source-level repro); fix PR [#18679](https://github.com/langfuse/langfuse/pull/18679) is unmerged.
 
-## OpenLIT（openlit 1.45.0）
+## OpenLIT (openlit 1.45.0)
 
-起因：有人在 LinkedIn 上介绍自己的做法，用 OpenLIT 自动插桩，同时为每次模型调用手写一个符合 OTel GenAI 规范的 span。这一节测 OpenLIT 本身的 usage 对不对，以及两层 span 叠加的后果。**下面全部是实测**，除非特别注明。
+Motivation: someone on LinkedIn described combining OpenLIT auto-instrumentation with a hand-written OTel GenAI span around every model call. This section tests whether OpenLIT's own usage is accurate and what happens when both span layers overlap. **Everything below is measured** unless noted otherwise.
 
-OpenLIT 没有可以传 `tracer_provider` 的 Instrumentor 类。`openlit.init()` 会插桩它能找到的所有库，如果已经存在全局的 SDK TracerProvider 就直接复用，所以 `run_case.py` 在设置好 provider 之后调用 `openlit.init(disable_metrics=True, disable_events=True, disable_batch=True)`。
+OpenLIT has no Instrumentor class that accepts a `tracer_provider`. `openlit.init()` instruments every library it finds and reuses any existing global SDK `TracerProvider`, so `run_case.py` configures the provider first and then calls `openlit.init(disable_metrics=True, disable_events=True, disable_batch=True)`.
 
-**发现 #17：装 OpenLIT 会把 Anthropic / OpenAI 的 SDK 降级到旧的大版本**
-- 最新版 openlit 1.45.0（2026-08-03 发布）的安装依赖写着 `anthropic>=0.42.0,<1.0.0` 和 `openai>=1.92.0,<3.0.0`；main 分支的 `pyproject.toml` 至今没变。而 anthropic 1.0 在 2026-08-20、openai 3.0 在 2026-08-12 就已经发布。
-- 实测：`uv run --with openlit --with anthropic` 解析出来的是 anthropic **0.125.0**。如果强行指定 `anthropic==2.14.0`，uv 会退回到 openlit 1.26.0，而那个版本依赖的 `tiktoken==0.7.0` 在本机编译失败。也就是说，用最新 SDK 的项目要么装不上 OpenLIT，要么装上之后 SDK 被换成了一年前的大版本。
-- 用 `--override` 强行配最新 SDK（anthropic 2.14.0、openai 3.60.0）后，OpenLIT 能正常运行，但会**和 Anthropic SDK 自带的 span 重复**，每次调用 2 个带 token 的 span，和 OpenLLMetry 的 #1 一样。用 anthropic 0.125.0 时没有重复，因为那个版本的 SDK 还没有自带 tracing。
-- 已知：没搜到 issue。
+**Finding #17: Installing OpenLIT downgrades Anthropic and OpenAI SDKs to old major versions**
+- The latest `openlit 1.45.0` (released 2026-08-03) pins `anthropic>=0.42.0,<1.0.0` and `openai>=1.92.0,<3.0.0`; `pyproject.toml` on `main` is unchanged. Yet `anthropic 1.0` shipped on 2026-08-20 and `openai 3.0` on 2026-08-12.
+- Measured: `uv run --with openlit --with anthropic` resolves `anthropic` to **0.125.0**. Forcing `anthropic==2.14.0` makes `uv` backtrack to `openlit 1.26.0`, whose `tiktoken==0.7.0` dependency fails to build locally. Projects on current SDKs either cannot install OpenLIT or get downgraded to a year-old major SDK version.
+- Forcing current SDKs (`anthropic 2.14.0`, `openai 3.60.0`) with `--override` lets OpenLIT run, but it **duplicates the Anthropic SDK's built-in span**, producing 2 token-bearing spans per call just like OpenLLMetry (#1). Under `anthropic 0.125.0` there is no duplication because that SDK version had no built-in tracing.
+- Known: no issue found.
 
-**Anthropic**（12 个 SDK 场景；anthropic 0.125.0 和强制 2.14.0 两种环境结果相同，2.14.0 时多出上面说的重复 span）
+**Anthropic** (12 SDK scenarios; identical results on `anthropic 0.125.0` and overridden `2.14.0`, except `2.14.0` adds the duplicate span above)
 
-| 项目 | 结果 |
+| Item | Result |
 |---|---|
-| `gen_ai.usage.input_tokens` | ❌ **不含缓存**：cache_read 场景报 41，规范值是 1954 |
-| 缓存读取 | ✅ `gen_ai.usage.cache_read.input_tokens` 1900 |
-| 缓存写入 | ❌ 字段名是 `gen_ai.usage.cache_creation.input_tokens`，不是规范名（同 #3） |
-| 流式输出 | ✅ 123，没有 #2 的 +1 |
-| reasoning | ❌ 不记 |
-| 旧版流式格式（`message_delta` 只带输出） | ❌ 缓存读取变成 0（真实 API 已是累计格式，影响小） |
+| `gen_ai.usage.input_tokens` | ❌ **Excludes cache**: reports 41 on `cache_read`; spec value is 1954 |
+| Cache read | ✅ `gen_ai.usage.cache_read.input_tokens` 1900 |
+| Cache write | ❌ Attribute name is `gen_ai.usage.cache_creation.input_tokens`, not spec name (same as #3) |
+| Streaming output | ✅ 123, without #2's +1 |
+| Reasoning | ❌ Not recorded |
+| Legacy streaming format (`message_delta` output-only) | ❌ Cache read becomes 0 (minor impact; real API is cumulative) |
 
-**OpenAI**（11 个场景，两种环境结果相同）
+**OpenAI** (11 scenarios; identical in both environments)
 
-| 项目 | 结果 |
+| Item | Result |
 |---|---|
-| 输入、输出、缓存（Chat / Responses，同步 / 异步 / 流式） | ✅ |
-| reasoning | ❌ 不写规范字段名；读源码看，Responses 路径在 reasoning > 0 时会写非规范的 `gen_ai.usage.reasoning_tokens`（未实测） |
-| 流式不设 `include_usage` | ❌ **自己估算 token 并当作真实值上报**，见 #19 |
+| Input, output, cache (Chat / Responses, sync / async / streaming) | ✅ |
+| Reasoning | ❌ Does not write spec name; source inspection shows Responses writes non-standard `gen_ai.usage.reasoning_tokens` when reasoning > 0 (not measured) |
+| Streaming without `include_usage` | ❌ **Estimates tokens itself and reports them as real usage**; see #19 |
 
-**发现 #18：OpenLIT 的 Anthropic `input_tokens` 不含缓存，后端和按规范解析的工具都会算错**
-- OTel 规范说 `gen_ai.usage.input_tokens` "SHOULD include cached tokens"。OpenLIT 直接用了 Anthropic 原始的 `input_tokens`（不含缓存），源码注释也写明了这一点：它内部算自己的成本时知道要把缓存加上，但写进 span 的是不含缓存的值。
-- 进了后端（anthropic 0.125.0 环境，没有重复 span，单看语义的影响；5 个缓存场景）：Phoenix 成本 **0.792×**，项目的输入 token 只显示 **193，实际是 9719**；Langfuse 成本 **0.806×**。两边都少算。
-- 下面的严格解析器更糟：它按规范算出的"未缓存输入"是 41 − 1900 = **−1859**，成本是负数。
+**Finding #18: OpenLIT's Anthropic `input_tokens` excludes cached tokens, breaking backends and spec-compliant parsers**
+- The OTel spec states `gen_ai.usage.input_tokens` "SHOULD include cached tokens". OpenLIT writes Anthropic's raw `input_tokens` (excluding cache). Its own source comments note this: its internal cost calculator adds cached tokens back, but the span attribute omits them.
+- In backends (`anthropic 0.125.0`, no duplicate span, isolating the semantic effect; 5 cache scenarios): Phoenix bills **0.792×** and reports project input tokens as **193 instead of 9719**; Langfuse bills **0.806×**. Both underbill.
+- The strict parser below fares worse: it computes uncached input as `41 − 1900 = −1859`, producing a negative cost.
+- Known (updated 2026-11-30 after dedup check): [openlit#1752](https://github.com/openlit/openlit/issues/1752) reported the same issue; fix PR [#1754](https://github.com/openlit/openlit/pull/1754) is unmerged.
 
-- 已知（2026-11-30 补充查重）：[openlit#1752](https://github.com/openlit/openlit/issues/1752) 已报告同一问题，修复 PR [#1754](https://github.com/openlit/openlit/pull/1754) 未合并。
+**Strict spec-only consumer** (`strict_cost.py`)
 
-**严格按规范解析的消费方**（`strict_cost.py`）
+Motivation: another author built a Rust tool that computes cost purely from OTel GenAI spec fields. We wrote a minimal parser following the same approach (reading only `input_tokens`, `cache_read.input_tokens`, `cache_write.input_tokens`, and `output_tokens`, with no workarounds) and fed it each instrumentor's spans for Anthropic cache scenarios. Pricing uses Claude Sonnet 4.5 (input $3/M, 5-minute cache write $3.75/M, cache read $0.30/M, output $15/M).
 
-起因：另一位作者用 Rust 写了一个工具，只读 OTel GenAI 规范字段来算成本。这里写一个同样思路的最小解析器（只读 `input_tokens`、`cache_read.input_tokens`、`cache_write.input_tokens`、`output_tokens`，不做任何纠正），把各家插桩为 Anthropic 缓存场景产生的 span 喂进去。价格用 Claude Sonnet 4.5（输入 $3/M，5 分钟缓存写入 $3.75/M，缓存读取 $0.30/M，输出 $15/M）。
-
-| span 来源 | 缓存写入 | 缓存读取 | 流式缓存读取 |
+| Span source | Cache write | Cache read | Streaming cache read |
 |---|---|---|---|
-| Anthropic SDK 自带 | ✅ | ✅ | ✅ |
-| OpenLLMetry 自己的 span | ❌ 0.840× | ❌ 0.996× | ❌ 1.002× |
-| OpenInference | ❌ $0（只有 `llm.*` 字段） | ❌ $0 | ❌ $0 |
-| OpenLIT | ❌ 0.200× | ❌ **−1.222×（负数）** | ❌ −1.222× |
+| Anthropic SDK built-in | ✅ | ✅ | ✅ |
+| OpenLLMetry's own span | ❌ 0.840× | ❌ 0.996× | ❌ 1.002× |
+| OpenInference | ❌ $0 (only `llm.*` fields) | ❌ $0 | ❌ $0 |
+| OpenLIT | ❌ 0.200× | ❌ **−1.222× (negative)** | ❌ −1.222× |
 
-- **#3 对严格解析器的影响实测确认**：OpenLLMetry 的缓存写入字段名不规范，解析器读不到，于是 1900 个缓存写入 token 被当成普通输入，按 $3 而不是 $3.75 计价，成本 0.840×。Phoenix 和 Langfuse 会兼容这个旧字段名，所以在它们那里看不出来（#3 当时的结论）。
-- OpenInference 用的是自己的 `llm.token_count.*` 规范，只认 OTel GenAI 字段的工具会把它算成 0，这不算 OpenInference 的错，但用户需要知道。
-- 只有 Anthropic SDK 自带的 span 能被严格解析器完全算对。
+- **Impact of #3 on strict parsers measured**: OpenLLMetry's non-standard cache write field is ignored, so 1900 cache-write tokens are billed as regular input at $3 instead of $3.75, giving 0.840×. Phoenix and Langfuse accept the old field name, hiding this (#3).
+- OpenInference uses its own `llm.token_count.*` schema, so OTel-only parsers compute $0. That is not an OpenInference bug, but users must know.
+- Only the Anthropic SDK's built-in span is billed accurately by a strict spec-only parser.
 
-**发现 #19：OpenAI 流式没有 usage 时，OpenLIT 用"字符数 ÷ 2"估算 token，并当作真实值上报**
-- #13 里另外三家插桩都只记空值。OpenLIT 不一样，它用 `general_tokens(text) = ceil(len(text) / 2)` 估算，再写进 `gen_ai.usage.input_tokens` / `output_tokens`，span 上**没有任何"这是估算值"的标记**。
-- 英文平均大约 4 个字符 1 个 token，所以这个估算会系统性高估。本例 prompt 有 8702 个字符，OpenLIT 报 4359 个输入 token，用 tiktoken（o200k_base）算出来实际是 1802，**高估 2.42 倍**；输出 "mock reply" 报 5 个，实际是 2 个。
-- 估算也看不到缓存命中：命中缓存的调用会被全部按原价计算。
-- 好处是成本不再显示为 0；坏处是用户无法区分这个数是真的还是估的。比起"显示 0"，"显示一个看起来很精确的错误数字"更难被发现。
-- 已知：没搜到 issue。
+**Finding #19: When OpenAI streams lack usage, OpenLIT estimates tokens as `chars ÷ 2` and reports them as real usage**
+- The other three instrumentors in #13 leave usage empty. OpenLIT instead computes `general_tokens(text) = ceil(len(text) / 2)` and writes the result to `gen_ai.usage.input_tokens` / `output_tokens` with **no flag marking the numbers as estimates**.
+- English averages ~4 characters per token, so this systematically overcounts. Here the 8702-character prompt is reported as 4359 input tokens vs 1802 actual via `tiktoken` (`o200k_base`)—a **2.42× overcount**. Output `"mock reply"` is reported as 5 vs 2 actual.
+- Estimation also cannot see cache hits, billing cached calls at full rate.
+- Upside: cost does not display as $0. Downside: users cannot distinguish real usage from fabricated estimates. A precise-looking wrong number is harder to catch than $0.
+- Known: no issue found.
 
-**发现 #20：自动插桩 + 手写 GenAI span，两层都带 token 时，两个后端都按 2 倍计费**
-- `check_manual_span.py`：OpenLIT 自动插桩，外面再包一个应用自己写的 `chat gpt-5` span，按 GenAI 规范把 `response.usage` 抄进 `gen_ai.usage.*`（帖子作者描述的做法）。发到 Phoenix 和 Langfuse。
+**Finding #20: Auto-instrumentation + hand-written GenAI span both carrying tokens bill 2× on both backends**
+- `check_manual_span.py`: OpenLIT auto-instrumentation wrapped by an app-created `chat gpt-5` span that copies `response.usage` into `gen_ai.usage.*` (as described in the LinkedIn post), exported to Phoenix and Langfuse.
 
-| 手写 span | Phoenix 成本 | Langfuse 成本 |
+| Hand-written span | Phoenix cost | Langfuse cost |
 |---|---|---|
-| 带 `gen_ai.usage.*` | ❌ **2.00×**（根 span 累计输入 token 4012，实际 2006） | ❌ **2.00×**（2 个 GENERATION，各算一次钱） |
-| 不带 token，只有操作名和模型（对照组） | ✅ 1.00× | ✅ 1.00×（手写 span 仍被识别为 GENERATION，但没有计价） |
+| With `gen_ai.usage.*` | ❌ **2.00×** (root span rolls up 4012 input tokens vs 2006 actual) | ❌ **2.00×** (2 GENERATIONs, both billed) |
+| Without tokens, operation name + model only (control) | ✅ 1.00× | ✅ 1.00× (hand-written span still typed GENERATION, unbilled) |
 
-- 两个后端都不会对父子 span 做去重。只要两层都带 token，按 trace 汇总的成本和 token 就翻倍。
-- 建议：手写的业务 span 不要再写 `gen_ai.usage.*`，或者不用 `gen_ai.operation.name` 这类会让后端把它识别成 LLM 调用的属性，把 token 留给插桩层去报。
+- Neither backend deduplicates parent-child spans. If both layers carry tokens, trace-level tokens and cost double.
+- Recommendation: do not write `gen_ai.usage.*` on manual business spans (or omit attributes like `gen_ai.operation.name` that mark them as LLM calls); leave token reporting to the instrumentation layer.
 
-## OTel Collector 的默认接收上限（otelcol-contrib 0.166.0）
+## OTel Collector default receive limits (otelcol-contrib 0.166.0)
 
-起因：#10 是直接发到 Phoenix 的 gRPC 端口测的，Collector 的 4 MiB 默认值当时只是文档上的说法。这一节用 docker 跑 `otel/opentelemetry-collector-contrib:0.166.0`，OTLP 接收端**不设 `max_recv_msg_size_mib`**（默认配置），转发到 debug + file exporter 来数收到的 span。复用 `payload/text_2m` 和 `payload/text_8m` 两个"小、大、小"场景，插桩用 OpenInference（它把内容存两份，8 MB 的 prompt 变成约 16 MB 的 span）。
+Motivation: #10 tested Phoenix's gRPC port directly; the Collector's 4 MiB default was only cited from docs. Here we run `otel/opentelemetry-collector-contrib:0.166.0` in Docker with **no `max_recv_msg_size_mib` set** (default config), forwarding to `debug` + `file` exporters to count received spans. We reuse the `payload/text_2m` and `payload/text_8m` "small, large, small" scenarios with OpenInference (which stores content twice, turning an 8 MB prompt into a ~16 MB span).
 
-这一节由 agy 执行（脚本和原始结果在 `collector/`：`run_experiment.py`、`RESULT.md`、`raw_results.json`），我重新抽查了其中最关键的两条，结果一致（标注"已复核"）。**全部为实测**，除非特别注明。
+Run by agy (scripts and raw results in `collector/`: `run_experiment.py`, `RESULT.md`, `raw_results.json`); I spot-checked the two most critical cases and got identical results (marked "re-verified"). **All measured** unless noted otherwise.
 
-| Collector 配置 | 协议 | 处理器 | 大调用 | 应用侧错误 | Collector 收到 / 期望 |
+| Collector config | Protocol | Processor | Large call | App-side error | Collector received / expected |
 |---|---|---|---|---|---|
-| 默认 | gRPC | Simple | 2 MB | 无 | 3 / 3 |
-| 默认 | gRPC | Simple | 8 MB | `RESOURCE_EXHAUSTED (16019671 vs. 4194304)` | **2 / 3**（大 span 丢失） |
-| 默认 | gRPC | Batch | 2 MB | 无 | 3 / 3 |
-| 默认 | gRPC | **Batch** | 8 MB | `RESOURCE_EXHAUSTED (16058369 vs. 4194304)` | **0 / 3**（已复核） |
-| `max_recv_msg_size_mib: 64` | gRPC | Simple / Batch | 8 MB | 无 | 3 / 3 |
-| 默认 | HTTP | Simple / Batch | 2 MB、8 MB | 无 | 3 / 3 |
+| Default | gRPC | Simple | 2 MB | None | 3 / 3 |
+| Default | gRPC | Simple | 8 MB | `RESOURCE_EXHAUSTED (16019671 vs. 4194304)` | **2 / 3** (large span lost) |
+| Default | gRPC | Batch | 2 MB | None | 3 / 3 |
+| Default | gRPC | **Batch** | 8 MB | `RESOURCE_EXHAUSTED (16058369 vs. 4194304)` | **0 / 3** (re-verified) |
+| `max_recv_msg_size_mib: 64` | gRPC | Simple / Batch | 8 MB | None | 3 / 3 |
+| Default | HTTP | Simple / Batch | 2 MB, 8 MB | None | 3 / 3 |
 
-**发现 #21：Collector 默认配置下，一个大请求会让同批调用全部丢失，而 Collector 自己一行日志都不打**
-- #10 的结论在 Collector 上完全复现：OTLP gRPC 接收端默认上限 4 MiB（4,194,304 字节）；应用侧用 BatchSpanProcessor 时，一个超限的大 span 会让同一批里的小调用一起被拒。只把 `max_recv_msg_size_mib` 调成 64，8 MB 场景就能全部通过，可见原因就是这个默认值。
-- **Collector 侧完全静默**：默认 info 日志级别下，被拒的请求在 Collector 日志里没有任何 error 或 warn（已复核：0 行）。错误只返回给应用侧的 exporter，而那边只打一条警告。运维如果只看 Collector 的日志和指标，是发现不了的。
-- **OTLP/HTTP 接收端也有默认上限，是 20 MiB**（已复核：20,971,520 字节能通过大小检查，多 1 个字节就返回 `400 http: request body too large`）。所以 8 MB 场景走 HTTP 能过，只是因为约 16 MB 还没到 20 MiB。
-- 推测（未测）：走 HTTP 时，一批 span 合计超过 20 MiB（例如同一批里有两个 8 MB 的 prompt，用 OpenInference 时合计约 32 MB），Batch 处理器同样会整批丢失。
-- 生产环境的常见部署是"应用 → Collector → 后端"。改大 Collector 的上限之后，下一跳（gRPC exporter 或后端的接收端）也可能有自己的上限，需要逐跳检查。
+**Finding #21: Under default Collector config, one large request drops the entire batch while the Collector logs zero lines**
+- #10 reproduces identically on the Collector: the OTLP gRPC receiver defaults to 4 MiB (4,194,304 bytes). With `BatchSpanProcessor`, one oversized span rejects the small calls sharing its batch. Raising only `max_recv_msg_size_mib` to 64 lets the 8 MB case pass, confirming this default is the cause.
+- **Completely silent on the Collector side**: at the default `info` log level, rejected requests produce no `error` or `warn` lines in Collector logs (re-verified: 0 lines). The error returns only to the app-side exporter, which logs a single warning. Operators watching Collector logs and metrics will not see it.
+- **The OTLP/HTTP receiver also has a default limit: 20 MiB** (re-verified: 20,971,520 bytes pass the size check; 1 byte more returns `400 http: request body too large`). The 8 MB case passed over HTTP only because ~16 MB is still under 20 MiB.
+- Inferred (not tested): over HTTP, a batch whose spans exceed 20 MiB combined (for instance two 8 MB prompts totaling ~32 MB under OpenInference) will also be dropped whole by the Batch processor.
+- Production setups typically run "app → Collector → backend". Raising the Collector's limit is not enough—the next hop (gRPC exporter or backend receiver) may enforce its own limit and must be checked hop by hop.
 
-## Anthropic TypeScript SDK 自带的 tracing（@anthropic-ai/sdk 1.14.0）
+## Anthropic TypeScript SDK built-in tracing (@anthropic-ai/sdk 1.14.0)
 
-起因：有人提到"用 Anthropic 库自带的 OpenTelemetry 导出"，但没说是哪种语言的 SDK。#1 测的是 Python SDK，这一节补测 TypeScript SDK。由 agy 执行（`ts_sdk/test_tracing.mts`、`ts_sdk/RESULT.md`），我核对了 npm 发布时间和 CHANGELOG，并重跑了测试脚本，结果一致。**全部为实测**，除非特别注明。
+Motivation: someone mentioned using "the Anthropic library's built-in OpenTelemetry export" without naming the language. #1 tested Python; this section tests TypeScript. Run by agy (`ts_sdk/test_tracing.mts`, `ts_sdk/RESULT.md`); I checked npm release dates and CHANGELOG and re-ran the test script with identical results. **All measured** unless noted otherwise.
 
-- **自带 tracing，默认开启**。CHANGELOG 记录在 **0.134.0（2026-10-14）** 加入"native support for OpenTelemetry tracing"，和 Python SDK 1.14.0 是同一天。之后版本号从 0.134.0 直接跳到 1.0.0（2026-10-21）。`@opentelemetry/api` 是它的直接依赖。
-- instrumentation scope 是 `com.anthropic.sdk.typescript`，span 名 `anthropic.messages.create`。
-- 关闭方式：环境变量 `ANTHROPIC_OPEN_TELEMETRY=false`，或构造参数 `new Anthropic({ openTelemetry: false })`。实测关闭后 0 个 span，也不再注入 `traceparent`。
-- 没有注册全局 TracerProvider 时没有副作用：不产生 span，不注入 trace 头，也不报错。
-- **token 字段全部正确**：`gen_ai.usage.input_tokens` 1954（包含缓存）、`cache_read.input_tokens` 1900、`cache_write.input_tokens` 13、`output_tokens` 123；流式（累计格式）取最终值，没有重复累加。
-- 结论：两种语言的 Anthropic SDK 从 2026-10-14 起都默认自带 tracing。所以 #1 的重复计数风险对 TypeScript 项目同样存在：只要应用注册了全局 TracerProvider，又另外装了第三方的 Anthropic 插桩，就可能一次调用两个带 token 的 span。推测，未测：没有在 JS 侧实际搭配第三方插桩（例如 OpenLLMetry-JS）验证。
+- **Built-in tracing, on by default**. CHANGELOG records "native support for OpenTelemetry tracing" added in **0.134.0 (2026-10-14)**—the exact same day as Python SDK 1.14.0. Versioning then jumped directly from 0.134.0 to 1.0.0 (2026-10-21). `@opentelemetry/api` is a direct dependency.
+- Instrumentation scope is `com.anthropic.sdk.typescript`; span name is `anthropic.messages.create`.
+- Opt-out: env var `ANTHROPIC_OPEN_TELEMETRY=false` or constructor option `new Anthropic({ openTelemetry: false })`. Measured: 0 spans and no `traceparent` injection once disabled.
+- No side effects without a global `TracerProvider`: emits no spans, injects no trace headers, raises no errors.
+- **All token attributes are accurate**: `gen_ai.usage.input_tokens` 1954 (inclusive of cache), `cache_read.input_tokens` 1900, `cache_write.input_tokens` 13, `output_tokens` 123. Streaming (cumulative format) uses the final value with no double-addition.
+- Conclusion: both Anthropic SDKs trace themselves by default since 2026-10-14. The double-counting risk from #1 therefore also applies to TypeScript projects that register a global `TracerProvider` and add a third-party Anthropic instrumentor. Inferred, not tested: we did not pair it with a JS third-party instrumentor (such as OpenLLMetry-JS).
 
-## 补充：批量累积超限与截断后的 JSON（2026-11-30）
+## Follow-up: cumulative batch overflow and truncated JSON (2026-11-30)
 
-起因：在 LinkedIn 上和一位 OTel 社区的资深工程师讨论 #10、#21 时，他指出两点：
-- 实际中更常见的是**一批**普通大小的 prompt 累加超限，而不是单个大 prompt；
-- 用 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 截断时，如果消息被序列化成一整个 JSON 字符串，截断会把 JSON 截坏。
+Motivation: discussing #10 and #21 on LinkedIn with a senior OTel community engineer raised two points:
+- In production, a **batch** of ordinary-sized prompts adding up past the limit is far more common than a single huge prompt;
+- Truncating with `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` breaks JSON whenever messages are serialized as a single JSON string attribute.
 
-这一节就是对这两点的验证。
+This section tests both points.
 
-实验由 agy 执行，devin 审核并补测了反例，我又独立复跑了关键反例（标"已复核"）。脚本、原始数据和审核意见都在 `followup_nicolas/`，**结论以本节和 `followup_nicolas/REVIEW.md` 为准**，`RESULT_A.md` / `RESULT_B.md` 里有几处被审核更正的推测。
+Run by agy, reviewed by devin with added counterexamples, and key counterexamples independently re-run by me (marked "re-verified"). Scripts, raw data, and review notes are in `followup_nicolas/`. **Conclusions in this section and `followup_nicolas/REVIEW.md` are authoritative**; `RESULT_A.md` and `RESULT_B.md` contain a few inferred statements corrected during review.
 
-环境：Collector 用 otelcol-contrib 0.166.0 默认配置，应用侧用 OTel Python SDK 1.45.2，默认 BatchSpanProcessor，通过 OTLP/gRPC 发送。
+Environment: Collector `otelcol-contrib 0.166.0` default config, OTel Python SDK `1.45.2`, default `BatchSpanProcessor`, OTLP/gRPC.
 
-**发现 #22：一批中等大小的 prompt 累加超过 4 MiB，整批被静默丢弃**
+**Finding #22: A batch of mid-sized prompts accumulating past 4 MiB is dropped whole silently**
 
-| 场景 | Collector 收到 / 期望 |
+| Scenario | Collector received / expected |
 |---|---|
-| OpenInference，250 KiB × 10 次 | **0 / 10** |
-| OpenInference，20 KiB（约 5k token）× 120 次 | **0 / 120** |
-| OpenLLMetry，100 KiB × 40 次 | 80 / 80（边界，只差约 30 KB 就超限） |
-| OpenLLMetry，100 KiB × 50 次 | **0 / 100** |
-| OpenInference 100 KiB × 40 + `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000` | **0 / 40**（已复核） |
-| OpenInference 250 KiB × 10 + gzip 压缩 | **0 / 10**（Collector 按解压后的大小检查） |
+| OpenInference, 250 KiB × 10 calls | **0 / 10** |
+| OpenInference, 20 KiB (~5k tokens) × 120 calls | **0 / 120** |
+| OpenLLMetry, 100 KiB × 40 calls | 80 / 80 (borderline, ~30 KB below limit) |
+| OpenLLMetry, 100 KiB × 50 calls | **0 / 100** |
+| OpenInference 100 KiB × 40 + `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=100000` | **0 / 40** (re-verified) |
+| OpenInference 250 KiB × 10 + gzip compression | **0 / 10** (Collector checks decompressed size) |
 | OpenInference 250 KiB × 10 + `OTEL_BSP_MAX_EXPORT_BATCH_SIZE=5` | 10 / 10 |
-| OpenInference 100 KiB × 40 + 关闭内容记录 | 40 / 40（已复核） |
+| OpenInference 100 KiB × 40 + content capture disabled | 40 / 40 (re-verified) |
 
-- **触发条件**：同一个进程里，在一个批处理窗口内（默认 5 秒，或攒满 512 个 span 之前）结束的 span，编码后合计超过约 4 MiB。每个 span 本身都远小于上限，最大的只有上限的 12%。
-- **单个 prompt 不需要很大**：每个约 5k token 的 prompt，在 OpenInference 下攒够约 120 个就会触发（OpenInference 把内容存两份）。按推算（未实测），持续流量下单进程每秒产生的 span 超过约 0.8 MiB 时，每一批都会被拒。
-- **#10 的修法挡不住这种情况**：属性长度限制只管单个属性，40 个各带两份 10 万字符属性的 span 加起来仍有约 8 MB。gzip 也没用，因为 Collector 检查的是解压后的大小。
-- **有效的办法**：调小 `OTEL_BSP_MAX_EXPORT_BATCH_SIZE`（但 OTel Python 的批处理只能按 span 个数分批、不能按字节分批，prompt 再大一点还会超限），或者**关闭内容记录**。后者让每个 span 从几百 KB 降到不到 1 KB，缩小 2 到 3 个数量级。
-- 和 #10 的区别：#10 里 Simple 处理器会让 LLM 调用多等约 7 秒；这里用 Batch 处理器，导出发生在后台线程，**LLM 调用本身不变慢**，只是关闭时多等几秒、数据全丢。
-- Collector 日志里依然没有任何报错（0 行）。Collector 的内部指标是否会计数没有测；上游 [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685) 说在 gRPC 层被拒的请求连请求大小指标都不会记录。
-- 未测：OTLP/HTTP 的 20 MiB 上限下的累积情况；真实流量会不会在 5 秒内攒出这么大的一批（这里的调用是在 0.1 秒内串行做完的）。
+- **Trigger**: spans finishing in one process within a single batch window (default 5s, or up to 512 spans) exceed ~4 MiB encoded. Every individual span is well below the limit—the largest is 12% of the limit.
+- **Prompts do not need to be large**: ~5k-token prompts hit the limit at ~120 calls under OpenInference (which stores content twice). Inferred (not measured): under sustained traffic, any process generating more than ~0.8 MiB/s of spans will have every batch rejected.
+- **The #10 workaround does not stop this**: attribute length limits cap individual attributes only; 40 spans each carrying two 100k-char attributes still total ~8 MB. gzip does not help either, because the Collector enforces the limit on the decompressed size.
+- **What works**: lowering `OTEL_BSP_MAX_EXPORT_BATCH_SIZE` (though OTel Python batches by span count, not byte size, so slightly larger prompts overflow again), or **turning off content capture**. Turning off content capture shrinks spans from hundreds of KB to under 1 KB—2 to 3 orders of magnitude smaller.
+- Difference from #10: with `SimpleSpanProcessor` (#10), the LLM call stalled for ~7s; here `BatchSpanProcessor` exports on a background thread, so **LLM calls do not slow down**—shutdown just stalls for a few seconds and all data vanishes.
+- Collector logs still show zero errors (0 lines). Whether internal Collector metrics count the rejection was not tested here; upstream [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685) notes that requests rejected at the gRPC layer do not even record request-size metrics.
+- Not tested: accumulation under OTLP/HTTP's 20 MiB limit; whether real traffic fills a batch that fast within 5s (here calls ran serially in 0.1s).
 
-**发现 #23：截断会把 JSON 形式的内容属性截成无法解析的 JSON**
+**Finding #23: Truncation slices JSON-encoded content attributes into unparseable JSON**
 
-- `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 是简单的前缀截断。把整段消息序列化成一个 JSON 字符串的属性，一旦超过上限，截断后**必然**无法 `json.loads`，因为一定缺少结尾的 `}` 或 `]`。实测：OpenLLMetry 的 `gen_ai.input.messages`、OpenInference 的 `input.value`、OpenLIT 的 `gen_ai.input.messages` 和 `gen_ai.system_instructions`，在上限 100000 和 4096 下全部截坏。
-- 截断点之后的内容全部丢失，丢哪部分取决于字段顺序。本例中 8.7 KB 的系统提示词排在前面，上限 4096 时用户消息整条没了。推测（未测）：多轮对话里最新的一轮排在最后，会最先被截掉。
-- OpenInference 的结构化属性（`llm.input_messages.N.message.content`）是纯文本，各自截断，不会出现 JSON 问题。
-- token 数不受影响。
-- 上限按 Unicode 字符计，本例是纯英文；中文每个字符最多占 3 个字节，同样的上限对应的字节数更多。
-- 未测：Phoenix、Langfuse 收到截坏的 JSON 后在界面上怎么显示。
+- `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` is a plain prefix slice. Any attribute holding a serialized JSON string that exceeds the limit **guaranteed** fails `json.loads` because closing `}` or `]` brackets are cut off. Measured: OpenLLMetry's `gen_ai.input.messages`, OpenInference's `input.value`, and OpenLIT's `gen_ai.input.messages` and `gen_ai.system_instructions` all became invalid JSON at both 100000 and 4096 limits.
+- Everything past the cutoff is lost; what gets dropped depends on field order. Here an 8.7 KB system prompt came first, so at limit 4096 the entire user message disappeared. Inferred (not tested): in multi-turn chats, the latest turn sits at the end and is cut first.
+- OpenInference's structured attributes (`llm.input_messages.N.message.content`) are plain text truncated individually, so they avoid JSON corruption.
+- Token counts are unaffected.
+- The limit counts Unicode characters. This test used ASCII English; Chinese characters take up to 3 bytes each, so the same character limit produces more bytes.
+- Not tested: how Phoenix and Langfuse render broken JSON in their UIs.
 
-**综合建议**：对大多数团队，最简单也最稳妥的做法是**关闭内容记录**（OpenLLMetry `TRACELOOP_TRACE_CONTENT=false`，OpenInference `OPENINFERENCE_HIDE_INPUTS/OUTPUTS=true`，OpenLIT `capture_message_content=False`）。它同时解决大小上限、截坏 JSON 和敏感数据三个问题。代价是调试时看不到 prompt。注意，OTel GenAI 规范里内容记录本来是"可选开启"的，而我们测过的三家插桩**全都默认开启**。
+**Overall recommendation**: For most teams, the simplest and safest option is to **disable content capture** (OpenLLMetry `TRACELOOP_TRACE_CONTENT=false`, OpenInference `OPENINFERENCE_HIDE_INPUTS/OUTPUTS=true`, OpenLIT `capture_message_content=False`). It fixes size limits, broken JSON, and sensitive data exposure at once, at the cost of not seeing prompts when debugging. Note that content capture is opt-in in the OTel GenAI spec, yet all three instrumentors tested **enable it by default**.
 
-## 全行业测试（2026-12-01）
+## Industry sweep (2026-12-01)
 
-在 Phoenix、Langfuse 与 `otelcol-contrib`（#1–#23）的基础上，本轮按统一协议（[`industry/PROTOCOL.md`](industry/PROTOCOL.md)）对可本地自托管或本地运行的 **15 款**主流 LLM 可观测性后端、追踪存储、收集器、AI 网关与插桩 SDK 进行了横向实测，并由独立审核（[`industry/REVIEW-wave1.md`](industry/REVIEW-wave1.md)–[`REVIEW-wave3.md`](industry/REVIEW-wave3.md)）复跑核验。下表与下方新发现（**#24–#35**）**仅收录经审核认可、可对外发布的结论**；未测云服务、使用用户账号测试的 Grafana Cloud，以及各项未对外结论的完整清单见 [`industry/SUMMARY.md`](industry/SUMMARY.md)。
+Building on Phoenix, Langfuse, and `otelcol-contrib` (#1–#23), we ran a uniform cross-industry sweep ([`industry/PROTOCOL.md`](industry/PROTOCOL.md)) across **15** self-hostable or locally runnable LLM observability backends, trace stores, collectors, AI gateways, and instrumentation SDKs, with independent review and re-runs ([`industry/REVIEW-wave1.md`](industry/REVIEW-wave1.md)–[`REVIEW-wave3.md`](industry/REVIEW-wave3.md)). The table and new findings below (**#24–#35**) **include only review-approved, publishable results**; untested cloud services, Grafana Cloud tested on a user account, and excluded findings are listed in [`industry/SUMMARY.md`](industry/SUMMARY.md).
 
-> 注：全程使用本地 mock provider，不调用真实 API、不注册外部账号。需要账号的云服务（Datadog、LangSmith、Braintrust、Honeycomb、New Relic、Dash0、Arize AX、W&B Weave、Helicone 云、Langfuse 云、Portkey 云）和需要真实 API 的服务（Cloudflare AI Gateway、OpenRouter、Bedrock、Vertex）未测；Grafana Cloud 是唯一的例外：经用户授权使用其 Free Tier 账号测试（未调用真实模型 API），已通过终审复跑，结论见 SUMMARY（未计入下表的“本地运行 15 款”）。
+> Note: All tests used local mock providers with no real API calls and no external account signups. Account-gated cloud services (Datadog, LangSmith, Braintrust, Honeycomb, New Relic, Dash0, Arize AX, W&B Weave, Helicone Cloud, Langfuse Cloud, Portkey Cloud) and real-API services (Cloudflare AI Gateway, OpenRouter, Bedrock, Vertex) were not tested in this sweep. Grafana Cloud was the sole exception: tested on a user-authorized Free Tier account (no real model API calls), re-run in final review, and summarized in `SUMMARY.md` (not counted among the "15 locally run" services below).
 
-### 总表
+### Summary table
 
-| 服务 | 类别 | 版本 | 核心结论（经独立审核认可） |
+| Service | Category | Version | Core findings (review-approved) |
 |---|---|---|---|
-| **MLflow Tracing** | LLM 后端 + 插桩 | `3.18.0` | 内置价格表开箱算准三家缓存与 reasoning，且父子 span 在 trace 级自动去重；OTLP 不读 1h 缓存时长（0.676×）、不去重兄弟/双根 span（2×）；`anthropic.autolog()` 不记流式用量，`gemini.autolog()` 完全不记流式（0 trace）；`autolog` 1h 计价准确仅在未装 `litellm` 时验证 |
-| **Jaeger v2** | 纯追踪存储 | `2.23.0` | 原样无截断保存全部 token 属性与大 prompt（实测 18 MiB）；沿用 OTel Collector 默认接收上限（gRPC 4 MiB / HTTP 20 MiB），批量超限整批丢弃、gzip 无效、服务端 0 行日志 |
-| **Grafana Tempo** | 纯追踪存储 | `3.1.1` | 默认把每个属性截到 2048 B（文档化防 OOM 默认值），JSON prompt 全被截坏，3.x 单体模式同样把中文/emoji 截成乱码并污染 Parquet；超 5 MB trace 返回 HTTP 200 后被丢弃（对发送方静默） |
-| **Grafana Alloy** | 遥测收集器 | `v1.22.0` | 默认接收上限同 Collector（gRPC 4 MiB / HTTP 20 MiB），批量超限整批丢弃；日志与 `otelcol_receiver_refused_spans_total` 均为 0，仅传输层状态码指标可见 |
-| **Pydantic Logfire** | 第三方插桩 SDK | `6.1.0` | 默认与 Anthropic SDK 原生 span 父子重复（`suppress_other_instrumentation=True` 可去重）；规范字段缺 `cache_write` 和 `reasoning`（仅存于 `gen_ai.usage.raw`）；流式无 +1 但拆 2 个 span 且双倍存 prompt；Gemini 3.x 上 0 span（#15 传导；未测 Logfire Cloud） |
-| **Traceloop SDK** | 第三方插桩 SDK | `0.63.1` | token 与重复计数行为与单装 OpenLLMetry 完全一致，完整复现 #1–#4、#8、#9、#14；默认全量自动插桩且 Gemini 3.x 可用；OpenLLMetry OpenAI 插桩把 `extra_headers` 原样写入 `gen_ai.headers` |
-| **LiteLLM Proxy** | AI 网关 | `1.111.1` | 网关自身计费全准（含 Claude 1h/混合缓存、OpenAI 缓存/reasoning、Gemini thinking），并自动为 OpenAI 流式补 `include_usage`（向客户端剥离末包）；默认 OTel span 缺缓存/reasoning，Gemini 原生流式 span 成本为 `$0`，`google-genai 3.x` 默认 `/v1` 报 405 |
-| **OpenObserve** | LLM 后端 | `v1.2.0` | OpenAI/Gemini 计价准确且免受 #14/#16 影响；不认 OTel 规范 `cache_write`（Anthropic SDK 自带 tracing 少算 16%）；1h 按 5m 计、不去重；缺失 usage（乃至显式为 0）的 span 会被静默用分词器估算并计费，无标记 |
-| **ClickStack / HyperDX** | 全栈平台 + `/llm` | `2.47.0` | ClickHouse 原表无损但全以字符串存储；`/llm` SQL（按前端产物在 ClickHouse 执行，未经 UI 渲染）算准 OpenAI/Gemini，但既不认规范 `cache_write` 也不认点号 `cache_creation`（0.840×），无 1h、不去重；内置 Collector 沿用 4/20 MiB 上限且 0 日志 |
-| **Helicone（自托管）** | AI 网关 | `main@9254d10e`（源码自建） | 真实响应格式下 Claude 1h/混合缓存与 OpenAI 缓存/reasoning 成本全准；但请求列表与看板 Metrics 的 `total_tokens` 均不含缓存（386 vs 2306），Metrics 还漏 OpenAI reasoning（380 vs 1020）；官方 docker-compose 需补丁才能跑通 |
-| **OpenLIT 平台 + SDK** | LLM 平台 + SDK | 平台 `2.2.0` / SDK `1.45.0` | 默认安装下平台服务端不为第三方插桩补算成本（OpenLLMetry/OpenInference 成本恒 `$0`，OpenInference 连 token 也全空）；OpenLIT SDK 漏计 Gemini thinking（成本 0.301×）；#18 使 Claude token 与成本面板分裂；接收端上限 32 MiB，超限 0 日志 |
-| **SigNoz（自托管）** | 全栈 OTel 平台 | `v0.152.0` / Collector `v0.144.19` | 数值属性完整存 ClickHouse，录入价格后单 span 计价准（无 #14）；自托管按文档默认 0 条价格且不回溯；内置 AI 看板“缓存命中率”公式把缓存算了两次（97% 显示 49%，上限 50%）；Collector 4/20 MiB 超限整批丢且日志与 `refused` 指标全盲 |
-| **Opik（自托管）** | LLM 平台 + SDK | `2.3.9` | 原生 `track_anthropic` 算准 1h/混合缓存（含流式）；OpenInference 走 OTLP 因漏映射 `llm.provider` 全部 24 场景计价 `$0`；OTel 计价不认规范 `cache_write`（0.840×）；`track_openai` 用非官方 `base_url` 不传 `provider` 成本 `$0`；装 `opik` 会经 `litellm` 把 `openai` 降到 2.x |
-| **Laminar（自托管）** | LLM 平台 + SDK | `latest` (`d2457055…`) / `lmnr 0.9.4` | 后端完全不认 OpenInference（token 与成本全 0）；`lmnr` SDK 修了 #1/#2/#3/提前 break，但不写 1h 字段（后端实际支持）、流断网丢输入、Gemini 流式完全不读 `thoughts_token_count`；OTLP/HTTP 默认上限仅 5 MiB（约 12 × 250 KiB 即整批 413 拒收） |
-| **Langfuse AI Gateway** | AI 网关 | `4.88.0` | 网关自身计费全准（含 Claude 1h/混合流式、自动补并透传 `include_usage`、流中断保留输入）；但客户端 OTel（哪怕仅 Anthropic SDK 自带 tracing）同发 Langfuse 会落 2–3 份用量（成本 1.676×–3.006×）；不支持 Gemini 原生接口，不单独记录 Anthropic thinking；组织切到 `NONE` 摄取模式后已有 Key 的预算不再执行（无警告） |
+| **MLflow Tracing** | LLM backend + instrumentation | `3.18.0` | Built-in pricing bills all 3 providers' cache and reasoning accurately out of the box and deduplicates parent-child spans at trace level; OTLP ignores 1h TTL (0.676×) and does not deduplicate sibling/dual-root spans (2×); `anthropic.autolog()` records no streaming usage, `gemini.autolog()` drops all streams (0 traces); accurate `autolog` 1h billing verified only without `litellm` installed |
+| **Jaeger v2** | Trace store | `2.23.0` | Preserves all token attributes and large prompts verbatim without truncation (measured 18 MiB); inherits OTel Collector default limits (gRPC 4 MiB / HTTP 20 MiB), drops oversized batches whole, gzip ineffective, 0 server log lines |
+| **Grafana Tempo** | Trace store | `3.1.1` | Truncates every attribute at 2048 B by default (documented OOM guard), corrupting all JSON prompts; 3.x monolithic mode also slices Chinese/emoji into invalid UTF-8 and corrupt Parquet; traces > 5 MB return HTTP 200 and are dropped (silent to sender) |
+| **Grafana Alloy** | Telemetry collector | `v1.22.0` | Same default receive limits as Collector (gRPC 4 MiB / HTTP 20 MiB), drops oversized batches whole; both logs and `otelcol_receiver_refused_spans_total` stay at 0, visible only in transport status-code metrics |
+| **Pydantic Logfire** | 3rd-party instrumentation SDK | `6.1.0` | Duplicates Anthropic SDK native span as parent-child by default (`suppress_other_instrumentation=True` deduplicates); omits spec `cache_write` and `reasoning` (stored only in `gen_ai.usage.raw`); no streaming +1, but splits into 2 spans storing prompts twice; 0 spans on Gemini 3.x (propagated from #15; Logfire Cloud not tested) |
+| **Traceloop SDK** | 3rd-party instrumentation SDK | `0.63.1` | Identical token and double-counting behavior to standalone OpenLLMetry, reproducing #1–#4, #8, #9, #14; full auto-instrumentation by default and works on Gemini 3.x; OpenLLMetry OpenAI instrumentation writes `extra_headers` verbatim into `gen_ai.headers` |
+| **LiteLLM Proxy** | AI gateway | `1.111.1` | Gateway billing is accurate across the board (Claude 1h/mixed cache, OpenAI cache/reasoning, Gemini thinking) and auto-injects `include_usage` for OpenAI streams (stripping the final chunk for clients); default OTel spans omit cache/reasoning, native Gemini streaming spans bill `$0`, and `google-genai 3.x` hits 405 on default `/v1` |
+| **OpenObserve** | LLM backend | `v1.2.0` | Accurate OpenAI/Gemini billing and immune to #14/#16; ignores OTel spec `cache_write` (underbills Anthropic SDK built-in tracing by 16%); bills 1h as 5m, no dedup; silently tokenizes and bills spans with missing usage (even explicit 0s) with no flag |
+| **ClickStack / HyperDX** | Full-stack platform + `/llm` | `2.47.0` | Raw ClickHouse table is lossless but stores all attributes as strings; `/llm` SQL (executed in ClickHouse from built frontend artifacts, not UI-rendered) bills OpenAI/Gemini accurately, but ignores both spec `cache_write` and dotted `cache_creation` (0.840×), no 1h, no dedup; built-in Collector keeps 4/20 MiB limits with 0 logs |
+| **Helicone (self-hosted)** | AI gateway | `main@9254d10e` (built from source) | Under real response shapes, Claude 1h/mixed cache and OpenAI cache/reasoning costs are accurate; `total_tokens` in both request list and dashboard Metrics excludes cached tokens (386 vs 2306), and Metrics also omits OpenAI reasoning (380 vs 1020); official docker-compose requires patches to start |
+| **OpenLIT Platform + SDK** | LLM platform + SDK | Platform `2.2.0` / SDK `1.45.0` | Default platform install computes no server-side cost for third-party instrumentors (OpenLLMetry/OpenInference always `$0`, OpenInference tokens all empty); OpenLIT SDK drops Gemini thinking (cost 0.301×); #18 splits Claude token vs cost panels; receiver limit 32 MiB with 0 logs on reject |
+| **SigNoz (self-hosted)** | Full-stack OTel platform | `v0.152.0` / Collector `v0.144.19` | Numeric attributes stored intact in ClickHouse and single-span billing is accurate once prices are loaded (no #14); self-hosted defaults to 0 prices per docs and does not backfill; built-in AI dashboard cache-hit-ratio formula counts cache twice (97% shows as 49%, capped at 50%); Collector drops 4/20 MiB batches whole with blind logs and `refused` metric |
+| **Opik (self-hosted)** | LLM platform + SDK | `2.3.9` | Native `track_anthropic` bills 1h/mixed cache accurately (incl. streaming); OpenInference over OTLP leaves `llm.provider` unmapped (`$0` across all 24 scenarios); OTel billing ignores spec `cache_write` (0.840×); `track_openai` bills `$0` on custom `base_url` without `provider`; installing `opik` downgrades `openai` to 2.x via `litellm` |
+| **Laminar (self-hosted)** | LLM platform + SDK | `latest` (`d2457055…`) / `lmnr 0.9.4` | Backend ignores OpenInference completely (0 tokens, `$0`); `lmnr` SDK fixes #1/#2/#3/early break, but omits 1h fields (though backend supports them), drops input on mid-stream disconnect, and never reads `thoughts_token_count` on Gemini streams; OTLP/HTTP default limit is only 5 MiB (~12 × 250 KiB rejected whole with 413) |
+| **Langfuse AI Gateway** | AI gateway | `4.88.0` | Gateway billing is accurate (Claude 1h/mixed streaming, auto-injects and forwards `include_usage`, preserves input on stream abort); exporting client OTel (even Anthropic SDK built-in tracing alone) to the same Langfuse project records 2–3 usage copies (1.676×–3.006× cost); no native Gemini API support, drops Anthropic thinking breakdown; switching org ingest mode to `NONE` silently stops enforcing existing key budgets |
 
 ---
 
-### 新发现（#24–#35，仅收录经审核认可的实测结论）
+### New findings (#24–#35, review-approved measured results only)
 
-**发现 #24：多家后端对 Anthropic 缓存写入字段名“反向兼容”——认 OpenLLMetry 的非规范名，却不认 OTel 规范名**
-- 与 #3 方向正好相反：**OpenObserve 1.2.0** 和 **Opik 2.3.9** 都能把 OpenLLMetry 非规范字段 `gen_ai.usage.cache_creation.input_tokens` 算对，却**不识别** OTel GenAI 规范名 `gen_ai.usage.cache_write.input_tokens`；**ClickStack 2.47.0 `/llm`**（按前端产物 SQL 实测）甚至两者都不认，只认更老的下划线写法和 OpenInference。
-- 后果：Anthropic 官方 Python 与 TypeScript SDK 自带 tracing 发的正是规范名 `cache_write.input_tokens`。按 #1 建议“只留 SDK 原生 tracing、不装第三方插桩”的用户，在 OpenObserve、Opik、ClickStack 上会稳定把缓存写入按普通输入计价，成本少算 **16%（0.840×）**。
-- 各后端对 Anthropic 缓存写入字段名的兼容对照（均为实测，ClickStack 为产物 SQL 实测）：
+**Finding #24: Multiple backends have "reverse spec compatibility" on Anthropic cache writes—recognizing OpenLLMetry's non-standard name while ignoring the OTel spec name**
+- The exact reverse of #3: **OpenObserve 1.2.0** and **Opik 2.3.9** bill OpenLLMetry's non-standard `gen_ai.usage.cache_creation.input_tokens` accurately, yet **do not recognize** the OTel GenAI spec name `gen_ai.usage.cache_write.input_tokens`. **ClickStack 2.47.0 `/llm`** (measured via frontend artifact SQL) recognizes neither, matching only the older underscore spelling and OpenInference.
+- Consequence: Anthropic's official Python and TypeScript SDK built-in tracing emits the spec name `cache_write.input_tokens`. Users following #1's advice ("keep only SDK native tracing, drop third-party instrumentors") consistently get cache writes billed as regular input on OpenObserve, Opik, and ClickStack—undercounting cost by **16% (0.840×)**.
+- Backend compatibility matrix for Anthropic cache write attribute names (all measured; ClickStack measured via artifact SQL):
 
-| 后端 | OTel 规范 `cache_write.input_tokens`（Anthropic SDK 自带） | OpenLLMetry 0.55+ `cache_creation.input_tokens` | OpenInference `llm.token_count.prompt_details.cache_write` | 1h 缓存 TTL（OTLP 路径） |
+| Backend | OTel spec `cache_write.input_tokens` (Anthropic SDK built-in) | OpenLLMetry 0.55+ `cache_creation.input_tokens` | OpenInference `llm.token_count.prompt_details.cache_write` | 1h cache TTL (OTLP path) |
 |---|---|---|---|---|
-| Phoenix `22.1` / Langfuse `4.88` / MLflow `3.18` / SigNoz `0.152` | ✅ | ✅ | ✅ | 仅 Langfuse 读 SDK 私有 1h 字段，其余均按 5m 计（0.676×） |
-| Laminar (`latest`) | ✅ | ✅ | ❌（全 0） | 仅认私有 `...ephemeral_1h` 键，不认 SDK 私有键（0.676×） |
-| OpenObserve `1.2.0` | ❌（0.840×） | ✅ | ✅ | ❌（按 5m 计） |
-| Opik `2.3.9` | ❌（0.840×） | ✅ | ❌（缺 `llm.provider`，`$0`） | ❌（仅原生 `track_anthropic` 支持 1h） |
-| ClickStack `2.47.0` `/llm` | ❌（0.840×） | ❌（0.840×） | ✅ | ❌（按 5m 计） |
+| Phoenix `22.1` / Langfuse `4.88` / MLflow `3.18` / SigNoz `0.152` | ✅ | ✅ | ✅ | Only Langfuse reads SDK private 1h fields; others bill at 5m (0.676×) |
+| Laminar (`latest`) | ✅ | ✅ | ❌ (all 0) | Reads only private `...ephemeral_1h` key, not SDK private key (0.676×) |
+| OpenObserve `1.2.0` | ❌ (0.840×) | ✅ | ✅ | ❌ (billed at 5m) |
+| Opik `2.3.9` | ❌ (0.840×) | ✅ | ❌ (missing `llm.provider`, `$0`) | ❌ (only native `track_anthropic` supports 1h) |
+| ClickStack `2.47.0` `/llm` | ❌ (0.840×) | ❌ (0.840×) | ✅ | ❌ (billed at 5m) |
 
-**发现 #25：OpenLIT SDK 漏计 Gemini thinking token，输出少算 71%、成本少算 70%；默认安装下 OpenLIT 平台不为第三方插桩补算成本**
-- `openlit==1.45.0`（`google_ai_studio/utils.py`）直接把 `candidatesTokenCount`（260）当成 `output_tokens`，把 `thoughtsTokenCount`（640）只写进非规范字段 `gen_ai.usage.reasoning_tokens`，既不计入输出与总 token，也不传入计价函数。同步/异步、流式/非流式 4 个变体一致：**输出显示 260（真值 900，0.289×），成本 `$0.00275`（真值 `$0.00915`，0.301×，少算 69.9%）**。
-- **OpenLIT 平台 2.2.0** 默认安装下不执行服务端计价，只读取客户端写好的 `gen_ai.usage.cost`。因此 OpenLLMetry 与 OpenInference 接入默认安装的 OpenLIT 平台时成本恒为 **`$0`**（OpenInference 连 token 看板也全部为空）；用 OpenLIT SDK 时，#18 在平台上表现为 Anthropic token 面板（41）与成本面板（按 1954 算）自相矛盾，#19 的估算值被直接计入真实总成本。
+**Finding #25: OpenLIT SDK drops Gemini thinking tokens (−71% output, −70% cost); default OpenLIT Platform computes no server-side costs for third-party instrumentors**
+- `openlit==1.45.0` (`google_ai_studio/utils.py`) sets `output_tokens` directly to `candidatesTokenCount` (260) and puts `thoughtsTokenCount` (640) only in the non-standard `gen_ai.usage.reasoning_tokens` attribute, excluding it from output, total tokens, and cost calculation. Identical across all 4 variants (sync/async × streaming/non-streaming): **output reports 260 (ground truth 900, 0.289×), cost reports `$0.00275` (ground truth `$0.00915`, 0.301×, −69.9%)**.
+- **OpenLIT Platform 2.2.0** performs no server-side pricing in its default installation and only reads client-supplied `gen_ai.usage.cost`. Sending OpenLLMetry or OpenInference spans to a default OpenLIT Platform always yields **`$0`** (and OpenInference token panels are completely empty). With the OpenLIT SDK, #18 splits the Anthropic token panel (41) from the cost panel (computed on 1954), and #19's fabricated estimates go straight into real total cost.
 
-**发现 #26：SigNoz 内置 AI 看板的“缓存命中率”公式把缓存算了两次，实际 97% 显示为 49%、上限锁死 50%**
-- SigNoz 0.152.0 预置系统看板 `AI Observability Overview`（`system_ai_dashboard.json`）中，`Prompt cache hit ratio` 面板定义为 `A = sum(gen_ai.usage.input_tokens)`、`B = sum(gen_ai.usage.cache_read.input_tokens)`、`F1 = (B / (A + B)) * 100`。
-- 但 SigNoz 自己的 span mapper、计价器以及**同一个看板的 `Total tokens` 面板**都按 OTel/OpenInference 规范把 `input_tokens` 当作**已包含缓存**处理。在此前提下，分母 `A + B` 重复计入了缓存，命中率上限被锁死在 50%：实测 Anthropic `create/cache_read` 真实命中率 **97.2%** 在 Query Builder v5 API 返回 **49.3%**，OpenAI `chat/cached` 真实 **95.7%** 返回 **48.9%**。（注：对按 Anthropic 原始不含缓存语义上报的来源如 OpenLIT，该公式碰巧是对的。）
-- 另：自托管 SigNoz 按文档默认无价格表（Cloud 有）、后补价格不回溯历史数据；完成首次本地引导前健康检查全绿但 OTLP 4317/4318 端口未开且直接断连丢数据。
+**Finding #26: SigNoz's built-in AI dashboard double-counts cached tokens in its cache-hit-ratio formula, showing 97% as 49% with a hard 50% ceiling**
+- In SigNoz 0.152.0's bundled `AI Observability Overview` dashboard (`system_ai_dashboard.json`), the `Prompt cache hit ratio` panel defines `A = sum(gen_ai.usage.input_tokens)`, `B = sum(gen_ai.usage.cache_read.input_tokens)`, and `F1 = (B / (A + B)) * 100`.
+- Yet SigNoz's own span mapper, cost calculator, and the **`Total tokens` panel on the same dashboard** all follow OTel/OpenInference inclusive semantics (`input_tokens` **already includes** cached tokens). With that convention, the denominator `A + B` counts cached tokens twice, capping the ratio at 50%: measured Anthropic `create/cache_read` with **97.2%** actual hit rate returns **49.3%** from Query Builder v5 API, and OpenAI `chat/cached` with **95.7%** actual returns **48.9%**. (Note: for sources using Anthropic's exclusive semantics such as OpenLIT, the formula happens to be right.)
+- Also: self-hosted SigNoz ships with no pricing table by default per docs (Cloud includes one), adding prices later does not backfill historical spans, and before initial local onboarding completes, health checks report green while OTLP ports 4317/4318 are closed and drop incoming connections.
 
-**发现 #27：Grafana Tempo 3.1.1 默认在 2048 字节截断属性且非 UTF-8 安全——JSON 全截坏、中文/emoji 变乱码并污染 Parquet；超 5 MB trace 返回 HTTP 200 后被丢弃（对发送方静默）**
-- 与 #23（SDK 侧截断）相对，Tempo 后端默认 `distributor.max_attribute_bytes = 2048`（文档化默认值，用于防止 querier OOM，对发送方静默、服务端有限频 warn 和指标）。实测 17/17 mock 场景（含约 8.7 KB system prompt）的 JSON 内容属性全部被截断为非法 JSON（推断：2048 B 约合 500 英文 token，生产中常规 LLM 调用大多会触发）。
-- **对上游 [grafana/tempo#8467](https://github.com/grafana/tempo/issues/8467) 的补充**：该 issue 原文认为只影响 Kafka 路径，但实测 Tempo 3.1.1 **单体模式（`pushLocal`）同样直接按字节切片**：中文与 emoji 被截在字符中间，Protobuf API 返回非法 UTF-8，JSON API 尾端出现 1–3 个 `U+FFFD` 乱码，落盘 `data.parquet` 用 `pyarrow` 读取直接抛 `UnicodeDecodeError`（单体模式下 Tempo 自身查询仍能返回带乱码的 trace）。
-- 绕过单属性截断后（如多属性合计 6.1 MB 超过默认 `max_bytes_per_trace = 5,000,000`），OTLP 客户端收到 **HTTP 200**，随后被服务端丢弃（发送方无感知；服务端有 `TRACE_TOO_LARGE` warn 与 `tempo_discarded_spans_total` 指标；`/api/traces/{id}` 返回 404，`/api/v2/traces/{id}` 返回 **HTTP 200 空 trace `{"trace":{},"metrics":{}}`**，容易与 #8467 混淆）。
+**Finding #27: Grafana Tempo 3.1.1 truncates attributes at 2048 bytes by default without UTF-8 safety—breaking all JSON, corrupting Chinese/emoji into invalid UTF-8 and Parquet; traces > 5 MB return HTTP 200 and are dropped (silent to sender)**
+- Mirroring #23 (SDK-side truncation), Tempo defaults to `distributor.max_attribute_bytes = 2048` (documented OOM guard; silent to senders, rate-limited warn and metric on server). Measured: 17/17 mock scenarios (with an ~8.7 KB system prompt) had JSON content attributes cut into invalid JSON (inferred: 2048 B is ~500 English tokens, so most production LLM calls trigger this).
+- **Addition to upstream [grafana/tempo#8467](https://github.com/grafana/tempo/issues/8467)**: the issue assumed only the Kafka path was affected, but measured Tempo 3.1.1 **monolithic mode (`pushLocal`) also slices raw bytes**: Chinese characters and emoji are split mid-codepoint, the Protobuf API returns invalid UTF-8, the JSON API appends 1–3 `U+FFFD` replacement characters, and reading persisted `data.parquet` with `pyarrow` raises `UnicodeDecodeError` (Tempo's own monolithic query still returns the garbled trace).
+- When bypassing single-attribute truncation (e.g., multiple attributes totaling 6.1 MB, exceeding default `max_bytes_per_trace = 5,000,000`), OTLP clients receive **HTTP 200** and the trace is dropped server-side (invisible to sender; server emits a `TRACE_TOO_LARGE` warn and `tempo_discarded_spans_total` metric; `/api/traces/{id}` returns 404, while `/api/v2/traces/{id}` returns **HTTP 200 with an empty trace `{"trace":{},"metrics":{}}`**, easy to confuse with #8467).
 
-**发现 #28：Grafana Alloy 与 SigNoz Collector 传输层超限拒收连 `otelcol_receiver_refused_spans_total` 指标也为 0（上游 otelcol-contrib 未测）；OTLP/HTTP 20 MiB 批量累积同样整批静默丢失**
-- 部分回答了 #22 中“Collector 内部指标是否计数”的未测项（仅在以下两个发行版上实测；上游 otelcol-contrib 未测，推断相同）：**Grafana Alloy v1.22.0** 与 **SigNoz `signoz-otel-collector v0.144.19`** 实测证实，传输层超限被拒时不仅服务端日志为 **0 行**，`otelcol_receiver_refused_spans_total` 与 `failed` 指标也全为 **0**（Alloy 只能从 `rpc_server_call_duration_seconds_count` / `http_server_request_duration_seconds_count` 状态码发现；SigNoz 默认配置连这两项指标也未暴露，与 [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685) 一致）。
-- 证实了 #21/#22 对 **OTLP/HTTP 20 MiB** 的推测：**Jaeger 2.23.0**、**Grafana Alloy v1.22.0**、**ClickStack 2.47.0** 与 **SigNoz v0.152.0** 四家均实测 `45 × 250 KiB`（OpenInference 约 23.1 MB）经 HTTP Batch 整批丢失（**0/45**，客户端收 `400 Bad Request` 不重试，服务端 0 行报错日志）；Jaeger、ClickStack、SigNoz 另实测 HTTP + gzip 同样按解压后大小校验、无效（Alloy 未测 HTTP + gzip，见其 RESULT 局限 2）。
+**Finding #28: Oversized OTLP transport rejections leave `otelcol_receiver_refused_spans_total` at 0 on Grafana Alloy and SigNoz Collector (upstream otelcol-contrib not tested); OTLP/HTTP 20 MiB batches also drop whole silently**
+- Partially answers the untested "do internal Collector metrics count this?" question from #22 (measured on these two distributions; upstream `otelcol-contrib` not tested, inferred identical): **Grafana Alloy v1.22.0** and **SigNoz `signoz-otel-collector v0.144.19`** both show **0** server log lines AND **0** on `otelcol_receiver_refused_spans_total` and `failed` metrics on transport-layer oversize rejection (Alloy only surfaces it via `rpc_server_call_duration_seconds_count` / `http_server_request_duration_seconds_count` status codes; SigNoz's default config does not even expose those two metrics, consistent with [collector#13685](https://github.com/open-telemetry/opentelemetry-collector/issues/13685)).
+- Confirms the **OTLP/HTTP 20 MiB** inference from #21/#22: **Jaeger 2.23.0**, **Grafana Alloy v1.22.0**, **ClickStack 2.47.0**, and **SigNoz v0.152.0** all dropped `45 × 250 KiB` (~23.1 MB under OpenInference) over HTTP Batch whole (**0/45**; client gets `400 Bad Request` without retry; 0 server error log lines). Jaeger, ClickStack, and SigNoz also confirmed HTTP + gzip checks decompressed size and does not help (HTTP + gzip not tested on Alloy; see its RESULT Limitation 2).
 
-**发现 #29：OpenInference 在多家 OTLP 后端失效——Laminar 全 0、Opik 全 `$0`、OpenLIT 平台全空**
-- 主 README 曾推荐用 OpenInference 避开 OpenLLMetry 的多项缺陷，但横向实测发现它在多家 OTLP 后端上并不开箱可用：
-  - **Laminar（`app-server:latest`）**：后端源码无任何 OpenInference 解析逻辑，三家 provider 全部场景 `span_type=0`、token 和成本静默归零。
-  - **Opik `2.3.9`**：后端虽实现了 `fromOpenInference` 用量解析，但 `OpenInferenceMappingRules.java` 漏映射 `llm.provider`，导致 `provider=null`，全部 24 个带 usage 场景成本静默归零（`$0`）。
-  - **OpenLIT 平台 `2.2.0`**：SQL 仅认 `gen_ai.*`，OpenInference 的 token 看板全部为 `None`、成本全为 `$0`。
+**Finding #29: OpenInference fails across multiple OTLP backends—all 0 in Laminar, all `$0` in Opik, all empty in OpenLIT Platform**
+- Earlier sections noted OpenInference avoided several OpenLLMetry bugs, but the sweep shows it does not work out of the box on several OTLP backends:
+  - **Laminar (`app-server:latest`)**: backend source has no OpenInference parsing logic; all scenarios across all three providers silently record `span_type=0`, 0 tokens, and `$0`.
+  - **Opik `2.3.9`**: backend implements `fromOpenInference` usage parsing, but `OpenInferenceMappingRules.java` fails to map `llm.provider`, leaving `provider=null` and silently billing all 24 usage scenarios at **`$0`**.
+  - **OpenLIT Platform `2.2.0`**: SQL queries only `gen_ai.*`; OpenInference token panels show `None` and cost is **`$0`**.
 
-**发现 #30：MLflow 3.18.0 自带 `autolog()` 丢弃 Anthropic 与 Gemini 流式数据；全局 OTel + `autolog()` 触发 #1 新变体**
-- `mlflow.anthropic.autolog()` 对 5 个 `create(stream=True)` 场景均记录 `tokenUsage=None`、`cost=None`（docstring 声明了 `"Streaming is not recorded."`，但运行时无任何警告，span 上也看不出缺失），对 `messages.stream()` 更是 **0 trace**；`mlflow.gemini.autolog()` 对 3 个流式场景全部 **0 trace**，且 docstring 中**未声明**此限制。
-- MLflow 后端在父子嵌套 span 上做 trace 级去重（1.00×，优于 Phoenix/Langfuse #20），但对兄弟/独立 trace 不去重：若应用同时配置了全局 OTel `TracerProvider` 导出到 MLflow 并启用 `mlflow.anthropic.autolog()`，一次调用会生成 `Messages.create` + Anthropic SDK 原生 span 共 2 条 trace，成本翻倍（**2.000×**）。（另：MLflow 仅提供 OTLP/HTTP，不提供 gRPC，Collector 转发须用 `otlphttp`；OTLP 路径不读 1h 私有字段，0.676×。）
+**Finding #30: MLflow 3.18.0 built-in `autolog()` drops Anthropic and Gemini streaming data; global OTel + `autolog()` triggers a new variant of #1**
+- `mlflow.anthropic.autolog()` records `tokenUsage=None` and `cost=None` across all 5 `create(stream=True)` scenarios (its docstring says `"Streaming is not recorded."`, with zero runtime warning and no flag on the span), and emits **0 traces** for `messages.stream()`. `mlflow.gemini.autolog()` emits **0 traces** across all 3 streaming scenarios, with **no mention** in its docstring.
+- MLflow's backend deduplicates nested parent-child spans at trace level (1.00×, better than Phoenix/Langfuse #20), but does not deduplicate sibling or separate traces: configuring a global OTel `TracerProvider` exporting to MLflow alongside `mlflow.anthropic.autolog()` emits 2 traces per call (`Messages.create` + Anthropic SDK native span), doubling cost (**2.000×**). (Also: MLflow only exposes OTLP/HTTP, not gRPC, so Collector forwarding requires `otlphttp`; the OTLP path ignores private 1h fields, billing 0.676×.)
 
-**发现 #31：OpenObserve 1.2.0 在后端静默用分词器估算缺失 usage 并直接计费，且无估算标记**
-- 与 #19（OpenLIT 客户端用字符数 ÷ 2 粗估）不同，OpenObserve 在后端用真实 `o200k_base` 分词器统计消息正文（比字符 ÷ 2 准得多），在 OpenAI 无 `include_usage` 流式（#13）及 Anthropic 无 usage 场景下自动算出 token 并直接计入账单，但存下的全部 41 个字段中**没有任何估算标记**，且无法感知缓存命中（推断：真实流量下命中缓存的调用会被按全价高估；本测试中 mock 回复正文仅 2 token，实测总成本为 0.679×）。
-- 若 span 显式携带 `input_tokens=0, output_tokens=0` 且含正文，OpenObserve 保留 `input=0, output=0`，却仍写入估算的 `total=1804` 与非零成本 `$0.0022725`，造成单条 span 内部自相矛盾。
+**Finding #31: OpenObserve 1.2.0 silently tokenizes and bills missing usage on the backend with no estimation flag**
+- Unlike #19 (OpenLIT's client-side `chars ÷ 2` heuristic), OpenObserve runs a real `o200k_base` tokenizer server-side over message text (much closer than `chars ÷ 2`), filling in tokens and billing on OpenAI streams without `include_usage` (#13) and usage-free Anthropic spans. None of its 41 stored fields carries an estimation flag, and it cannot detect cache hits (inferred: real cached traffic is overbilled at full input rate; here the mock reply is 2 tokens, giving 0.679× measured total cost).
+- When a span explicitly sends `input_tokens=0, output_tokens=0` along with message bodies, OpenObserve keeps `input=0, output=0` yet still writes estimated `total=1804` and non-zero cost `$0.0022725`, leaving the span internally contradictory.
 
-**发现 #32：Helicone（自托管 `main@9254d10e`）请求列表与看板 Metrics 的 `total_tokens` 均漏掉缓存 token，Metrics 还漏掉 OpenAI reasoning**
-- 源码（`request.ts:198,281`、`MetricsManager.ts:438,770`）与端到端实测确认：Helicone 把 `prompt_tokens` 扣除了缓存、`completion_tokens` 扣除了 OpenAI reasoning，但请求列表的 `total_tokens` 只算 `prompt + completion + reasoning`（不含缓存），看板 Metrics 更只算 `prompt + completion`。
-- 结果：OpenAI 缓存命中场景 `total_tokens` 与 Metrics 均显示 **386**（实际 **2306**，漏 83%）；OpenAI reasoning 场景在请求列表显示 1020，而在看板 Metrics 跌成 **380**（实际 **1020**，漏 63%），但美元成本（`$0.0033475` / `$0.00915`）本身准确。
+**Finding #32: Helicone (self-hosted `main@9254d10e`) excludes cached tokens from `total_tokens` in both request queries and Metrics, and Metrics also drops OpenAI reasoning**
+- Source inspection (`request.ts:198,281`, `MetricsManager.ts:438,770`) and end-to-end tests confirm: Helicone strips cached tokens from `prompt_tokens` and reasoning from `completion_tokens`, yet request-list `total_tokens` sums only `prompt + completion + reasoning` (omitting cache), while dashboard Metrics sums only `prompt + completion`.
+- Result: on the cached OpenAI scenario, both `total_tokens` and Metrics show **386** (actual **2306**, missing 83%); on OpenAI reasoning, request list shows 1020 while Metrics drops to **380** (actual **1020**, missing 63%). Dollar cost (`$0.0033475` / `$0.00915`) is accurate.
 
-**发现 #33：AI 网关（LiteLLM / Langfuse AI Gateway）能算准 1h 缓存并补齐 `include_usage`，但各有 OTel、兼容与重复计费陷阱**
-- **正面**：两家网关直接读原始响应，不受 OTel 规范缺口（#8）影响，Claude 1h/混合缓存与 OpenAI 缓存/reasoning 计费均准确；面对不带 `include_usage` 的 OpenAI 流式（#13），两家都会自动向上游注入 `stream_options.include_usage=true` 算准成本（LiteLLM 向客户端剥离末包，Langfuse AI Gateway 原样透传末包）。
-- **LiteLLM Proxy `1.111.1`**：默认导出的 OTel span 只有 `input/output/total`（缺缓存和 reasoning）；Gemini 原生流式接口的 OTel span 成本恒为 **`$0`**（SpendLogs 正常，仅影响拿 OTel span 计费的下游）；`google-genai 3.x` 默认走 `/v1` 直接报 **405**（须设 `api_version="v1beta"`）；另装 `prisma` 或 `litellm[extra-proxy]` 解析到 `prisma==0.15.0` 会因缺 `prisma.builder` 崩溃（源码+wheel 核对；官方 Docker 镜像版本未核对）。
-- **Langfuse AI Gateway `4.88.0`**（终审复跑；客户端插桩栈倍数除 sdk_only 外为原始 JSON 重算）：当应用自己的 OTel（哪怕零第三方插桩、仅 Anthropic SDK 自带 tracing）也导出到同一 Langfuse 项目时，同一调用落库 **2–3 条 `GENERATION`**（token 2.000×–3.000×），成本 **1.676×–3.006×**（OpenAI + OpenLLMetry 叠加 #14 为 **2.699×**；OpenInference 未注入 `traceparent` 时两条分属不同 trace）；不支持 Gemini 原生接口；丢弃 Anthropic `thinking_tokens` 细分。
+**Finding #33: AI gateways (LiteLLM / Langfuse AI Gateway) bill 1h caching accurately and inject `include_usage`, but carry OTel, compatibility, and double-billing traps**
+- **Positives**: Both gateways read raw provider responses directly, avoiding the OTel spec gap (#8), and bill Claude 1h/mixed caching and OpenAI caching/reasoning accurately. For OpenAI streams missing `include_usage` (#13), both automatically inject `stream_options.include_usage=true` upstream to bill accurately (LiteLLM strips the final usage chunk before returning to the client; Langfuse AI Gateway passes it through).
+- **LiteLLM Proxy `1.111.1`**: Default exported OTel spans carry only `input/output/total` (no cache or reasoning). Native Gemini streaming OTel spans always report **`$0`** cost (`SpendLogs` is accurate; only downstream OTel billing is affected). `google-genai 3.x` defaults to `/v1` and hits **405** (requires `api_version="v1beta"`). Installing `prisma` or `litellm[extra-proxy]` resolves `prisma==0.15.0`, which crashes on missing `prisma.builder` (verified in source + wheel; official Docker image version not checked).
+- **Langfuse AI Gateway `4.88.0`** (re-run in final review; client-stack multipliers other than `sdk_only` recomputed from raw JSON): when app-side OTel (even with zero third-party instrumentors—just the Anthropic SDK's built-in tracing) exports to the same Langfuse project, each call writes **2–3 `GENERATION` records** (2.000×–3.000× tokens) and bills **1.676×–3.006×** (OpenAI + OpenLLMetry + #14 reaches **2.699×**; when OpenInference does not inject `traceparent`, the two copies land in separate traces). No native Gemini API support; drops Anthropic `thinking_tokens` breakdown.
 
-**发现 #34：Laminar（`lmnr 0.9.4`）与 Opik（`2.3.9`）原生集成的隐蔽盲区，以及 Laminar 仅 5 MiB 的 HTTP 接收墙**
-- **Laminar**：`lmnr==0.9.4` SDK 的 Gemini 流式路径（`process_stream_chunk`）完全不读 `thoughts_token_count`（源码确认 + 实测，与 chunk 累计/增量语义无关）；Anthropic 流中途断网虽保留 `ERROR` span 但已收到的输入 token 归零；且 Laminar 后端默认 OTLP/HTTP 载荷上限仅 **5 MiB**（比 Collector 的 20 MiB 低 4 倍，约 `12 × 250 KiB` OpenInference 批量即整批被 413 拒收），反而 gRPC 默认高达 25 MiB。
-- **Opik**：原生 `track_openai` 在 `base_url` 非官方域名（如内网代理/自建网关）且未显式传 `provider="openai"` 时，会把主机名当成 provider，导致全部成本静默归零（`$0`）；且安装 `opik==2.3.9` 会通过传递依赖 `litellm<1.106` 把 `openai` SDK 降级到 **2.x**（`2.54.0`，与 #17 同类问题）。
+**Finding #34: Hidden blind spots in Laminar (`lmnr 0.9.4`) and Opik (`2.3.9`) native integrations, plus Laminar's 5 MiB HTTP receive wall**
+- **Laminar**: `lmnr==0.9.4` SDK's Gemini streaming path (`process_stream_chunk`) never reads `thoughts_token_count` (verified in source + measured, regardless of cumulative/incremental chunk semantics). On Anthropic mid-stream disconnects, it keeps the `ERROR` span but zeroes already-received input tokens. Furthermore, Laminar's backend defaults to only **5 MiB** for OTLP/HTTP payloads (4× lower than the Collector's 20 MiB; ~`12 × 250 KiB` OpenInference batches are rejected whole with 413), while gRPC defaults to 25 MiB.
+- **Opik**: Native `track_openai` treats the hostname as the provider whenever `base_url` is a non-official domain (e.g., an internal proxy or self-hosted gateway) and `provider="openai"` is not explicitly passed, silently billing `$0`. Installing `opik==2.3.9` also downgrades the `openai` SDK to **2.x** (`2.54.0`, same class as #17) via transitive dependency `litellm<1.106`.
 
-**发现 #35：Pydantic Logfire 6.1.0 的流式双 span 与字段缺口；OpenLLMetry 的 OpenAI 插桩把 `extra_headers` 原样写入 `gen_ai.headers`**
-- **Pydantic Logfire `6.1.0`**（未接 Logfire Cloud）：默认与 Anthropic SDK 原生 span 产生父子双 usage span，设 `suppress_other_instrumentation=True` 可消除；其规范字段写非规范 `cache_creation` 且不输出 `reasoning.output_tokens`（仅存在 `gen_ai.usage.raw`）；流式调用虽无 +1 错算、也不丢中断流，但拆成 2 个 span 且**双倍存储 prompt**（推断：会更快触碰 OTLP gRPC 4 MiB 上限）；`logfire[google-genai]` 在 `google-genai 3.x` 上 0 span（系 #15 传导）。
-- **OpenLLMetry / Traceloop SDK `0.63.1`**：`Traceloop.init()` 在 token 与重复计数上与单装 OpenLLMetry 完全一致，但通过源码核对（`opentelemetry-instrumentation-openai==0.63.1`）与实测发现，OpenLLMetry 的 OpenAI 插桩只要请求带 `extra_headers` 或 `headers`，就会无条件原样写入 span 属性 **`gen_ai.headers`**（若传递自定义鉴权头存在泄露风险，推断；关闭内容记录后是否仍写入未测）。
+**Finding #35: Pydantic Logfire 6.1.0 streaming dual spans and attribute gaps; OpenLLMetry's OpenAI instrumentation writes `extra_headers` verbatim into `gen_ai.headers`**
+- **Pydantic Logfire `6.1.0`** (Logfire Cloud not tested): emits parent-child duplicate usage spans with the Anthropic SDK native span by default (eliminated by `suppress_other_instrumentation=True`). Its spec attributes write non-standard `cache_creation` and omit `reasoning.output_tokens` (stored only inside `gen_ai.usage.raw`). Streaming calls avoid #2's +1 and do not drop aborted streams, but split into 2 spans and **store prompts twice** (inferred: hits OTLP gRPC's 4 MiB limit faster). `logfire[google-genai]` emits 0 spans on `google-genai 3.x` (propagated from #15).
+- **OpenLLMetry / Traceloop SDK `0.63.1`**: `Traceloop.init()` matches standalone OpenLLMetry on tokens and double counting. Source inspection (`opentelemetry-instrumentation-openai==0.63.1`) and measurement also found that OpenLLMetry's OpenAI instrumentation unconditionally writes any `extra_headers` or `headers` verbatim into the **`gen_ai.headers`** span attribute (inferred: credential-leak risk if custom auth headers are passed; whether disabling content capture stops this was not tested).
 
 ---
 
-各服务的完整报告、脚本和 devin 审核意见在 `industry/`（总览见 `industry/SUMMARY.md`，测试规范见 `industry/PROTOCOL.md`）。
+Full per-service reports, scripts, and devin reviews live in `industry/` (overview in `industry/SUMMARY.md`, protocol in `industry/PROTOCOL.md`).
 
-## Grafana Agent Observability（2026-12-01）
+## Grafana Agent Observability (2026-12-01)
 
-在本地自托管 15 款服务（#24–#35）与前序 Grafana Cloud 底座测试的基础上，本节针对 **Grafana Cloud Agent Observability**（托管应用，原 AI Observability，2026 年 7 月 GA，支持 OTel 原生 `agento11y.record=true` 接入与自有 `agento11y` Python SDK）做了独立实测，并由审核独立复跑 5 组关键场景及核查 `agento11y==0.23.0` 源码确认一致。完整数据、复现脚本与审核报告见 [`industry/grafana-agent-o11y/RESULT.md`](industry/grafana-agent-o11y/RESULT.md) 与 [`industry/grafana-agent-o11y/REVIEW.md`](industry/grafana-agent-o11y/REVIEW.md)。
+Building on the 15 locally run services (#24–#35) and earlier Grafana Cloud base-stack tests, we independently tested **Grafana Cloud Agent Observability** (managed app, formerly AI Observability, GA July 2026, supporting OTel native ingest via `agento11y.record=true` and its own `agento11y` Python SDK). Review independently re-ran 5 key scenarios and verified `agento11y==0.23.0` source code with matching results. Full data, repro scripts, and review reports are in [`industry/grafana-agent-o11y/RESULT.md`](industry/grafana-agent-o11y/RESULT.md) and [`industry/grafana-agent-o11y/REVIEW.md`](industry/grafana-agent-o11y/REVIEW.md).
 
-> **测试范围与费用说明（实测 + 官方文档）**：经用户授权使用其 Grafana Cloud **Free 计划**账号测试（审核实测 `grafanacloud_org_info` 标签 `org_grafana_cloud="free"`、`org_contract_type="none"`，`grafanacloud_org_agent_o11y_generations_included_usage = 30000`，`grafanacloud_org_total_overage = 0`；官方文档：Free 计划 generation 额度为硬上限、不能加购），全程指向本机 mock provider、**未调用任何真实模型 API**；原测试 65 条合格 span、审核复跑约 5 条、第三方复核最多 13 条，合计约 83 条，约占月额度的 0.28%；overage 实测为 0，按文档硬上限推论不会产生费用。本次服务端计价实测全部经由 OTLP/HTTP + `agento11y.record=true` 入口（未走 SDK 原生 `generations:export`：运行时观察到 OTLP 令牌调用该端点返回 401 `invalid scope requested`，该响应未存档、未经审核复核），通过 `grafanacloud-prom` 读回服务端计算的 `agento11y_generation_cost_usd_total` 与目录单价 `agento11y_model_price_usd_per_1k_tokens`；`agento11y` SDK 的原生 `generations:export` 路径未测（仅在内存中捕获其 `Generation` 载荷并核查源码）。以下仅收录经审核认可、可对外发布的实测结论。
+> **Scope and billing note (measured + official docs)**: Tested on the user's authorized Grafana Cloud **Free plan** account (review measured `grafanacloud_org_info` labels `org_grafana_cloud="free"`, `org_contract_type="none"`, `grafanacloud_org_agent_o11y_generations_included_usage = 30000`, `grafanacloud_org_total_overage = 0`; official docs: Free plan generation quota is a hard cap with no overage billing). All LLM calls hit local mock providers with **zero real model API calls**. Original run sent 65 eligible spans, review re-ran ~5, and third-party verification sent at most 13 (~83 total, ~0.28% of the monthly quota); measured overage was 0, inferred $0 charge under the documented hard cap. All server-side billing measurements used the OTLP/HTTP + `agento11y.record=true` path (not the SDK's native `generations:export`: at runtime the OTLP token returned 401 `invalid scope requested` on that endpoint; response not archived or verified in review), reading server-computed `agento11y_generation_cost_usd_total` and catalog rates `agento11y_model_price_usd_per_1k_tokens` back from `grafanacloud-prom`. The `agento11y` SDK's native `generations:export` path was not tested (its `Generation` payload was captured in memory and checked against source). Only review-approved, publishable measured findings are included below.
 
-### 核心实测结果对照
+### Measured results comparison
 
-| 场景 / 维度 | 插桩 / 构造 | 服务端成本（实测） | 真值成本 | 倍率 | 结论 |
+| Scenario / dimension | Instrumentation / setup | Server cost (measured) | Ground truth | Multiplier | Result |
 |---|---|---:|---:|---:|---|
-| Anthropic `create/cache_write`（5m） | `sdk_only`（`cache_write`）/ OpenLLMetry 关 SDK（`cache_creation`）/ 探针（`cache_write_input_tokens`） | `$0.008901` | `$0.008901` | **1.0000×** | ✅ 精确；同时识别三种缓存写入属性名 |
-| Anthropic `create/cache_write` | OpenLLMetry（默认开 SDK 原生 span，双根） | `$0.017802` | `$0.008901` | **2.0000×** | ❌ 父子/双根重复 span 不去重（关 SDK 后恢复 1.0000×） |
-| Anthropic `create/cache_write` | OpenLIT（默认父子双 span / 关 SDK 单 span） | `$0.017691` / `$0.008790` | `$0.008901` | **1.9875×** / **0.9875×** | ❌ 父子不去重；单 span 因 #18 把 fresh input 截断为 0 |
-| Anthropic `create/cache_write_1h` | `sdk_only` / 合成探针（均带私有 1h 属性）/ OpenLLMetry 关 SDK | `$0.008901` | `$0.013176` | **0.6755×** | ❌ 按 5m 价计费，少算 **32.45%**（详见 #36 归因拆分） |
-| OpenAI `chat/cached` & `chat/reasoning` | OpenLLMetry / OpenLIT | `$0.003348` / `$0.009150` | `$0.003348` / `$0.009150` | **1.0001×** / **1.0000×** | ✅ 精确（正确按 inclusive 扣除缓存，不重复收 reasoning） |
-| OpenAI `chat_stream_no_usage/cached` | OpenLLMetry / OpenLIT | `0 series` / `$0.005499` | 无 usage（cached 真值 `$0.003348`） | — / **1.643×** | ✅ / ❌ 服务端不自行估算；但照单全收 OpenLIT 伪造值（#19） |
-| Gemini `generate/thinking` | OpenLLMetry / OpenLIT | `$0.009150` / `$0.002750` | `$0.009150` | **1.0000×** / **0.3005×** | ✅ / ❌ OpenLLMetry 精确；OpenLIT 漏计 thoughts（#25，少算 69.95%） |
-| 全三家 9 组场景 | OpenInference（已设 `agento11y.record=true`） | **0 条序列** | 其中 8 组有 usage（另 1 组 `chat_stream_no_usage` 本身无 usage） | **0×**（8 组） | ❌ Tempo 1/1 存入，但 Agent Observability 完全不识别 |
-| OpenAI `chat_stream_usage/cached`（`include_usage=True`） | `agento11y==0.23.0` SDK（OTel span + record=true，仅传 `events`） | **0 条序列**（`Generation.usage` 全 0） | `$0.003348` | **0×** | ❌ Chat/Messages 流只传 `events` 时不提取 usage（#37） |
+| Anthropic `create/cache_write` (5m) | `sdk_only` (`cache_write`) / OpenLLMetry w/o SDK (`cache_creation`) / probe (`cache_write_input_tokens`) | `$0.008901` | `$0.008901` | **1.0000×** | ✅ Exact; recognizes all three cache-write attribute names |
+| Anthropic `create/cache_write` | OpenLLMetry (default w/ SDK native span, dual-root) | `$0.017802` | `$0.008901` | **2.0000×** | ❌ Parent-child / dual-root duplicates not deduplicated (1.0000× once SDK tracing disabled) |
+| Anthropic `create/cache_write` | OpenLIT (default parent-child dual spans / single span w/o SDK) | `$0.017691` / `$0.008790` | `$0.008901` | **1.9875×** / **0.9875×** | ❌ Parent-child not deduplicated; single span clamps fresh input to 0 via #18 |
+| Anthropic `create/cache_write_1h` | `sdk_only` / synthetic probe (both with private 1h attr) / OpenLLMetry w/o SDK | `$0.008901` | `$0.013176` | **0.6755×** | ❌ Billed at 5m rate, underbilled **32.45%** (see #36 attribution split) |
+| OpenAI `chat/cached` & `chat/reasoning` | OpenLLMetry / OpenLIT | `$0.003348` / `$0.009150` | `$0.003348` / `$0.009150` | **1.0001×** / **1.0000×** | ✅ Exact (subtracts inclusive cache, does not double-bill reasoning) |
+| OpenAI `chat_stream_no_usage/cached` | OpenLLMetry / OpenLIT | `0 series` / `$0.005499` | No usage (cached truth `$0.003348`) | — / **1.643×** | ✅ / ❌ Server does not fabricate estimates; accepts OpenLIT fabricated values verbatim (#19) |
+| Gemini `generate/thinking` | OpenLLMetry / OpenLIT | `$0.009150` / `$0.002750` | `$0.009150` | **1.0000×** / **0.3005×** | ✅ / ❌ OpenLLMetry exact; OpenLIT drops thoughts (#25, −69.95%) |
+| All 3 providers, 9 scenarios | OpenInference (with `agento11y.record=true`) | **0 series** | 8 have usage (`chat_stream_no_usage` has none) | **0×** (8 cases) | ❌ Stored 1/1 in Tempo, completely ignored by Agent Observability |
+| OpenAI `chat_stream_usage/cached` (`include_usage=True`) | `agento11y==0.23.0` SDK (OTel span + `record=true`, `events` only) | **0 series** (`Generation.usage` all 0) | `$0.003348` | **0×** | ❌ Chat/Messages helpers drop usage when given only `events` (#37) |
 
-### 新发现（#36–#37，仅收录经审核认可的实测结论）
+### New findings (#36–#37, review-approved measured results only)
 
-**发现 #36：Grafana Agent Observability（OTel 接入）单 span 计价精确且兼容三种缓存写入键名，但对父子与双根重复 span 不去重（约 2× 成本；合成探针精确 2.0000×）、1 小时缓存按 5 分钟价计（少算 32.45%）、完全不识别 OpenInference（0 计费）**
-- **正面表现**：服务端在 OTLP 入口（`agento11y.record=true`）直接按目录价格表（`agento11y_model_price_usd_per_1k_tokens`）计价。单 span 场景下，Anthropic 5 分钟缓存、OpenAI 缓存与 reasoning（不触发 #14）、Gemini thinking 的服务端成本均与真值一致（**1.0000×–1.0001×**）；同时兼容新版 OTel GenAI 规范名 `gen_ai.usage.cache_write.input_tokens`、旧版语义约定名 `gen_ai.usage.cache_creation.input_tokens`（OpenLLMetry/OpenLIT 仍在使用）以及自家 SDK 下划线 `gen_ai.usage.cache_write_input_tokens`；面对 OpenAI 无 `include_usage` 流式时服务端不自行捏造估算成本。
-- **父子与双根重复 span 计费 2×**：同一次调用若发出两条 opt-in（`agento11y.record=true`）的 GenAI span（例如 Anthropic SDK 原生 span 叠加 OpenLLMetry 双根或 OpenLIT 父子，以及合成父子/双根探针 `probe-dup-parent-child`、`probe-dup-two-traces`），服务端不去重，成本约翻倍（合成探针与 OpenLLMetry 双根为 **2.0000×**，OpenLIT 父子因自身 #18 扣零为 **1.9526×–2.0000×**；`create/cache_write` 实测 `$0.017802` vs 真值 `$0.008901`，设置 `ANTHROPIC_OPEN_TELEMETRY=false` 后恢复 `$0.008901`）。注：官方文档本身已提示重复 opt-in 会产生重复记录；本次未测同一 `trace_id+span_id` 重复投递，账单 generation 配额是否同步翻倍未纳入定量实测。
-- **1 小时缓存写入按 5 分钟价计（−32.45%）及归因拆分**：每条 span 的 1h 缓存写入都按 5m 单价 `$3.75/M` 计价：单 span 路径（`sdk_only`、OpenLLMetry 关 SDK、探针 `probe-anth-1h-ttl`）计为 `$0.008901`（真值 `$0.013176`，**0.6755×**）；双 span 路径再叠加 2× 重复（如 OpenLLMetry 默认 `$0.017802`，1.3511×）。其中 OpenLLMetry、OpenInference 与 OpenLIT 的 span 不携带 TTL 信息（OTel 规范本身无 1h 标准字段），少算根源在插桩层；可归因于服务端的实测证据是服务端价格目录缺少 1h 单价，且服务端忽略了 Anthropic SDK 原生 span 与合成探针携带的私有字段 `anthropic.usage.cache_creation.ephemeral_1h_input_tokens=1900`。
-- **完全不识别 OpenInference（与 #29 同类）**：全部 9 组 OpenInference 场景虽设 `agento11y.record=true` 且 1/1 存入 Tempo，但因仅写 `llm.token_count.*`、缺少 `gen_ai.*` 必填属性，服务端均返回 **0 条成本序列**。
-- **OpenLIT 缺陷传导**：服务端默认按 OTel inclusive 语义扣减缓存，OpenLIT 的 exclusive Anthropic `input_tokens`（#18）导致非缓存 fresh input 被截断为 0（`$0.008790` vs `$0.008901`、`$0.002464` vs `$0.002587`）；OpenLIT 的伪造流式估算（#19）被按无缓存原价计为 `$0.005499`（cached 真值 1.643×）；Gemini thinking 漏计（#25）计为 `$0.002750`（0.3005×）。
+**Finding #36: Grafana Agent Observability (OTel ingest) bills single spans accurately across all three cache-write key names, but does not deduplicate parent-child or dual-root spans (~2× cost; synthetic probes exact 2.0000×), bills 1-hour cache writes at the 5-minute rate (−32.45%), and ignores OpenInference completely (0 cost series)**
+- **Positives**: At the OTLP ingest boundary (`agento11y.record=true`), the server bills directly from its catalog (`agento11y_model_price_usd_per_1k_tokens`). For single spans, Anthropic 5-minute caching, OpenAI caching and reasoning (no #14), and Gemini thinking all match ground truth (**1.0000×–1.0001×**). It accepts all three cache-write attribute names: the new OTel GenAI spec `gen_ai.usage.cache_write.input_tokens`, legacy `gen_ai.usage.cache_creation.input_tokens` (still used by OpenLLMetry/OpenLIT), and its own SDK underscore `gen_ai.usage.cache_write_input_tokens`. On OpenAI streams without `include_usage`, the server does not fabricate estimated costs.
+- **2× billing on parent-child and dual-root duplicates**: When one call emits two opted-in (`agento11y.record=true`) GenAI spans (e.g., Anthropic SDK native span plus OpenLLMetry dual-root or OpenLIT parent-child, as well as synthetic probes `probe-dup-parent-child` and `probe-dup-two-traces`), the server does not deduplicate and bills ~2× (synthetic probes and OpenLLMetry dual-root: **2.0000×**; OpenLIT parent-child: **1.9526×–2.0000×** due to #18 clamping; `create/cache_write` measured `$0.017802` vs `$0.008901`, returning to `$0.008901` with `ANTHROPIC_OPEN_TELEMETRY=false`). Note: official docs warn that duplicate opt-in produces duplicate records. Duplicate delivery of the exact same `trace_id+span_id` was not tested, nor was whether billed generation quota doubles proportionally.
+- **1-hour cache writes billed at 5-minute rate (−32.45%) and attribution split**: Every span's 1h cache write is billed at the 5m rate (`$3.75/M`): single-span paths (`sdk_only`, OpenLLMetry without SDK, probe `probe-anth-1h-ttl`) bill `$0.008901` vs `$0.013176` (**0.6755×**); dual-span paths compound with 2× duplication (default OpenLLMetry: `$0.017802`, 1.3511×). OpenLLMetry, OpenInference, and OpenLIT emit no TTL field (OTel semconv has none), so their underbilling originates in the instrumentation layer; measured server-side evidence is that the server price catalog lacks a 1h tier and the server ignores `anthropic.usage.cache_creation.ephemeral_1h_input_tokens=1900` on both Anthropic SDK native spans and synthetic probes.
+- **OpenInference completely ignored (same class as #29)**: All 9 OpenInference scenarios had `agento11y.record=true` set and stored 1/1 in Tempo, yet emitted only `llm.token_count.*` without required `gen_ai.*` attributes, returning **0 cost series**.
+- **OpenLIT defects propagate**: Because the server subtracts cached tokens using OTel inclusive semantics, OpenLIT's exclusive Anthropic `input_tokens` (#18) clamps fresh input to 0 (`$0.008790` vs `$0.008901`, `$0.002464` vs `$0.002587`). OpenLIT's fabricated stream estimates (#19) are billed at uncached rates as `$0.005499` (1.643× cached truth). OpenLIT's dropped Gemini thinking (#25) bills `$0.002750` (0.3005×).
 
-**发现 #37：Grafana `agento11y` Python SDK（`0.23.0`）在 Chat/Messages 流只传 `events` 时丢弃全部 usage（Responses 会提取），不读 Anthropic `thinking_tokens`/1h 缓存，且锁定旧版 `anthropic<2` / `openai<3`**
-- **流式行为不一致（实测 + 复跑 + 源码核实）**：`agento11y_openai/provider.py` 的 `_chat_from_stream()` 与 `agento11y_anthropic/provider.py` 的 `_messages_from_stream()`，在调用方仅传 `events`、未传 `final_response` 时均不从 chunk/events 中提取 usage（而同一文件内的 Responses 流会通过 `_find_responses_final_from_events()` 回找最终响应）。实测 OpenAI `chat_stream_usage/cached` 即使显式开启 `stream_options={"include_usage": True}`，仅传 `events` 时 `Generation.usage` 全为 0、OTel span 无任何 usage 属性、服务端 0 条成本序列；Anthropic 流式仅传 `events` 时 `Generation.usage` 同样全 0（须通过 `messages.stream(...).get_final_message()` 填入 `final_response` 规避）。
-- **Anthropic 用量字段缺口（实测 + 源码核实）**：`agento11y/usage.py:from_anthropic()` 不读取 `output_tokens_details.thinking_tokens`（`Generation.usage.reasoning_tokens` 实测为 `0`），也不读取 `ephemeral_1h_input_tokens`。
-- **依赖锁定旧版 SDK（源码核实）**：`agento11y-anthropic==0.23.0` 要求 `anthropic<2,>=0.79.0`，`agento11y-openai==0.23.0` 要求 `openai<3,>=1.66.0`，与当前 `anthropic 2.x` / `openai 3.x` 冲突。
+**Finding #37: Grafana `agento11y` Python SDK (`0.23.0`) drops all usage on Chat/Messages streams when passed only `events` (unlike Responses), ignores Anthropic `thinking_tokens` and 1h TTL, and pins `anthropic<2` / `openai<3`**
+- **Inconsistent streaming behavior (measured + re-run + source verified)**: `_chat_from_stream()` in `agento11y_openai/provider.py` and `_messages_from_stream()` in `agento11y_anthropic/provider.py` extract no usage from chunks/events when callers pass only `events` without `final_response` (whereas Responses streaming in the same file locates the final response via `_find_responses_final_from_events()`). Measured: even with explicit `stream_options={"include_usage": True}` on OpenAI `chat_stream_usage/cached`, passing only `events` leaves `Generation.usage` all 0, emits no usage attributes on the OTel span, and produces 0 cost series server-side. Anthropic streaming with only `events` also produces all-0 `Generation.usage` (workaround: pass `final_response` via `messages.stream(...).get_final_message()`).
+- **Anthropic usage field gaps (measured + source verified)**: `agento11y/usage.py:from_anthropic()` does not read `output_tokens_details.thinking_tokens` (`Generation.usage.reasoning_tokens` measured as `0`) and does not read `ephemeral_1h_input_tokens`.
+- **Pins older SDK majors (source verified)**: `agento11y-anthropic==0.23.0` requires `anthropic<2,>=0.79.0` and `agento11y-openai==0.23.0` requires `openai<3,>=1.66.0`, conflicting with current `anthropic 2.x` and `openai 3.x`.
 
 ---
 
-验证方式：agy 实测，devin 两轮审核（`REVIEW.md`、`REVIEW2.md`），Claude Fable 5.2 不看前两者结论、独立复跑全部三条核心结论并全部确认（`VERIFY-fable.md`）。完整报告和脚本在 `industry/grafana-agent-o11y/`。
+Verification: measured by agy, two review rounds by devin (`REVIEW.md`, `REVIEW2.md`), and blind independent re-run of all three core findings by Claude Fable 5.2 confirming all three (`VERIFY-fable.md`). Full reports and scripts in `industry/grafana-agent-o11y/`.
 
-## 云端测试（2026-12-01）
+## Cloud sweep (2026-12-01)
 
-在本地自托管横评（#24–#35）与 Grafana Agent Observability（#36–#37）的基础上，本轮按云端测试增补规范（[`industry/CLOUD_PROTOCOL.md`](industry/CLOUD_PROTOCOL.md)）对 **11 家托管云服务**进行了实测与独立交叉验证，完整汇总见 [`industry/CLOUD_SUMMARY.md`](industry/CLOUD_SUMMARY.md)。全程严格落在免费档/免费试用额度内，实际花费 **$0**。
+Building on the local sweep (#24–#35) and Grafana Agent Observability (#36–#37), we tested and independently cross-verified **11 managed cloud services** under [`industry/CLOUD_PROTOCOL.md`](industry/CLOUD_PROTOCOL.md). Full summary in [`industry/CLOUD_SUMMARY.md`](industry/CLOUD_SUMMARY.md). Everything stayed strictly within free tiers/trials; actual spend was **$0**.
 
-- **两种测试方法**：9 家云可观测性平台（LangSmith、Braintrust、Honeycomb、Datadog、New Relic、Dash0、Arize AX、W&B Weave、Langfuse Cloud）采用**本地 mock 真值法**——LLM 流量仅打向本机确定性 mock，不调用真实模型 API，仅把 OTLP 或原生 SDK 遥测发往云端并读回比对；2 家托管 AI 网关（OpenRouter 仅 `:free` 免费模型、Cloudflare AI Gateway 仅 Workers AI 每日免费 Neurons 额度）采用**真实 provider 法**，以 HTTP 响应体中的 `usage` 为真值，比对网关账本/日志/分析接口与客户端 OTel span。
-- **独立交叉验证**：全部 11 家结果均经复核——devin 复核 6 家（LangSmith、Braintrust、New Relic、Dash0、Arize AX、Langfuse Cloud，均为 **FIX → 已修**）；devin 周额度耗尽后由独立 Claude 复核 4 家（Datadog **PASS**；W&B Weave、OpenRouter、Cloudflare AI Gateway **FIX → 已修**）；Honeycomb Free 版无查询 API，由总控在 UI 逐条读回全部 31 条 trace（[`industry/honeycomb/READBACK.md`](industry/honeycomb/READBACK.md)）完成交叉验证。
-- **未测服务**：Helicone 云（US/EU 官网注册页均关闭）与 Portkey 云（无自助免费注册，跳转企业演示）无法注册；Amazon Bedrock 与 Google Vertex AI 需绑卡调用付费模型，本轮仅测免费部分故跳过。
+- **Two test methods**: 9 cloud observability platforms (LangSmith, Braintrust, Honeycomb, Datadog, New Relic, Dash0, Arize AX, W&B Weave, Langfuse Cloud) used the **local mock ground-truth method**—LLM traffic hit local deterministic mocks with no real model API calls, sending only OTLP or native SDK telemetry to the cloud and reading it back. 2 managed AI gateways (OpenRouter `:free` models only; Cloudflare AI Gateway using Workers AI free daily Neurons) used the **real-provider method**, treating `usage` in the HTTP response body as ground truth and comparing gateway logs/ledgers/analytics against client OTel spans.
+- **Independent cross-verification**: All 11 services were reviewed—devin verified 6 (LangSmith, Braintrust, New Relic, Dash0, Arize AX, Langfuse Cloud: all **FIX → fixed**); after devin hit its weekly quota, an independent Claude session verified 4 (Datadog **PASS**; W&B Weave, OpenRouter, Cloudflare AI Gateway **FIX → fixed**); Honeycomb Free has no query API, so the coordinator read back all 31 traces individually in the UI ([`industry/honeycomb/READBACK.md`](industry/honeycomb/READBACK.md)).
+- **Untested services**: Helicone Cloud (US/EU signup pages closed) and Portkey Cloud (no self-serve free signup, redirects to enterprise demo) could not be registered; Amazon Bedrock and Google Vertex AI require billing cards for paid models and were skipped to keep this sweep free.
 
-| 服务 | 版本 / 方案 | 核心结论 | 复核 |
+| Service | Version / plan | Core findings | Review |
 |---|---|---|---|
-| **LangSmith Cloud**（[`RESULT`](industry/langsmith/RESULT.md)） | 服务端 `0.19.6`（US） / Developer 免费（5k traces/月） / `langsmith 0.16.4` | OTLP 忽略 OpenInference 细分属性（缓存读 **2.979×** / **1.645×**，5m/1h 写 **0.840×** / **0.567×**），不去重双 span（**2.000×**，流式 **2.006×**）且忽略 1h TTL（**0.676×**）；`wrap_anthropic` 调 `create(stream=True)` 在 `anthropic 2.16.0` 上抛 `TypeError` 留 `$0` `pending` run（`messages.stream()` 1h **1.000×**）；`wrap_gemini`（BETA）漏计 `thoughts` 少算 28.42%（**0.716×**）；`wrap_openai` **1.000×**；gRPC 404 | devin：FIX → 已修 |
-| **Braintrust Cloud**（[`RESULT`](industry/braintrust/RESULT.md)） | Starter 免费（1 GB/月） / `braintrust 0.54.0` | 原生 SDK（20 场景含 1h/混合流式与 Gemini thinking）及 OTLP OpenInference（5m/reasoning）均 **1.000×**；OTLP 认 `cache_creation`、忽略规范 `cache_write` 与 1h TTL（SDK 原生 span **0.840×** / **0.567×** / 混合 **0.609×**；OpenLLMetry/OpenInference 1h **0.676×**）；双根/兄弟/父子/原生+OTLP 均不去重（相对真值 **1.235×–2.002×**）；OpenLIT 触发 0 截断（**0.952×**） | devin：FIX → 已修 |
-| **Honeycomb Cloud**（[`RESULT`](industry/honeycomb/RESULT.md) / [`READBACK`](industry/honeycomb/READBACK.md)） | Free 免费（US，20M events/月） / 定价库 `0.2.1`（数据 `0.2.5`） | OTLP `gen_ai.*` 单 span 计价对 Anthropic 5m、OpenAI 缓存/reasoning、Gemini thinking（OpenLLMetry）均 **1.000×**（同时认 `cache_write`/`cache_creation`）；不去重双 span（**2.000×**），1h 按 5m 计（**0.676×**），12/12 OpenInference 无成本；字符串 **65,535 B** 截断截坏 70 KB JSON；1.25 MB 多属性 span 返回 **HTTP 200** 后静默丢弃 | 总控 UI 读回（31 条） |
-| **Datadog LLM Obs**（[`RESULT`](industry/datadog/RESULT.md)） | US1 14 天试用（免费档 40k LLM spans/月） / `ddtrace 4.17.2` | OTLP 忽略规范 `cache_write`（SDK 原生 span **0.840×** / 1h **0.567×**），不去重双 span（**1.840×–2.002×**），缺 `DD-LLMObs-Enabled: true` 时 200 后 0 入库；`ddtrace` 非流式 1h **1.000×** 但流式退回 5m（**0.676×** / 混合 **0.725×**）；显式 `include_usage=False` 客户端静默估算标 `success`（输入 **7.09×**，总成本 **0.742×**）；OpenInference 全准；`gemini-2.5-pro` 按目录价 `$0.75/$3.75` 计（对目录价 **1.000×**，对旧价 **0.379×–0.398×**） | 独立 Claude：PASS |
-| **New Relic Cloud**（[`RESULT`](industry/newrelic/RESULT.md)） | US Free 免费（100 GB/月） / `newrelic 14.3.0` | 无服务端 LLM 成本计算；原始 `Span` 无损；`aim-otel` 桥双计 Anthropic（**2.000×**，流式输出 **2.008×**）、丢全部缓存与 OpenInference（0/9）、认非规范 `reasoning_tokens` 却丢规范名；Python APM 少算 Anthropic 缓存输入 **97.9%–98.1%**（**0.019×–0.021×**）与 Gemini thinking 输出 **71.1%**（**0.289×**），无 usage 流式后端静默分词无标记；属性按 **4,095 UTF-16 码元**截断（UTF-8 安全、有 `NrIntegrationError`），HTTP `(950 KB, 1.02 MB]` 线包报 413 | devin：FIX → 已修 |
-| **Dash0 Cloud**（[`RESULT`](industry/dash0/RESULT.md)） | AWS `us-east-1` 14 天试用 / OTLP `schema 1.36.0` | 摄取时算 `dash0.gen_ai.usage.cost` 并出 PromQL 指标，单 span 无缓存写 **1.000×**；不去重双 span（**1.840×–2.002×**），只认 `cache_creation` 忽略规范 `cache_write`（SDK 原生 span **0.840×**；1h **0.676×** / **0.567×**）；OpenInference 半残翻译（缓存读 **2.979×** / **1.645×**，5m/1h 写 **0.840×** / **0.567×**）；客户端预置 `dash0.gen_ai.usage.cost` 不被覆盖且直接入 PromQL 总成本；128 KiB 截断 UTF-8 安全但截坏 JSON | devin：FIX → 已修 |
-| **Arize AX Cloud**（[`RESULT`](industry/arize-ax/RESULT.md)） | AX Free 免费（25k spans / 1 GB/月） / `arize 8.67.0` | OpenInference 开箱全准（**1.000×**，1h 写按 5m 计 **0.676×**）；`gen_ai.*` 映射器丢全部缓存与 reasoning 子字段（单 span 缓存读 **2.979×** / **1.645×**），叠加双 span 最高 **5.965×**（流式；`cache_read` **5.959×**）；服务端对无 usage OpenAI 流式 span 静默估算并计费（`2176 in / 2 out`，`$0.00274` 进 `costByModel`）且无估算标记 | devin：FIX → 已修 |
-| **W&B Weave**（[`RESULT`](industry/wandb-weave/RESULT.md)） | Pro 试用（后降 Free 1 GB/月） / `weave 0.54.1` | 原生 SDK 三项漏计：Gemini 漏 `thoughts_tokens`（**0.301×**，−69.95%）、`google.genai` 后导入漏抓（**0/3**）、`anthropic.Messages.stream()` 归零（**0.000×**）；全路径 1h 写按 5m 计（**0.676×** / 混合 **0.725×**）；OTLP 忽略 OpenInference 缓存属性（**2.979×** / **1.645×** / **0.840×** / **0.567×**）、不去重双 span（**2.000×**，流式 **2.006×**）；`/agents/otel/v1/traces` 返回 200 但查询为 0 | 独立 Claude：FIX → 已修 |
-| **Langfuse Cloud**（[`RESULT`](industry/langfuse-cloud/RESULT.md)） | US Hobby 免费（50k units/月） / 服务端 `4.91.0` / `langfuse 5.2.0` | **唯一**在 OTLP 上读懂 Anthropic SDK 私有 1h/混合 TTL 并准确计费（**1.000×**）的云平台；原生 `langfuse.openai` 全准（**1.000×**）；复现本地全部 OTel 缺陷（#1 双 span **2.000×**、#14 OpenAI reasoning **1.700×**、#16 Gemini 分模态 `totalUsage` **2.703×**）；原生 `@observe(as_type="generation")` 套普通 Anthropic 双计 **2.000×**；v3 `/traces` 与 `/observations` 返回 **HTTP 410** | devin：FIX → 已修 |
-| **OpenRouter**（[`RESULT`](industry/openrouter/RESULT.md)） | `:free` 免费档（50 req/天，20 req/分，`$0`） | 24/24 已完成调用响应 `usage` 与 `/api/v1/generation` `native_tokens_*` 100% 一致，流式默认带 usage；归一化 `tokens_*` 双向偏离 **0.219×–1.358×**（prompt）/ **0.250×–1.190×**（completion）；中断流时 `native_tokens_*` 静默填归一化估算无标记；截断时实测 `reasoning_tokens`（1203）> `completion_tokens`（1200）；本机接 OpenLLMetry 剥 `author/` 且丢流式 reasoning，OpenLLMetry/OpenInference 均丢 `usage.cost` | 独立 Claude：FIX → 已修 |
-| **Cloudflare AI Gateway**（[`RESULT`](industry/cloudflare-aig/RESULT.md)） | Workers AI 免费（10,000 Neurons/天）+ AI Gateway 免费核心功能 | REST `/logs` 与响应 `usage` 及 `neurons × $0.011/1000` 精确一致（24/24，0 重复，相对误差 ≤ 2.14e-16）；GraphQL Analytics 曾间歇漏记 **2/24** 条成功请求（`sampleInterval=1`，29 分钟未回填；新网关 10/10 未复现）；网关缓存命中记 `$0` 并把网关侧全部 token（含 `cachedTokensIn`）归零，却向客户端原样回放旧 `usage` | 独立 Claude：FIX → 已修 |
+| **LangSmith Cloud** ([`RESULT`](industry/langsmith/RESULT.md)) | Server `0.19.6` (US) / Developer Free (5k traces/mo) / `langsmith 0.16.4` | OTLP ignores OpenInference detail attributes (cache reads **2.979×** / **1.645×**, 5m/1h writes **0.840×** / **0.567×**), does not deduplicate dual spans (**2.000×**, streaming **2.006×**), and ignores 1h TTL (**0.676×**); `wrap_anthropic` crashes with `TypeError` on `create(stream=True)` under `anthropic 2.16.0` leaving a `$0` `pending` run (`messages.stream()` 1h **1.000×**); `wrap_gemini` (BETA) omits `thoughts`, underbilling 28.42% (**0.716×**); `wrap_openai` **1.000×**; gRPC 404 | devin: FIX → fixed |
+| **Braintrust Cloud** ([`RESULT`](industry/braintrust/RESULT.md)) | Starter Free (1 GB/mo) / `braintrust 0.54.0` | Native SDK (20 cases incl. 1h/mixed streaming and Gemini thinking) and OTLP OpenInference (5m/reasoning) all **1.000×**; OTLP accepts `cache_creation` but ignores spec `cache_write` and 1h TTL (SDK native span **0.840×** / **0.567×** / mixed **0.609×**; OpenLLMetry/OpenInference 1h **0.676×**); dual-root/sibling/parent-child/native+OTLP all undeduplicated (**1.235×–2.002×** vs truth); OpenLIT triggers 0 clamping (**0.952×**) | devin: FIX → fixed |
+| **Honeycomb Cloud** ([`RESULT`](industry/honeycomb/RESULT.md) / [`READBACK`](industry/honeycomb/READBACK.md)) | Free (US, 20M events/mo) / pricing lib `0.2.1` (data `0.2.5`) | OTLP `gen_ai.*` single-span billing is **1.000×** for Anthropic 5m, OpenAI cache/reasoning, and Gemini thinking via OpenLLMetry (accepts both `cache_write`/`cache_creation`); no dual-span dedup (**2.000×**), 1h billed as 5m (**0.676×**), 12/12 OpenInference unbilled; strings truncated at **65,535 B**, breaking 70 KB JSON; 1.25 MB multi-attribute span returns **HTTP 200** then vanishes silently | Coordinator UI readback (31 traces) |
+| **Datadog LLM Obs** ([`RESULT`](industry/datadog/RESULT.md)) | US1 14-day trial (free tier 40k LLM spans/mo) / `ddtrace 4.17.2` | OTLP ignores spec `cache_write` (SDK native span **0.840×** / 1h **0.567×**), no dual-span dedup (**1.840×–2.002×**), missing `DD-LLMObs-Enabled: true` returns 200 with 0 stored; `ddtrace` non-streaming 1h **1.000×** but streaming falls back to 5m (**0.676×** / mixed **0.725×**); explicit `include_usage=False` silently estimates client-side marked `success` (**7.09×** input, **0.742×** total cost); OpenInference accurate; `gemini-2.5-pro` billed at catalog `$0.75/$3.75` (**1.000×** vs catalog, **0.379×–0.398×** vs older rate) | Independent Claude: PASS |
+| **New Relic Cloud** ([`RESULT`](industry/newrelic/RESULT.md)) | US Free (100 GB/mo) / `newrelic 14.3.0` | No server-side LLM cost calculation; raw `Span` lossless; `aim-otel` bridge double-counts Anthropic (**2.000×**, streaming output **2.008×**), drops all cache and OpenInference (0/9), accepts non-standard `reasoning_tokens` while dropping spec name; Python APM undercounts Anthropic cached input by **97.9%–98.1%** (**0.019×–0.021×**) and Gemini thinking output by **71.1%** (**0.289×**), and silently tokenizes missing-usage streams server-side with no flag; attributes truncated at **4,095 UTF-16 code units** (UTF-8 safe, emits `NrIntegrationError`), HTTP `(950 KB, 1.02 MB]` wire payloads return 413 | devin: FIX → fixed |
+| **Dash0 Cloud** ([`RESULT`](industry/dash0/RESULT.md)) | AWS `us-east-1` 14-day trial / OTLP `schema 1.36.0` | Computes `dash0.gen_ai.usage.cost` at ingest and exports PromQL metrics; single spans without cache writes **1.000×**; no dual-span dedup (**1.840×–2.002×**); accepts `cache_creation` only and ignores spec `cache_write` (SDK native span **0.840×**; 1h **0.676×** / **0.567×**); partial OpenInference mapping (cache reads **2.979×** / **1.645×**, 5m/1h writes **0.840×** / **0.567×**); client-set `dash0.gen_ai.usage.cost` is not overwritten and flows straight into PromQL total cost; 128 KiB truncation is UTF-8 safe but breaks JSON | devin: FIX → fixed |
+| **Arize AX Cloud** ([`RESULT`](industry/arize-ax/RESULT.md)) | AX Free (25k spans / 1 GB/mo) / `arize 8.67.0` | OpenInference accurate out of the box (**1.000×**, 1h write billed as 5m **0.676×**); `gen_ai.*` mapper drops all cache and reasoning subfields (single-span cache reads **2.979×** / **1.645×**), compounding with dual spans up to **5.965×** (streaming; `cache_read` **5.959×**); server silently estimates and bills missing-usage OpenAI stream spans (`2176 in / 2 out`, `$0.00274` in `costByModel`) with no estimation flag | devin: FIX → fixed |
+| **W&B Weave** ([`RESULT`](industry/wandb-weave/RESULT.md)) | Pro trial (downgraded to Free 1 GB/mo) / `weave 0.54.1` | Three native SDK drops: Gemini omits `thoughts_tokens` (**0.301×**, −69.95%), `google.genai` imported after init missed (**0/3**), `anthropic.Messages.stream()` zeroes out (**0.000×**); all paths bill 1h writes as 5m (**0.676×** / mixed **0.725×**); OTLP ignores OpenInference cache attributes (**2.979×** / **1.645×** / **0.840×** / **0.567×**) and does not deduplicate dual spans (**2.000×**, streaming **2.006×**); `/agents/otel/v1/traces` returns 200 but queries return 0 | Independent Claude: FIX → fixed |
+| **Langfuse Cloud** ([`RESULT`](industry/langfuse-cloud/RESULT.md)) | US Hobby Free (50k units/mo) / Server `4.91.0` / `langfuse 5.2.0` | **Only** cloud platform that reads Anthropic SDK private 1h/mixed TTL over OTLP and bills accurately (**1.000×**); native `langfuse.openai` accurate (**1.000×**); reproduces all local OTel bugs (#1 dual spans **2.000×**, #14 OpenAI reasoning **1.700×**, #16 Gemini per-modality `totalUsage` **2.703×**); native `@observe(as_type="generation")` wrapping plain Anthropic double-bills **2.000×**; v3 `/traces` and `/observations` return **HTTP 410** | devin: FIX → fixed |
+| **OpenRouter** ([`RESULT`](industry/openrouter/RESULT.md)) | `:free` tier (50 req/day, 20 req/min, `$0`) | 24/24 completed calls match 100% between response `usage` and `/api/v1/generation` `native_tokens_*`; streaming includes usage by default; normalized `tokens_*` diverges both ways **0.219×–1.358×** (prompt) / **0.250×–1.190×** (completion); aborted streams silently populate `native_tokens_*` with normalized estimates and no flag; truncated responses measured `reasoning_tokens` (1203) > `completion_tokens` (1200); local OpenLLMetry strips `author/` and drops streaming reasoning, and both OpenLLMetry and OpenInference drop `usage.cost` | Independent Claude: FIX → fixed |
+| **Cloudflare AI Gateway** ([`RESULT`](industry/cloudflare-aig/RESULT.md)) | Workers AI Free (10,000 Neurons/day) + AI Gateway free core | REST `/logs` matches response `usage` and `neurons × $0.011/1000` exactly (24/24, 0 duplicates, relative error ≤ 2.14e-16); GraphQL Analytics intermittently missed **2/24** successful requests (`sampleInterval=1`, no backfill after 29 min; not reproduced on fresh 10/10 gateway); gateway cache hits record `$0` and zero all gateway tokens (incl. `cachedTokensIn`), while replaying the old `usage` verbatim to clients | Independent Claude: FIX → fixed |
 
-**跨服务规律（对照本地 #1–#37）**
+**Cross-service patterns (compared with local #1–#37)**
 
-- **1 小时缓存（对照 #8）与反向规范兼容分裂（对照 #3、#24）**：OTLP 路径除 **Langfuse Cloud** 外其余 7 家计价平台全部忽略 1h TTL（按 5m 计为 **0.676×**，不认 `cache_write` 则跌至 **0.567×**；New Relic 原始 `Span` 保留字段但不算成本）；原生 SDK 侧 Braintrust、LangSmith（`messages.stream()`）与 Datadog 非流式可达 **1.000×**，但 W&B Weave 与 Datadog 流式退回 5m 价（**0.676×** / **0.725×**）。**Braintrust、Datadog、Dash0** 三家重演 #24（认 `cache_creation` 忽略规范 `cache_write`，SDK 原生 span 5m 写 **0.840×**），**Arize AX** 则两者都不认。
-- **重复 span（对照 #1、#6、#20、#33、#36）**：**9/9 家** OTLP 云平台全部不去重 Anthropic 双 span（默认 OpenLLMetry 约 **2×**，Arize AX 叠加缓存漏映射高达 **5.965×**）；Braintrust 实测父子、兄弟、双根及原生+OTLP 混用均不去重，Langfuse Cloud 原生 `@observe(as_type="generation")` 套普通 `anthropic.Anthropic` 同计 **2.000×**。
-- **OpenInference 支持三档分化（对照 #29、#36）**：Arize AX、Braintrust、Datadog、Langfuse Cloud 一等支持（除 1h TTL 外均 **1.000×**）；Honeycomb（12/12 无成本）与 New Relic `aim-otel`（0/9）完全不计价/不可见；**LangSmith、Dash0、W&B Weave** 为最隐蔽的半残映射（只读总 token、忽略 `prompt_details.*`/`completion_details.*`），缓存读统一多算 **2.979×**（Anthropic）/ **1.645×**（OpenAI/Gemini）。
-- **静默丢弃、原生 SDK 缺陷与截断（对照 #10、#21–#23、#27–#28、#30、#34）**：HTTP 200 后静默丢弃见于 Honeycomb（1.25 MB 多属性 span）、Datadog（缺 `DD-LLMObs-Enabled: true`）、W&B Weave（`/agents/otel/v1/traces`）及 Cloudflare AI Gateway（GraphQL 间歇漏 2/24）；原生 SDK 在 LangSmith、W&B Weave、New Relic APM 上出现流式崩溃、导入顺序漏抓或 28%–98% 少计；Honeycomb（65,535 B）、New Relic（4,095 UTF-16 码元，UTF-8 安全且有 `NrIntegrationError`）与 Dash0（128 KiB，UTF-8 安全）均会截坏长 JSON。
-- **无标记静默估算（对照 #13、#19、#31）**：**4 家**服务在无 usage 或中断流下静默估算且无估算标记——Arize AX（服务端估并计 `$0.00274` 进 `costByModel`）、Datadog `ddtrace`（显式 `include_usage=False` 标 `cost_estimate_status:success`，输入 **7.09×**、总成本 **0.742×**）、New Relic APM（后端分词填进 Message `token_count`）、OpenRouter（中断流在 `native_tokens_*` 填归一化估算）；其余平台与 Datadog/New Relic OTLP 诚实留空或记 `$0`。
-- **网关 vs 可观测性平台（对照 #32、#33）与 #14**：托管网关直读上游响应，天然无双 span、流式默认带 usage，正常完成的真实账本 100% 吻合响应 `usage`，但存在缓存回放与客户端插桩打架、归一化偏差（**0.219×–1.358×**）及异步漏记；另，OpenAI reasoning 重复计费（#14）在云端**仅 Langfuse Cloud** 复现（**1.700×**），其余 8 家云平台全部避开。
+- **1-hour caching (vs #8) and reverse spec-compat split (vs #3, #24)**: On OTLP, every billing platform except **Langfuse Cloud** (7 others) ignores 1h TTL (billed at 5m: **0.676×**, dropping to **0.567×** when `cache_write` is also ignored; New Relic preserves fields on raw `Span` without pricing). Among native SDKs, Braintrust, LangSmith (`messages.stream()`), and non-streaming Datadog reach **1.000×**, while W&B Weave and streaming Datadog fall back to 5m (**0.676×** / **0.725×**). **Braintrust, Datadog, and Dash0** repeat #24 (accepting `cache_creation` while ignoring spec `cache_write`, giving **0.840×** on SDK native 5m writes); **Arize AX** ignores both.
+- **Duplicate spans (vs #1, #6, #20, #33, #36)**: **9/9** cloud OTLP platforms fail to deduplicate Anthropic dual spans (default OpenLLMetry ~**2×**; Arize AX compounds with dropped cache mapping up to **5.965×**). Braintrust fails to deduplicate parent-child, sibling, dual-root, and native+OTLP mixes; Langfuse Cloud native `@observe(as_type="generation")` wrapping plain `anthropic.Anthropic` also bills **2.000×**.
+- **Three tiers of OpenInference support (vs #29, #36)**: First-class on Arize AX, Braintrust, Datadog, and Langfuse Cloud (**1.000×** except 1h TTL); unbilled/invisible on Honeycomb (12/12 unbilled) and New Relic `aim-otel` (0/9); most insidious is partial mapping on **LangSmith, Dash0, and W&B Weave** (parsing total tokens while ignoring `prompt_details.*`/`completion_details.*`), uniformly overbilling cache reads by **2.979×** (Anthropic) / **1.645×** (OpenAI/Gemini).
+- **Silent drops, native SDK bugs, and truncation (vs #10, #21–#23, #27–#28, #30, #34)**: Silent drops after HTTP 200 occur on Honeycomb (1.25 MB multi-attribute span), Datadog (missing `DD-LLMObs-Enabled: true`), W&B Weave (`/agents/otel/v1/traces`), and Cloudflare AI Gateway (intermittent 2/24 GraphQL miss). Native SDKs on LangSmith, W&B Weave, and New Relic APM exhibit streaming crashes, import-order misses, or 28%–98% undercounting. Honeycomb (65,535 B), New Relic (4,095 UTF-16 code units, UTF-8 safe with `NrIntegrationError`), and Dash0 (128 KiB, UTF-8 safe) all break long JSON on truncation.
+- **Unflagged silent estimation (vs #13, #19, #31)**: **4** services silently estimate missing or aborted usage with no estimation flag—Arize AX (server-side estimate billing `$0.00274` into `costByModel`), Datadog `ddtrace` (explicit `include_usage=False` marked `cost_estimate_status:success`, **7.09×** input, **0.742×** total cost), New Relic APM (server-side tokenization into Message `token_count`), and OpenRouter (aborted streams populating `native_tokens_*` with normalized estimates). Other platforms and Datadog/New Relic OTLP leave usage empty or `$0`.
+- **Gateways vs observability platforms (vs #32, #33) and #14**: Managed gateways read upstream responses directly, avoiding dual spans and supplying streaming usage by default, with completed-call ledgers matching response `usage` 100%; their failure modes are cache-replay conflicts with client instrumentation, normalization drift (**0.219×–1.358×**), and async misses. OpenAI reasoning double-billing (#14) reproduced in the cloud **only on Langfuse Cloud** (**1.700×**); all other 8 cloud platforms avoided it.
 
-### 新发现（#38–#48，仅收录经复核认可的实测结论）
+### New findings (#38–#48, review-verified measured results only)
 
-**发现 #38（OpenInference 云端半残映射）**：LangSmith（`0.19.6`，[`industry/langsmith/RESULT.md`](industry/langsmith/RESULT.md)）、Dash0（[`industry/dash0/RESULT.md`](industry/dash0/RESULT.md)）与 W&B Weave（[`industry/wandb-weave/RESULT.md`](industry/wandb-weave/RESULT.md)）的 OTLP 接收端均解析 OpenInference 总 token，但全部忽略 `prompt_details.{cache_read,cache_write}` 与 `completion_details.reasoning`，导致 Anthropic 缓存读统一多算 **2.979×**（+197.9%）、OpenAI/Gemini 缓存读多算 **1.645×**（+64.5%）、Anthropic 5m/1h 缓存写少算 **0.840×** / **0.567×**（全项实测；devin / 独立 Claude 复核确认）。
+**Finding #38 (Partial OpenInference mapping on cloud OTLP endpoints)**: OTLP receivers on LangSmith (`0.19.6`, [`industry/langsmith/RESULT.md`](industry/langsmith/RESULT.md)), Dash0 ([`industry/dash0/RESULT.md`](industry/dash0/RESULT.md)), and W&B Weave ([`industry/wandb-weave/RESULT.md`](industry/wandb-weave/RESULT.md)) parse OpenInference total tokens while ignoring `prompt_details.{cache_read,cache_write}` and `completion_details.reasoning`. Cache reads are uniformly overbilled by **2.979×** (+197.9%) for Anthropic and **1.645×** (+64.5%) for OpenAI/Gemini; Anthropic 5m/1h cache writes are underbilled to **0.840×** / **0.567×** (all measured; confirmed by devin / independent Claude review).
 
-**发现 #39（Arize AX 丢弃 `gen_ai.*` 子字段 + 静默估算）**：Arize AX（[`industry/arize-ax/RESULT.md`](industry/arize-ax/RESULT.md)）的 `gen_ai.*` → OpenInference 映射器丢弃全部缓存与 reasoning 子字段（单 span 缓存读 **2.979×** Anthropic / **1.645×** OpenAI），叠加默认 Anthropic 双 span 最高放大至 **5.965×**（流式；`cache_read` **5.959×**）；同时服务端对无 usage 的 OpenAI 流式 span 静默估算并计费（`2176 in / 2 out`，`$0.00274` 进 `costByModel`），REST 与 Arrow Flight 均无估算标记（以上均实测；`chars/4` 四舍六入五成双公式与差价模型误计为推测；devin 复核确认）。
+**Finding #39 (Arize AX drops `gen_ai.*` subfields + silent estimation)**: Arize AX's ([`industry/arize-ax/RESULT.md`](industry/arize-ax/RESULT.md)) `gen_ai.*` → OpenInference mapper drops all cache and reasoning subfields (single-span cache reads **2.979×** Anthropic / **1.645×** OpenAI), compounding with default Anthropic dual spans up to **5.965×** (streaming; `cache_read` **5.959×**). Server-side, it also silently estimates and bills missing-usage OpenAI stream spans (`2176 in / 2 out`, `$0.00274` into `costByModel`) with no estimation flag in REST or Arrow Flight (all above measured; `chars/4` round-half-to-even formula and differential-rate model misbilling inferred; confirmed by devin review).
 
-**发现 #40（LangSmith `0.16.4` 原生包装器缺陷）**：LangSmith（[`industry/langsmith/RESULT.md`](industry/langsmith/RESULT.md)）的 `wrap_anthropic` 在 `anthropic 2.16.0` 上调 `messages.create(stream=True)` 直接抛 `TypeError`（缺 `json_bufs`）崩溃并遗留 `$0` `pending` run（`messages.stream()` 正常且 1h/混合缓存 **1.000×**）；`wrap_gemini`（BETA）不把 `thoughtsTokenCount` 计入 `output_tokens`，导致服务端截断可见输出、少算 **28.42%**（**0.716×**）（以上均实测；`wrap_gemini` 在 `candidates > thoughts` 下的通用少计公式与大载荷上限为推测；devin 复核确认）。
+**Finding #40 (LangSmith `0.16.4` native wrapper bugs)**: LangSmith's ([`industry/langsmith/RESULT.md`](industry/langsmith/RESULT.md)) `wrap_anthropic` crashes with `TypeError` (missing `json_bufs`) on `messages.create(stream=True)` under `anthropic 2.16.0`, leaving a `$0` `pending` run (`messages.stream()` works and bills 1h/mixed caching at **1.000×**). `wrap_gemini` (BETA) omits `thoughtsTokenCount` from `output_tokens`, truncating visible output server-side and underbilling by **28.42%** (**0.716×**) (all above measured; general `wrap_gemini` underbilling formula when `candidates > thoughts` and payload ceiling inferred; confirmed by devin review).
 
-**发现 #41（W&B Weave `0.54.1` 原生 SDK 三项漏计）**：W&B Weave（[`industry/wandb-weave/RESULT.md`](industry/wandb-weave/RESULT.md)）原生 SDK 存在三项漏计：Gemini thinking 不对 `thoughts_tokens` 计费（**0.301×**，−69.95%）；`google.genai` 在 `weave.init()` 后导入因 `WeaveImportHook` 键名不匹配被静默漏抓（**0/3**）；`anthropic.Messages.stream()` 丢全部 usage、成本与输出（**0.000×**）（以上均实测；显式 `patch_google_genai()` 规避与 Float32 导致 ~2.5×10⁻⁸ 漂移为推测；独立 Claude 复核确认）。
+**Finding #41 (W&B Weave `0.54.1` native SDK drops in three places)**: W&B Weave's ([`industry/wandb-weave/RESULT.md`](industry/wandb-weave/RESULT.md)) native SDK drops billing in three ways: Gemini thinking omits `thoughts_tokens` from billing (**0.301×**, −69.95%); `google.genai` imported after `weave.init()` is silently missed due to a `WeaveImportHook` key mismatch (**0/3**); `anthropic.Messages.stream()` drops all usage, cost, and output (**0.000×**) (all above measured; explicit `patch_google_genai()` workaround and Float32 ~2.5×10⁻⁸ drift inferred; confirmed by independent Claude review).
 
-**发现 #42（Datadog `ddtrace 4.17.2` 流式 1h 退化 + 静默估算回退）**：Datadog（[`industry/datadog/RESULT.md`](industry/datadog/RESULT.md)）`ddtrace` 非流式 Anthropic 1h/混合缓存 **1.000×**，但流式丢 `usage.cache_creation` 退化回 5m 价（1h **0.676×** / 混合 **0.725×**）；对 OpenAI 流式默认自动注入 `include_usage=True`（**1.000×**），但显式设 `include_usage=False` 时在客户端静默估算且标 `cost_estimate_status:success`、忽略缓存（输入 **7.09×**，总成本 **0.742×**）（以上均实测；Anthropic thinking 角色分摊机制与 `gemini-2.5-pro` 价目调整原因为推测；独立 Claude 复核确认）。
+**Finding #42 (Datadog `ddtrace 4.17.2` streaming 1h regression + silent estimation fallback)**: Datadog's ([`industry/datadog/RESULT.md`](industry/datadog/RESULT.md)) `ddtrace` bills non-streaming Anthropic 1h/mixed caching at **1.000×**, but streaming drops `usage.cache_creation` and falls back to 5m pricing (1h **0.676×** / mixed **0.725×**). On OpenAI streams it auto-injects `include_usage=True` by default (**1.000×**), but when `include_usage=False` is explicitly set it silently estimates client-side marked `cost_estimate_status:success` without cache discounts (**7.09×** input, **0.742×** total cost) (all above measured; Anthropic thinking role allocation and reason for `gemini-2.5-pro` catalog price change inferred; confirmed by independent Claude review).
 
-**发现 #43（New Relic APM `14.3.0` 严重漏计 + `aim-otel` 反向兼容）**：New Relic（[`industry/newrelic/RESULT.md`](industry/newrelic/RESULT.md)）Python APM Agent 只读 Anthropic 不含缓存的 `input_tokens`（输入少算 **97.9%–98.1%**，**0.019×–0.021×**；总量 **0.072×–0.079×**），丢弃 Gemini `thoughts_token_count` 并覆写 `totalTokenCount`（输出 **0.289×**，总量 **0.373×**），无 usage 流式被后端静默分词填进 Message `token_count` 且无标记；`aim-otel` 桥认非规范 `reasoning_tokens` 却丢规范 `reasoning.output_tokens`，且忽略全部 OpenInference（0/9）（以上均实测；分词器具体家族、截断前分词、解压上限与 OTel+APM 同开翻倍为推测；devin 复核确认）。
+**Finding #43 (New Relic APM `14.3.0` severe undercounting + `aim-otel` reverse compat)**: New Relic's ([`industry/newrelic/RESULT.md`](industry/newrelic/RESULT.md)) Python APM Agent reads only Anthropic's uncached `input_tokens` (undercounting input by **97.9%–98.1%**, **0.019×–0.021×**; total **0.072×–0.079×**), drops Gemini `thoughts_token_count` and overwrites `totalTokenCount` (output **0.289×**, total **0.373×**), and silently tokenizes missing-usage streams server-side into Message `token_count` with no flag. Its `aim-otel` bridge accepts non-standard `reasoning_tokens` while dropping spec `reasoning.output_tokens`, and ignores all OpenInference spans (0/9) (all above measured; tokenizer family, pre-truncation tokenization, decompression ceiling, and OTel+APM doubling inferred; confirmed by devin review).
 
-**发现 #44（反向规范兼容分裂蔓延至三家主流云平台 + Dash0 预置成本覆写）**：Braintrust（[`industry/braintrust/RESULT.md`](industry/braintrust/RESULT.md)）、Datadog（[`industry/datadog/RESULT.md`](industry/datadog/RESULT.md)）与 Dash0（[`industry/dash0/RESULT.md`](industry/dash0/RESULT.md)）的 OTLP 均认改名前 `cache_creation.input_tokens`、忽略 OTel 规范 `cache_write.input_tokens`（Anthropic SDK 原生 span 5m 写 **0.840×**，1h **0.567×**）；此外 Dash0 不覆盖客户端预置的 `dash0.gen_ai.usage.cost` 并直接汇入 PromQL 总成本指标（以上均实测；Dash0“无 1h 费率档”与 `cache_tokens_output_total` 来源为推测；devin / 独立 Claude 复核确认）。
+**Finding #44 (Reverse spec-compat split spreads to three major cloud platforms + Dash0 client-cost passthrough)**: OTLP endpoints on Braintrust ([`industry/braintrust/RESULT.md`](industry/braintrust/RESULT.md)), Datadog ([`industry/datadog/RESULT.md`](industry/datadog/RESULT.md)), and Dash0 ([`industry/dash0/RESULT.md`](industry/dash0/RESULT.md)) accept legacy `cache_creation.input_tokens` while ignoring OTel spec `cache_write.input_tokens` (Anthropic SDK native spans: **0.840×** on 5m writes, **0.567×** on 1h). Dash0 also leaves client-set `dash0.gen_ai.usage.cost` unoverwritten and feeds it directly into its PromQL total cost metric (all above measured; Dash0's lack of a 1h rate tier and source of `cache_tokens_output_total` inferred; confirmed by devin / independent Claude review).
 
-**发现 #45（Honeycomb OTLP 超 1 MB 事件 200 后静默丢弃）**：Honeycomb（[`industry/honeycomb/RESULT.md`](industry/honeycomb/RESULT.md) / [`READBACK.md`](industry/honeycomb/READBACK.md)）OTLP/HTTP 对 1.25 MB 多属性 span 返回 `HTTP 200` 空响应体，约 25 分钟后总控 UI 读回仍为 **0** 条（混合批保留前后小 span，中间大 span 静默消失），与文档所称“返回错误码拒收”不符；字符串在 **65,535 B** 截断并截坏 70 KB JSON（摄取与 31 条 trace UI 读回为实测；0-span 非延迟到达与 UTF-8 中间截断为推测）。
+**Finding #45 (Honeycomb OTLP silently drops > 1 MB events after HTTP 200)**: Honeycomb's ([`industry/honeycomb/RESULT.md`](industry/honeycomb/RESULT.md) / [`READBACK.md`](industry/honeycomb/READBACK.md)) OTLP/HTTP endpoint returns `HTTP 200` with an empty body for a 1.25 MB multi-attribute span, yet coordinator UI readback ~25 minutes later still finds **0** spans (in mixed batches surrounding small spans survive while the middle large span silently disappears), contradicting docs claiming an error status. Strings truncate at **65,535 B**, corrupting 70 KB JSON (ingest and 31-trace UI readback measured; 0-span permanence vs delayed arrival and mid-codepoint UTF-8 slicing inferred).
 
-**发现 #46（Langfuse Cloud `4.91.0` `@observe` 双计与 v3 接口 410）**：Langfuse Cloud（[`industry/langfuse-cloud/RESULT.md`](industry/langfuse-cloud/RESULT.md)）复现本地全部 OTel 缺陷（#1 双 span **2.000×**、#8、#14 OpenAI reasoning **1.700×**、#16 Gemini 分模态 `totalUsage` **2.703×**）；原生 `langfuse 5.2.0` 下 `@observe(as_type="generation")` 套普通 `anthropic.Anthropic` 因默认导出 `gen_ai.*` 子 span 导致同 trace 双计 **2.000×**；v3 `/api/public/traces` 与 `/observations` 已永久返回 `HTTP 410`（云端行为全实测；与自托管 4.88 一致、避开 #5 与 Gemini 缺键碰巧 1.00× 为推测；devin 复核确认）。
+**Finding #46 (Langfuse Cloud `4.91.0` `@observe` double-billing and v3 endpoint 410)**: Langfuse Cloud ([`industry/langfuse-cloud/RESULT.md`](industry/langfuse-cloud/RESULT.md)) reproduces all local OTel bugs (#1 dual spans **2.000×**, #8, #14 OpenAI reasoning **1.700×**, #16 Gemini per-modality `totalUsage` **2.703×**). Under native `langfuse 5.2.0`, `@observe(as_type="generation")` wrapping plain `anthropic.Anthropic` double-bills **2.000×** in the same trace via the SDK's default `gen_ai.*` child span. v3 `/api/public/traces` and `/observations` permanently return `HTTP 410` (all cloud behaviors measured; parity with self-hosted 4.88, avoiding #5, and Gemini missing-key coincidence yielding 1.00× inferred; confirmed by devin review).
 
-**发现 #47（OpenRouter 归一化偏差 + 中断流静默覆盖 `native_tokens_*`）**：OpenRouter（[`industry/openrouter/RESULT.md`](industry/openrouter/RESULT.md)）`/api/v1/generation` 归一化 `tokens_*` 与真实 `native_tokens_*` 双向偏离 **0.219×–1.358×**（prompt）/ **0.250×–1.190×**（completion）；客户端中断流时客户端无 usage，服务端在 `native_tokens_*` 写入与归一化完全相同的数字且无估算标记；截断时还实测出现 `reasoning_tokens`（1203）> `completion_tokens`（1200）；本机接 OpenLLMetry 剥 `author/` 前缀且丢流式 reasoning，OpenLLMetry 与 OpenInference 均丢 `usage.cost`（以上均实测；中断流回退归一化启发式、付费模型按估算计费与三套模型名破坏下游匹配为推测；独立 Claude 复核确认）。
+**Finding #47 (OpenRouter normalization drift + aborted streams silently overwriting `native_tokens_*`)**: OpenRouter's ([`industry/openrouter/RESULT.md`](industry/openrouter/RESULT.md)) `/api/v1/generation` normalized `tokens_*` diverges both ways from actual `native_tokens_*` (**0.219×–1.358×** prompt / **0.250×–1.190×** completion). When a client aborts a stream, the client receives no usage while the server populates `native_tokens_*` with identical normalized counts and no estimation flag. Truncated responses also measured `reasoning_tokens` (1203) > `completion_tokens` (1200). Locally, OpenLLMetry strips the `author/` prefix and drops streaming reasoning, and both OpenLLMetry and OpenInference drop `usage.cost` (all above measured; fallback heuristic on aborted streams, billing paid models on estimates, and downstream matching breakage from three model-name formats inferred; confirmed by independent Claude review).
 
-**发现 #48（Cloudflare AI Gateway 缓存回放陷阱 + GraphQL 间歇漏记）**：Cloudflare AI Gateway（[`industry/cloudflare-aig/RESULT.md`](industry/cloudflare-aig/RESULT.md)）网关缓存命中记 `$0` 但将 REST/GraphQL 全部 token（含 `cachedTokensIn`）归零，同时向客户端原样回放含原始 `usage` 的响应体；GraphQL Analytics 在 `sampleInterval=1` 下曾间歇性漏记 **2/24** 条成功请求且 29 分钟未回填（新网关 10/10 未复现，属间歇现象）（以上均实测；客户端插桩重复计费、GraphQL 间歇漏记原因与缓存 MISS 归因为推测；独立 Claude 复核确认）。
+**Finding #48 (Cloudflare AI Gateway cache-replay trap + intermittent GraphQL misses)**: Cloudflare AI Gateway ([`industry/cloudflare-aig/RESULT.md`](industry/cloudflare-aig/RESULT.md)) records `$0` on cache hits and zeroes all REST/GraphQL tokens (including `cachedTokensIn`), while replaying the original response body with its original `usage` verbatim to clients. GraphQL Analytics intermittently missed **2/24** successful requests at `sampleInterval=1` with no backfill after 29 minutes (not reproduced on a fresh 10/10 gateway; intermittent) (all above measured; client-side double-billing, cause of intermittent GraphQL misses, and cache MISS attribution inferred; confirmed by independent Claude review).
 
 ---
 
-## 后端摄取层：Phoenix 22.1.0
+## Backend ingestion: Phoenix 22.1.0
 
-`backend_phoenix.py` 把同样 9 次调用通过 OTLP 发给本地 Phoenix，每家插桩一个新项目，然后用 GraphQL 读出 Phoenix 算出的项目总量，和真值比对（成本按 claude-sonnet-4-5 标价：输入 $3/M，缓存写 $3.75/M，缓存读 $0.30/M，输出 $15/M）。
+`backend_phoenix.py` sends the same 9 calls via OTLP to a local Phoenix instance (one fresh project per instrumentor), reads project totals back via GraphQL, and compares them against ground truth (priced at `claude-sonnet-4-5` rates: input $3/M, cache write $3.75/M, cache read $0.30/M, output $15/M).
 
-| 插桩 | trace 数 | 输入 token | 输出 token | 成本 |
+| Instrumentation | Traces | Input tokens | Output tokens | Cost |
 |---|---|---|---|---|
-| 真值 | 9 | 11794 | 3126 | $0.058096 |
+| Ground truth | 9 | 11794 | 3126 | $0.058096 |
 | OpenInference | ✅ 9 | ✅ 11794 | ✅ 3126 | ✅ $0.058096 |
-| OpenLLMetry | ❌ 18（2×） | ❌ 23588（2×） | ❌ 6258（2.002×） | ❌ $0.116282（2.002×） |
+| OpenLLMetry | ❌ 18 (2×) | ❌ 23588 (2×) | ❌ 6258 (2.002×) | ❌ $0.116282 (2.002×) |
 
-结论：
-- **Phoenix 自身的计价是对的**：按 token 类型分档计价，包括缓存写和缓存读，和手算一分不差。
-- **Phoenix 的解析是宽容的**：OpenLLMetry 的非标准字段 `gen_ai.usage.cache_creation.input_tokens` 也被识别为缓存写入，所以发现 #3 在 Phoenix 里不影响成本。换一个严格按规范解析的后端，结果可能不同（待测）。
-- **Phoenix 不会去重，也不会提示**：发现 #1 的重复 span 是两条互不相关的根 span（各自的 trace ID），Phoenix 把它们当作两条 trace，trace 数、token、成本都翻倍。多出的 0.002× 来自发现 #2：6 个流式场景每次多算 1 个输出 token。
-- **用户实际看到的后果**：用 OpenLLMetry 配 Anthropic SDK 1.x 以上，再接 Phoenix 的人，看板上的成本是真实值的 2 倍。
+Conclusions:
+- **Phoenix's own pricing is accurate**: it tiers by token type including cache write and cache read, matching hand calculation to the cent.
+- **Phoenix's parser is permissive**: OpenLLMetry's non-standard `gen_ai.usage.cache_creation.input_tokens` is recognized as cache write, so Finding #3 does not affect cost in Phoenix. A strict spec-only backend may differ (to be tested).
+- **Phoenix neither deduplicates nor warns**: Finding #1's duplicate spans are two unrelated root spans (distinct trace IDs), so Phoenix counts them as two traces, doubling trace count, tokens, and cost. The extra 0.002× comes from Finding #2: +1 output token across 6 streaming scenarios.
+- **What users see**: anyone running OpenLLMetry with Anthropic SDK 1.x+ into Phoenix sees 2× actual cost on dashboards.
 
-复现：
+Reproduce:
 
 ```bash
-uv run --with arize-phoenix phoenix serve        # 另开一个终端
+uv run --with arize-phoenix phoenix serve        # in a separate terminal
 python3 backend_phoenix.py
 ```
 
-## 后端摄取层：Langfuse 4.88.0（自托管，官方 docker-compose）
+## Backend ingestion: Langfuse 4.88.0 (self-hosted, official docker-compose)
 
-`backend_langfuse.py` 把同样 9 次调用通过 OTLP 发给本地 Langfuse，再用 v2 observations API 读回。v4 默认是 `events_only` 模式，旧版 `/api/public/observations` 已不可用。
+`backend_langfuse.py` sends the same 9 calls via OTLP to a local Langfuse instance and reads them back with the v2 observations API. v4 defaults to `events_only` mode, where legacy `/api/public/observations` is no longer available.
 
-**价格表就绪之后**：
+**Once the pricing table is ready**:
 
-| 插桩 | trace | generation | 总 token | 成本 |
+| Instrumentation | Traces | Generations | Total tokens | Cost |
 |---|---|---|---|---|
-| 真值 | 9 | 9 | 14920 | $0.058096 |
+| Ground truth | 9 | 9 | 14920 | $0.058096 |
 | OpenInference | ✅ 9 | ✅ 9 | ✅ 14920 | ✅ $0.058096 |
-| OpenLLMetry | ❌ 18 | ❌ 18 | ❌ 29846（2×） | ❌ $0.116281（2.002×） |
+| OpenLLMetry | ❌ 18 | ❌ 18 | ❌ 29846 (2×) | ❌ $0.116281 (2.002×) |
 
-**发现 #5：全新安装时，成本可能永远是 $0**
-- 用官方 docker-compose 首次启动时，worker 和 web 同时启动。worker 去同步默认模型价格表时，web 还没跑完数据库迁移，于是报错 `relation "pricing_tiers" does not exist`，并且**不会重试**。
-- 结果：数据库里只有迁移脚本自带的 87 个旧模型（最新到 Claude 3.5），**所有 Claude 4.x 以及更新的模型都不计成本**。界面上没有任何提示。
-- 重启 worker 之后，价格表补到 207 个。但在这之前进来的数据**不会回头补算**：本次测试中，修好之前的 27 条 generation 成本永久为 $0。
-- 已知问题：[langfuse#19493](https://github.com/langfuse/langfuse/issues/19493)（2026-10-30），修复 PR [#19498](https://github.com/langfuse/langfuse/pull/19498) 未合并。
-- 检查方法：`docker compose logs langfuse-worker | grep "upserting default model prices"`
-- **本仓库已修复并验证**：`backends/langfuse/docker-compose.override.yml` 给 langfuse-web 加了健康检查，worker 改为等 web 健康后再启动，做法同上游 PR #19498。2026-11-30 清空数据卷后全新安装验证：worker 比 web 晚 16 秒启动，价格表第一次就同步成功（207 个模型，日志无报错），首批数据即有正确成本，没有未计价的记录，无需重启 worker。
+**Finding #5: On a fresh install, cost can stay $0 forever**
+- On first startup with the official `docker-compose`, `worker` and `web` start simultaneously. When `worker` attempts to sync default model prices, `web` has not finished database migrations yet, failing with `relation "pricing_tiers" does not exist` and **never retrying**.
+- Result: the database holds only the 87 older models seeded by migrations (up to Claude 3.5); **all Claude 4.x and newer models bill $0**, with no UI warning.
+- Restarting `worker` populates the table to 207 models, but previously ingested data is **never backfilled**: in this test, the 27 generations ingested before restarting stayed at $0 permanently.
+- Known issue: [langfuse#19493](https://github.com/langfuse/langfuse/issues/19493) (2026-10-30); fix PR [#19498](https://github.com/langfuse/langfuse/pull/19498) unmerged.
+- How to check: `docker compose logs langfuse-worker | grep "upserting default model prices"`
+- **Fixed and verified in this repo**: `backends/langfuse/docker-compose.override.yml` adds a healthcheck to `langfuse-web` and delays `worker` until `web` is healthy, matching upstream PR #19498. Verified 2026-11-30 on a fresh install after wiping volumes: `worker` started 16 seconds after `web`, synced prices on the first try (207 models, zero log errors), and billed the very first batch accurately with no unbilled records and no worker restart needed.
 
-**其他观察**
-- Langfuse 会把 usage 转成自己的格式：输入拆成非缓存、缓存读（`input_cached_tokens`）、缓存写（`input_cache_creation`）；reasoning 从输出中拆出（`output` 150 + `output_reasoning_tokens` 650）。合计值正确。
-- 和 Phoenix 一样，Langfuse 能识别 OpenLLMetry 的非标准字段 `cache_creation`，也同样不去重、不提示重复 span。
+**Other observations**
+- Langfuse converts usage into its own schema: input split into uncached, cache read (`input_cached_tokens`), and cache write (`input_cache_creation`); reasoning split out of output (`output` 150 + `output_reasoning_tokens` 650). Totals are accurate.
+- Like Phoenix, Langfuse recognizes OpenLLMetry's non-standard `cache_creation` field, and likewise neither deduplicates nor warns on duplicate spans.
 
-复现：见 `backends/langfuse/`（官方 compose + 只绑定本机端口的 override + 本地测试密钥 `.env`，已加入 `.gitignore`）。
+Reproduce: see `backends/langfuse/` (official compose + localhost-only override + local test credentials `.env`, listed in `.gitignore`).
 
 ```bash
-cd backends/langfuse && docker compose up -d && cd ../..   # override 已修复发现 #5，无需重启 worker
+cd backends/langfuse && docker compose up -d && cd ../..   # override fixes Finding #5; no worker restart needed
 python3 backend_langfuse.py
 ```
 
-## 进度
+## Progress
 
-- [x] Anthropic 非流式 + prompt caching（写缓存 / 读缓存）× OpenLLMetry、OpenInference
-- [x] 流式输出：`create(stream=True)` 和 `messages.stream()` 两种写法 × `message_delta` 只带输出 / 带累计值两种格式
-- [x] 每个 span 单独判断，并检测同一次调用是否产生了多个带 usage 的 span
-- [x] reasoning（extended thinking）token：非流式和两种流式写法
-- [x] 框架层：LangChain（invoke、stream、thinking；两种装法；有无外部 span；Phoenix 和 Langfuse）
-- [x] 框架层：LangGraph（单节点图；agent 的 invoke、stream、ainvoke；Phoenix 和 Langfuse）
-- [x] 用真实 API 确认流式事件格式
-- [x] 1 小时缓存写入的计价（插桩层 + Phoenix + Langfuse）
-- [x] 后端摄取层：Phoenix（token、trace 数、成本）
-- [x] 后端摄取层：Langfuse（token、trace 数、成本，以及首次启动的价格表问题）
-- [x] 旧版本矩阵（anthropic 8 个版本 × 2 家插桩；OpenLLMetry 8 个版本、OpenInference 10 个版本 × 同期 / 最新 SDK）
-- [x] 异步并发、线程池上下文传播、流中途停止 / 断网
-- [x] 大载荷（插桩层 span 大小；Phoenix HTTP/gRPC、Langfuse；Simple/Batch 处理器）
-- [x] OpenAI provider（Chat Completions + Responses，11 个场景 × OpenLLMetry、OpenInference、OTel 官方 openai-v2、不装插桩）
-- [x] OpenAI 在后端的计价（Phoenix、Langfuse × 3 家插桩；手工 span 对照规范 / 非规范 reasoning 字段名）
-- [x] Gemini provider（google-genai；插桩层 6 个场景 × 3 家插桩 + 不装插桩；后端计价 Phoenix、Langfuse）
-- [x] OpenLIT（Anthropic 12 个 + OpenAI 11 个场景；最新 SDK 与依赖声明的旧 SDK 两种环境；自动插桩 + 手写 GenAI span 叠加，Phoenix、Langfuse）
-- [x] 严格按 OTel GenAI 规范解析的成本计算器（`strict_cost.py`）
-- [x] OTel Collector 默认接收上限（gRPC / HTTP × Simple / Batch；agy 执行，已抽查复核）
-- [x] Anthropic TypeScript SDK 自带 tracing（agy 执行，已复跑；JS 侧搭配第三方插桩的重复计数未测）
-- [x] 批量累积超限、截断后 JSON 是否有效（agy 执行、devin 审核补测、关键反例已复核）
-- [x] 全行业测试：14 个可自托管或已有账号的服务（agy 执行、devin 逐个交叉验证并复跑）；需要账号的云服务和需要真实 API 的服务未测，见 `industry/SUMMARY.md`
-- [x] Grafana Agent Observability（OTel 接入，免费版额度内；agy 实测、devin 两轮审核、Fable 5.2 独立复跑）
-- [x] 云端测试：11 家托管云服务（9 家可观测性平台本地 mock 真值法 + 2 家 AI 网关免费真实 provider 法，全程 $0；devin 6 家 + 独立 Claude 4 家 + 总控 UI 读回 Honeycomb 交叉验证；Helicone 云、Portkey 云注册关闭，Bedrock/Vertex 跳过），见 `industry/CLOUD_SUMMARY.md`
+- [x] Anthropic non-streaming + prompt caching (cache write / cache read) × OpenLLMetry, OpenInference
+- [x] Streaming output: `create(stream=True)` and `messages.stream()` × `message_delta` output-only / cumulative formats
+- [x] Per-span validation plus detection of multiple usage-bearing spans per call
+- [x] Reasoning (extended thinking) tokens: non-streaming and both streaming APIs
+- [x] Framework layer: LangChain (invoke, stream, thinking; two setups; with/without outer span; Phoenix and Langfuse)
+- [x] Framework layer: LangGraph (single-node graph; agent invoke, stream, ainvoke; Phoenix and Langfuse)
+- [x] Confirmed streaming event format against real API
+- [x] 1-hour cache write billing (instrumentation layer + Phoenix + Langfuse)
+- [x] Backend ingestion: Phoenix (tokens, trace count, cost)
+- [x] Backend ingestion: Langfuse (tokens, trace count, cost, and fresh-install pricing table race)
+- [x] Old version matrix (8 anthropic versions × 2 instrumentors; 8 OpenLLMetry versions, 10 OpenInference versions × contemporaneous / latest SDK)
+- [x] Async concurrency, thread-pool context propagation, early stream stop / disconnect
+- [x] Large payloads (instrumentation span sizes; Phoenix HTTP/gRPC, Langfuse; Simple/Batch processors)
+- [x] OpenAI provider (Chat Completions + Responses, 11 scenarios × OpenLLMetry, OpenInference, OTel contrib openai-v2, no instrumentation)
+- [x] OpenAI billing in backends (Phoenix, Langfuse × 3 instrumentors; synthetic spans contrasting spec vs non-standard reasoning attribute)
+- [x] Gemini provider (`google-genai`; 6 instrumentation scenarios × 3 instrumentors + none; backend billing in Phoenix, Langfuse)
+- [x] OpenLIT (12 Anthropic + 11 OpenAI scenarios; latest SDK vs pinned legacy SDK environments; auto-instrumentation + hand-written GenAI span overlap in Phoenix, Langfuse)
+- [x] Strict OTel GenAI spec-only cost calculator (`strict_cost.py`)
+- [x] OTel Collector default receive limits (gRPC / HTTP × Simple / Batch; run by agy, spot-checked and re-verified)
+- [x] Anthropic TypeScript SDK built-in tracing (run by agy, re-run; JS third-party instrumentor double-counting not tested)
+- [x] Cumulative batch overflow and post-truncation JSON validity (run by agy, reviewed with counterexamples by devin, key counterexamples re-verified)
+- [x] Industry sweep: 14 self-hostable or account-available services (run by agy, cross-verified and re-run per service by devin); account-gated cloud and real-API services untested in that sweep, see `industry/SUMMARY.md`
+- [x] Grafana Agent Observability (OTel ingest, within free tier quota; measured by agy, two review rounds by devin, independently re-run by Fable 5.2)
+- [x] Cloud sweep: 11 managed cloud services (9 observability platforms via local mock ground-truth method + 2 AI gateways via free real-provider method, $0 total; 6 reviewed by devin + 4 by independent Claude + Honeycomb UI readback cross-verified by coordinator; Helicone Cloud and Portkey Cloud signups closed, Bedrock/Vertex skipped), see `industry/CLOUD_SUMMARY.md`

@@ -8,6 +8,8 @@ No real API calls, no cost. Needs [uv](https://docs.astral.sh/uv/); backend test
 
 **Covered:** Anthropic, OpenAI (Chat Completions + Responses), Gemini (google-genai) × OpenLLMetry, OpenInference, OpenLIT, the OTel contrib instrumentations and the Anthropic SDK's built-in tracing; LangChain / LangGraph; streaming, prompt caching (incl. 1-hour TTL), reasoning tokens, concurrency, early stream exit, large payloads, old versions.
 
+**48 findings documented so far:**
+
 | # | Finding (tested on 2026-11-29/30 releases) | Upstream |
 |---|---|---|
 | 1 | The Anthropic SDK traces itself by default since 1.14.0; with OpenLLMetry on top every call has two usage spans, so per-trace cost doubles | [openllmetry#4700](https://github.com/traceloop/openllmetry/issues/4700) |
